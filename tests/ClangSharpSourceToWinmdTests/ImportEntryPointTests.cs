@@ -65,13 +65,16 @@ namespace Windows.Win32.Fixture
         }
 
         [DataTestMethod]
-        [DataRow(false)]
-        [DataRow(true)]
-        public void EmittedWinmd_ImportsOrdinalOnlyExportByOrdinalAndKeepsManagedName(bool overrideExisting)
+        [DataRow(false, false)]
+        [DataRow(true, false)]
+        [DataRow(false, true)]
+        [DataRow(true, true)]
+        public void EmittedWinmd_ImportsOrdinalOnlyExportByOrdinalAndKeepsManagedName(bool overrideExisting, bool routeNamespace)
         {
             string root = Path.Combine(Path.GetTempPath(), "importentrypoint-" + Guid.NewGuid().ToString("N"));
             string sourceDir = Path.Combine(root, "src");
             string winmdPath = Path.Combine(root, "fixture.winmd");
+            string routedPath = Path.Combine(root, "routed.winmd");
             string rspPath = Path.Combine(root, "entrypoints.rsp");
             Directory.CreateDirectory(Path.Combine(sourceDir, "x64"));
 
@@ -81,6 +84,10 @@ namespace Windows.Win32.Fixture
                 File.WriteAllText(rspPath, "--importEntryPoint" + Environment.NewLine + "FixtureByOrdinal=#7" + Environment.NewLine);
 
                 var args = new List<string> { "--sourceDir", sourceDir, "--arch", "x64", "--outputFileName", winmdPath };
+                if (routeNamespace)
+                {
+                    args.AddRange(new[] { "--namespaceOutput", "Windows.Win32.Fixture=" + routedPath });
+                }
                 if (overrideExisting)
                 {
                     args.AddRange(new[] { "--importEntryPoint", "FixtureByOrdinal=#8" });
@@ -89,9 +96,13 @@ namespace Windows.Win32.Fixture
                 int exitCode = Program.Main(args.ToArray());
                 Assert.AreEqual(0, exitCode);
 
-                Dictionary<string, string> imports = ReadImports(winmdPath);
+                Dictionary<string, string> imports = ReadImports(routeNamespace ? routedPath : winmdPath);
                 Assert.AreEqual("#7", imports["FixtureByOrdinal"]);
                 Assert.AreEqual("FixtureByName", imports["FixtureByName"]);
+                if (routeNamespace)
+                {
+                    Assert.AreEqual(0, ReadImports(winmdPath).Count);
+                }
             }
             finally
             {
