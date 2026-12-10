@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using TestCommon;
@@ -59,6 +60,27 @@ namespace Windows.Win32.Tests
             string allowedDuplicateImportsFileName = TestUtils.GetAssetFile("duplicateImportsAllowList.rsp");
             string args = $"showDuplicateImports --winmd \"{TestUtils.Win32WinmdPath}\" \"@{allowedDuplicateImportsFileName}\"";
             this.ExecWinmdUtils(args);
+        }
+
+        [Theory]
+        [InlineData("AttachThreadInput")]
+        [InlineData("GetWindowThreadProcessId")]
+        [InlineData("CreateNamedPipeW")]
+        [InlineData("CallNamedPipeW")]
+        [InlineData("GetNamedPipeClientComputerNameW")]
+        [InlineData("GetNamedPipeHandleStateW")]
+        [InlineData("WaitNamedPipeW")]
+        public void DocumentedLastErrorIsPreserved(string name)
+        {
+            using var stream = File.OpenRead(TestUtils.Win32WinmdPath);
+            using var pe = new PEReader(stream);
+            var reader = pe.GetMetadataReader(MetadataReaderOptions.None);
+            var methods = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
+                .Where(method => reader.GetString(method.Name) == name).ToArray();
+
+            Assert.NotEmpty(methods);
+            Assert.All(methods, method =>
+                Assert.True((method.GetImport().Attributes & MethodImportAttributes.SetLastError) != 0));
         }
 
         [Fact]

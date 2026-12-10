@@ -78,6 +78,7 @@ ArrangeIconicWindows
 AssignProcessToJobObject
 AssociateContextWithName
 AttachConsole
+AttachThreadInput
 AuditComputeEffectivePolicyBySid
 AuditComputeEffectivePolicyByToken
 AuditEnumerateCategories
@@ -188,6 +189,7 @@ BuildCommDCBW
 CalculatePopupWindowPosition
 CallEnclave
 CallNamedPipeA
+CallNamedPipeW
 CancelIo
 CancelIoEx
 CancelSynchronousIo
@@ -461,6 +463,7 @@ CreateMutexExA
 CreateMutexExW
 CreateMutexW
 CreateNamedPipeA
+CreateNamedPipeW
 CreatePipe
 CreatePopupMenu
 CreatePrivateNamespaceA
@@ -1386,9 +1389,11 @@ GetMouseMovePointsEx
 GetNameByTypeA
 GetNameByTypeW
 GetNamedPipeClientComputerNameA
+GetNamedPipeClientComputerNameW
 GetNamedPipeClientProcessId
 GetNamedPipeClientSessionId
 GetNamedPipeHandleStateA
+GetNamedPipeHandleStateW
 GetNamedPipeInfo
 GetNamedPipeServerProcessId
 GetNamedPipeServerSessionId
@@ -1634,6 +1639,7 @@ GetWindowTextA
 GetWindowTextLengthA
 GetWindowTextLengthW
 GetWindowTextW
+GetWindowThreadProcessId
 GetWsChanges
 GetWsChangesEx
 GlobalAddAtomA
@@ -3102,6 +3108,7 @@ WaitForSingleObject
 WaitForSingleObjectEx
 WaitMessage
 WaitNamedPipeA
+WaitNamedPipeW
 WaitOnAddress
 WdsCliCreateSession
 wglCopyContext
