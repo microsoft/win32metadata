@@ -1382,6 +1382,8 @@ GetMonitorColorTemperature
 GetMonitorContrast
 GetMonitorDisplayAreaPosition
 GetMonitorDisplayAreaSize
+GetMonitorInfoA
+GetMonitorInfoW
 GetMonitorRedGreenOrBlueDrive
 GetMonitorRedGreenOrBlueGain
 GetMonitorTechnologyType
@@ -1493,6 +1495,7 @@ GetPwrDiskSpindownRange
 GetQueuedCompletionStatus
 GetQueuedCompletionStatusEx
 GetRawInputBuffer
+GetRawInputData
 GetRawInputDeviceInfoA
 GetRawInputDeviceInfoW
 GetRawInputDeviceList

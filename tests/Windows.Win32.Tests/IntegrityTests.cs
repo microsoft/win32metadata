@@ -70,7 +70,10 @@ namespace Windows.Win32.Tests
         [InlineData("GetNamedPipeClientComputerNameW")]
         [InlineData("GetNamedPipeHandleStateW")]
         [InlineData("WaitNamedPipeW")]
-        public void DocumentedLastErrorIsPreserved(string name)
+        [InlineData("GetMonitorInfoA")]
+        [InlineData("GetMonitorInfoW")]
+        [InlineData("GetRawInputData")]
+        public void LastErrorIsPreserved(string name)
         {
             using var stream = File.OpenRead(TestUtils.Win32WinmdPath);
             using var pe = new PEReader(stream);
