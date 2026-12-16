@@ -1,3 +1,4 @@
+--additional=--target=i686-pc-windows-msvc
 --additional
 -mrtd
 -D_X86_=1
