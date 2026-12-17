@@ -4,7 +4,8 @@
     <ProjectReference Include="..\sources\ConstantsScraper\ConstantsScraper.csproj"/>
     <ProjectReference Include="..\sources\ClangSharpSourceToWinmd\ClangSharpSourceToWinmd.csproj"/>
     <ProjectReference Include="..\sources\WinmdUtils\WinmdUtils.csproj"/>
-    <ProjectReference Include="..\sources\Win32MetadataScraper\Win32MetadataScraper.csproj"/>
+    <ProjectReference Include="..\sources\Win32MetadataScraper\Win32MetadataScraper.csproj" AdditionalProperties="RuntimeIdentifier=win-x64"/>
+    <ProjectReference Include="..\sources\Win32MetadataScraper\Win32MetadataScraper.csproj" AdditionalProperties="RuntimeIdentifier=win-arm64"/>
   </ItemGroup>
 
   <ItemGroup>

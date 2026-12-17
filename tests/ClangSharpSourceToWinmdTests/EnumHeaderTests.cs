@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -29,21 +30,26 @@ namespace ClangSharpSourceToWinmdTests
         {
             using var fixture = new LastErrorHeaderTests.Fixture();
             string root = LastErrorHeaderTests.RepositoryRoot();
-            string package = Path.Combine(Path.GetDirectoryName(fixture.GeneratedSource)!, "package");
             var manifest = XDocument.Load(Path.Combine(root, "sources", "GeneratorSdk", "nuget", "BuildSdk.nuspec"));
-            foreach (var file in manifest.Descendants("file").Where(file =>
-                ((string)file.Attribute("target")!).TrimEnd('\\').Equals(@"tools\net10.0\win-x64", StringComparison.OrdinalIgnoreCase)))
+            string[] ScraperInputs(string rid) => manifest.Descendants("file")
+                .Where(file => ((string)file.Attribute("target")!).TrimEnd('\\').Equals(
+                    $@"tools\net10.0\{rid}", StringComparison.OrdinalIgnoreCase))
+                .Select(file => Path.GetRelativePath(Path.Combine(root, "bin", "release", "net10.0", rid),
+                    Path.Combine(root, (string)file.Attribute("src")!))).ToArray();
+
+            CollectionAssert.AreEquivalent(ScraperInputs("win-x64"), ScraperInputs("win-arm64"));
+            string host = RuntimeInformation.RuntimeIdentifier;
+            string target = Path.Combine(fixture.DirectoryPath, "package", "tools", "net10.0", host);
+            Directory.CreateDirectory(target);
+            foreach (string inputPattern in ScraperInputs(host))
             {
-                string source = Path.Combine(AppContext.BaseDirectory, Path.GetRelativePath(
-                    Path.Combine(root, "bin", "release", "net10.0"), Path.Combine(root, (string)file.Attribute("src")!)));
-                string target = Path.Combine(package, (string)file.Attribute("target")!);
-                Directory.CreateDirectory(target);
+                string source = Path.Combine(AppContext.BaseDirectory, host, inputPattern);
                 string[] inputs = Directory.GetFiles(Path.GetDirectoryName(source)!, Path.GetFileName(source));
                 Assert.IsTrue(inputs.Length > 0, "Missing package input: " + source);
                 foreach (string input in inputs)
                     File.Copy(input, Path.Combine(target, Path.GetFileName(input)), true);
             }
-            string scraper = Path.Combine(package, "tools", "net10.0", "win-x64", "Win32MetadataScraper.dll");
+            string scraper = Path.Combine(target, "Win32MetadataScraper.dll");
             var result = fixture.Scrape(Constants + (headerGroup ? Groups : "") +
                 "int __stdcall Example(void);", sal: true, scraperPath: scraper);
             Assert.AreEqual(0, result.ExitCode, result.Output);
