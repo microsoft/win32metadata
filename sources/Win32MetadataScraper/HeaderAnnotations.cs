@@ -373,7 +373,7 @@ namespace Win32MetadataScraper
                     start = owner.Location;
                 var unit = owner.TranslationUnit.Handle;
                 var tokens = unit.Tokenize(CXSourceRange.Create(start, parameter.Location));
-                bool retval = false;
+                bool retval = false, input = false, output = false;
                 int depth = i == 0 ? 0 : 1;
                 try
                 {
@@ -383,13 +383,16 @@ namespace Win32MetadataScraper
                         string text = spelling.ToString();
                         if (token.Kind == CXTokenKind.CXToken_Comment)
                         {
-                            if (depth > 0 && Regex.IsMatch(text, @"\A/\*\s*(?:\[[A-Za-z_][A-Za-z_0-9]*(?:\([^][]*\))?\]\s*)+\*/\z") &&
-                                Regex.IsMatch(text, @"\[retval\]"))
-                                retval = true;
+                            if (depth > 0 && Regex.IsMatch(text, @"\A/\*\s*(?:\[[A-Za-z_][A-Za-z_0-9]*(?:\([^][]*\))?\]\s*)+\*/\z"))
+                            {
+                                retval |= text.Contains("[retval]", StringComparison.Ordinal);
+                                input |= text.Contains("[in]", StringComparison.Ordinal);
+                                output |= text.Contains("[out]", StringComparison.Ordinal);
+                            }
                         }
                         else if (text == "(") depth++;
                         else if (text == ")") depth--;
-                        else if (text == "," && depth == 1) retval = false;
+                        else if (text == "," && depth == 1) retval = input = output = false;
                     }
                 }
                 finally { unit.DisposeTokens(tokens); }
@@ -398,10 +401,14 @@ namespace Win32MetadataScraper
                     throw new FormatException($"{parameter.Location}: Native MIDL retval requires an output pointer parameter.");
                 if (parameter.Attrs.Any(a => a.Spelling == Owner + "RetVal"))
                     throw new FormatException($"{parameter.Location}: Do not duplicate authoritative MIDL retval with the C/C++ fallback.");
+                bool outputOnly = output && !input;
                 if (owner is FunctionDecl)
-                    this.AddNativeFact(parameter, NativePayload(Owner + "RetVal"),
-                        selector: QualifiedName(owner) + "::" + parameter.Name);
-                else this.CallbackFacts.Add(owner, parameters, i);
+                {
+                    string selector = QualifiedName(owner) + "::" + parameter.Name;
+                    this.AddNativeFact(parameter, NativePayload(Owner + "RetVal"), selector: selector);
+                    if (outputOnly) this.AddNativeFact(parameter, "MidlOut", selector: selector);
+                }
+                else this.CallbackFacts.AddRetval(owner, parameters, i, outputOnly);
             }
         }
 

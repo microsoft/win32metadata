@@ -202,6 +202,15 @@ namespace ClangSharpSourceToWinmd
                 var retval = SyntaxUtils.GetAttribute(node.AttributeLists, "RetVal");
                 if (headerRetval && retval != null)
                 {
+                    // Fill in missing direction after SAL and remaps, before mutable pointers default to In/Out.
+                    if (SyntaxUtils.GetAttribute(node.AttributeLists, "MidlOut") != null)
+                    {
+                        var attributes = SyntaxUtils.RemoveAttribute(node.AttributeLists, "MidlOut");
+                        if (!attributes.SelectMany(list => list.Attributes).Any(a => a.Name.ToString() is "In" or "Out" or "ComOutPtr"))
+                            attributes = attributes.Add(SyntaxFactory.AttributeList(SyntaxFactory.SingletonSeparatedList(
+                                SyntaxFactory.Attribute(SyntaxFactory.ParseName("Out")))));
+                        node = node.WithAttributeLists(attributes);
+                    }
                     while (SyntaxUtils.GetAttribute(node.AttributeLists, "RetVal") != null)
                         node = node.WithAttributeLists(SyntaxUtils.RemoveAttribute(node.AttributeLists, "RetVal"));
                     node = node.AddAttributeLists(SyntaxFactory.AttributeList(SyntaxFactory.SingletonSeparatedList(retval)));

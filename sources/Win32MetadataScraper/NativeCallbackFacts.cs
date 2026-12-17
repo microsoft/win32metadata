@@ -21,7 +21,7 @@ namespace Win32MetadataScraper
                 this.Owner = owner;
                 this.Parameters = parameters;
                 this.Prototype = prototype?.Prototype ?? owner.CanonicalDecl;
-                this.Retvals = prototype?.Retvals ?? new HashSet<int>();
+                this.Retvals = prototype?.Retvals ?? new Dictionary<int, bool>();
                 this.DoubleNulls = prototype?.DoubleNulls ?? new HashSet<int>();
                 this.DoubleNullReturn = prototype?.DoubleNullReturn ?? false;
             }
@@ -29,7 +29,7 @@ namespace Win32MetadataScraper
             public NamedDecl Owner { get; }
             public IReadOnlyList<ParmVarDecl> Parameters { get; }
             public Decl Prototype { get; }
-            public HashSet<int> Retvals { get; }
+            public Dictionary<int, bool> Retvals { get; }
             public HashSet<int> DoubleNulls { get; }
             public bool DoubleNullReturn { get; set; }
         }
@@ -41,9 +41,9 @@ namespace Win32MetadataScraper
         private readonly List<DelegateDeclarationSyntax> vtableDelegates = new();
         private bool emittedNativeDelegate;
 
-        public void Add(NamedDecl owner, IReadOnlyList<ParmVarDecl> parameters, int retval)
+        public void AddRetval(NamedDecl owner, IReadOnlyList<ParmVarDecl> parameters, int index, bool outputOnly)
         {
-            this.GetCallback(owner, parameters).Retvals.Add(retval);
+            this.GetCallback(owner, parameters).Retvals[index] = outputOnly;
         }
 
         public void AddDoubleNull(NamedDecl owner, IReadOnlyList<ParmVarDecl> parameters, int index)
@@ -161,15 +161,14 @@ namespace Win32MetadataScraper
             if (node.ParameterList.Parameters.Count != callback.Parameters.Count)
                 throw Error(callback.Owner, $"Generated callback '{node.Identifier.ValueText}' parameter count " +
                     $"{node.ParameterList.Parameters.Count} differs from the native declaration ({callback.Parameters.Count}).");
-            foreach (int index in callback.Retvals.Union(callback.DoubleNulls))
+            foreach (int index in callback.Retvals.Keys.Union(callback.DoubleNulls))
             {
                 var parameter = node.ParameterList.Parameters[index];
                 if (callback.Parameters[index].Name.Length != 0 &&
                     parameter.Identifier.ValueText != callback.Parameters[index].Name)
                     throw Error(callback.Owner, "Generated callback parameter binding differs from its native declaration.");
                 var attributes = new List<AttributeListSyntax>();
-                if (callback.Retvals.Contains(index)) attributes.Add(Retval());
-                if (callback.DoubleNulls.Contains(index)) attributes.Add(DoubleNull());
+                AddParameterAttributes(callback, index, attributes);
                 node = node.WithParameterList(node.ParameterList.WithParameters(
                     node.ParameterList.Parameters.Replace(parameter, parameter.AddAttributeLists(attributes.ToArray()))));
             }
@@ -177,7 +176,7 @@ namespace Win32MetadataScraper
         }
 
         private static DelegateDeclarationSyntax AddReturnAttributes(DelegateDeclarationSyntax node, Callback callback) =>
-            callback.DoubleNullReturn ? node.AddAttributeLists(DoubleNull().WithTarget(
+            callback.DoubleNullReturn ? node.AddAttributeLists(Marker("NullNullTerminated").WithTarget(
                 SyntaxFactory.AttributeTargetSpecifier(SyntaxFactory.Token(SyntaxKind.ReturnKeyword)))) : node;
 
         public override SyntaxNode Visit(SyntaxNode node)
@@ -309,8 +308,7 @@ namespace Win32MetadataScraper
                 attributes.AddRange(p.Attrs.Where(a => a.Kind == CX_AttrKind.CX_AttrKind_Annotate &&
                     a.Spelling.StartsWith("Win32Metadata.", StringComparison.Ordinal))
                     .Select(a => Attribute("NativeAnnotation", a.Spelling)));
-                if (callback.Retvals.Contains(index)) attributes.Add(Retval());
-                if (callback.DoubleNulls.Contains(index)) attributes.Add(DoubleNull());
+                AddParameterAttributes(callback, index, attributes);
                 return parameter.WithAttributeLists(SyntaxFactory.List(attributes));
             });
             this.emittedNativeDelegate = true;
@@ -395,11 +393,19 @@ namespace Win32MetadataScraper
             return name.Substring(name.LastIndexOf("::", StringComparison.Ordinal) + (name.Contains("::") ? 2 : 1));
         }
 
-        private static AttributeListSyntax Retval() => Attribute("NativeAnnotation", "Win32Metadata.RetVal");
+        private static void AddParameterAttributes(Callback callback, int index, List<AttributeListSyntax> attributes)
+        {
+            if (callback.Retvals.TryGetValue(index, out bool outputOnly))
+            {
+                attributes.Add(Attribute("NativeAnnotation", "Win32Metadata.RetVal"));
+                if (outputOnly) attributes.Add(Marker("MidlOut"));
+            }
+            if (callback.DoubleNulls.Contains(index)) attributes.Add(Marker("NullNullTerminated"));
+        }
 
-        private static AttributeListSyntax DoubleNull() =>
+        private static AttributeListSyntax Marker(string name) =>
             SyntaxFactory.AttributeList(SyntaxFactory.SingletonSeparatedList(
-                SyntaxFactory.Attribute(SyntaxFactory.ParseName("NullNullTerminated"))));
+                SyntaxFactory.Attribute(SyntaxFactory.ParseName(name))));
 
         private static AttributeListSyntax Attribute(string name, string payload) =>
             SyntaxFactory.AttributeList(SyntaxFactory.SingletonSeparatedList(SyntaxFactory.Attribute(
