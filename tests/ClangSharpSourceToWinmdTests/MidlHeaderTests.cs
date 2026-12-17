@@ -138,22 +138,62 @@ struct IAMTunerNotification {};
         }
 
         [DataTestMethod]
-        [DataRow(false)]
-        [DataRow(true)]
-        public void NativeRetval_RequiresOptInForUnmarkedHeaders(bool nativeHeaderInference)
+        [DataRow("", false, false, false, false)]
+        [DataRow("native-string-inference", true, false, false, false)]
+        [DataRow("native-enum-inference", false, true, false, false)]
+        [DataRow("native-string-inference\nnative-enum-inference", true, true, false, false)]
+        [DataRow("native-callback-inference", false, false, true, false)]
+        [DataRow("native-midl-retval-inference", false, false, false, true)]
+        [DataRow("native-header-inference", true, true, true, true)]
+        public void NativeInference_EnablesOnlySelectedRules(string config, bool strings, bool enums, bool callbacks, bool retval)
         {
             using var fixture = new LastErrorHeaderTests.Fixture();
-            var result = fixture.Scrape(@"struct __declspec(uuid(""64abea93-aac7-4f3b-a257-976deba89f04"")) IExample {
+            var result = fixture.Scrape(@"
+typedef long Result;
+enum class Scoped : unsigned short { First = 1 };
+enum __attribute__((flag_enum)) Bits { Low = 1, High = 2 };
+typedef _NullNull_terminated_ wchar_t* Names;
+typedef Names NamesAlias;
+typedef struct _Record { NamesAlias names; } Record;
+typedef void Bare(long value);
+typedef void (__stdcall *Handler)(long value);
+typedef Handler* HandlerAddress;
+typedef NamesAlias (__stdcall *Callback)(NamesAlias names);
+struct Slots { NamesAlias (__stdcall *GetNames)(void); };
+NamesAlias __stdcall Read(NamesAlias names, _Out_ _Win32_Retval_ long* explicitResult);
+struct __declspec(uuid(""64abea93-aac7-4f3b-a257-976deba89f04"")) IExample {
     virtual long __stdcall Value(/* [retval][out] */ _Out_ long* result) = 0;
-};", sal: true, nativeHeaderInference: nativeHeaderInference);
+};", sal: true, nativeHeaderInference: false, extraSettings: "--config\n" + config + "\n--native-typedef\nResult");
             Assert.AreEqual(0, result.ExitCode, result.Output);
+            Assert.AreEqual(callbacks, fixture.DiscoveredRemaps.Contains("REDUCE_PTR_LEVEL:Bare"));
+            Assert.AreEqual(!callbacks, fixture.DiscoveredRemaps.Contains("Handler=HandlerAddress"));
             using var pe = new PEReader(File.OpenRead(fixture.Emit()));
             var reader = pe.GetMetadataReader();
-            var method = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
-                .Single(m => reader.GetString(m.Name) == "Value");
-            var parameter = method.GetParameters().Select(reader.GetParameter).Single(p => p.SequenceNumber == 1);
-            Assert.AreEqual(nativeHeaderInference ? 1 : 0, parameter.GetCustomAttributes().Select(reader.GetCustomAttribute)
-                .Count(a => ParameterHeaderTests.AttributeName(reader, a) == "RetValAttribute"));
+            TypeDefinition Type(string name) => NativeTypedefHeaderTests.Type(reader, name);
+            void Check(IEnumerable<CustomAttributeHandle> attributes, string name, bool expected) =>
+                Assert.AreEqual(expected ? 1 : 0, attributes.Select(reader.GetCustomAttribute)
+                    .Count(a => ParameterHeaderTests.AttributeName(reader, a) == name), name);
+            MethodDefinition Method(string name) => reader.MethodDefinitions.Select(reader.GetMethodDefinition)
+                .Single(m => reader.GetString(m.Name) == name);
+            MethodDefinition Invoke(string name) => Type(name).GetMethods().Select(reader.GetMethodDefinition)
+                .Single(m => reader.GetString(m.Name) == "Invoke");
+            IEnumerable<CustomAttributeHandle> Attributes(MethodDefinition method, int index) =>
+                method.GetParameters().Select(reader.GetParameter).Where(p => p.SequenceNumber == index)
+                    .SelectMany(p => p.GetCustomAttributes());
+
+            Check(Type("Result").GetCustomAttributes(), "NativeTypedefAttribute", true);
+            Check(Type("Scoped").GetCustomAttributes(), "ScopedEnumAttribute", enums);
+            Check(Type("Bits").GetCustomAttributes(), "FlagsAttribute", enums);
+            Check(reader.GetFieldDefinition(Type("Record").GetFields().Single()).GetCustomAttributes(),
+                "NullNullTerminatedAttribute", strings);
+            Check(Attributes(Method("Value"), 1), "RetValAttribute", retval);
+            Check(Attributes(Method("Read"), 2), "RetValAttribute", true);
+            if (strings) Check(Attributes(Invoke("Slots_GetNames"), 0), "NullNullTerminatedAttribute", true);
+            foreach (var method in new[] { Method("Read"), Invoke("Callback") })
+            {
+                Check(Attributes(method, 0), "NullNullTerminatedAttribute", strings);
+                Check(Attributes(method, 1), "NullNullTerminatedAttribute", strings);
+            }
         }
 
         [DataTestMethod]
@@ -352,6 +392,22 @@ struct Record { _NullNull_terminated_ const wchar_t* direct; NAMES_ALIAS names; 
                     attributes.Count(a => ParameterHeaderTests.AttributeName(reader, a) == "NullNullTerminatedAttribute"));
                 CollectionAssert.AreEqual(new byte[] { 0x06, 0x0f, 0x07 }, reader.GetBlobBytes(field.Signature));
             }
+        }
+
+        [TestMethod]
+        public void DoubleNull_KnownStringTypesKeepExistingAttributeOrder()
+        {
+            const string header = @"
+typedef _NullNull_terminated_ const wchar_t* PCZZWSTR;
+void __stdcall Use(_In_reads_(count) PCZZWSTR names, unsigned int count);
+";
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(header, sal: true, nativeHeaderInference: false);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] baseline = File.ReadAllBytes(fixture.Emit());
+            result = fixture.Scrape(header, sal: true, nativeHeaderInference: false, extraSettings: "--config\nnative-string-inference");
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            CollectionAssert.AreEqual(baseline, File.ReadAllBytes(fixture.Emit()));
         }
 
         [DataTestMethod]

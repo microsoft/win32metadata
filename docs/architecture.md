@@ -27,11 +27,12 @@ translation unit, including expansion offsets for macro-backed declarations.
 It releases native token buffers after copying. Only PCH consumption and explicit
 macro binding requests enable detailed preprocessing records.
 
-The SDK defines `WIN32METADATA` to read explicit annotations alongside existing
-settings. A partition can opt into `--config native-header-inference` to interpret
-MIDL `[retval]` comments, typedef string termination, enum attributes and native
-callback indirection. These rules can change projected signatures even without
-edits to a header, so they are off by default.
+The WinSDK build defines `WIN32METADATA` to read explicit annotations alongside
+existing settings. It enables `native-string-inference` and `native-enum-inference`
+under `--config` to read double-null termination, enum scoping and Clang flags.
+Callback alias and pointer corrections and MIDL `[retval]` comments remain opt-in.
+The scraper enables none of these rules by default; `native-header-inference`
+enables all four. Explicit annotations and `--native-typedef` are independent.
 
 Cleanup validation normally requires an exact canonical type match. An explicit
 `AlsoUsableFor` can also connect a strict record-pointer handle to a named

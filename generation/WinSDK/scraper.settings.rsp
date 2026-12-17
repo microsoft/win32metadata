@@ -1,5 +1,7 @@
 --config
 exclude-empty-records
+native-string-inference
+native-enum-inference
 --additional
 -DWIN32METADATA
 --with-librarypath
