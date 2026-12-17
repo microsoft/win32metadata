@@ -124,9 +124,11 @@ run separately for ingestion changes. The build job runs
 `.\scripts\TestWinmdBinary.ps1 -SkipInstallTools` without repeating the tooling
 suites. It retains `Windows.Win32.winmd` and the separate Direct3D12 namespace
 output, `Microsoft.Direct3D.D3D12.winmd`. The required comparison job,
-`Build, test, package`, passes only if all selected checks pass. API comparison uses the
-target commit's successful build, then the latest successful target-branch push,
-then the released package if neither artifact is available.
+`Build, test, package`, passes only if all selected checks pass. API comparison
+prefers the target commit's `main` push or, for a stacked PR, the same-repository
+parent PR build at that exact head commit. If unavailable, it tries the latest
+successful `main` builds, then the pinned NuGet package. The API diff artifact
+and PR comment identify the baseline used.
 
 ## WinmdGenerator
 

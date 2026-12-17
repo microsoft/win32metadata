@@ -141,6 +141,21 @@ jobs:
             }
 
             const diff = fs.readFileSync(diffPath, 'utf8');
+            // The artifact comes from PR code. Never interpolate arbitrary text into Markdown.
+            const sourcePath = path.join('artifact', 'baseline-source.txt');
+            let baseline = 'the baseline';
+            if (fs.existsSync(sourcePath)) {
+              const source = fs.readFileSync(sourcePath, 'utf8').trim();
+              const build = /^(main|parent PR #[1-9]\d*) at ([0-9a-f]{40}); run=(\d+);/.exec(source);
+              const nuget = /^NuGet Microsoft\.Windows\.SDK\.Win32Metadata ([0-9][0-9A-Za-z.+-]*)$/.exec(source);
+              if (build) {
+                baseline = `${build[1]} at [${build[2].slice(0, 8)}](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${build[3]})`;
+              } else if (nuget) {
+                baseline = `NuGet Microsoft.Windows.SDK.Win32Metadata ${nuget[1]}`;
+              } else {
+                throw new Error('Invalid API diff baseline source.');
+              }
+            }
             const prNumber = matchingPullRequests[0].number;
             const runUrl = workflowRun.html_url;
             const marker = '<!-- win32metadata-api-diff -->';
@@ -150,7 +165,7 @@ jobs:
               body = `${marker}
             ## 📋 API Surface Diff
 
-            ✅ No API differences vs the baseline.
+            ✅ No API differences vs ${baseline}.
 
             [Full validation run](${runUrl})
 
@@ -171,7 +186,7 @@ jobs:
                 return `${marker}
             ## 📋 API Surface Diff
 
-            **+${additions} additions / -${deletions} deletions** vs main branch ([full validation run](${runUrl}))
+            **+${additions} additions / -${deletions} deletions** vs ${baseline} ([full validation run](${runUrl}))
 
             <details>
             <summary>Click to expand API diff</summary>

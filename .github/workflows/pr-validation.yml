@@ -444,53 +444,85 @@ jobs:
 
             const base = context.payload.pull_request.base;
             const outputDir = 'bin/baseline-artifact';
-            // Documentation-only pushes have no build. Try the latest successful target push next.
-            let attemptedRunId;
-            for (const head_sha of [base.sha, undefined]) {
+            // Only main has push builds. A stacked PR targets the head of its parent PR.
+            const candidates = [
+              base.ref === 'main'
+                ? { event: 'push', branch: 'main', head_sha: base.sha }
+                : { event: 'pull_request', branch: base.ref, head_sha: base.sha },
+              { event: 'push', branch: 'main' }
+            ];
+            const attempted = new Set();
+            for (const candidate of candidates) {
+              let runs;
               try {
-                const runs = await github.rest.actions.listWorkflowRuns({
-                  ...context.repo, workflow_id: 'pr-validation.yml', event: 'push',
-                  branch: base.ref, head_sha, status: 'success', per_page: 1
+                runs = await github.rest.actions.listWorkflowRuns({
+                  ...context.repo, workflow_id: 'pr-validation.yml', ...candidate,
+                  status: 'success', per_page: 10
                 });
-                const run = runs.data.workflow_runs[0];
-                if (!run || run.id === attemptedRunId || (head_sha && run.head_sha !== head_sha)) {
-                  continue;
-                }
-                attemptedRunId = run.id;
-                const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
-                  ...context.repo, run_id: run.id
-                });
-                const matches = artifacts.data.artifacts.filter(a => a.name === 'winmd' && a.expired === false);
-                if (matches.length !== 1) {
-                  core.warning(`No unique unexpired winmd in baseline run ${run.id}.`);
-                  continue;
-                }
-                const artifact = matches[0];
-                const download = await github.rest.actions.downloadArtifact({
-                  ...context.repo, artifact_id: artifact.id, archive_format: 'zip'
-                });
-                fs.mkdirSync(outputDir, { recursive: true });
-                const zipPath = path.join(outputDir, 'artifact.zip');
-                fs.writeFileSync(zipPath, Buffer.from(download.data));
-                const { execSync } = require('child_process');
-                execSync(`Expand-Archive -Path "${zipPath}" -DestinationPath "${outputDir}" -Force`, { shell: 'pwsh' });
-                fs.unlinkSync(zipPath);
-                for (const file of ['Windows.Win32.winmd', 'Microsoft.Direct3D.D3D12.winmd']) {
-                  const winmd = fs.statSync(path.join(outputDir, file));
-                  if (!winmd.isFile() || winmd.size === 0) {
-                    throw new Error(`Missing or empty baseline winmd: ${file}`);
-                  }
-                }
-                const source = `${context.repo.owner}/${context.repo.repo}:${base.ref}; commit=${run.head_sha}; run=${run.id}; artifact=${artifact.id}; ${run.html_url}`;
-                fs.writeFileSync('bin/baseline-source.txt', source + '\n');
-                core.info(`Baseline: ${source}`);
-                return;
               } catch (error) {
-                core.warning(`Baseline unavailable from ${base.ref}: ${error.message}`);
-                fs.rmSync(outputDir, { recursive: true, force: true });
+                core.warning(`Cannot list builds for ${candidate.branch}: ${error.message}`);
+                continue;
+              }
+              for (const run of runs.data.workflow_runs) {
+                if (attempted.has(run.id) || run.conclusion !== 'success' || run.head_repository?.id !== base.repo.id ||
+                    run.head_branch !== candidate.branch || run.event !== candidate.event ||
+                    (candidate.head_sha && run.head_sha !== candidate.head_sha)) continue;
+                let label = 'main';
+                if (run.event === 'pull_request') {
+                  const parent = run.pull_requests?.find(pr => pr.head.repo?.id === base.repo.id &&
+                    pr.head.ref === base.ref && pr.head.sha === base.sha);
+                  if (!parent) continue;
+                  label = `parent PR #${parent.number}`;
+                }
+                attempted.add(run.id);
+                try {
+                  await downloadBaseline(run, label);
+                  return;
+                } catch (error) {
+                  core.warning(`Baseline unavailable from run ${run.id}: ${error.message}`);
+                  fs.rmSync(outputDir, { recursive: true, force: true });
+                }
               }
             }
-            core.warning('Target branch artifacts unavailable; comparison will use the released package.');
+            core.warning('No usable parent or main build; comparison will use the released package.');
+
+            async function downloadBaseline(run, label) {
+              const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
+                ...context.repo, run_id: run.id, name: 'winmd'
+              });
+              const matches = artifacts.data.artifacts.filter(a => a.name === 'winmd' && a.expired === false);
+              if (matches.length !== 1) {
+                throw new Error('No unique unexpired winmd artifact.');
+              }
+              const artifact = matches[0];
+              if (artifact.workflow_run?.id !== run.id || artifact.workflow_run.head_sha !== run.head_sha ||
+                  !(Date.parse(artifact.created_at) >= Date.parse(run.run_started_at))) {
+                throw new Error('Baseline artifact does not match the selected run and attempt.');
+              }
+              const download = await github.rest.actions.downloadArtifact({
+                ...context.repo, artifact_id: artifact.id, archive_format: 'zip'
+              });
+              const zip = Buffer.from(download.data);
+              const digest = require('crypto').createHash('sha256').update(zip).digest('hex');
+              if (artifact.digest !== `sha256:${digest}`) {
+                throw new Error('Baseline artifact digest mismatch.');
+              }
+              fs.mkdirSync(outputDir, { recursive: true });
+              const zipPath = path.join(outputDir, 'artifact.zip');
+              fs.writeFileSync(zipPath, zip);
+              const { execSync } = require('child_process');
+              execSync(`Expand-Archive -Path "${zipPath}" -DestinationPath "${outputDir}" -Force`, { shell: 'pwsh' });
+              fs.unlinkSync(zipPath);
+              for (const file of ['Windows.Win32.winmd', 'Microsoft.Direct3D.D3D12.winmd']) {
+                const winmd = fs.statSync(path.join(outputDir, file));
+                if (!winmd.isFile() || winmd.size === 0) {
+                  throw new Error(`Missing or empty baseline winmd: ${file}`);
+                }
+              }
+              const source = `${label} at ${run.head_sha}; run=${run.id}; artifact=${artifact.id}; ${run.html_url}`;
+              fs.writeFileSync('bin/baseline-source.txt', source + '\n');
+              core.info(`Baseline: ${source}`);
+            }
 
       - name: Generate API surface diff
         if: needs.changes.outputs.build_needed == 'true' && github.event_name == 'pull_request'
@@ -506,12 +538,13 @@ jobs:
           # Reuse produced artifacts or the existing released-package baseline.
           $baselineWinmd = "bin\baseline-artifact\Windows.Win32.winmd"
           if (-not (Test-Path $baselineWinmd)) {
-            Write-Host "No target branch artifact found, falling back to the released package..."
+            Write-Host "No parent or main artifact found, falling back to the released package..."
             . .\scripts\CommonUtils.ps1
             dotnet restore buildtools --configfile nuget.config --verbosity quiet
             if ($LASTEXITCODE -ne 0) { throw 'Released baseline restore failed.' }
             $baselineWinmd = Get-Win32MetadataLastReleaseWinmdPath
-            "Released Microsoft.Windows.SDK.Win32Metadata: $baselineWinmd" | Set-Content bin\baseline-source.txt
+            $version = Split-Path (Split-Path $baselineWinmd) -Leaf
+            "NuGet Microsoft.Windows.SDK.Win32Metadata $version" | Set-Content bin\baseline-source.txt
           }
 
           if (!(Test-Path bin\baseline-source.txt)) { throw 'Baseline source is not identified.' }
@@ -581,7 +614,9 @@ jobs:
         uses: ./.github/actions/upload-artifact-with-retry
         with:
           name: api-diff
-          path: bin/api-diff.patch
+          path: |
+            bin/api-diff.patch
+            bin/baseline-source.txt
           retention-days: 7
 
       - name: Upload winmd and API dump
