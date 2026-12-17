@@ -96,6 +96,7 @@ fc::restart_profile
             try
             {
                 File.WriteAllText(tempFile, @"
+--additional=--target=i686-pc-windows-msvc
 --additional
 -DTEST=1
 -Wno-unused-value
@@ -104,7 +105,8 @@ fc::restart_profile
                 var settings = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
                 InvokeParseRspFile(tempFile, settings);
 
-                Assert.Equal(new[] { "-DTEST=1", "-Wno-unused-value" }, settings["--additional"]);
+                Assert.Equal(new[] { "--target=i686-pc-windows-msvc", "-DTEST=1", "-Wno-unused-value" }, settings["--additional"]);
+                Assert.Contains("--target=i686-pc-windows-msvc", InvokeBuildClangArgs(settings));
             }
             finally
             {
