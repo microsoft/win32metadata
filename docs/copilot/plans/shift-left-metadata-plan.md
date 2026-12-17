@@ -2,7 +2,6 @@
 
 *Created: March 2026*
 *Workstream: 4 — Shift-Left Metadata Definition*
-*Branch: user/jevansaks/shift-left-metadata*
 
 ---
 
@@ -19,7 +18,10 @@ The specification's [guard-inference analysis](shift-left-annotation-spec.md#sup
 describes the preprocessor/source provenance needed alongside AST declarations.
 Ordinary AST traversal does not retain arbitrary `#if` expressions or inactive
 declarations. This extraction work is proposed, not implemented, and does not remove
-the existing generated `SupportedOSPlatform` output contract.
+the existing generated `SupportedOSPlatform` output contract. The reader preserves
+existing explicit availability facts for compatibility only. Keep `supportedOS.rsp`
+until guard coverage and discrepancies have been reviewed; do not migrate more
+entries to annotations or use legacy values as fallback inputs to guard inference.
 
 ## Executive Summary
 

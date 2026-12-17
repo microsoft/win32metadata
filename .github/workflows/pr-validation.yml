@@ -5,9 +5,10 @@
 #
 # Pipeline structure:
 #   1. Detect whether the PR changes files outside docs/ and apidocs/
-#   2. Three parallel scrape jobs (x64, x86, arm64) generate metadata source
-#   3. One build job assembles the winmd, packages, samples, and runs tests
+#   2. Run tooling and applicable SDK patch tests alongside three architecture scrapes
+#   3. One build job assembles the winmds, packages, samples, and runs integrity tests
 #      or reports success immediately for documentation-only PRs
+#   4. Compare PR APIs and retain the winmds for future baseline comparisons
 
 name: PR Validation
 
@@ -37,6 +38,7 @@ jobs:
   workflow-tests:
     name: Workflow regression tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -45,11 +47,73 @@ jobs:
       - name: Test API diff comment workflow
         run: node --test .github/tests/pr-api-diff-comment.test.cjs
 
+  tooling-tests:
+    name: Tooling tests
+    needs: [changes]
+    if: needs.changes.outputs.build_needed == 'true'
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          lfs: true
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          global-json-file: global.json
+      - name: Run all tooling tests
+        shell: pwsh
+        run: .\scripts\TestTooling.ps1
+      - name: Retain tooling evidence
+        if: always()
+        uses: ./.github/actions/upload-artifact-with-retry
+        with:
+          name: tooling-tests
+          path: bin/tooling-tests
+          retention-days: 30
+
+  sdk-patch-tests:
+    name: SDK patch application tests
+    needs: [changes]
+    if: needs.changes.outputs.sdk_patches_needed == 'true'
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          lfs: true
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          global-json-file: global.json
+      - name: Run SDK patch application tests
+        shell: pwsh
+        run: |
+          . .\scripts\CommonUtils.ps1
+          $results = Join-Path $rootDir 'bin\sdk-patch-tests'
+          New-Item -ItemType Directory -Force $results | Out-Null
+          $trx = Join-Path $results 'sdk-patches.trx'
+          if (Test-Path $trx) { Remove-Item $trx }
+          dotnet test tests\ClangSharpSourceToWinmdTests -c Release --filter 'FullyQualifiedName~ClangSharpSourceToWinmdTests.SdkPatchTests' --logger 'trx;LogFileName=sdk-patches.trx' --results-directory $results
+          if ($LASTEXITCODE -ne 0) { throw "SDK patch tests failed (exit $LASTEXITCODE)." }
+          Assert-TestResults $trx
+      - name: Retain SDK patch test results
+        if: always()
+        uses: ./.github/actions/upload-artifact-with-retry
+        with:
+          name: sdk-patch-tests
+          path: bin/sdk-patch-tests
+          retention-days: 30
+
   changes:
     name: Detect build changes
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       build_needed: ${{ steps.filter.outputs.build_needed }}
+      sdk_patches_needed: ${{ steps.filter.outputs.sdk_patches_needed }}
 
     steps:
       - name: Check changed paths
@@ -59,6 +123,7 @@ jobs:
           script: |
             if (context.eventName !== 'pull_request') {
               core.setOutput('build_needed', 'true');
+              core.setOutput('sdk_patches_needed', 'true');
               return;
             }
 
@@ -77,9 +142,31 @@ jobs:
             const buildFiles = [...new Set(changedPaths)]
               .filter(file => !ignoredPrefixes.some(prefix => file.startsWith(prefix)));
             const fileListIncomplete = files.length < context.payload.pull_request.changed_files;
+            const sdkPatchFiles = new Set([
+              '.github/workflows/pr-validation.yml',
+              'scripts/ApplySDKPatches.ps1', 'scripts/UpdateSDK.ps1',
+              'scripts/RecompileIdlFilesForScraping.ps1',
+              'scripts/Get-SDKMidlOutputs.ps1',
+              'scripts/ConvertMidlAttributesToSalAnnotations.ps1',
+              'scripts/CommonUtils.ps1', 'scripts/TestTooling.ps1',
+              'tests/ClangSharpSourceToWinmdTests/SdkPatchTests.cs',
+              'tests/ClangSharpSourceToWinmdTests/ClangSharpSourceToWinmdTests.csproj',
+              'generation/WinSDK/Windows.Win32.proj',
+              'BuildTools/BuildTools.proj', 'Directory.Build.props',
+              'Directory.Build.targets', 'global.json', 'nuget.config'
+            ]);
+            const sdkPatchPrefixes = [
+              'generation/WinSDK/patches/',
+              'generation/WinSDK/RecompiledIdlHeaders/',
+              'tests/ClangSharpSourceToWinmdTests/SdkPatchFixtures/',
+              '.github/actions/upload-artifact-with-retry/'
+            ];
+            const sdkPatchesNeeded = fileListIncomplete || changedPaths.some(file =>
+              sdkPatchFiles.has(file) || sdkPatchPrefixes.some(prefix => file.startsWith(prefix)));
             const buildNeeded = fileListIncomplete || buildFiles.length !== 0;
 
             core.setOutput('build_needed', buildNeeded.toString());
+            core.setOutput('sdk_patches_needed', sdkPatchesNeeded.toString());
             await core.summary
               .addHeading(buildNeeded ? 'Full validation required' : 'Documentation-only change')
               .addRaw(fileListIncomplete
@@ -156,13 +243,18 @@ jobs:
   # ──────────────────────────────────────────────────────────────────────
 
   build-test:
-    name: 'Build, test, package'
+    name: Build metadata, samples and packages
     needs: [changes, scrape]
-    if: always() && needs.changes.result == 'success'
+    if: always()
     runs-on: windows-2022
     timeout-minutes: 60
 
     steps:
+      - name: Verify change detection
+        if: needs.changes.result != 'success'
+        shell: pwsh
+        run: throw 'Change detection did not succeed.'
+
       - name: Documentation-only change
         if: needs.changes.outputs.build_needed != 'true'
         shell: pwsh
@@ -187,13 +279,26 @@ jobs:
       - uses: microsoft/setup-msbuild@6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce # v2.0.0
         if: needs.changes.outputs.build_needed == 'true'
 
-      - name: Download all generated assets
+      - name: Download x64 generated assets
         if: needs.changes.outputs.build_needed == 'true'
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          pattern: generated_*
+          name: generated_x64
           path: generation/WinSDK/obj
-          merge-multiple: true
+
+      - name: Download x86 generated assets
+        if: needs.changes.outputs.build_needed == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: generated_x86
+          path: generation/WinSDK/obj
+
+      - name: Download arm64 generated assets
+        if: needs.changes.outputs.build_needed == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: generated_arm64
+          path: generation/WinSDK/obj
 
       - name: Build metadata binary
         if: needs.changes.outputs.build_needed == 'true'
@@ -203,17 +308,130 @@ jobs:
       - name: Package
         if: needs.changes.outputs.build_needed == 'true'
         shell: pwsh
-        run: .\scripts\DoPackages.ps1
+        run: |
+          . .\scripts\CommonUtils.ps1
+          Install-VsDevShell
+          .\scripts\DoPackages.ps1 -skipInstallTools
 
       - name: Build samples
         if: needs.changes.outputs.build_needed == 'true'
         shell: pwsh
-        run: .\scripts\DoSamples.ps1
+        run: |
+          . .\scripts\CommonUtils.ps1
+          Install-VsDevShell
+          .\scripts\DoSamples.ps1 -skipInstallTools
 
-      - name: Run tests
+      - name: Run winmd integrity tests
         if: needs.changes.outputs.build_needed == 'true'
         shell: pwsh
-        run: .\scripts\DoTests.ps1
+        run: |
+          . .\scripts\CommonUtils.ps1
+          Install-VsDevShell
+          .\scripts\TestWinmdBinary.ps1 -SkipInstallTools
+
+      - name: Retain emitted winmd for comparison
+        uses: ./.github/actions/upload-artifact-with-retry
+        if: always() && needs.changes.outputs.build_needed == 'true'
+        with:
+          name: build-winmd
+          path: |
+            bin/Windows.Win32.winmd
+            bin/Microsoft.Direct3D.D3D12.winmd
+          retention-days: 7
+
+      - name: Upload build logs
+        uses: ./.github/actions/upload-artifact-with-retry
+        if: always() && needs.changes.outputs.build_needed == 'true'
+        with:
+          name: build_logs
+          path: bin/logs
+          retention-days: 7
+
+      - name: Retain full test results
+        if: always() && needs.changes.outputs.build_needed == 'true'
+        uses: ./.github/actions/upload-artifact-with-retry
+        with:
+          name: full-test-results
+          path: bin/winmd-tests
+          retention-days: 30
+
+      - name: Upload NuGet packages
+        if: needs.changes.outputs.build_needed == 'true'
+        uses: ./.github/actions/upload-artifact-with-retry
+        with:
+          name: NuGetPackages
+          path: bin/Packages/Release/NuGet
+          retention-days: 7
+
+  api-diff:
+    # The required check and the workflow_run commenter on main identify
+    # the final job by this exact name and verify its API diff upload steps.
+    name: 'Build, test, package'
+    needs: [changes, build-test, workflow-tests, tooling-tests, sdk-patch-tests]
+    if: always()
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - name: Require comparison dependencies
+        shell: pwsh
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          $needs = $env:NEEDS | ConvertFrom-Json -AsHashtable
+          foreach ($name in 'changes', 'build-test', 'workflow-tests') {
+            if ($needs[$name].result -ne 'success') {
+              throw "Required dependency $name did not succeed: $($needs[$name].result)"
+            }
+          }
+          $selected = @{
+            'tooling-tests' = $needs.changes.outputs.build_needed
+            'sdk-patch-tests' = $needs.changes.outputs.sdk_patches_needed
+          }
+          foreach ($name in $selected.Keys) {
+            if ($selected[$name] -cnotin 'true', 'false') {
+              throw "Missing or invalid change detection output for $name."
+            }
+            $expected = if ($selected[$name] -eq 'true') { 'success' } else { 'skipped' }
+            if ($needs[$name].result -ne $expected) {
+              throw "Expected $name to report $expected, got '$($needs[$name].result)'."
+            }
+          }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        id: comparison-checkout
+        if: needs.changes.outputs.build_needed == 'true'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        if: needs.changes.outputs.build_needed == 'true' && github.event_name == 'pull_request'
+        with:
+          global-json-file: global.json
+      - name: Build comparison tools
+        if: needs.changes.outputs.build_needed == 'true' && github.event_name == 'pull_request'
+        shell: pwsh
+        run: |
+          dotnet build sources\WinmdUtils -c Release --verbosity quiet
+          if ($LASTEXITCODE -ne 0) { throw 'Comparison tools build failed.' }
+      - name: Download emitted winmd
+        if: needs.changes.outputs.build_needed == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: build-winmd
+          path: bin
+      - name: Verify emitted winmds
+        if: needs.changes.outputs.build_needed == 'true'
+        shell: pwsh
+        run: |
+          foreach ($file in 'bin\Windows.Win32.winmd', 'bin\Microsoft.Direct3D.D3D12.winmd') {
+            if (!(Test-Path $file -PathType Leaf) -or (Get-Item $file).Length -eq 0) {
+              throw "Missing or empty emitted winmd: $file"
+            }
+          }
+
+      - name: Documentation-only change
+        if: needs.changes.outputs.build_needed != 'true'
+        shell: pwsh
+        run: Write-Host 'All changed files are under docs/ or apidocs/. No API comparison is required.'
 
       - name: Download baseline winmd from target branch
         if: needs.changes.outputs.build_needed == 'true' && github.event_name == 'pull_request'
@@ -224,65 +442,55 @@ jobs:
             const fs = require('fs');
             const path = require('path');
 
-            // Find the latest successful run on the target branch
-            const baseBranch = context.payload.pull_request.base.ref;
-            const runs = await github.rest.actions.listWorkflowRuns({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              workflow_id: 'pr-validation.yml',
-              branch: baseBranch,
-              status: 'success',
-              per_page: 1
-            });
-
-            if (runs.data.workflow_runs.length === 0) {
-              core.warning(`No successful runs found on ${baseBranch}. Will fall back to NuGet baseline.`);
-              return;
+            const base = context.payload.pull_request.base;
+            const outputDir = 'bin/baseline-artifact';
+            // Documentation-only pushes have no build. Try the latest successful target push next.
+            let attemptedRunId;
+            for (const head_sha of [base.sha, undefined]) {
+              try {
+                const runs = await github.rest.actions.listWorkflowRuns({
+                  ...context.repo, workflow_id: 'pr-validation.yml', event: 'push',
+                  branch: base.ref, head_sha, status: 'success', per_page: 1
+                });
+                const run = runs.data.workflow_runs[0];
+                if (!run || run.id === attemptedRunId || (head_sha && run.head_sha !== head_sha)) {
+                  continue;
+                }
+                attemptedRunId = run.id;
+                const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
+                  ...context.repo, run_id: run.id
+                });
+                const matches = artifacts.data.artifacts.filter(a => a.name === 'winmd' && a.expired === false);
+                if (matches.length !== 1) {
+                  core.warning(`No unique unexpired winmd in baseline run ${run.id}.`);
+                  continue;
+                }
+                const artifact = matches[0];
+                const download = await github.rest.actions.downloadArtifact({
+                  ...context.repo, artifact_id: artifact.id, archive_format: 'zip'
+                });
+                fs.mkdirSync(outputDir, { recursive: true });
+                const zipPath = path.join(outputDir, 'artifact.zip');
+                fs.writeFileSync(zipPath, Buffer.from(download.data));
+                const { execSync } = require('child_process');
+                execSync(`Expand-Archive -Path "${zipPath}" -DestinationPath "${outputDir}" -Force`, { shell: 'pwsh' });
+                fs.unlinkSync(zipPath);
+                for (const file of ['Windows.Win32.winmd', 'Microsoft.Direct3D.D3D12.winmd']) {
+                  const winmd = fs.statSync(path.join(outputDir, file));
+                  if (!winmd.isFile() || winmd.size === 0) {
+                    throw new Error(`Missing or empty baseline winmd: ${file}`);
+                  }
+                }
+                const source = `${context.repo.owner}/${context.repo.repo}:${base.ref}; commit=${run.head_sha}; run=${run.id}; artifact=${artifact.id}; ${run.html_url}`;
+                fs.writeFileSync('bin/baseline-source.txt', source + '\n');
+                core.info(`Baseline: ${source}`);
+                return;
+              } catch (error) {
+                core.warning(`Baseline unavailable from ${base.ref}: ${error.message}`);
+                fs.rmSync(outputDir, { recursive: true, force: true });
+              }
             }
-
-            const runId = runs.data.workflow_runs[0].id;
-            core.info(`Found baseline run ${runId} on ${baseBranch}`);
-
-            // Find the winmd artifact
-            const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              run_id: runId
-            });
-
-            const winmdArtifact = artifacts.data.artifacts.find(a => a.name === 'winmd');
-            if (!winmdArtifact) {
-              core.warning('No winmd artifact found in baseline run. Will fall back to NuGet baseline.');
-              return;
-            }
-
-            if (winmdArtifact.expired) {
-              core.warning('The baseline winmd artifact has expired. Will fall back to NuGet baseline.');
-              return;
-            }
-
-            // Download and extract
-            try {
-              const download = await github.rest.actions.downloadArtifact({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                artifact_id: winmdArtifact.id,
-                archive_format: 'zip'
-              });
-
-              const outputDir = 'bin/baseline-artifact';
-              fs.mkdirSync(outputDir, { recursive: true });
-              const zipPath = path.join(outputDir, 'artifact.zip');
-              fs.writeFileSync(zipPath, Buffer.from(download.data));
-
-              // Extract using PowerShell
-              const { execSync } = require('child_process');
-              execSync(`Expand-Archive -Path "${zipPath}" -DestinationPath "${outputDir}" -Force`, { shell: 'pwsh' });
-              fs.unlinkSync(zipPath);
-              core.info(`Extracted baseline winmd to ${outputDir}`);
-            } catch (error) {
-              core.warning(`Could not download or extract the baseline winmd artifact. Will fall back to NuGet baseline: ${error.message}`);
-            }
+            core.warning('Target branch artifacts unavailable; comparison will use the released package.');
 
       - name: Generate API surface diff
         if: needs.changes.outputs.build_needed == 'true' && github.event_name == 'pull_request'
@@ -295,14 +503,35 @@ jobs:
           $winmdUtils = "bin\Release\net10.0\WinmdUtils.dll"
           $currentWinmd = "bin\Windows.Win32.winmd"
 
-          # Determine baseline: prefer main branch artifact, fall back to last release
+          # Reuse produced artifacts or the existing released-package baseline.
           $baselineWinmd = "bin\baseline-artifact\Windows.Win32.winmd"
           if (-not (Test-Path $baselineWinmd)) {
-            Write-Host "No main branch artifact found, falling back to last NuGet release..."
+            Write-Host "No target branch artifact found, falling back to the released package..."
             . .\scripts\CommonUtils.ps1
+            dotnet restore buildtools --configfile nuget.config --verbosity quiet
+            if ($LASTEXITCODE -ne 0) { throw 'Released baseline restore failed.' }
             $baselineWinmd = Get-Win32MetadataLastReleaseWinmdPath
+            "Released Microsoft.Windows.SDK.Win32Metadata: $baselineWinmd" | Set-Content bin\baseline-source.txt
           }
 
+          if (!(Test-Path bin\baseline-source.txt)) { throw 'Baseline source is not identified.' }
+          $source = Get-Content -Raw bin\baseline-source.txt
+          "Candidate commit: $env:GITHUB_SHA" | Set-Content bin\comparison-inputs.txt
+          foreach ($inputSet in @{ Baseline = $baselineWinmd; Candidate = $currentWinmd }.GetEnumerator()) {
+            $file = $inputSet.Value
+            if (!(Test-Path $file -PathType Leaf) -or (Get-Item $file).Length -eq 0) {
+              throw "Missing/empty comparison winmd: $file"
+            }
+            "$($inputSet.Key) SHA256: $((Get-FileHash $file).Hash)" | Add-Content bin\comparison-inputs.txt
+            # Older released packages contain all declarations in the primary winmd.
+            $d3d12 = Join-Path (Split-Path $file) 'Microsoft.Direct3D.D3D12.winmd'
+            if (Test-Path $d3d12 -PathType Leaf) {
+              "$($inputSet.Key) D3D12 SHA256: $((Get-FileHash $d3d12).Hash)" | Add-Content bin\comparison-inputs.txt
+            }
+          }
+          if ($env:GITHUB_STEP_SUMMARY) {
+            "## API comparison baseline`n`n$source`n`nCandidate commit: ``$env:GITHUB_SHA``" | Add-Content $env:GITHUB_STEP_SUMMARY
+          }
           Write-Host "Baseline: $baselineWinmd"
           Write-Host "Current:  $currentWinmd"
 
@@ -315,11 +544,17 @@ jobs:
           Write-Host "Dumping current build..."
           & dotnet $winmdUtils dump --winmd $currentWinmd --includeReferencedWinmds --output bin\current.apidump.cs
           if ($LASTEXITCODE -ne 0) { throw "Failed to dump current" }
+          foreach ($dump in 'bin\baseline.apidump.cs', 'bin\current.apidump.cs') {
+            if (!(Test-Path $dump) -or (Get-Item $dump).Length -eq 0 -or
+                (Select-String -LiteralPath $dump -SimpleMatch '// ERROR decompiling')) {
+              throw "Missing or incomplete API dump: $dump"
+            }
+          }
 
           # Generate diff — git diff exits 1 when differences exist, which is expected
           & cmd /c "git diff --no-index --unified=3 bin\baseline.apidump.cs bin\current.apidump.cs > bin\api-diff.patch 2>&1"
           $diffExitCode = $LASTEXITCODE
-          if ($diffExitCode -gt 1) { throw "API comparison failed with exit code $diffExitCode" }
+          if ($diffExitCode -notin 0, 1) { throw "API diff command failed (exit $diffExitCode)." }
 
           if ($diffExitCode -eq 0) {
             Write-Host "No API differences found."
@@ -351,7 +586,7 @@ jobs:
 
       - name: Upload winmd and API dump
         uses: ./.github/actions/upload-artifact-with-retry
-        if: always() && needs.changes.outputs.build_needed == 'true'
+        if: always() && needs.changes.outputs.build_needed == 'true' && steps.comparison-checkout.outcome == 'success'
         with:
           name: winmd
           path: |
@@ -360,20 +595,6 @@ jobs:
             bin/current.apidump.cs
             bin/baseline.apidump.cs
             bin/api-diff.patch
+            bin/baseline-source.txt
+            bin/comparison-inputs.txt
           retention-days: 90
-
-      - name: Upload build logs
-        uses: ./.github/actions/upload-artifact-with-retry
-        if: always() && needs.changes.outputs.build_needed == 'true'
-        with:
-          name: build_logs
-          path: bin/logs
-          retention-days: 7
-
-      - name: Upload NuGet packages
-        if: needs.changes.outputs.build_needed == 'true'
-        uses: ./.github/actions/upload-artifact-with-retry
-        with:
-          name: NuGetPackages
-          path: bin/Packages/Release/NuGet
-          retention-days: 7

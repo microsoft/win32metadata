@@ -19,6 +19,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <SdkHeaderPatch Include="patches\post-midl\*.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\*.patch"/>
     <ScraperRsp Include="scraper.settings.rsp"/>
     <ScraperRsp Include="libMappings.rsp"/>
     <ScraperRsp Include="libMappingsManual.rsp"/>

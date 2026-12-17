@@ -10,6 +10,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\MetadataUtils\MetadataUtils.csproj" />
+    <InternalsVisibleTo Include="Win32MetadataScraperTests" />
     <PackageReference Include="ClangSharp" Version="21.1.8.4" />
     <PackageReference Include="ClangSharp.Interop" Version="21.1.8.4" />
     <PackageReference Include="ClangSharp.PInvokeGenerator" Version="21.1.8.4" />

@@ -52,6 +52,25 @@ D3D12_VIDEO_PROCESS_DEINTERLACE_FLAGS=Flags
 
 This adds the Flags attribute (e.g. [Flags]) to D3D12_VIDEO_PROCESS_DEINTERLACE_FLAGS.
 
+### Compiler-backed nominal typedefs
+
+Set `"ValueType": "native"` in `autoTypes.json` to project an existing typedef
+as a distinct type. The build passes `--native-typedef NAME` or
+`--native-typedef NAME=NAMESPACE` to preserve an explicit namespace across
+partitions. Clang supplies the integer width and signedness or opaque pointer
+storage, aliases and pointer depth. The scraper checks pointer-sized mappings
+such as `ULONG_PTR=UIntPtr` against the target and reports conflicting remaps
+or unsupported shapes at the declaration.
+
+Do not set `NativeTypedef` or `AlsoUsableFor` in these entries. Instead, place
+`_Win32_AlsoUsableFor_(TYPE)` before a genuine typedef to reference a compatible
+native typedef. Neither type identity nor this relationship implies ownership
+or availability. Legacy cleanup and invalid-value settings remain independent.
+
+Constant and enum initializers use the compiler-derived storage for casts and
+narrowing. The emitter preserves nominal signatures and native-width literal
+values. For function pointers, see [callback aliases](copilot/plans/shift-left-annotation-spec.md#typedefs-and-callback-aliases).
+
 ### Exclude
 
 ````

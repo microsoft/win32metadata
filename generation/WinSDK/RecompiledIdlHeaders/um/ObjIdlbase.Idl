@@ -1,4 +1,10 @@
 cpp_quote("#include <winapifamily.h>")
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMalloc;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ISequentialStream;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IStream;")
+cpp_quote("#endif")
 
 //+-------------------------------------------------------------------------
 //
@@ -150,7 +156,7 @@ interface IMarshal : IUnknown
     (
         [in, unique, annotation("_In_")] IStream *pStm,
         [in, annotation("_In_")] REFIID riid,
-        [out, annotation("_Outptr_")] void **ppv
+        [out, annotation("_COM_Outptr_")] void **ppv
     );
 
     HRESULT ReleaseMarshalData
@@ -362,7 +368,7 @@ interface IInternalUnknown : IUnknown
 {
     HRESULT QueryInternalInterface(
            [in, annotation("_In_")]  REFIID riid,
-           [out, annotation("_Outptr_")] void **ppv);
+           [out, annotation("_COM_Outptr_")] void **ppv);
 }
 
 cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */")
@@ -556,14 +562,14 @@ interface IStream : ISequentialStream
         [out] ULARGE_INTEGER *pcbWritten);
 
     HRESULT Commit(
-        [in] DWORD grfCommitFlags);
+        [in, annotation("_In_ _Win32_AssociatedEnum_(STGC)")] DWORD grfCommitFlags);
 
     HRESULT Revert();
 
     HRESULT LockRegion(
         [in] ULARGE_INTEGER libOffset,
         [in] ULARGE_INTEGER cb,
-        [in] DWORD dwLockType);
+        [in, annotation("_In_ _Win32_AssociatedEnum_(LOCKTYPE)")] DWORD dwLockType);
 
     HRESULT UnlockRegion(
         [in] ULARGE_INTEGER libOffset,
@@ -572,7 +578,7 @@ interface IStream : ISequentialStream
 
     HRESULT Stat(
         [out] STATSTG *pstatstg,
-        [in] DWORD grfStatFlag);
+        [in, annotation("_In_ _Win32_AssociatedEnum_(STATFLAG)")] DWORD grfStatFlag);
 
     HRESULT Clone(
         [out] IStream **ppstm);
@@ -715,7 +721,7 @@ interface IRpcChannelBuffer3 : IRpcChannelBuffer2
     (
         [in, annotation("_In_")]  RPCOLEMESSAGE *pMsg,
         [in, annotation("_In_")]  REFIID riid,
-        [out, annotation("_Outptr_")] void **pInterface
+        [out, annotation("_COM_Outptr_")] void **pInterface
     );
 
     HRESULT GetDestCtxEx
@@ -993,7 +999,7 @@ interface IClientSecurity : IUnknown
         [out, annotation("_Out_opt_")] DWORD              *pAuthnLevel,
         [out, annotation("_Out_opt_")] DWORD              *pImpLevel,
         [out, annotation("_Outptr_result_maybenull_")] void        **pAuthInfo,
-        [out, annotation("_Out_opt_")] DWORD              *pCapabilites
+        [out, annotation("_Out_opt_ _Win32_AssociatedEnum_(EOLE_AUTHENTICATION_CAPABILITIES)")] DWORD              *pCapabilites
     );
 
     HRESULT SetBlanket
@@ -1006,7 +1012,7 @@ interface IClientSecurity : IUnknown
         [in, annotation("_In_")] DWORD                     dwAuthnLevel,
         [in, annotation("_In_")] DWORD                     dwImpLevel,
         [in, annotation("_In_opt_")] void                 *pAuthInfo,
-        [in, annotation("_In_")] DWORD                     dwCapabilities
+        [in, annotation("_In_ _Win32_AssociatedEnum_(EOLE_AUTHENTICATION_CAPABILITIES)")] DWORD                     dwCapabilities
     );
 
     HRESULT CopyProxy
@@ -1216,7 +1222,7 @@ interface IGlobalInterfaceTable : IUnknown
     (
         [in, annotation("_In_")]  DWORD          dwCookie,
         [in, annotation("_In_")]  REFIID         riid,
-        [out, iid_is(riid), annotation("_Outptr_")] void **ppv
+        [out, iid_is(riid), annotation("_COM_Outptr_")] void **ppv
     );
 };
 
@@ -1321,7 +1327,7 @@ interface IAsyncManager : IUnknown
     HRESULT CompleteCall  ( [in, annotation("_In_")] HRESULT Result );
     HRESULT GetCallContext( 
         [in, annotation("_In_")] REFIID riid, 
-        [out, annotation("_Outptr_")] void **pInterface );
+        [out, annotation("_COM_Outptr_")] void **pInterface );
     HRESULT GetState      ( [out, annotation("_Out_")] ULONG *pulStateFlags);
 }
 
@@ -1406,7 +1412,7 @@ interface IAddrExclusionControl : IUnknown
 
     HRESULT GetCurrentAddrExclusionList(
         [in, annotation("_In_")]REFIID riid, 
-        [out, iid_is(riid), annotation("_Outptr_")]void** ppEnumerator);
+        [out, iid_is(riid), annotation("_COM_Outptr_")]void** ppEnumerator);
     HRESULT UpdateAddrExclusionList([in, annotation("_In_")]IUnknown* pEnumerator);
 };
 

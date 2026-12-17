@@ -68,6 +68,7 @@ class Program
         "--libraryPath",
         "--methodClassName",
         "--namespace",
+        "--native-typedef",
         "--output",
         "--preserve-auto-fnptr-level",
         "--remap",
@@ -136,6 +137,10 @@ class Program
 
             var translationFlags = CXTranslationUnit_IncludeAttributedTypes
                                  | CXTranslationUnit_VisitImplicitAttributes;
+            // Retain records for PCH consumption and explicitly requested macro bindings.
+            if (clangArgs.Contains("-include-pch", StringComparer.Ordinal) ||
+                configOptions.HasFlag(PInvokeGeneratorConfigurationOptions.GenerateMacroBindings))
+                translationFlags |= CXTranslationUnit_DetailedPreprocessingRecord;
 
             // ── Parse translation unit ──
             // We parse once with our own CXIndex, walk the AST to discover remaps,
@@ -160,6 +165,11 @@ class Program
                     using var diag = cxHandle.GetDiagnostic(i);
                     Console.Write("    ");
                     Console.WriteLine(diag.Format(CXDiagnostic.DefaultDisplayOptions).ToString());
+                    if (diag.Severity is CXDiagnostic_Error or CXDiagnostic_Fatal)
+                    {
+                        diag.Location.GetExpansionLocation(out var file, out uint line, out uint column, out _);
+                        Console.WriteLine($"    Expanded at {file}:{line}:{column}");
+                    }
                     skipProcessing |= diag.Severity == CXDiagnostic_Error;
                     skipProcessing |= diag.Severity == CXDiagnostic_Fatal;
                 }
@@ -175,7 +185,51 @@ class Program
             Debug.Assert(translationUnit is not null);
 
             // ── Walk AST to discover all typedef-tag and function pointer relationships ──
-            var discovery = RemapDiscovery.WalkTranslationUnit(translationUnit.TranslationUnitDecl);
+            using var declarationPrefixes = new DeclarationPrefixTokens(translationUnit);
+            var annotations = new HeaderAnnotations(declarationPrefixes);
+            var nativeTypedefs = new NativeTypedefs(declarationPrefixes);
+            var emittedEnumNames = new HashSet<string>(StringComparer.Ordinal);
+            var emittedNativeEnums = new HashSet<string>(StringComparer.Ordinal);
+            var emittedNativeConstants = new HashSet<string>(StringComparer.Ordinal);
+            var traversalNames = new HashSet<string>(
+                (settings.GetValueOrDefault("--traverse") ?? new List<string>()).Select(Path.GetFullPath),
+                StringComparer.OrdinalIgnoreCase);
+            var callbacksOutsideTraversal = new HashSet<string>(StringComparer.Ordinal);
+            var discovery = RemapDiscovery.WalkTranslationUnit(translationUnit.TranslationUnitDecl, declaration =>
+            {
+                annotations.Visit(declaration);
+                nativeTypedefs.Visit(declaration);
+                if (declaration is EnumDecl || declaration is VarDecl)
+                {
+                    declaration.Location.GetPresumedLocation(out var fileName, out _, out _);
+                    if (traversalNames.Count == 0 || fileName.ToString().Length != 0 &&
+                        traversalNames.Contains(Path.GetFullPath(fileName.ToString())))
+                    {
+                        if (declaration is EnumDecl enumeration) emittedNativeEnums.Add(enumeration.Name);
+                        else emittedNativeConstants.Add(((VarDecl)declaration).Name);
+                    }
+                }
+                if (declaration is TypedefDecl group && annotations.EnumGroups.ContainsKey(group.Name))
+                {
+                    group.Location.GetPresumedLocation(out var fileName, out _, out _);
+                    if (traversalNames.Count == 0 ||
+                        traversalNames.Contains(Path.GetFullPath(fileName.ToString())))
+                        emittedEnumNames.Add(group.Name);
+                }
+                if (declaration is TypedefDecl typedef && traversalNames.Count != 0)
+                {
+                    var callbackType = RemapDiscovery.UnwrapType(typedef.UnderlyingType);
+                    if (callbackType is FunctionProtoType || callbackType is PointerType pointer &&
+                        RemapDiscovery.UnwrapType(pointer.PointeeType) is FunctionProtoType)
+                    {
+                        typedef.Location.GetPresumedLocation(out var fileName, out _, out _);
+                        if (fileName.ToString().Length == 0 || !traversalNames.Contains(Path.GetFullPath(fileName.ToString())))
+                            callbacksOutsideTraversal.Add(typedef.Name);
+                    }
+                }
+            });
+            annotations.ResolveCarriers();
+            annotations.ValidateEnumAssociations();
 
             // Resolve tag remaps using disambiguation, then apply opt-outs for
             // compatibility cases where we intentionally keep the historical public name.
@@ -187,7 +241,8 @@ class Program
                 configuredAutoRemapExcludes);
 
             // Resolve function pointer fixups
-            var fnPtrResult = RemapDiscovery.ResolveFunctionPointerFixups(discovery, configuredExcludes);
+            var fnPtrResult = RemapDiscovery.ResolveFunctionPointerFixups(
+                discovery, configuredExcludes, configuredRemaps, callbacksOutsideTraversal);
             var preservedFnPtrLevels = settings.GetValueOrDefault("--preserve-auto-fnptr-level") ?? new List<string>();
             foreach (string name in preservedFnPtrLevels)
             {
@@ -210,6 +265,30 @@ class Program
             }
 
             // ── Run PInvokeGenerator with merged remaps on the same TranslationUnit ──
+            var lastErrorNames = new HashSet<string>(
+                settings.GetValueOrDefault("--with-setlasterror") ?? new List<string>(), StringComparer.Ordinal);
+            foreach (string name in annotations.FunctionNames)
+                lastErrorNames.Add(mergedRemaps.GetValueOrDefault(name) ?? name);
+            settings["--with-setlasterror"] = lastErrorNames.ToList();
+            var supportedAttributes = settings.GetValueOrDefault("--with-attribute") ?? new List<string>();
+            annotations.MergeProducers(supportedAttributes, mergedRemaps, allExcludes, nativeTypedefs);
+            settings["--with-attribute"] = supportedAttributes;
+            var libraries = ParseKeyValuePairs(settings.GetValueOrDefault("--with-librarypath"));
+            annotations.MergeImportLibraries(libraries, mergedRemaps);
+            settings["--with-librarypath"] = libraries.Select(pair => $"{pair.Key}={pair.Value}").ToList();
+            var callbackTypes = ParseKeyValuePairs(settings.GetValueOrDefault("--with-type"));
+            foreach (var alias in fnPtrResult.FnPtrTypes)
+            {
+                if (callbackTypes.TryGetValue(alias.Key, out string configuredType) && configuredType != alias.Value)
+                    throw new FormatException($"Configured type for callback alias '{alias.Key}' conflicts with native storage '{alias.Value}'.");
+                callbackTypes[alias.Key] = alias.Value;
+            }
+            nativeTypedefs.Configure(settings.GetValueOrDefault("--native-typedef") ?? new List<string>(),
+                ns, traversalNames, mergedRemaps, callbackTypes, allExcludes);
+            annotations.ResolveSupportedOS(nativeTypedefs);
+            annotations.MergeSupportedFunctions(supportedAttributes, mergedRemaps);
+            annotations.MergeNativeFacts(supportedAttributes, allExcludes);
+            settings["--with-type"] = callbackTypes.Select(pair => $"{pair.Key}={pair.Value}").ToList();
             var config = CreateConfig(settings, ns, outputFile, headerFile, configOptions, mergedRemaps, allExcludes);
 
             var capturedStreams = new Dictionary<string, MemoryStream>();
@@ -236,8 +315,69 @@ class Program
                         Directory.CreateDirectory(dir);
 
                     string generatedSource = Encoding.UTF8.GetString(kvp.Value.ToArray());
+                    generatedSource = annotations.CallbackFacts.Apply(generatedSource, mergedRemaps, callbackTypes);
                     File.WriteAllText(kvp.Key, NormalizeGeneratedSource(generatedSource, kvp.Key), new UTF8Encoding(false));
                 }
+
+                nativeTypedefs.Write(Path.ChangeExtension(outputFile, ".headerTypedefs.cs"), ns, annotations.SupportedTypes);
+                string companionHeader = string.IsNullOrEmpty(headerFile) ? "using System;" : File.ReadAllText(headerFile);
+                string enumOutput = Path.ChangeExtension(outputFile, ".headerEnums.cs");
+                if (File.Exists(enumOutput)) File.Delete(enumOutput);
+                using (var writer = new MetadataUtils.EnumWriter(enumOutput, ns, companionHeader, useConstants: false))
+                    foreach (string name in emittedEnumNames.OrderBy(n => n, StringComparer.Ordinal))
+                    {
+                        var group = annotations.EnumGroups[name];
+                        group.@namespace = ns;
+                        writer.AddEnum(group, annotations.AssociatedConstants.GetValueOrDefault(name));
+                    }
+                string constantsOutput = Path.ChangeExtension(outputFile, ".headerConstants.cs");
+                if (File.Exists(constantsOutput)) File.Delete(constantsOutput);
+                string originsOutput = Path.ChangeExtension(outputFile, ".headerConstantOrigins.json");
+                if (File.Exists(originsOutput)) File.Delete(originsOutput);
+                var constantNames = emittedEnumNames.SelectMany(name => annotations.EnumGroups[name].members)
+                    .Select(member => member.name)
+                    .Distinct(StringComparer.Ordinal).OrderBy(name => name, StringComparer.Ordinal).ToArray();
+                if (constantNames.Length != 0)
+                {
+                    using var stream = File.Create(constantsOutput);
+                    using var writer = new MetadataUtils.ConstantWriter(stream, ns,
+                        MetadataUtils.ScraperUtils.HeaderConstantOriginMarker + Environment.NewLine + companionHeader,
+                        new Dictionary<string, string>());
+                    foreach (string name in constantNames)
+                    {
+                        var constant = annotations.EnumConstants[name];
+                        writer.AddValue(constant.Type, name, constant.Value);
+                    }
+                }
+                if (constantNames.Length != 0)
+                    MetadataUtils.ScraperUtils.WriteHeaderConstantOrigins(constantsOutput, enumOutput,
+                        constantNames.Where(annotations.EnumConstantOrigins.ContainsKey).Select(name =>
+                        {
+                            var origin = annotations.EnumConstantOrigins[name];
+                            origin.Namespace = ns;
+                            return origin;
+                        }));
+
+                string globalsOutput = Path.ChangeExtension(outputFile, ".headerGlobals.cs");
+                if (File.Exists(globalsOutput)) File.Delete(globalsOutput);
+                string bindingsOutput = Path.ChangeExtension(outputFile, ".headerBindings.cs");
+                if (File.Exists(bindingsOutput)) File.Delete(bindingsOutput);
+                var globalNames = emittedEnumNames.Concat(emittedNativeEnums)
+                    .Where(annotations.AssociatedConstants.ContainsKey)
+                    .SelectMany(name => annotations.AssociatedConstants[name])
+                    .Where(name => !emittedNativeConstants.Contains(name))
+                    .Distinct(StringComparer.Ordinal).OrderBy(name => name, StringComparer.Ordinal).ToArray();
+                if (globalNames.Length != 0)
+                {
+                    using var stream = File.Create(bindingsOutput);
+                    using var writer = new MetadataUtils.ConstantWriter(stream, ns, companionHeader, new Dictionary<string, string>());
+                    foreach (string name in globalNames)
+                    {
+                        var constant = annotations.EnumConstants[name];
+                        writer.AddValue(constant.Type, name, constant.Value);
+                    }
+                }
+                if (File.Exists(bindingsOutput)) File.Copy(bindingsOutput, globalsOutput);
 
                 // Write diagnostics
                 foreach (var diag in generator.Diagnostics)
@@ -256,7 +396,11 @@ class Program
             // Write auto-discovered remaps + fn ptr remaps to sidecar file
             var allAutoRemaps = new Dictionary<string, string>(autoRemaps);
             foreach (var kv in fnPtrResult.FnPtrRemaps)
-                allAutoRemaps[kv.Key] = kv.Value;
+            {
+                // Self-remaps select a local delegate, not a global type rename.
+                if (kv.Key != kv.Value)
+                    allAutoRemaps[kv.Key] = kv.Value;
+            }
 
             if (allAutoRemaps.Count > 0 || fnPtrResult.FnPtrExcludes.Count > 0 || fnPtrResult.ReducePointerLevel.Count > 0 || preservedFnPtrLevels.Count > 0)
             {

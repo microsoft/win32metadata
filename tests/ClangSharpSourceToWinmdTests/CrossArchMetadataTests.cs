@@ -16,6 +16,88 @@ namespace ClangSharpSourceToWinmdTests
     public class CrossArchMetadataTests
     {
         [TestMethod]
+        public void EmitHeaderGlobals_RepeatedScrapeKeepsOrdinaryOwnershipAndInputs()
+        {
+            using var fixture = new MetadataFixture();
+            string directory = fixture.SourceDirectory;
+            string header = Path.Combine(directory, "input.h");
+            string globals = Path.Combine(directory, "Test.headerGlobals.cs");
+            string unmatched = Path.Combine(directory, "Unmatched.headerGlobals.cs");
+            File.WriteAllText(header, "#define FORWARD_ALIAS SHARED_CONTROL\n#define SHARED_CONTROL 0xffffffff\n");
+            File.WriteAllText(globals, "namespace Test { public static partial class Apis { public const uint SHARED_CONTROL = 0xffffffff; } }\n");
+            File.WriteAllText(unmatched, "namespace Test.Unmatched { public static partial class Apis { public const uint HEADER_ONLY = 42; } }\n");
+            var originalInputs = Directory.GetFiles(directory).ToDictionary(path => path, File.ReadAllBytes);
+            var ordinaryOutputs = new List<byte[]>();
+            var images = new List<byte[]>();
+            var completeFieldApis = new List<string[]>();
+            for (int pass = 0; pass < 2; pass++)
+            {
+                ConstantsScraper.ScrapeConstants(
+                    Array.Empty<string>(), "Test", directory, "using System;",
+                    new(), new() { [header] = "Test" }, new(), new(), new(), new());
+                AssertOriginalInputs();
+                ordinaryOutputs.Add(File.ReadAllBytes(Path.Combine(directory, "Test.constants.cs")));
+                var beforeEmission = Directory.GetFiles(directory, "*.cs").ToDictionary(path => path, File.ReadAllBytes);
+                string output = fixture.GenerateFromExistingSources("x64");
+                foreach (var input in beforeEmission)
+                {
+                    CollectionAssert.AreEqual(input.Value, File.ReadAllBytes(input.Key), input.Key);
+                }
+
+                AssertOriginalInputs();
+                images.Add(File.ReadAllBytes(output));
+                using var pe = new PEReader(new MemoryStream(images[pass]));
+                MetadataReader reader = pe.GetMetadataReader();
+                var completeApi = new List<string>();
+                foreach (var handle in reader.TypeDefinitions)
+                {
+                    TypeDefinition type = reader.GetTypeDefinition(handle);
+                    string owner = reader.GetString(type.Namespace) + "." + reader.GetString(type.Name);
+                    foreach (var fieldHandle in type.GetFields())
+                    {
+                        FieldDefinition field = reader.GetFieldDefinition(fieldHandle);
+                        ConstantHandle value = field.GetDefaultValue();
+                        string constant = value.IsNil ? string.Empty : ReadConstant(reader, value);
+                        string attributes = string.Join(",", field.GetCustomAttributes()
+                            .Select(attribute => Convert.ToHexString(reader.GetBlobBytes(reader.GetCustomAttribute(attribute).Value))));
+                        completeApi.Add(owner + "." + reader.GetString(field.Name) + "|" +
+                            Convert.ToHexString(reader.GetBlobBytes(field.Signature)) + "|" + (int)field.Attributes + "|" + constant + "|" + attributes);
+                    }
+                }
+
+                completeFieldApis.Add(completeApi.ToArray());
+                CollectionAssert.AreEqual(
+                    new[]
+                    {
+                        "Test.Apis.FORWARD_ALIAS|0609|32854|UInt32:FFFFFFFF|",
+                        "Test.Apis.SHARED_CONTROL|0609|32854|UInt32:FFFFFFFF|",
+                    },
+                    completeApi.Where(row => row.StartsWith("Test.Apis.", StringComparison.Ordinal)).ToArray());
+                CollectionAssert.AreEqual(
+                    new[] { "Test.Unmatched.Apis.HEADER_ONLY|0609|32854|UInt32:2A000000|" },
+                    completeApi.Where(row => row.StartsWith("Test.Unmatched.Apis.", StringComparison.Ordinal)).ToArray());
+            }
+
+            CollectionAssert.AreEqual(ordinaryOutputs[0], ordinaryOutputs[1]);
+            CollectionAssert.AreEqual(completeFieldApis[0], completeFieldApis[1]);
+            CollectionAssert.AreEqual(images[0], images[1]);
+
+            void AssertOriginalInputs()
+            {
+                foreach (var input in originalInputs)
+                {
+                    CollectionAssert.AreEqual(input.Value, File.ReadAllBytes(input.Key), input.Key);
+                }
+            }
+
+            static string ReadConstant(MetadataReader reader, ConstantHandle handle)
+            {
+                Constant constant = reader.GetConstant(handle);
+                return constant.TypeCode + ":" + Convert.ToHexString(reader.GetBlobBytes(constant.Value));
+            }
+        }
+
+        [TestMethod]
         public void EmitEnums_ArchitectureVariants_KeepNativeNamesValuesAndFlags()
         {
             using var fixture = new MetadataFixture();
@@ -134,6 +216,8 @@ namespace ClangSharpSourceToWinmdTests
         {
             private readonly string directory = Path.Combine(Path.GetTempPath(), "Win32MetadataTests-" + Guid.NewGuid().ToString("N"));
 
+            internal string SourceDirectory => this.directory;
+
             public MetadataFixture()
             {
                 Directory.CreateDirectory(this.directory);
@@ -161,9 +245,14 @@ namespace Windows.Win32.Foundation.Metadata
                         "using System; using Windows.Win32.Foundation.Metadata; namespace Test { " + source.Item2 + " }");
                 }
 
+                return this.GenerateFromExistingSources(flags: flags);
+            }
+
+            internal string GenerateFromExistingSources(string architecture = "crossarch", IEnumerable<string>? flags = null)
+            {
                 var compilation = ClangSharpSourceCompilation.Create(
                     this.directory,
-                    "crossarch",
+                    architecture,
                     new Dictionary<string, string>(),
                     new Dictionary<string, Dictionary<string, string>>(),
                     flags ?? Array.Empty<string>(),

@@ -91,7 +91,6 @@ namespace ClangSharpSourceToWinmd
             this.assemblyName = assemblyName;
             this.reducePointerLevels = reducePointerLevels;
             this.forceGuidConsts = forceGuidConsts;
-
             foreach (var pair in typeImports)
             {
                 string name = pair.Key;
@@ -925,6 +924,11 @@ namespace ClangSharpSourceToWinmd
             var symbol = model.GetDeclaredSymbol(node);
             string fullName = this.GetFullNameForSymbol(symbol);
 
+            if (node.Members.Count == 0 && node.Modifiers.Any(token => token.IsKind(SyntaxKind.PartialKeyword)) &&
+                symbol.DeclaringSyntaxReferences.Select(reference => reference.GetSyntax())
+                    .OfType<StructDeclarationSyntax>().Any(part => part.Members.Count != 0))
+                return;
+
             if (this.namesToTypeDefHandles.ContainsKey(fullName))
             {
                 return;
@@ -1222,6 +1226,13 @@ namespace ClangSharpSourceToWinmd
                     nativeType = nativeType.Substring("const ".Length);
                 }
 
+                var parts = nativeType.Split(' ');
+                var nameOnly = parts[0];
+                // An association must not turn a scalar typedef into its same-named enum projection.
+                if (ownerAttributes.Any(attribute => attribute.AttributeClass.Name == "AssociatedEnumAttribute") &&
+                    this.GetTypeFromShortName(nameOnly)?.TypeKind == TypeKind.Enum)
+                    return;
+
                 var newTypeSymbol = this.GetTypeFromShortName(nativeType);
                 if (newTypeSymbol != null)
                 {
@@ -1229,8 +1240,6 @@ namespace ClangSharpSourceToWinmd
                     return;
                 }
 
-                var parts = nativeType.Split(' ');
-                var nameOnly = parts[0];
                 var star = parts.Length > 1 ? parts[1] : null;
 
                 if (star != null)
@@ -1414,6 +1423,9 @@ namespace ClangSharpSourceToWinmd
                 var fieldVariable = field.Declaration.Variables.First();
                 IFieldSymbol fieldSymbol = (IFieldSymbol)model.GetDeclaredSymbol(fieldVariable);
                 string name = FixFinalName(fieldSymbol.Name);
+                if (className == "Apis" && fieldSymbol.IsConst &&
+                    field.SyntaxTree.FilePath.EndsWith(".headerConstants.modified.cs", StringComparison.Ordinal))
+                    continue;
 
                 FieldAttributes fieldAttributes;
 
@@ -1650,6 +1662,10 @@ namespace ClangSharpSourceToWinmd
                 }
             }
 
+            if (node.Identifier.ValueText == "Apis" && methodDefinition.IsNil && fieldDefinition.IsNil &&
+                partialDefs.Any(def => def.SyntaxTree.FilePath.EndsWith(".headerConstants.modified.cs", StringComparison.Ordinal)))
+                return;
+
             var model = this.GetModel(node);
             var symbol = model.GetDeclaredSymbol(node);
             var nsHandle = this.metadataBuilder.GetOrAddString(symbol.ContainingNamespace.ToString());
@@ -1712,11 +1728,14 @@ namespace ClangSharpSourceToWinmd
             firstMethod = ctorMethodDef;
 
             var invokeMethodSymbol = symbol.GetMembers().First(m => m.Name == "Invoke");
+            var invokeAttributes = MethodImplAttributes.Managed | MethodImplAttributes.Runtime;
+            if (symbol.GetAttributes().Any(IsCallbackPreserveResult))
+                invokeAttributes |= MethodImplAttributes.PreserveSig;
 
             this.AddMethodViaSymbol(
                 (IMethodSymbol)invokeMethodSymbol,
                 MethodAttributes.Public | MethodAttributes.NewSlot | MethodAttributes.HideBySig | MethodAttributes.Virtual,
-                MethodImplAttributes.Managed | MethodImplAttributes.Runtime,
+                invokeAttributes,
                 true,
                 false);
 
@@ -2102,6 +2121,8 @@ namespace ClangSharpSourceToWinmd
         {
             foreach (var attributeData in attrs)
             {
+                if (IsCallbackPreserveResult(attributeData))
+                    continue;
                 switch (attributeData.AttributeClass.Name)
                 {
                     case "NativeTypeNameAttribute": // We may want to preserve this for some cases, like to disambiguate handle types
@@ -2122,6 +2143,12 @@ namespace ClangSharpSourceToWinmd
                 this.AddCustomAttribute(attributeData, entityHandle);
             }
         }
+
+        private static bool IsCallbackPreserveResult(AttributeData attribute) =>
+            attribute.AttributeClass.Name == "CppAttributeList" &&
+            attribute.ConstructorArguments.Length == 1 &&
+            attribute.ConstructorArguments[0].Value is string payload &&
+            payload == "Win32Metadata.PreserveResult";
 
         private void AddCustomAttributes(ISymbol symbol, EntityHandle entityHandle)
         {

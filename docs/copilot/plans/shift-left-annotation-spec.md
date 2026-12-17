@@ -3,7 +3,7 @@
 ## Status
 
 This document defines how Windows SDK C/C++ headers represent win32metadata semantics
-and how the windows-rs metadata toolchain consumes them.
+and how the C# and windows-rs metadata toolchains consume them.
 
 Metadata is generated from Windows SDKs that ship. The SDK selected for a metadata
 release defines its API surface. Headers and APIs absent from that SDK, including
@@ -11,9 +11,28 @@ deprecated or experimental surfaces removed from the SDK, are omitted from the
 generated metadata. Consumers that require those surfaces must continue using metadata
 generated from an older SDK.
 
-Header changes are staged through the SDK ingestion patch system in
-`generation/WinSDK/patches`. Each patch is temporary until the corresponding change
-ships in the SDK.
+## SDK ingestion patches
+
+Under `generation/WinSDK/patches`, name each patch `<owner>.patch`. Start with
+`# SDK-Version: 10.0.28000.2705` (use the exact `Microsoft.Windows.SDK.CPP` package
+version), followed by a single-file Git diff against the unpatched input at
+`generation/WinSDK/RecompiledIdlHeaders/...`. [Windows.Win32.proj](../../../generation/WinSDK/Windows.Win32.proj)
+selects both wildcards by default:
+
+* `pre-midl/*.patch` runs before SAL conversion and MIDL. Patch the owning IDL,
+  never its regenerated `.h`.
+* `post-midl/*.patch` runs after MIDL for headers consumed directly.
+
+`.\scripts\UpdateSDK.ps1 -Version <version>` uses that default. Adding
+`-SelectedPatches 'post-midl/combaseapi.h.patch'` replaces it with just the
+listed paths; `-SelectedPatches @()` applies none. On SDK upgrades, a version
+mismatch or stale hunk fails ingestion. Delete patches for fixes now shipped,
+regenerate the rest against the new inputs, then rerun with the default selection.
+Run the separate patch tests from the repository root:
+
+```powershell
+dotnet test tests\ClangSharpSourceToWinmdTests -c Release --filter 'FullyQualifiedName~ClangSharpSourceToWinmdTests.SdkPatchTests'
+```
 
 ## Non-negotiable rules
 
@@ -27,11 +46,11 @@ ships in the SDK.
    output parameter. Plain `HANDLE` and handle typedefs do not imply automatic cleanup.
 6. Header import-library annotations are authoritative. Import-library scanning remains
    the default.
-7. Every SDK patch is a per-header, per-reason patch applied through the PR #2248
-   ingestion mechanism, not a generated patch series under `docs`.
+7. Keep each [SDK ingestion patch](#sdk-ingestion-patches) focused on one owning
+   file and one reason for the change.
 8. Existing C/C++, SAL, MIDL, and compiler semantics are preferred over custom
-   annotations. Do not add redundant `_In_` to scalars or `_Inout_` to unannotated
-   pointers: those are the SAL semantic defaults. Capture existing native SDK/SAL/MIDL
+   annotations. Respect the applicable SAL defaults rather than imposing a universal
+   direction on scalars or pointers. Capture existing native SDK/SAL/MIDL
    facts even when old metadata omitted them; review exact metadata differences rather
    than suppressing those facts to retain old omissions.
 9. Logical equivalence to the NuGet winmd is the target only where the NuGet metadata is
@@ -49,17 +68,22 @@ The ingested SDK defines the vocabulary in
 
 ```cpp
 #if defined(WIN32METADATA) && defined(__clang__)
-#define _WIN32META_ANNOTATION_(text) __attribute__((annotate(text)))
+#define _WIN32META_ANNOTATION_(...) __attribute__((annotate("Win32Metadata." __VA_ARGS__)))
 #else
-#define _WIN32META_ANNOTATION_(text)
+#define _WIN32META_ANNOTATION_(...)
 #endif
 ```
 
-Lifecycle metadata uses one variadic source annotation:
+The C# scraper reads these attributes during the existing Clang AST walk. For
+example, `Win32Metadata.SetLastError` feeds `PInvokeGenerator`'s `WithSetLastErrors`
+configuration without reparsing the translation unit.
+
+Lifecycle metadata carries typed operands rather than a stringified argument list:
 
 ```cpp
-#define _Win32_RAIIFree_(...) \
-    _WIN32META_ANNOTATION_("RAIIFree(" #__VA_ARGS__ ")")
+#define _Win32_RAIIFree_(cleanup, ...) \
+    _WIN32META_ANNOTATION_("RAIIFree", sizeof(&(cleanup)), sizeof((0, ##__VA_ARGS__)))
+#define _Win32_RAIIFree_Handle_(cleanup) _Win32_RAIIFree_(cleanup, -1, 0)
 ```
 
 The first argument identifies the cleanup function and the optional remaining arguments
@@ -70,11 +94,29 @@ _Win32_RAIIFree_(SysFreeString)
 _Win32_RAIIFree_(CloseHandle, 0, INVALID_HANDLE_VALUE)
 ```
 
-The consumer parses the comma-separated token payload. For each invalid value, it uses
-the declaration's Clang preprocessor context to expand object-like macros and evaluates
-the resulting constant expression. It emits one `RAIIFreeAttribute` plus one
-`InvalidHandleValueAttribute` for each supplied value. An unresolved or non-constant
-value is an error.
+The unevaluated `sizeof` operands retain the cleanup declaration and invalid
+expressions in their original context, including pointer sentinels that Clang
+rejects as direct `annotate` arguments. The reader uses the operands, not their
+sizes. It emits one `RAIIFreeAttribute` on the producer return (sequence zero) or
+explicit SAL output pointer, plus one `InvalidHandleValueAttribute(long)` per
+value in source order. An empty list emits no invalid values; the handle shorthand
+emits `-1, 0`. Existing type-level attributes remain supported for compatibility.
+
+* Cleanup must name a non-member, non-variadic function. Its first parameter
+  normally matches the produced integer or non-callback pointer's canonical type.
+  Further arguments must be non-function pointers with the native `_Reserved_`
+  SAL contract requiring NULL. Optionality or a parameter name alone is insufficient.
+* An explicit `_Win32_AlsoUsableFor_` also permits an unqualified record-pointer
+  handle such as `HRGN` to use cleanup accepting a named, unqualified `void*`-backed
+  handle such as `HGDIOBJ`. Native aliases of either endpoint qualify. This does
+  not permit the reverse conversion, raw `void*`, dropping qualifiers or unrelated
+  same-width handles. Explicitly associated complete strict-handle records retain
+  nominal pointer storage.
+* Clang evaluates integer constants up to 64 bits and integer-to-pointer casts
+  at the target width. For example, `(HANDLE)0xffffffffUL` is `-1` on x86 and
+  `4294967295` on x64/ARM64. Nonconstant expressions, unsupported casts and
+  unsigned values outside `Int64` are errors. Matching legacy facts emit once;
+  conflicting cleanup functions or invalid-value lists fail validation.
 
 windows-rs enables `WIN32METADATA` while scraping annotated headers. Unknown,
 malformed, valued-versus-valueless, and incorrectly placed annotations are errors with
@@ -85,13 +127,21 @@ example, use `_Win32_SetLastError_`, `_Win32_ImportLibrary_(...)`,
 `_Win32_Retval_`, and `_Win32_Retained_`.
 
 IDL `[retval]` does not survive in MIDL-generated headers as SAL. It remains in comments
-such as `/* [retval] */`, which windows-rs parses. C/C++-authored declarations without
+such as `/* [retval] */`, which both readers parse. C/C++-authored declarations without
 that comment combine ordinary direction SAL with `_Win32_Retval_`:
 
 ```cpp
 virtual HRESULT STDMETHODCALLTYPE GetDesc(
     _Out_ _Win32_Retval_ DXGI_ADAPTER_DESC* pDesc) = 0;
 ```
+
+For IDL declarations, use native MIDL attributes and SAL first. The C# reader
+recognizes `[retval]` on the corresponding parameter of a method, callback or
+C-vtable slot. Where a separate annotation is needed, `_Win32_AnnotateMethod_`,
+`_Win32_AnnotateParameter_` and `_Win32_AnnotateField_` pass it through `cpp_quote`.
+Clang resolves the qualified C++ member and, where applicable, the exact parameter
+name. These helpers add no projected members; method and parameter helpers are
+inactive under `CINTERFACE`.
 
 ## Declaration placement
 
@@ -154,6 +204,9 @@ BOOL WINAPI ReadBytes(
     _Out_ DWORD* pcbWritten);
 ```
 
+`NativeArrayInfo` and `MemorySize` encode the count or capacity, not a second
+initialized extent. A nullable result does not make the caller's storage optional.
+
 Do not place custom return annotations after the closing parenthesis.
 
 `_Win32_ContainsInteriorPointers_` is valid only on a caller-owned buffer parameter,
@@ -209,8 +262,22 @@ Typedefs retain their native form; any required type metadata precedes the typed
 typedef BOOL(WINAPI *PUBLIC_CALLBACK)(DWORD value);
 ```
 
-Supported Windows versions for these declarations come from native conditional
-compilation guards, as described below, not from declaration annotations.
+The C# reader recovers the defining prototype, calling convention and parameter
+SAL for global pointer-to-function aliases, including alias chains. Each same-level
+alias keeps its public name unless explicitly remapped. Parameters, fields, returns
+and fixed arrays retain the selected name, array bounds and extra indirection.
+For example, `RPC_DISPATCH_FUNCTION*` is the address of a callback, not a callback.
+An emitted alias can recover its signature from the native prototype even when
+the defining delegate is not emitted locally.
+
+An unaliased global bare function typedef keeps its name when its declaration
+is in the partition's traversal and not excluded or remapped. Its address loses
+only the pointer represented by the delegate. Transitive includes alone do not
+select a new local delegate. For scalar or opaque-pointer typedefs, see
+[compiler-backed nominal typedefs](../../generationOptions.md#compiler-backed-nominal-typedefs).
+
+Use native conditional compilation guards for version availability, as described
+below. Do not add declaration annotations for this purpose.
 
 ## Attribute solution matrix
 
@@ -219,14 +286,14 @@ compilation guards, as described below, not from declaration annotations.
 | `SetLastError` / P/Invoke `SupportsLastError` | `_Win32_SetLastError_` | Function. No existing SAL annotation means that an API sets thread last error; sets the ECMA-335 P/Invoke flag. |
 | P/Invoke module override | `_Win32_ImportLibrary_("name.dll")` | Function. Overrides import-library scan results. |
 | `SupportedOSPlatform("windows...")` | Existing native version guards: `NTDDI_VERSION`, `_WIN32_WINNT`, `WINVER`, and related macros | Associate declarations with their [preprocessor conditions](#supported-windows-versions-from-native-guards). Emit only justified Windows-version information; correct inaccurate or missing guards in SDK headers. No custom SupportedOS input annotation or scoped default. |
-| preserve exact return/result | `_Win32_PreserveResult_` | Function or method. The projection must preserve the exact result; COM metadata uses standard `MethodImplAttributes.PreserveSig`. |
-| `RAIIFree("CloseX")` and repeated `InvalidHandleValue(value)` | `_Win32_RAIIFree_(CloseX, invalid...)` | Producer function/method return or output parameter only. The first argument identifies the cleanup function. The remaining arguments are optional integer literals or object-like macros such as `INVALID_HANDLE_VALUE`. The consumer resolves macros in the declaration's preprocessor context, evaluates each constant expression, and emits one `RAIIFree` attribute plus one `InvalidHandleValue` attribute for each supplied invalid value. |
+| preserve exact return/result | `_Win32_PreserveResult_` | Function, method or defining callback typedef. Preserve the exact result; COM methods and callback `Invoke` use `MethodImplAttributes.PreserveSig`. |
+| `RAIIFree("CloseX")` and repeated `InvalidHandleValue(value)` | `_Win32_RAIIFree_(CloseX, invalid...)` | Producer function/method return or output parameter only. Clang resolves the cleanup function and optional invalid values in the declaration's context. See [operand rules](#transport-and-vocabulary). |
 | `NullNullTerminated` | Existing SAL `_NullNull_terminated_` | Return, parameter, field, or typedef. No custom annotation is required. |
 | `Retained` | `_Win32_Retained_` | Pointer parameter retained by the API beyond the function call. The caller must follow the API documentation to determine when the referenced storage may be released. Absence does not remove the address-stability requirement for consuming `ContainsInteriorPointers` output. |
 | `ContainsInteriorPointers` | `_Win32_ContainsInteriorPointers_`, expanding to `_WIN32META_ANNOTATION_("ContainsInteriorPointers")` | Caller-owned output/inout buffer parameter only. Emits `Windows.Win32.Foundation.Metadata.ContainsInteriorPointersAttribute()` with no arguments or values. Returned data may contain absolute native pointers borrowing storage within that same allocation. The allocation must remain alive and at a stable address continuously through native production and all pointer consumption/copying. Valueless, non-repeatable, not inherited. |
 | array count/capacity/byte size | Existing SAL and native array declarations | Use `_In_reads_`, `_Out_writes_`, `_Inout_updates_`, their byte-count variants, and related standard forms. Do not define parallel Win32 annotations. |
 | `AlsoUsableFor("TYPE")` | `_Win32_AlsoUsableFor_(TYPE)` | Typedef. |
-| `AssociatedEnum("TYPE")` | `_Win32_AssociatedEnum_(TYPE)` | Parameter, return value, or field when direct enum typing is impossible. `__typefix` is analyzer metadata, not a projection contract. |
+| `AssociatedEnum("TYPE")` | `_Win32_AssociatedEnum_(TYPE)` | Integer parameter, return value or field, optionally through pointers. Preserve native storage and pointer depth. `__typefix` is analyzer metadata, not a projection contract. |
 | `AssociatedConstant("NAME")` | `_Win32_AssociatedConstant_(NAME)` | Enum. Associates a loose SDK constant with an enum without changing the constant's existing global spelling. Repeatable. |
 | input/output/optional/reserved | Existing SAL/MIDL | Use `_In_`, `_Out_`, `_Inout_`, `_Reserved_`, and their standard variants; no custom duplicates. |
 | `RetVal` | MIDL `[retval]` or existing direction SAL plus `_Win32_Retval_` | Parameter. windows-rs parses `[retval]` from MIDL-generated header comments; C/C++-only declarations use the custom annotation. |
@@ -252,9 +319,14 @@ can be represented accurately. Preserve native declarations and ABI. Guard corre
 intentionally affect declaration visibility for the corrected targets and require
 native compilation review; they must not rewrite signatures or layouts.
 
-The following is an implementation recommendation and feasibility analysis.
-Guard inference and the example header corrections are not implemented by this
-documentation change.
+Following [#2408](https://github.com/microsoft/win32metadata/pull/2408), guard
+inference is planned, not implemented. The C# reader accepts existing explicit
+availability payloads for compatibility only. It resolves canonical redeclarations
+and named method annotations without inheriting availability from a container.
+Functions, methods, records, enums, projected typedefs, callbacks and explicitly
+annotated constants retain their own facts. Ambiguous overloads, unsupported
+targets, unknown versions and conflicting facts produce source-located errors.
+This is not a path for new annotations or further sidecar migration.
 
 #### What Clang and ClangSharp expose
 
@@ -264,8 +336,9 @@ Walking the AST alone cannot recover their version scopes.
 
 The current [scraper](../../../sources/Win32MetadataScraper/Program.cs) parses one
 translation unit, walks its declarations, and passes it to `PInvokeGenerator`.
-Its translation flags enable attributed types and implicit attributes, not a detailed
-preprocessing record or a conditional-provenance collector. The
+Ordinary parses enable attributed types and implicit attributes. PCH consumption
+and explicit macro bindings also enable detailed preprocessing records, but no
+parse collects complete conditional provenance. The
 [project references](../../../sources/Win32MetadataScraper/Win32MetadataScraper.csproj)
 pin ClangSharp 21.1.8.4 and libclang 21.1.8. These APIs provide useful building blocks:
 
@@ -378,31 +451,35 @@ complete, this is a source-policy decision, not a claim of sidecar-removal readi
 
 ## Enum and constant migration
 
-Synthetic bags of constants from `enums.json` become guarded unscoped SDK enum
-declarations. Normal compilation must preserve the original integer ABI:
+Use `_Win32_Enum_` or `_Win32_FlagsEnum_` to group existing integer constants
+without changing the native declarations:
 
 ```cpp
-#ifdef WIN32METADATA
-#pragma push_macro("MODE_A")
-#undef MODE_A
-enum MODE : DWORD {
-    MODE_A = 1,
-};
-#pragma pop_macro("MODE_A")
-#else
-typedef DWORD MODE;
-#endif
+_Win32_Enum_(WINHTTP_ACCESS_TYPE, DWORD,
+    WINHTTP_ACCESS_TYPE_NO_PROXY,
+    WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+    WINHTTP_ACCESS_TYPE_NAMED_PROXY,
+    WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY);
 ```
 
 Rules:
 
-- Use the original underlying integer type.
-- Balance every `push_macro` with `pop_macro`.
-- Prefer changing metadata parameter/field types directly to the enum in the
-  `WIN32METADATA` branch.
-- Use `AssociatedEnum` only when direct typing is impossible.
-- Preserve complete existing constant names as unscoped enum members so generated
-  consuming code does not require scoped-name changes.
+- In metadata-enabled Clang, each helper declares an annotated storage typedef.
+  Otherwise it expands to nothing. Do not undefine macros or introduce native
+  enumerators. Clang evaluates the constituents and converts them to the group's
+  8-, 16-, 32- or 64-bit integer storage. Preserve full names in the unscoped
+  projected enum; only `_Win32_FlagsEnum_` adds flags semantics to a group.
+- `_Win32_AssociatedEnum_` references a group or native enum without substituting
+  it for an integer parameter, return or field. Preserve native storage, pointer
+  depth, direction and layout even if the types match. Width and signedness may
+  differ; [projections](../../projections.md#scenarios) handle conversions.
+  Redundant associations on enum-typed declarations, unknown enums and legacy
+  remaps that replace the native storage are errors.
+- Matching legacy groups emit once. Conflicting storage, flags, members or values
+  are errors. The scraper emits `.headerEnums.cs` and separate compiler-typed
+  backing values for binding, not duplicate public constants. Cross-partition
+  aliases require a verified [defining header](../../architecture.md#constantsscraper),
+  not just a matching filename or public enum namespace.
 - Keep loose constants such as `SERVICE_NO_CHANGE` global and use repeatable
   `AssociatedConstant` annotations on each related enum. Do not duplicate the same
   unscoped enumerator name in multiple enums.
@@ -455,7 +532,7 @@ duplicating the complete scan-derived mapping.
 | `libMappingsManual.rsp` | `_Win32_ImportLibrary_`; scanning remains default. |
 | `libMappings.rsp` | Import-library scan, with header override only where needed. |
 | `autoTypes.json` | Move cleanup and invalid-value semantics to producer returns/output parameters; no typedef ownership and no pseudo handles. |
-| `enums.json` | Guarded unscoped enum declarations and direct enum typing; preserve loose constants and associate them with `_Win32_AssociatedConstant_`. |
+| `enums.json` | Unscoped `_Win32_Enum_` / `_Win32_FlagsEnum_` groups with native integer storage at associated use sites; preserve loose constants with `_Win32_AssociatedConstant_`. |
 | `functionPointerFixups.json` | Replace with callback typedef-alias resolution and correct pointer-depth handling in the generator; use a guarded corrected declaration only when the SDK declaration itself is unsuitable for metadata. |
 | `emitter.settings.rsp --memberRemap` | Correct guarded declaration/name in the header; use an annotation only when the native spelling must remain different. |
 | `emitter.settings.rsp --memberRemap` entries using `[ContainsInteriorPointers]` | Prefix the same caller-owned buffer parameter with `_Win32_ContainsInteriorPointers_`, preserving native types and SAL. Keep these sidecars as the bridge until the header transport and consumer support ship; do not silently drop them. |
