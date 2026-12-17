@@ -481,7 +481,7 @@ interface IWICMetadataReaderInfo : IWICMetadataHandlerInfo
         );
 
     HRESULT CreateInstance(
-        [out, annotation("_COM_Outptr_")] IWICMetadataReader **ppIReader);
+        [out] IWICMetadataReader **ppIReader);
 };
 
 

@@ -440,7 +440,7 @@ EXTERN_C const IID IID_IInitializeWithStream;
         
         DECLSPEC_XFGVIRT(IInitializeWithStream, Initialize)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            __RPC__in IInitializeWithStream * This,
+            IInitializeWithStream * This,
             /* [annotation][in] */ 
             _In_  IStream *pstream,
             /* [annotation][in] */ 
@@ -1382,7 +1382,7 @@ EXTERN_C const IID IID_IPropertyStoreCache;
             /* [annotation][in] */ 
             _In_  REFPROPERTYKEY key,
             /* [annotation][unique][in] */ 
-            _In_opt_  const PROPVARIANT *ppropvar,
+            _In_  const PROPVARIANT *ppropvar,
             /* [annotation][in] */ 
             _In_  PSC_STATE state) = 0;
         
@@ -1477,7 +1477,7 @@ EXTERN_C const IID IID_IPropertyStoreCache;
             /* [annotation][in] */ 
             _In_  REFPROPERTYKEY key,
             /* [annotation][unique][in] */ 
-            _In_opt_  const PROPVARIANT *ppropvar,
+            _In_  const PROPVARIANT *ppropvar,
             /* [annotation][in] */ 
             _In_  PSC_STATE state);
         
@@ -2372,7 +2372,7 @@ EXTERN_C const IID IID_IPropertyDescription;
         
         DECLSPEC_XFGVIRT(IPropertyDescription, CoerceToCanonicalValue)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CoerceToCanonicalValue )( 
-            __RPC__in IPropertyDescription * This,
+            IPropertyDescription * This,
             /* [annotation][out][in] */ 
             _Inout_  PROPVARIANT *ppropvar);
         
@@ -2674,7 +2674,7 @@ EXTERN_C const IID IID_IPropertyDescription2;
         
         DECLSPEC_XFGVIRT(IPropertyDescription, CoerceToCanonicalValue)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CoerceToCanonicalValue )( 
-            __RPC__in IPropertyDescription2 * This,
+            IPropertyDescription2 * This,
             /* [annotation][out][in] */ 
             _Inout_  PROPVARIANT *ppropvar);
         
@@ -2979,7 +2979,7 @@ EXTERN_C const IID IID_IPropertyDescriptionAliasInfo;
         
         DECLSPEC_XFGVIRT(IPropertyDescription, CoerceToCanonicalValue)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CoerceToCanonicalValue )( 
-            __RPC__in IPropertyDescriptionAliasInfo * This,
+            IPropertyDescriptionAliasInfo * This,
             /* [annotation][out][in] */ 
             _Inout_  PROPVARIANT *ppropvar);
         
@@ -3322,7 +3322,7 @@ EXTERN_C const IID IID_IPropertyDescriptionSearchInfo;
         
         DECLSPEC_XFGVIRT(IPropertyDescription, CoerceToCanonicalValue)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CoerceToCanonicalValue )( 
-            __RPC__in IPropertyDescriptionSearchInfo * This,
+            IPropertyDescriptionSearchInfo * This,
             /* [annotation][out][in] */ 
             _Inout_  PROPVARIANT *ppropvar);
         
@@ -3648,7 +3648,7 @@ EXTERN_C const IID IID_IPropertyDescriptionRelatedPropertyInfo;
         
         DECLSPEC_XFGVIRT(IPropertyDescription, CoerceToCanonicalValue)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CoerceToCanonicalValue )( 
-            __RPC__in IPropertyDescriptionRelatedPropertyInfo * This,
+            IPropertyDescriptionRelatedPropertyInfo * This,
             /* [annotation][out][in] */ 
             _Inout_  PROPVARIANT *ppropvar);
         
@@ -4171,7 +4171,7 @@ EXTERN_C const IID IID_IPropertyStoreFactory;
             /* [annotation][in] */ 
             _In_  GETPROPERTYSTOREFLAGS flags,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *pUnkFactory,
+            _In_  IUnknown *pUnkFactory,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4179,7 +4179,7 @@ EXTERN_C const IID IID_IPropertyStoreFactory;
         
         virtual HRESULT STDMETHODCALLTYPE GetPropertyStoreForKeys( 
             /* [annotation][unique][in] */ 
-            _In_opt_  const PROPERTYKEY *rgKeys,
+            _In_  const PROPERTYKEY *rgKeys,
             /* [annotation][in] */ 
             _In_  UINT cKeys,
             /* [annotation][in] */ 
@@ -4220,7 +4220,7 @@ EXTERN_C const IID IID_IPropertyStoreFactory;
             /* [annotation][in] */ 
             _In_  GETPROPERTYSTOREFLAGS flags,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *pUnkFactory,
+            _In_  IUnknown *pUnkFactory,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4230,7 +4230,7 @@ EXTERN_C const IID IID_IPropertyStoreFactory;
         HRESULT ( STDMETHODCALLTYPE *GetPropertyStoreForKeys )( 
             __RPC__in IPropertyStoreFactory * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  const PROPERTYKEY *rgKeys,
+            _In_  const PROPERTYKEY *rgKeys,
             /* [annotation][in] */ 
             _In_  UINT cKeys,
             /* [annotation][in] */ 
@@ -4336,7 +4336,7 @@ EXTERN_C const IID IID_IDelayedPropertyStoreFactory;
             /* [annotation][in] */ 
             _In_  GETPROPERTYSTOREFLAGS flags,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *pUnkFactory,
+            _In_  IUnknown *pUnkFactory,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4346,7 +4346,7 @@ EXTERN_C const IID IID_IDelayedPropertyStoreFactory;
         HRESULT ( STDMETHODCALLTYPE *GetPropertyStoreForKeys )( 
             __RPC__in IDelayedPropertyStoreFactory * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  const PROPERTYKEY *rgKeys,
+            _In_  const PROPERTYKEY *rgKeys,
             /* [annotation][in] */ 
             _In_  UINT cKeys,
             /* [annotation][in] */ 
@@ -4477,7 +4477,7 @@ EXTERN_C const IID IID_IPersistSerializedPropStorage;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPersistSerializedPropStorage * This,
+            IPersistSerializedPropStorage * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4485,21 +4485,21 @@ EXTERN_C const IID IID_IPersistSerializedPropStorage;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPersistSerializedPropStorage * This);
+            IPersistSerializedPropStorage * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPersistSerializedPropStorage * This);
+            IPersistSerializedPropStorage * This);
         
         DECLSPEC_XFGVIRT(IPersistSerializedPropStorage, SetFlags)
         HRESULT ( STDMETHODCALLTYPE *SetFlags )( 
-            __RPC__in IPersistSerializedPropStorage * This,
+            IPersistSerializedPropStorage * This,
             /* [annotation][in] */ 
             _In_  PERSIST_SPROPSTORE_FLAGS flags);
         
         DECLSPEC_XFGVIRT(IPersistSerializedPropStorage, SetPropertyStorage)
         HRESULT ( STDMETHODCALLTYPE *SetPropertyStorage )( 
-            __RPC__in IPersistSerializedPropStorage * This,
+            IPersistSerializedPropStorage * This,
             /* [annotation][in] */ 
             _In_reads_bytes_(cb)  PCUSERIALIZEDPROPSTORAGE psps,
             /* [annotation][in] */ 
@@ -4507,7 +4507,7 @@ EXTERN_C const IID IID_IPersistSerializedPropStorage;
         
         DECLSPEC_XFGVIRT(IPersistSerializedPropStorage, GetPropertyStorage)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyStorage )( 
-            __RPC__in IPersistSerializedPropStorage * This,
+            IPersistSerializedPropStorage * This,
             /* [annotation][out] */ 
             _Outptr_result_bytebuffer_(*pcb)  SERIALIZEDPROPSTORAGE **ppsps,
             /* [annotation][out] */ 
@@ -4594,7 +4594,7 @@ EXTERN_C const IID IID_IPersistSerializedPropStorage2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPersistSerializedPropStorage2 * This,
+            IPersistSerializedPropStorage2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4602,21 +4602,21 @@ EXTERN_C const IID IID_IPersistSerializedPropStorage2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPersistSerializedPropStorage2 * This);
+            IPersistSerializedPropStorage2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPersistSerializedPropStorage2 * This);
+            IPersistSerializedPropStorage2 * This);
         
         DECLSPEC_XFGVIRT(IPersistSerializedPropStorage, SetFlags)
         HRESULT ( STDMETHODCALLTYPE *SetFlags )( 
-            __RPC__in IPersistSerializedPropStorage2 * This,
+            IPersistSerializedPropStorage2 * This,
             /* [annotation][in] */ 
             _In_  PERSIST_SPROPSTORE_FLAGS flags);
         
         DECLSPEC_XFGVIRT(IPersistSerializedPropStorage, SetPropertyStorage)
         HRESULT ( STDMETHODCALLTYPE *SetPropertyStorage )( 
-            __RPC__in IPersistSerializedPropStorage2 * This,
+            IPersistSerializedPropStorage2 * This,
             /* [annotation][in] */ 
             _In_reads_bytes_(cb)  PCUSERIALIZEDPROPSTORAGE psps,
             /* [annotation][in] */ 
@@ -4624,7 +4624,7 @@ EXTERN_C const IID IID_IPersistSerializedPropStorage2;
         
         DECLSPEC_XFGVIRT(IPersistSerializedPropStorage, GetPropertyStorage)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyStorage )( 
-            __RPC__in IPersistSerializedPropStorage2 * This,
+            IPersistSerializedPropStorage2 * This,
             /* [annotation][out] */ 
             _Outptr_result_bytebuffer_(*pcb)  SERIALIZEDPROPSTORAGE **ppsps,
             /* [annotation][out] */ 
@@ -4632,13 +4632,13 @@ EXTERN_C const IID IID_IPersistSerializedPropStorage2;
         
         DECLSPEC_XFGVIRT(IPersistSerializedPropStorage2, GetPropertyStorageSize)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyStorageSize )( 
-            __RPC__in IPersistSerializedPropStorage2 * This,
+            IPersistSerializedPropStorage2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcb);
         
         DECLSPEC_XFGVIRT(IPersistSerializedPropStorage2, GetPropertyStorageBuffer)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyStorageBuffer )( 
-            __RPC__in IPersistSerializedPropStorage2 * This,
+            IPersistSerializedPropStorage2 * This,
             /* [annotation][out] */ 
             _Out_writes_bytes_to_(cb, *pcbWritten)  SERIALIZEDPROPSTORAGE *psps,
             /* [annotation][in] */ 
@@ -4798,7 +4798,7 @@ EXTERN_C const IID IID_ICreateObject;
             /* [annotation][in] */ 
             _In_  REFCLSID clsid,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *pUnkOuter,
+            _In_  IUnknown *pUnkOuter,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4835,7 +4835,7 @@ EXTERN_C const IID IID_ICreateObject;
             /* [annotation][in] */ 
             _In_  REFCLSID clsid,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *pUnkOuter,
+            _In_  IUnknown *pUnkOuter,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4931,7 +4931,7 @@ PSSTDAPI PSPropertyKeyFromString(
 // Returns an IPropertyStore, IPersistSerializedPropStorage, and related interfaces interface
 PSSTDAPI PSCreateMemoryPropertyStore(
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP) */
 #pragma endregion
 #pragma region Desktop Family
@@ -4946,7 +4946,7 @@ PSSTDAPI PSCreateDelayedMultiplexPropertyStore(
     _In_reads_(cStores) const DWORD *rgStoreIds,
     _In_ DWORD cStores,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 
 
 // Create a read-only property store from one or more sources (which each must support either IPropertyStore or IPropertySetStorage)
@@ -4955,7 +4955,7 @@ PSSTDAPI PSCreateMultiplexPropertyStore(
     _In_reads_(cStores) IUnknown **prgpunkStores,
     _In_ DWORD cStores,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 
 
 // Create a container for IPropertyChanges
@@ -4966,7 +4966,7 @@ PSSTDAPI PSCreatePropertyChangeArray(
     _In_reads_opt_(cChanges) const PROPVARIANT *rgpropvar,
     _In_ UINT cChanges,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 
 
 // Create a simple property change
@@ -4976,7 +4976,7 @@ PSSTDAPI PSCreateSimplePropertyChange(
     _In_ REFPROPERTYKEY key,
     _In_ REFPROPVARIANT propvar,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 
 
 // Get a property description
@@ -4984,12 +4984,12 @@ PSSTDAPI PSCreateSimplePropertyChange(
 PSSTDAPI PSGetPropertyDescription(
     _In_ REFPROPERTYKEY propkey,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 
 PSSTDAPI PSGetPropertyDescriptionByName(
     _In_ LPCWSTR pszCanonicalName,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 
 
 // Lookup a per-machine registered file property handler
@@ -5003,7 +5003,7 @@ PSSTDAPI PSGetItemPropertyHandler(
     _In_ IUnknown *punkItem,
     _In_ BOOL fReadWrite,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 
 
 // Get a property handler, on Vista or downlevel to XP
@@ -5015,7 +5015,7 @@ PSSTDAPI PSGetItemPropertyHandlerWithCreateObject(
     _In_ BOOL fReadWrite,
     _In_ IUnknown *punkCreateObject,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 
 
 // Get or set a property value from a store
@@ -5043,7 +5043,7 @@ PSSTDAPI PSRefreshPropertySchema(void);
 PSSTDAPI PSEnumeratePropertyDescriptions(
     _In_ PROPDESC_ENUMFILTER filterOn,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 
 
 // Convert between a PROPERTYKEY and its canonical name
@@ -5067,7 +5067,7 @@ PSSTDAPI PSCoerceToCanonicalValue(
 PSSTDAPI PSGetPropertyDescriptionListFromString(
     _In_ LPCWSTR pszPropList,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 
 
 // Wrap an IPropertySetStorage interface in an IPropertyStore interface
@@ -5076,7 +5076,7 @@ PSSTDAPI PSCreatePropertyStoreFromPropertySetStorage(
     _In_ IPropertySetStorage *ppss,
     _In_ DWORD grfMode,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
 #pragma region Application Family
@@ -5090,7 +5090,7 @@ PSSTDAPI PSCreatePropertyStoreFromObject(
     _In_ IUnknown *punk,
     _In_ DWORD grfMode,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 
 
 // punkSource must support IPropertyStore
@@ -5098,7 +5098,7 @@ PSSTDAPI PSCreatePropertyStoreFromObject(
 PSSTDAPI PSCreateAdapterFromPropertyStore(
     _In_ IPropertyStore *pps,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP) */
 #pragma endregion
 #pragma region Desktop Family
@@ -5109,7 +5109,7 @@ PSSTDAPI PSCreateAdapterFromPropertyStore(
 // Returns an IPropertySystem interface
 PSSTDAPI PSGetPropertySystem(
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 
 
 // Obtain a value from serialized property storage
@@ -5242,7 +5242,7 @@ PSSTDAPI PSPropertyBag_ReadUnknown(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _In_ REFIID riid,
-    _COM_Outptr_ void **ppv);
+    _Outptr_ void **ppv);
 PSSTDAPI PSPropertyBag_WriteUnknown(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
@@ -5339,7 +5339,7 @@ unsigned char * __RPC_USER  LPSAFEARRAY_UserUnmarshal64(__RPC__in unsigned long 
 void                      __RPC_USER  LPSAFEARRAY_UserFree64(     __RPC__in unsigned long *, __RPC__in LPSAFEARRAY * ); 
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IInitializeWithStream_Initialize_Proxy( 
-    __RPC__in IInitializeWithStream * This,
+    IInitializeWithStream * This,
     /* [annotation][in] */ 
     _In_  IStream *pstream,
     /* [annotation][in] */ 
@@ -5354,7 +5354,7 @@ void                      __RPC_USER  LPSAFEARRAY_UserFree64(     __RPC__in unsi
     _In_  DWORD grfMode);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IPropertyDescription_CoerceToCanonicalValue_Proxy( 
-    __RPC__in IPropertyDescription * This,
+    IPropertyDescription * This,
     /* [annotation][out][in] */ 
     _Inout_  PROPVARIANT *ppropvar);
 

@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
-using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -13,12 +12,6 @@ namespace ClangSharpSourceToWinmdTests
     [TestClass]
     public class HandleProducerSdkTests
     {
-        private static readonly string[] ProjectionSites =
-        {
-            "OpenPrinterW::phPrinter", "ClosePrinter::hPrinter", "GetProcessHeap::return",
-            "LocalAlloc::return", "LocalFree::return", "LocalFree::hMem",
-        };
-
         public TestContext TestContext { get; set; } = null!;
 
         [DataTestMethod]
@@ -66,76 +59,48 @@ namespace ClangSharpSourceToWinmdTests
             }
         }
 
-        [TestMethod]
-        public void SdkBaseline_OnlySelectedProjectionSitesChangeAndLegacyTypesRemainUntouched()
-        {
-            SdkBaseline.AssertEmitterSettings();
-            SdkBaseline.AssertSettings("scraper.settings.rsp", SdkBaseline.ReadOriginal("scraper.settings.rsp")
-                .Replace("exclude-empty-records\n", "exclude-empty-records\n--additional\n-DWIN32METADATA\n",
-                    StringComparison.Ordinal).Split('\n'));
-            foreach (string path in new[] { "functionPointerFixups.json", "RecompiledIdlHeaders/um/heapapi.h" })
-                CollectionAssert.AreEqual(SdkBaseline.ReadOriginalBytes(path),
-                    File.ReadAllBytes(Sdk(path)), "Unrelated legacy/native inputs must remain byte-exact: " + path);
-            string helper = File.ReadAllText(Sdk("RecompiledIdlHeaders/shared/win32metadata_annotations.h"));
-            StringAssert.Contains(helper, "#define _Win32_RAIIFree_Handle_(cleanup) _Win32_RAIIFree_(cleanup, -1, 0)");
-        }
-
         [DataTestMethod]
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]
         [DataRow("aarch64-pc-windows-msvc")]
-        public void SelectedSdkPatchReplay_PreservesAllBytesAndFinalRawProducerSites(string target)
+        public void SelectedSdkProducers_ExplicitOwnershipMatchesLegacyOnRawSignatures(string target)
         {
-            string directory = Path.Combine(Path.GetTempPath(), "handle-sdk-" + Guid.NewGuid().ToString("N"));
-            Directory.CreateDirectory(Path.Combine(directory, "um"));
+            using var fixture = new LastErrorHeaderTests.Fixture();
             string include = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
-            try
+            string declarations = Declarations(include);
+            string annotated = Regex.Replace(declarations, @"_Out_(?=\s+LPHANDLE\s+phPrinter)", "_Out_ _Win32_RAIIFree_Handle_(ClosePrinter)")
+                .Replace("WINBASEAPI\n_Success_(return != NULL)", "_Win32_RAIIFree_(LocalFree, 0)\nWINBASEAPI\n_Success_(return != NULL)");
+            string settings = "--include-directory\n" + Path.Combine(include, "shared") + "\n" + Path.Combine(include, "um");
+            var result = fixture.Scrape(annotated, target, sal: true, extraSettings: settings);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            var remaps = new Dictionary<string, string>
             {
-                foreach (string owner in new[] { "WinBase.h", "winspool.h", "heapapi.h" })
-                    File.Copy(Path.Combine(include, "um", owner), Path.Combine(directory, "um", owner));
-                var apply = LastErrorHeaderTests.Run("pwsh", "-NoProfile", "-NonInteractive", "-Command",
-                    "& " + Quote(Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "scripts", "ApplySDKPatches.ps1")) +
-                    " -Phase post-midl -HeaderRoot " + Quote(directory) + " -MidlInputRoot " + Quote(include) +
-                    " -SdkVersion '10.0.28000.2705' -SelectedPatches @('post-midl/WinBase.h.patch','post-midl/winspool.h.patch')");
-                Assert.AreEqual(0, apply.ExitCode, apply.Output);
-                foreach (string owner in new[] { "WinBase.h", "winspool.h", "heapapi.h" })
-                    CollectionAssert.AreEqual(File.ReadAllBytes(Sdk("RecompiledIdlHeaders/um/" + owner)),
-                        File.ReadAllBytes(Path.Combine(directory, "um", owner)), owner + ": complete native bytes, including EOF and CRLF");
+                ["OpenPrinterW::phPrinter"] = "void**[-NativeTypeName]",
+                ["ClosePrinter::hPrinter"] = "void*[-NativeTypeName]",
+                ["GetProcessHeap::return"] = "void*[-NativeTypeName]",
+                ["LocalAlloc::return"] = "void*[-NativeTypeName]",
+                ["LocalFree::return"] = "void*[-NativeTypeName]",
+                ["LocalFree::hMem"] = "void*[-NativeTypeName]",
+            };
+            string output = fixture.Emit(remaps);
+            AssertFinalFacts(output);
+            byte[] native = File.ReadAllBytes(output);
 
-                using var fixture = new LastErrorHeaderTests.Fixture();
-                string declarations = Declarations(directory);
-                string settings = "--include-directory\n" + Path.Combine(include, "shared") + "\n" + Path.Combine(include, "um");
-                var result = fixture.Scrape(declarations, target, sal: true, extraSettings: settings);
-                Assert.AreEqual(0, result.ExitCode, result.Output);
-                var remaps = File.ReadAllLines(Sdk("emitter.settings.rsp"))
-                    .Where(line => ProjectionSites.Contains(line.Split('=')[0]))
-                    .ToDictionary(line => line.Split('=')[0], line => line.Substring(line.IndexOf('=') + 1));
-                Assert.AreEqual(6, remaps.Count);
-                string output = fixture.Emit(remaps);
-                AssertFinalFacts(output);
-                byte[] native = File.ReadAllBytes(output);
+            remaps["OpenPrinterW::phPrinter"] = "void**[RAIIFree(\"ClosePrinter\")][InvalidHandleValue(-1L)][InvalidHandleValue(0L)]";
+            remaps["LocalAlloc::return"] = "void*[RAIIFree(\"LocalFree\")][InvalidHandleValue(0L)]";
+            CollectionAssert.AreEqual(native, File.ReadAllBytes(fixture.Emit(remaps)));
+            result = fixture.Scrape(declarations, target, sal: true, extraSettings: settings);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            CollectionAssert.AreEqual(native, File.ReadAllBytes(fixture.Emit(remaps)),
+                "The paired raw legacy fixture uses the same real SDK declarations, not invented API wrappers.");
 
-                // Matching legacy producer facts are representable after the applicability/schema change.
-                remaps["OpenPrinterW::phPrinter"] = "void**[RAIIFree(\"ClosePrinter\")][InvalidHandleValue(-1L)][InvalidHandleValue(0L)]";
-                remaps["LocalAlloc::return"] = "void*[RAIIFree(\"LocalFree\")][InvalidHandleValue(0L)]";
-                CollectionAssert.AreEqual(native, File.ReadAllBytes(fixture.Emit(remaps)));
-                result = fixture.Scrape(Regex.Replace(declarations, @"_Win32_RAIIFree_(?:Handle_)?\([^)]*\)", ""), target,
-                    sal: true, extraSettings: settings);
-                Assert.AreEqual(0, result.ExitCode, result.Output);
-                CollectionAssert.AreEqual(native, File.ReadAllBytes(fixture.Emit(remaps)),
-                    "The paired raw legacy fixture uses the same real SDK declarations, not invented API wrappers.");
+            string proof = Path.Combine(this.TestContext.ResultsDirectory, "handle-producers-" + target + ".winmd");
+            File.Copy(output, proof, true);
+            this.TestContext.AddResultFile(proof);
 
-                string proof = Path.Combine(this.TestContext.ResultsDirectory, "handle-producers-" + target + ".winmd");
-                File.Copy(output, proof, true);
-                this.TestContext.AddResultFile(proof);
-
-                result = fixture.Scrape(Declarations(include), target, sal: true, extraSettings: settings);
-                Assert.AreEqual(0, result.ExitCode, result.Output);
-                using var original = new PEReader(File.OpenRead(fixture.Emit()));
-                foreach (string name in new[] { "OpenPrinterW", "ClosePrinter", "LocalAlloc", "LocalFree", "GetProcessHeap" })
-                    ProducerHeaderTests.AssertNoOwnership(original.GetMetadataReader(), name);
-            }
-            finally { Directory.Delete(directory, true); }
+            using var original = new PEReader(File.OpenRead(fixture.Emit()));
+            foreach (string name in new[] { "OpenPrinterW", "ClosePrinter", "LocalAlloc", "LocalFree", "GetProcessHeap" })
+                ProducerHeaderTests.AssertNoOwnership(original.GetMetadataReader(), name);
         }
 
         [DataTestMethod]
@@ -159,6 +124,7 @@ namespace ClangSharpSourceToWinmdTests
                 File.WriteAllText(source, @"
 #include <windows.h>
 #include <winspool.h>
+#include <win32metadata_annotations.h>
 typedef char PointerWidth[(sizeof(HANDLE) == " + pointerSize + @") ? 1 : -1];
 typedef char LocalWidth[(sizeof(HLOCAL) == sizeof(void*)) ? 1 : -1];
 typedef char OutputWidth[(sizeof(*((LPHANDLE)0)) == sizeof(void*)) ? 1 : -1];
@@ -220,7 +186,7 @@ typedef struct _PRINTER_DEFAULTSW* LPPRINTER_DEFAULTSW;
 
         private static string Declaration(string header, string name, string prefix)
         {
-            var declarations = Regex.Matches(header, @"(?m)^(?:_Win32_RAIIFree_\([^\r\n]*\)\r?\n)?" +
+            var declarations = Regex.Matches(header, @"(?m)^" +
                 prefix + @"\r?\n[^;{}]*?\b" + name + @"\s*\([^;{}]*\);")
                 .Select(match => match.Value.Replace("\r\n", "\n")).Distinct().ToArray();
             Assert.AreEqual(1, declarations.Length, name);

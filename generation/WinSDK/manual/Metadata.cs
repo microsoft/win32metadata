@@ -96,7 +96,7 @@ public class ContainsInteriorPointersAttribute : Attribute
     }
 }
 
-[AttributeUsage(AttributeTargets.Enum | AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter | AttributeTargets.ReturnValue | AttributeTargets.Struct | AttributeTargets.Delegate, AllowMultiple = false, Inherited = false)]
+[AttributeUsage(AttributeTargets.Enum | AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter | AttributeTargets.ReturnValue | AttributeTargets.Struct, AllowMultiple = false, Inherited = false)]
 [ComVisible(true)]
 public class CppAttributeList : Attribute
 {
@@ -151,8 +151,7 @@ public class IgnoreIfReturnAttribute : Attribute
     }
 }
 
-/// <summary>One invalid native resource value, on its producer return/output or a legacy handle type.</summary>
-[AttributeUsage(AttributeTargets.Struct | AttributeTargets.Parameter | AttributeTargets.ReturnValue, AllowMultiple = true, Inherited = true)]
+[AttributeUsage(AttributeTargets.Struct, AllowMultiple = true, Inherited = true)]
 public class InvalidHandleValueAttribute : Attribute
 {
     public InvalidHandleValueAttribute(long Value)
@@ -266,12 +265,6 @@ public class NullNullTerminatedAttribute : Attribute
     }
 }
 
-/// <summary>Names the native cleanup declaration for a producer return/output or a legacy handle type.</summary>
-/// <remarks>
-/// Producer metadata does not change the native signature or define cleanup success.
-/// In particular, LocalFree returns NULL on success, not an invalid-handle failure.
-/// Unannotated producers do not acquire ownership from their native HANDLE spelling.
-/// </remarks>
 public class RAIIFreeAttribute : Attribute
 {
     public RAIIFreeAttribute(string Name)

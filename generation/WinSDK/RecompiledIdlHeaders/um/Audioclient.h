@@ -306,7 +306,7 @@ EXTERN_C const IID IID_IAudioClient;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv) = 0;
+            _Out_  void **ppv) = 0;
         
     };
     
@@ -319,7 +319,7 @@ EXTERN_C const IID IID_IAudioClient;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioClient * This,
+            IAudioClient * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -327,15 +327,15 @@ EXTERN_C const IID IID_IAudioClient;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioClient * This);
+            IAudioClient * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioClient * This);
+            IAudioClient * This);
         
         DECLSPEC_XFGVIRT(IAudioClient, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            __RPC__in IAudioClient * This,
+            IAudioClient * This,
             /* [annotation][in] */ 
             _In_  AUDCLNT_SHAREMODE ShareMode,
             /* [annotation][in] */ 
@@ -351,25 +351,25 @@ EXTERN_C const IID IID_IAudioClient;
         
         DECLSPEC_XFGVIRT(IAudioClient, GetBufferSize)
         HRESULT ( STDMETHODCALLTYPE *GetBufferSize )( 
-            __RPC__in IAudioClient * This,
+            IAudioClient * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pNumBufferFrames);
         
         DECLSPEC_XFGVIRT(IAudioClient, GetStreamLatency)
         HRESULT ( STDMETHODCALLTYPE *GetStreamLatency )( 
-            __RPC__in IAudioClient * This,
+            IAudioClient * This,
             /* [annotation][out] */ 
             _Out_  REFERENCE_TIME *phnsLatency);
         
         DECLSPEC_XFGVIRT(IAudioClient, GetCurrentPadding)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPadding )( 
-            __RPC__in IAudioClient * This,
+            IAudioClient * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pNumPaddingFrames);
         
         DECLSPEC_XFGVIRT(IAudioClient, IsFormatSupported)
         HRESULT ( STDMETHODCALLTYPE *IsFormatSupported )( 
-            __RPC__in IAudioClient * This,
+            IAudioClient * This,
             /* [annotation][in] */ 
             _In_  AUDCLNT_SHAREMODE ShareMode,
             /* [annotation][in] */ 
@@ -379,13 +379,13 @@ EXTERN_C const IID IID_IAudioClient;
         
         DECLSPEC_XFGVIRT(IAudioClient, GetMixFormat)
         HRESULT ( STDMETHODCALLTYPE *GetMixFormat )( 
-            __RPC__in IAudioClient * This,
+            IAudioClient * This,
             /* [annotation][out] */ 
             _Out_  WAVEFORMATEX **ppDeviceFormat);
         
         DECLSPEC_XFGVIRT(IAudioClient, GetDevicePeriod)
         HRESULT ( STDMETHODCALLTYPE *GetDevicePeriod )( 
-            __RPC__in IAudioClient * This,
+            IAudioClient * This,
             /* [annotation][out] */ 
             _Out_opt_  REFERENCE_TIME *phnsDefaultDevicePeriod,
             /* [annotation][out] */ 
@@ -393,29 +393,29 @@ EXTERN_C const IID IID_IAudioClient;
         
         DECLSPEC_XFGVIRT(IAudioClient, Start)
         HRESULT ( STDMETHODCALLTYPE *Start )( 
-            __RPC__in IAudioClient * This);
+            IAudioClient * This);
         
         DECLSPEC_XFGVIRT(IAudioClient, Stop)
         HRESULT ( STDMETHODCALLTYPE *Stop )( 
-            __RPC__in IAudioClient * This);
+            IAudioClient * This);
         
         DECLSPEC_XFGVIRT(IAudioClient, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            __RPC__in IAudioClient * This);
+            IAudioClient * This);
         
         DECLSPEC_XFGVIRT(IAudioClient, SetEventHandle)
         HRESULT ( STDMETHODCALLTYPE *SetEventHandle )( 
-            __RPC__in IAudioClient * This,
+            IAudioClient * This,
             /* [annotation][in] */ 
             _In_  HANDLE eventHandle);
         
         DECLSPEC_XFGVIRT(IAudioClient, GetService)
         HRESULT ( STDMETHODCALLTYPE *GetService )( 
-            __RPC__in IAudioClient * This,
+            IAudioClient * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv);
+            _Out_  void **ppv);
         
         END_INTERFACE
     } IAudioClientVtbl;
@@ -533,7 +533,7 @@ EXTERN_C const IID IID_IAudioClient2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioClient2 * This,
+            IAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -541,15 +541,15 @@ EXTERN_C const IID IID_IAudioClient2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioClient2 * This);
+            IAudioClient2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioClient2 * This);
+            IAudioClient2 * This);
         
         DECLSPEC_XFGVIRT(IAudioClient, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            __RPC__in IAudioClient2 * This,
+            IAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  AUDCLNT_SHAREMODE ShareMode,
             /* [annotation][in] */ 
@@ -565,25 +565,25 @@ EXTERN_C const IID IID_IAudioClient2;
         
         DECLSPEC_XFGVIRT(IAudioClient, GetBufferSize)
         HRESULT ( STDMETHODCALLTYPE *GetBufferSize )( 
-            __RPC__in IAudioClient2 * This,
+            IAudioClient2 * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pNumBufferFrames);
         
         DECLSPEC_XFGVIRT(IAudioClient, GetStreamLatency)
         HRESULT ( STDMETHODCALLTYPE *GetStreamLatency )( 
-            __RPC__in IAudioClient2 * This,
+            IAudioClient2 * This,
             /* [annotation][out] */ 
             _Out_  REFERENCE_TIME *phnsLatency);
         
         DECLSPEC_XFGVIRT(IAudioClient, GetCurrentPadding)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPadding )( 
-            __RPC__in IAudioClient2 * This,
+            IAudioClient2 * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pNumPaddingFrames);
         
         DECLSPEC_XFGVIRT(IAudioClient, IsFormatSupported)
         HRESULT ( STDMETHODCALLTYPE *IsFormatSupported )( 
-            __RPC__in IAudioClient2 * This,
+            IAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  AUDCLNT_SHAREMODE ShareMode,
             /* [annotation][in] */ 
@@ -593,13 +593,13 @@ EXTERN_C const IID IID_IAudioClient2;
         
         DECLSPEC_XFGVIRT(IAudioClient, GetMixFormat)
         HRESULT ( STDMETHODCALLTYPE *GetMixFormat )( 
-            __RPC__in IAudioClient2 * This,
+            IAudioClient2 * This,
             /* [annotation][out] */ 
             _Out_  WAVEFORMATEX **ppDeviceFormat);
         
         DECLSPEC_XFGVIRT(IAudioClient, GetDevicePeriod)
         HRESULT ( STDMETHODCALLTYPE *GetDevicePeriod )( 
-            __RPC__in IAudioClient2 * This,
+            IAudioClient2 * This,
             /* [annotation][out] */ 
             _Out_opt_  REFERENCE_TIME *phnsDefaultDevicePeriod,
             /* [annotation][out] */ 
@@ -607,33 +607,33 @@ EXTERN_C const IID IID_IAudioClient2;
         
         DECLSPEC_XFGVIRT(IAudioClient, Start)
         HRESULT ( STDMETHODCALLTYPE *Start )( 
-            __RPC__in IAudioClient2 * This);
+            IAudioClient2 * This);
         
         DECLSPEC_XFGVIRT(IAudioClient, Stop)
         HRESULT ( STDMETHODCALLTYPE *Stop )( 
-            __RPC__in IAudioClient2 * This);
+            IAudioClient2 * This);
         
         DECLSPEC_XFGVIRT(IAudioClient, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            __RPC__in IAudioClient2 * This);
+            IAudioClient2 * This);
         
         DECLSPEC_XFGVIRT(IAudioClient, SetEventHandle)
         HRESULT ( STDMETHODCALLTYPE *SetEventHandle )( 
-            __RPC__in IAudioClient2 * This,
+            IAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  HANDLE eventHandle);
         
         DECLSPEC_XFGVIRT(IAudioClient, GetService)
         HRESULT ( STDMETHODCALLTYPE *GetService )( 
-            __RPC__in IAudioClient2 * This,
+            IAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv);
+            _Out_  void **ppv);
         
         DECLSPEC_XFGVIRT(IAudioClient2, IsOffloadCapable)
         HRESULT ( STDMETHODCALLTYPE *IsOffloadCapable )( 
-            __RPC__in IAudioClient2 * This,
+            IAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  AUDIO_STREAM_CATEGORY Category,
             /* [annotation][out] */ 
@@ -641,13 +641,13 @@ EXTERN_C const IID IID_IAudioClient2;
         
         DECLSPEC_XFGVIRT(IAudioClient2, SetClientProperties)
         HRESULT ( STDMETHODCALLTYPE *SetClientProperties )( 
-            __RPC__in IAudioClient2 * This,
+            IAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  const AudioClientProperties *pProperties);
         
         DECLSPEC_XFGVIRT(IAudioClient2, GetBufferSizeLimits)
         HRESULT ( STDMETHODCALLTYPE *GetBufferSizeLimits )( 
-            __RPC__in IAudioClient2 * This,
+            IAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  const WAVEFORMATEX *pFormat,
             /* [annotation][in] */ 
@@ -824,7 +824,7 @@ EXTERN_C const IID IID_IAudioClient3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -832,15 +832,15 @@ EXTERN_C const IID IID_IAudioClient3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioClient3 * This);
+            IAudioClient3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioClient3 * This);
+            IAudioClient3 * This);
         
         DECLSPEC_XFGVIRT(IAudioClient, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][in] */ 
             _In_  AUDCLNT_SHAREMODE ShareMode,
             /* [annotation][in] */ 
@@ -856,25 +856,25 @@ EXTERN_C const IID IID_IAudioClient3;
         
         DECLSPEC_XFGVIRT(IAudioClient, GetBufferSize)
         HRESULT ( STDMETHODCALLTYPE *GetBufferSize )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pNumBufferFrames);
         
         DECLSPEC_XFGVIRT(IAudioClient, GetStreamLatency)
         HRESULT ( STDMETHODCALLTYPE *GetStreamLatency )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][out] */ 
             _Out_  REFERENCE_TIME *phnsLatency);
         
         DECLSPEC_XFGVIRT(IAudioClient, GetCurrentPadding)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPadding )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pNumPaddingFrames);
         
         DECLSPEC_XFGVIRT(IAudioClient, IsFormatSupported)
         HRESULT ( STDMETHODCALLTYPE *IsFormatSupported )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][in] */ 
             _In_  AUDCLNT_SHAREMODE ShareMode,
             /* [annotation][in] */ 
@@ -884,13 +884,13 @@ EXTERN_C const IID IID_IAudioClient3;
         
         DECLSPEC_XFGVIRT(IAudioClient, GetMixFormat)
         HRESULT ( STDMETHODCALLTYPE *GetMixFormat )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][out] */ 
             _Out_  WAVEFORMATEX **ppDeviceFormat);
         
         DECLSPEC_XFGVIRT(IAudioClient, GetDevicePeriod)
         HRESULT ( STDMETHODCALLTYPE *GetDevicePeriod )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][out] */ 
             _Out_opt_  REFERENCE_TIME *phnsDefaultDevicePeriod,
             /* [annotation][out] */ 
@@ -898,33 +898,33 @@ EXTERN_C const IID IID_IAudioClient3;
         
         DECLSPEC_XFGVIRT(IAudioClient, Start)
         HRESULT ( STDMETHODCALLTYPE *Start )( 
-            __RPC__in IAudioClient3 * This);
+            IAudioClient3 * This);
         
         DECLSPEC_XFGVIRT(IAudioClient, Stop)
         HRESULT ( STDMETHODCALLTYPE *Stop )( 
-            __RPC__in IAudioClient3 * This);
+            IAudioClient3 * This);
         
         DECLSPEC_XFGVIRT(IAudioClient, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            __RPC__in IAudioClient3 * This);
+            IAudioClient3 * This);
         
         DECLSPEC_XFGVIRT(IAudioClient, SetEventHandle)
         HRESULT ( STDMETHODCALLTYPE *SetEventHandle )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][in] */ 
             _In_  HANDLE eventHandle);
         
         DECLSPEC_XFGVIRT(IAudioClient, GetService)
         HRESULT ( STDMETHODCALLTYPE *GetService )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv);
+            _Out_  void **ppv);
         
         DECLSPEC_XFGVIRT(IAudioClient2, IsOffloadCapable)
         HRESULT ( STDMETHODCALLTYPE *IsOffloadCapable )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][in] */ 
             _In_  AUDIO_STREAM_CATEGORY Category,
             /* [annotation][out] */ 
@@ -932,13 +932,13 @@ EXTERN_C const IID IID_IAudioClient3;
         
         DECLSPEC_XFGVIRT(IAudioClient2, SetClientProperties)
         HRESULT ( STDMETHODCALLTYPE *SetClientProperties )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][in] */ 
             _In_  const AudioClientProperties *pProperties);
         
         DECLSPEC_XFGVIRT(IAudioClient2, GetBufferSizeLimits)
         HRESULT ( STDMETHODCALLTYPE *GetBufferSizeLimits )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][in] */ 
             _In_  const WAVEFORMATEX *pFormat,
             /* [annotation][in] */ 
@@ -950,7 +950,7 @@ EXTERN_C const IID IID_IAudioClient3;
         
         DECLSPEC_XFGVIRT(IAudioClient3, GetSharedModeEnginePeriod)
         HRESULT ( STDMETHODCALLTYPE *GetSharedModeEnginePeriod )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][in] */ 
             _In_  const WAVEFORMATEX *pFormat,
             /* [annotation][out] */ 
@@ -964,7 +964,7 @@ EXTERN_C const IID IID_IAudioClient3;
         
         DECLSPEC_XFGVIRT(IAudioClient3, GetCurrentSharedModeEnginePeriod)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentSharedModeEnginePeriod )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [unique][annotation][out] */ 
             _Out_  WAVEFORMATEX **ppFormat,
             /* [annotation][out] */ 
@@ -972,7 +972,7 @@ EXTERN_C const IID IID_IAudioClient3;
         
         DECLSPEC_XFGVIRT(IAudioClient3, InitializeSharedAudioStream)
         HRESULT ( STDMETHODCALLTYPE *InitializeSharedAudioStream )( 
-            __RPC__in IAudioClient3 * This,
+            IAudioClient3 * This,
             /* [annotation][in] */ 
             _In_  DWORD StreamFlags,
             /* [annotation][in] */ 
@@ -1110,7 +1110,7 @@ EXTERN_C const IID IID_IAudioRenderClient;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioRenderClient * This,
+            IAudioRenderClient * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1118,15 +1118,15 @@ EXTERN_C const IID IID_IAudioRenderClient;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioRenderClient * This);
+            IAudioRenderClient * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioRenderClient * This);
+            IAudioRenderClient * This);
         
         DECLSPEC_XFGVIRT(IAudioRenderClient, GetBuffer)
         HRESULT ( STDMETHODCALLTYPE *GetBuffer )( 
-            __RPC__in IAudioRenderClient * This,
+            IAudioRenderClient * This,
             /* [annotation][in] */ 
             _In_  UINT32 NumFramesRequested,
             /* [annotation][out] */ 
@@ -1134,7 +1134,7 @@ EXTERN_C const IID IID_IAudioRenderClient;
         
         DECLSPEC_XFGVIRT(IAudioRenderClient, ReleaseBuffer)
         HRESULT ( STDMETHODCALLTYPE *ReleaseBuffer )( 
-            __RPC__in IAudioRenderClient * This,
+            IAudioRenderClient * This,
             /* [annotation][in] */ 
             _In_  UINT32 NumFramesWritten,
             /* [annotation][in] */ 
@@ -1226,7 +1226,7 @@ EXTERN_C const IID IID_IAudioCaptureClient;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioCaptureClient * This,
+            IAudioCaptureClient * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1234,15 +1234,15 @@ EXTERN_C const IID IID_IAudioCaptureClient;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioCaptureClient * This);
+            IAudioCaptureClient * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioCaptureClient * This);
+            IAudioCaptureClient * This);
         
         DECLSPEC_XFGVIRT(IAudioCaptureClient, GetBuffer)
         HRESULT ( STDMETHODCALLTYPE *GetBuffer )( 
-            __RPC__in IAudioCaptureClient * This,
+            IAudioCaptureClient * This,
             /* [annotation][out] */ 
             _Outptr_result_buffer_(_Inexpressible_("*pNumFramesToRead * pFormat->nBlockAlign"))  BYTE **ppData,
             /* [annotation][out] */ 
@@ -1256,13 +1256,13 @@ EXTERN_C const IID IID_IAudioCaptureClient;
         
         DECLSPEC_XFGVIRT(IAudioCaptureClient, ReleaseBuffer)
         HRESULT ( STDMETHODCALLTYPE *ReleaseBuffer )( 
-            __RPC__in IAudioCaptureClient * This,
+            IAudioCaptureClient * This,
             /* [annotation][in] */ 
             _In_  UINT32 NumFramesRead);
         
         DECLSPEC_XFGVIRT(IAudioCaptureClient, GetNextPacketSize)
         HRESULT ( STDMETHODCALLTYPE *GetNextPacketSize )( 
-            __RPC__in IAudioCaptureClient * This,
+            IAudioCaptureClient * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pNumFramesInNextPacket);
         
@@ -1358,7 +1358,7 @@ EXTERN_C const IID IID_IAudioClock;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioClock * This,
+            IAudioClock * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1366,21 +1366,21 @@ EXTERN_C const IID IID_IAudioClock;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioClock * This);
+            IAudioClock * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioClock * This);
+            IAudioClock * This);
         
         DECLSPEC_XFGVIRT(IAudioClock, GetFrequency)
         HRESULT ( STDMETHODCALLTYPE *GetFrequency )( 
-            __RPC__in IAudioClock * This,
+            IAudioClock * This,
             /* [annotation][out] */ 
             _Out_  UINT64 *pu64Frequency);
         
         DECLSPEC_XFGVIRT(IAudioClock, GetPosition)
         HRESULT ( STDMETHODCALLTYPE *GetPosition )( 
-            __RPC__in IAudioClock * This,
+            IAudioClock * This,
             /* [annotation][out] */ 
             _Out_  UINT64 *pu64Position,
             /* [annotation][unique][out] */ 
@@ -1388,7 +1388,7 @@ EXTERN_C const IID IID_IAudioClock;
         
         DECLSPEC_XFGVIRT(IAudioClock, GetCharacteristics)
         HRESULT ( STDMETHODCALLTYPE *GetCharacteristics )( 
-            __RPC__in IAudioClock * This,
+            IAudioClock * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwCharacteristics);
         
@@ -1476,7 +1476,7 @@ EXTERN_C const IID IID_IAudioClock2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioClock2 * This,
+            IAudioClock2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1484,15 +1484,15 @@ EXTERN_C const IID IID_IAudioClock2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioClock2 * This);
+            IAudioClock2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioClock2 * This);
+            IAudioClock2 * This);
         
         DECLSPEC_XFGVIRT(IAudioClock2, GetDevicePosition)
         HRESULT ( STDMETHODCALLTYPE *GetDevicePosition )( 
-            __RPC__in IAudioClock2 * This,
+            IAudioClock2 * This,
             /* [annotation][out] */ 
             _Out_  UINT64 *DevicePosition,
             /* [annotation][unique][out] */ 
@@ -1574,7 +1574,7 @@ EXTERN_C const IID IID_IAudioClockAdjustment;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioClockAdjustment * This,
+            IAudioClockAdjustment * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1582,15 +1582,15 @@ EXTERN_C const IID IID_IAudioClockAdjustment;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioClockAdjustment * This);
+            IAudioClockAdjustment * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioClockAdjustment * This);
+            IAudioClockAdjustment * This);
         
         DECLSPEC_XFGVIRT(IAudioClockAdjustment, SetSampleRate)
         HRESULT ( STDMETHODCALLTYPE *SetSampleRate )( 
-            __RPC__in IAudioClockAdjustment * This,
+            IAudioClockAdjustment * This,
             /* [annotation][in] */ 
             _In_  float flSampleRate);
         
@@ -1658,8 +1658,7 @@ EXTERN_C const IID IID_ISimpleAudioVolume;
         virtual HRESULT STDMETHODCALLTYPE SetMasterVolume( 
             /* [annotation][in] */ 
             _In_  float fLevel,
-            /* [annotation][unique][in] */ 
-            _In_opt_  LPCGUID EventContext) = 0;
+            /* [unique][in] */ LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMasterVolume( 
             /* [annotation][out] */ 
@@ -1668,8 +1667,7 @@ EXTERN_C const IID IID_ISimpleAudioVolume;
         virtual HRESULT STDMETHODCALLTYPE SetMute( 
             /* [annotation][in] */ 
             _In_  const BOOL bMute,
-            /* [annotation][unique][in] */ 
-            _In_opt_  LPCGUID EventContext) = 0;
+            /* [unique][in] */ LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMute( 
             /* [annotation][out] */ 
@@ -1686,7 +1684,7 @@ EXTERN_C const IID IID_ISimpleAudioVolume;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in ISimpleAudioVolume * This,
+            ISimpleAudioVolume * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1694,37 +1692,35 @@ EXTERN_C const IID IID_ISimpleAudioVolume;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in ISimpleAudioVolume * This);
+            ISimpleAudioVolume * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in ISimpleAudioVolume * This);
+            ISimpleAudioVolume * This);
         
         DECLSPEC_XFGVIRT(ISimpleAudioVolume, SetMasterVolume)
         HRESULT ( STDMETHODCALLTYPE *SetMasterVolume )( 
-            __RPC__in ISimpleAudioVolume * This,
+            ISimpleAudioVolume * This,
             /* [annotation][in] */ 
             _In_  float fLevel,
-            /* [annotation][unique][in] */ 
-            _In_opt_  LPCGUID EventContext);
+            /* [unique][in] */ LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(ISimpleAudioVolume, GetMasterVolume)
         HRESULT ( STDMETHODCALLTYPE *GetMasterVolume )( 
-            __RPC__in ISimpleAudioVolume * This,
+            ISimpleAudioVolume * This,
             /* [annotation][out] */ 
             _Out_  float *pfLevel);
         
         DECLSPEC_XFGVIRT(ISimpleAudioVolume, SetMute)
         HRESULT ( STDMETHODCALLTYPE *SetMute )( 
-            __RPC__in ISimpleAudioVolume * This,
+            ISimpleAudioVolume * This,
             /* [annotation][in] */ 
             _In_  const BOOL bMute,
-            /* [annotation][unique][in] */ 
-            _In_opt_  LPCGUID EventContext);
+            /* [unique][in] */ LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(ISimpleAudioVolume, GetMute)
         HRESULT ( STDMETHODCALLTYPE *GetMute )( 
-            __RPC__in ISimpleAudioVolume * This,
+            ISimpleAudioVolume * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbMute);
         
@@ -1820,7 +1816,7 @@ EXTERN_C const IID IID_IAudioClientDuckingControl;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioClientDuckingControl * This,
+            IAudioClientDuckingControl * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1828,15 +1824,15 @@ EXTERN_C const IID IID_IAudioClientDuckingControl;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioClientDuckingControl * This);
+            IAudioClientDuckingControl * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioClientDuckingControl * This);
+            IAudioClientDuckingControl * This);
         
         DECLSPEC_XFGVIRT(IAudioClientDuckingControl, SetDuckingOptionsForCurrentStream)
         HRESULT ( STDMETHODCALLTYPE *SetDuckingOptionsForCurrentStream )( 
-            __RPC__in IAudioClientDuckingControl * This,
+            IAudioClientDuckingControl * This,
             /* [annotation][in] */ 
             _In_  AUDIO_DUCKING_OPTIONS options);
         
@@ -1907,7 +1903,7 @@ EXTERN_C const IID IID_IAudioViewManagerService;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioViewManagerService * This,
+            IAudioViewManagerService * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1915,15 +1911,15 @@ EXTERN_C const IID IID_IAudioViewManagerService;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioViewManagerService * This);
+            IAudioViewManagerService * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioViewManagerService * This);
+            IAudioViewManagerService * This);
         
         DECLSPEC_XFGVIRT(IAudioViewManagerService, SetAudioStreamWindow)
         HRESULT ( STDMETHODCALLTYPE *SetAudioStreamWindow )( 
-            __RPC__in IAudioViewManagerService * This,
+            IAudioViewManagerService * This,
             /* [annotation][in] */ 
             _In_  HWND hwnd);
         
@@ -2014,7 +2010,7 @@ EXTERN_C const IID IID_IAudioEffectsChangedNotificationClient;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioEffectsChangedNotificationClient * This,
+            IAudioEffectsChangedNotificationClient * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2022,15 +2018,15 @@ EXTERN_C const IID IID_IAudioEffectsChangedNotificationClient;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioEffectsChangedNotificationClient * This);
+            IAudioEffectsChangedNotificationClient * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioEffectsChangedNotificationClient * This);
+            IAudioEffectsChangedNotificationClient * This);
         
         DECLSPEC_XFGVIRT(IAudioEffectsChangedNotificationClient, OnAudioEffectsChanged)
         HRESULT ( STDMETHODCALLTYPE *OnAudioEffectsChanged )( 
-            __RPC__in IAudioEffectsChangedNotificationClient * This);
+            IAudioEffectsChangedNotificationClient * This);
         
         END_INTERFACE
     } IAudioEffectsChangedNotificationClientVtbl;
@@ -2095,8 +2091,7 @@ EXTERN_C const IID IID_IAudioEffectsManager;
         virtual HRESULT STDMETHODCALLTYPE GetAudioEffects( 
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_result_buffer_maybenull_(*numEffects)  AUDIO_EFFECT **effects,
-            /* [annotation][out] */ 
-            _Out_  UINT32 *numEffects) = 0;
+            /* [out] */ UINT32 *numEffects) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetAudioEffectState( 
             /* [annotation][in] */ 
@@ -2115,7 +2110,7 @@ EXTERN_C const IID IID_IAudioEffectsManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioEffectsManager * This,
+            IAudioEffectsManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2123,35 +2118,34 @@ EXTERN_C const IID IID_IAudioEffectsManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioEffectsManager * This);
+            IAudioEffectsManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioEffectsManager * This);
+            IAudioEffectsManager * This);
         
         DECLSPEC_XFGVIRT(IAudioEffectsManager, RegisterAudioEffectsChangedNotificationCallback)
         HRESULT ( STDMETHODCALLTYPE *RegisterAudioEffectsChangedNotificationCallback )( 
-            __RPC__in IAudioEffectsManager * This,
+            IAudioEffectsManager * This,
             /* [annotation][in] */ 
             _In_  IAudioEffectsChangedNotificationClient *client);
         
         DECLSPEC_XFGVIRT(IAudioEffectsManager, UnregisterAudioEffectsChangedNotificationCallback)
         HRESULT ( STDMETHODCALLTYPE *UnregisterAudioEffectsChangedNotificationCallback )( 
-            __RPC__in IAudioEffectsManager * This,
+            IAudioEffectsManager * This,
             /* [annotation][in] */ 
             _In_  IAudioEffectsChangedNotificationClient *client);
         
         DECLSPEC_XFGVIRT(IAudioEffectsManager, GetAudioEffects)
         HRESULT ( STDMETHODCALLTYPE *GetAudioEffects )( 
-            __RPC__in IAudioEffectsManager * This,
+            IAudioEffectsManager * This,
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_result_buffer_maybenull_(*numEffects)  AUDIO_EFFECT **effects,
-            /* [annotation][out] */ 
-            _Out_  UINT32 *numEffects);
+            /* [out] */ UINT32 *numEffects);
         
         DECLSPEC_XFGVIRT(IAudioEffectsManager, SetAudioEffectState)
         HRESULT ( STDMETHODCALLTYPE *SetAudioEffectState )( 
-            __RPC__in IAudioEffectsManager * This,
+            IAudioEffectsManager * This,
             /* [annotation][in] */ 
             _In_  GUID effectId,
             /* [annotation][in] */ 
@@ -2266,7 +2260,7 @@ EXTERN_C const IID IID_IAudioStreamVolume;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioStreamVolume * This,
+            IAudioStreamVolume * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2274,21 +2268,21 @@ EXTERN_C const IID IID_IAudioStreamVolume;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioStreamVolume * This);
+            IAudioStreamVolume * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioStreamVolume * This);
+            IAudioStreamVolume * This);
         
         DECLSPEC_XFGVIRT(IAudioStreamVolume, GetChannelCount)
         HRESULT ( STDMETHODCALLTYPE *GetChannelCount )( 
-            __RPC__in IAudioStreamVolume * This,
+            IAudioStreamVolume * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pdwCount);
         
         DECLSPEC_XFGVIRT(IAudioStreamVolume, SetChannelVolume)
         HRESULT ( STDMETHODCALLTYPE *SetChannelVolume )( 
-            __RPC__in IAudioStreamVolume * This,
+            IAudioStreamVolume * This,
             /* [annotation][in] */ 
             _In_  UINT32 dwIndex,
             /* [annotation][in] */ 
@@ -2296,7 +2290,7 @@ EXTERN_C const IID IID_IAudioStreamVolume;
         
         DECLSPEC_XFGVIRT(IAudioStreamVolume, GetChannelVolume)
         HRESULT ( STDMETHODCALLTYPE *GetChannelVolume )( 
-            __RPC__in IAudioStreamVolume * This,
+            IAudioStreamVolume * This,
             /* [annotation][in] */ 
             _In_  UINT32 dwIndex,
             /* [annotation][out] */ 
@@ -2304,7 +2298,7 @@ EXTERN_C const IID IID_IAudioStreamVolume;
         
         DECLSPEC_XFGVIRT(IAudioStreamVolume, SetAllVolumes)
         HRESULT ( STDMETHODCALLTYPE *SetAllVolumes )( 
-            __RPC__in IAudioStreamVolume * This,
+            IAudioStreamVolume * This,
             /* [annotation][in] */ 
             _In_  UINT32 dwCount,
             /* [annotation][size_is][in] */ 
@@ -2312,7 +2306,7 @@ EXTERN_C const IID IID_IAudioStreamVolume;
         
         DECLSPEC_XFGVIRT(IAudioStreamVolume, GetAllVolumes)
         HRESULT ( STDMETHODCALLTYPE *GetAllVolumes )( 
-            __RPC__in IAudioStreamVolume * This,
+            IAudioStreamVolume * This,
             /* [annotation][in] */ 
             _In_  UINT32 dwCount,
             /* [annotation][size_is][out] */ 
@@ -2601,8 +2595,7 @@ EXTERN_C const IID IID_IChannelAudioVolume;
             _In_  UINT32 dwIndex,
             /* [annotation][in] */ 
             _In_  const float fLevel,
-            /* [annotation][unique][in] */ 
-            _In_opt_  LPCGUID EventContext) = 0;
+            /* [unique][in] */ LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetChannelVolume( 
             /* [annotation][in] */ 
@@ -2615,8 +2608,7 @@ EXTERN_C const IID IID_IChannelAudioVolume;
             _In_  UINT32 dwCount,
             /* [annotation][size_is][in] */ 
             _In_reads_(dwCount)  const float *pfVolumes,
-            /* [annotation][unique][in] */ 
-            _In_opt_  LPCGUID EventContext) = 0;
+            /* [unique][in] */ LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAllVolumes( 
             /* [annotation][in] */ 
@@ -2635,7 +2627,7 @@ EXTERN_C const IID IID_IChannelAudioVolume;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IChannelAudioVolume * This,
+            IChannelAudioVolume * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2643,31 +2635,30 @@ EXTERN_C const IID IID_IChannelAudioVolume;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IChannelAudioVolume * This);
+            IChannelAudioVolume * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IChannelAudioVolume * This);
+            IChannelAudioVolume * This);
         
         DECLSPEC_XFGVIRT(IChannelAudioVolume, GetChannelCount)
         HRESULT ( STDMETHODCALLTYPE *GetChannelCount )( 
-            __RPC__in IChannelAudioVolume * This,
+            IChannelAudioVolume * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pdwCount);
         
         DECLSPEC_XFGVIRT(IChannelAudioVolume, SetChannelVolume)
         HRESULT ( STDMETHODCALLTYPE *SetChannelVolume )( 
-            __RPC__in IChannelAudioVolume * This,
+            IChannelAudioVolume * This,
             /* [annotation][in] */ 
             _In_  UINT32 dwIndex,
             /* [annotation][in] */ 
             _In_  const float fLevel,
-            /* [annotation][unique][in] */ 
-            _In_opt_  LPCGUID EventContext);
+            /* [unique][in] */ LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IChannelAudioVolume, GetChannelVolume)
         HRESULT ( STDMETHODCALLTYPE *GetChannelVolume )( 
-            __RPC__in IChannelAudioVolume * This,
+            IChannelAudioVolume * This,
             /* [annotation][in] */ 
             _In_  UINT32 dwIndex,
             /* [annotation][out] */ 
@@ -2675,17 +2666,16 @@ EXTERN_C const IID IID_IChannelAudioVolume;
         
         DECLSPEC_XFGVIRT(IChannelAudioVolume, SetAllVolumes)
         HRESULT ( STDMETHODCALLTYPE *SetAllVolumes )( 
-            __RPC__in IChannelAudioVolume * This,
+            IChannelAudioVolume * This,
             /* [annotation][in] */ 
             _In_  UINT32 dwCount,
             /* [annotation][size_is][in] */ 
             _In_reads_(dwCount)  const float *pfVolumes,
-            /* [annotation][unique][in] */ 
-            _In_opt_  LPCGUID EventContext);
+            /* [unique][in] */ LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IChannelAudioVolume, GetAllVolumes)
         HRESULT ( STDMETHODCALLTYPE *GetAllVolumes )( 
-            __RPC__in IChannelAudioVolume * This,
+            IChannelAudioVolume * This,
             /* [annotation][in] */ 
             _In_  UINT32 dwCount,
             /* [annotation][size_is][out] */ 
@@ -2812,7 +2802,7 @@ EXTERN_C const IID IID_IAcousticEchoCancellationControl;
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE SetEchoCancellationRenderEndpoint( 
-            __RPC__in LPCWSTR endpointId) = 0;
+            LPCWSTR endpointId) = 0;
         
     };
     
@@ -2825,7 +2815,7 @@ EXTERN_C const IID IID_IAcousticEchoCancellationControl;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAcousticEchoCancellationControl * This,
+            IAcousticEchoCancellationControl * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2833,16 +2823,16 @@ EXTERN_C const IID IID_IAcousticEchoCancellationControl;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAcousticEchoCancellationControl * This);
+            IAcousticEchoCancellationControl * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAcousticEchoCancellationControl * This);
+            IAcousticEchoCancellationControl * This);
         
         DECLSPEC_XFGVIRT(IAcousticEchoCancellationControl, SetEchoCancellationRenderEndpoint)
         HRESULT ( STDMETHODCALLTYPE *SetEchoCancellationRenderEndpoint )( 
-            __RPC__in IAcousticEchoCancellationControl * This,
-            __RPC__in LPCWSTR endpointId);
+            IAcousticEchoCancellationControl * This,
+            LPCWSTR endpointId);
         
         END_INTERFACE
     } IAcousticEchoCancellationControlVtbl;

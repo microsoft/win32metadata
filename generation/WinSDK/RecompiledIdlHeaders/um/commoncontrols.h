@@ -141,7 +141,7 @@ WINCOMMCTRLAPI HRESULT WINAPI ImageList_CoCreateInstance(
          _In_  REFCLSID rclsid,
      _In_opt_  const IUnknown *punkOuter,
          _In_  REFIID riid,
-  _COM_Outptr_ void **ppv);
+  _Outptr_ void **ppv);
 #endif
 #define ILIF_ALPHA               0x00000001
 #define ILIF_LOWQUALITY          0x00000002
@@ -232,14 +232,14 @@ EXTERN_C const IID IID_IImageList;
             int i2,
             int dx,
             int dy,
-            __RPC__in REFIID riid,
+            REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv) = 0;
+            _Outptr_  void **ppv) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
-            __RPC__in REFIID riid,
+            REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv) = 0;
+            _Outptr_  void **ppv) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetImageRect( 
             int i,
@@ -308,9 +308,9 @@ EXTERN_C const IID IID_IImageList;
             _Out_opt_  POINT *ppt,
             /* [annotation][out] */ 
             _Out_opt_  POINT *pptHotspot,
-            __RPC__in REFIID riid,
+            REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv) = 0;
+            _Outptr_  void **ppv) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetItemFlags( 
             int i,
@@ -333,7 +333,7 @@ EXTERN_C const IID IID_IImageList;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -341,15 +341,15 @@ EXTERN_C const IID IID_IImageList;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IImageList * This);
+            IImageList * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IImageList * This);
+            IImageList * This);
         
         DECLSPEC_XFGVIRT(IImageList, Add)
         HRESULT ( STDMETHODCALLTYPE *Add )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             /* [annotation][in] */ 
             _In_  HBITMAP hbmImage,
             /* [annotation][unique][in] */ 
@@ -359,7 +359,7 @@ EXTERN_C const IID IID_IImageList;
         
         DECLSPEC_XFGVIRT(IImageList, ReplaceIcon)
         HRESULT ( STDMETHODCALLTYPE *ReplaceIcon )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int i,
             /* [annotation][in] */ 
             _In_  HICON hicon,
@@ -368,13 +368,13 @@ EXTERN_C const IID IID_IImageList;
         
         DECLSPEC_XFGVIRT(IImageList, SetOverlayImage)
         HRESULT ( STDMETHODCALLTYPE *SetOverlayImage )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int iImage,
             int iOverlay);
         
         DECLSPEC_XFGVIRT(IImageList, Replace)
         HRESULT ( STDMETHODCALLTYPE *Replace )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int i,
             /* [annotation][in] */ 
             _In_  HBITMAP hbmImage,
@@ -383,7 +383,7 @@ EXTERN_C const IID IID_IImageList;
         
         DECLSPEC_XFGVIRT(IImageList, AddMasked)
         HRESULT ( STDMETHODCALLTYPE *AddMasked )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             /* [annotation][in] */ 
             _In_  HBITMAP hbmImage,
             COLORREF crMask,
@@ -392,18 +392,18 @@ EXTERN_C const IID IID_IImageList;
         
         DECLSPEC_XFGVIRT(IImageList, Draw)
         HRESULT ( STDMETHODCALLTYPE *Draw )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             /* [annotation][in] */ 
             _In_  IMAGELISTDRAWPARAMS *pimldp);
         
         DECLSPEC_XFGVIRT(IImageList, Remove)
         HRESULT ( STDMETHODCALLTYPE *Remove )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int i);
         
         DECLSPEC_XFGVIRT(IImageList, GetIcon)
         HRESULT ( STDMETHODCALLTYPE *GetIcon )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int i,
             UINT flags,
             /* [annotation][out] */ 
@@ -411,14 +411,14 @@ EXTERN_C const IID IID_IImageList;
         
         DECLSPEC_XFGVIRT(IImageList, GetImageInfo)
         HRESULT ( STDMETHODCALLTYPE *GetImageInfo )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int i,
             /* [annotation][out] */ 
             _Out_  IMAGEINFO *pImageInfo);
         
         DECLSPEC_XFGVIRT(IImageList, Copy)
         HRESULT ( STDMETHODCALLTYPE *Copy )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int iDst,
             /* [annotation][in] */ 
             _In_  IUnknown *punkSrc,
@@ -427,34 +427,34 @@ EXTERN_C const IID IID_IImageList;
         
         DECLSPEC_XFGVIRT(IImageList, Merge)
         HRESULT ( STDMETHODCALLTYPE *Merge )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int i1,
             /* [annotation][in] */ 
             _In_  IUnknown *punk2,
             int i2,
             int dx,
             int dy,
-            __RPC__in REFIID riid,
+            REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv);
+            _Outptr_  void **ppv);
         
         DECLSPEC_XFGVIRT(IImageList, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
-            __RPC__in IImageList * This,
-            __RPC__in REFIID riid,
+            IImageList * This,
+            REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv);
+            _Outptr_  void **ppv);
         
         DECLSPEC_XFGVIRT(IImageList, GetImageRect)
         HRESULT ( STDMETHODCALLTYPE *GetImageRect )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int i,
             /* [annotation][out] */ 
             _Out_  RECT *prc);
         
         DECLSPEC_XFGVIRT(IImageList, GetIconSize)
         HRESULT ( STDMETHODCALLTYPE *GetIconSize )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             /* [annotation][out] */ 
             _Out_  int *cx,
             /* [annotation][out] */ 
@@ -462,48 +462,48 @@ EXTERN_C const IID IID_IImageList;
         
         DECLSPEC_XFGVIRT(IImageList, SetIconSize)
         HRESULT ( STDMETHODCALLTYPE *SetIconSize )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int cx,
             int cy);
         
         DECLSPEC_XFGVIRT(IImageList, GetImageCount)
         HRESULT ( STDMETHODCALLTYPE *GetImageCount )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             /* [annotation][out] */ 
             _Out_  int *pi);
         
         DECLSPEC_XFGVIRT(IImageList, SetImageCount)
         HRESULT ( STDMETHODCALLTYPE *SetImageCount )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             UINT uNewCount);
         
         DECLSPEC_XFGVIRT(IImageList, SetBkColor)
         HRESULT ( STDMETHODCALLTYPE *SetBkColor )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             COLORREF clrBk,
             /* [annotation][out] */ 
             _Out_  COLORREF *pclr);
         
         DECLSPEC_XFGVIRT(IImageList, GetBkColor)
         HRESULT ( STDMETHODCALLTYPE *GetBkColor )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             /* [annotation][out] */ 
             _Out_  COLORREF *pclr);
         
         DECLSPEC_XFGVIRT(IImageList, BeginDrag)
         HRESULT ( STDMETHODCALLTYPE *BeginDrag )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int iTrack,
             int dxHotspot,
             int dyHotspot);
         
         DECLSPEC_XFGVIRT(IImageList, EndDrag)
         HRESULT ( STDMETHODCALLTYPE *EndDrag )( 
-            __RPC__in IImageList * This);
+            IImageList * This);
         
         DECLSPEC_XFGVIRT(IImageList, DragEnter)
         HRESULT ( STDMETHODCALLTYPE *DragEnter )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             /* [annotation][unique][in] */ 
             _In_opt_  HWND hwndLock,
             int x,
@@ -511,19 +511,19 @@ EXTERN_C const IID IID_IImageList;
         
         DECLSPEC_XFGVIRT(IImageList, DragLeave)
         HRESULT ( STDMETHODCALLTYPE *DragLeave )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             /* [annotation][unique][in] */ 
             _In_opt_  HWND hwndLock);
         
         DECLSPEC_XFGVIRT(IImageList, DragMove)
         HRESULT ( STDMETHODCALLTYPE *DragMove )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int x,
             int y);
         
         DECLSPEC_XFGVIRT(IImageList, SetDragCursorImage)
         HRESULT ( STDMETHODCALLTYPE *SetDragCursorImage )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             /* [annotation][in] */ 
             _In_  IUnknown *punk,
             int iDrag,
@@ -532,30 +532,30 @@ EXTERN_C const IID IID_IImageList;
         
         DECLSPEC_XFGVIRT(IImageList, DragShowNolock)
         HRESULT ( STDMETHODCALLTYPE *DragShowNolock )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             BOOL fShow);
         
         DECLSPEC_XFGVIRT(IImageList, GetDragImage)
         HRESULT ( STDMETHODCALLTYPE *GetDragImage )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             /* [annotation][out] */ 
             _Out_opt_  POINT *ppt,
             /* [annotation][out] */ 
             _Out_opt_  POINT *pptHotspot,
-            __RPC__in REFIID riid,
+            REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv);
+            _Outptr_  void **ppv);
         
         DECLSPEC_XFGVIRT(IImageList, GetItemFlags)
         HRESULT ( STDMETHODCALLTYPE *GetItemFlags )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int i,
             /* [annotation][out] */ 
             _Out_  DWORD *dwFlags);
         
         DECLSPEC_XFGVIRT(IImageList, GetOverlayImage)
         HRESULT ( STDMETHODCALLTYPE *GetOverlayImage )( 
-            __RPC__in IImageList * This,
+            IImageList * This,
             int iOverlay,
             /* [annotation][out] */ 
             _Out_  int *piIndex);
@@ -734,10 +734,8 @@ EXTERN_C const IID IID_IImageList2;
             int cyNewIconSize) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetOriginalSize( 
-            /* [annotation][in] */ 
-            _In_  int iImage,
-            /* [annotation][in] */ 
-            _In_  DWORD dwFlags,
+            /* [in] */ int iImage,
+            /* [in] */ DWORD dwFlags,
             /* [annotation][out] */ 
             _Out_  int *pcx,
             /* [annotation][out] */ 
@@ -756,10 +754,9 @@ EXTERN_C const IID IID_IImageList2;
             _In_opt_  IUnknown *punk) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCallback( 
-            /* [annotation][in] */ 
-            _In_  REFIID riid,
+            /* [in] */ REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv) = 0;
+            _Outptr_  void **ppv) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ForceImagePresent( 
             /* [annotation][in] */ 
@@ -795,28 +792,23 @@ EXTERN_C const IID IID_IImageList2;
             _In_  int cGrow) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Replace2( 
-            /* [annotation][in] */ 
-            _In_  int i,
+            /* [in] */ int i,
             /* [annotation][in] */ 
             _In_  HBITMAP hbmImage,
             /* [annotation][unique][in] */ 
             _In_opt_  HBITMAP hbmMask,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *punk,
-            /* [annotation][in] */ 
-            _In_  DWORD dwFlags) = 0;
+            /* [in] */ DWORD dwFlags) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ReplaceFromImageList( 
-            /* [annotation][in] */ 
-            _In_  int i,
+            /* [in] */ int i,
             /* [annotation][in] */ 
             _In_  IImageList *pil,
-            /* [annotation][in] */ 
-            _In_  int iSrc,
+            /* [in] */ int iSrc,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *punk,
-            /* [annotation][in] */ 
-            _In_  DWORD dwFlags) = 0;
+            /* [in] */ DWORD dwFlags) = 0;
         
     };
     
@@ -829,7 +821,7 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -837,15 +829,15 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IImageList2 * This);
+            IImageList2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IImageList2 * This);
+            IImageList2 * This);
         
         DECLSPEC_XFGVIRT(IImageList, Add)
         HRESULT ( STDMETHODCALLTYPE *Add )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][in] */ 
             _In_  HBITMAP hbmImage,
             /* [annotation][unique][in] */ 
@@ -855,7 +847,7 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IImageList, ReplaceIcon)
         HRESULT ( STDMETHODCALLTYPE *ReplaceIcon )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int i,
             /* [annotation][in] */ 
             _In_  HICON hicon,
@@ -864,13 +856,13 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IImageList, SetOverlayImage)
         HRESULT ( STDMETHODCALLTYPE *SetOverlayImage )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int iImage,
             int iOverlay);
         
         DECLSPEC_XFGVIRT(IImageList, Replace)
         HRESULT ( STDMETHODCALLTYPE *Replace )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int i,
             /* [annotation][in] */ 
             _In_  HBITMAP hbmImage,
@@ -879,7 +871,7 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IImageList, AddMasked)
         HRESULT ( STDMETHODCALLTYPE *AddMasked )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][in] */ 
             _In_  HBITMAP hbmImage,
             COLORREF crMask,
@@ -888,18 +880,18 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IImageList, Draw)
         HRESULT ( STDMETHODCALLTYPE *Draw )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][in] */ 
             _In_  IMAGELISTDRAWPARAMS *pimldp);
         
         DECLSPEC_XFGVIRT(IImageList, Remove)
         HRESULT ( STDMETHODCALLTYPE *Remove )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int i);
         
         DECLSPEC_XFGVIRT(IImageList, GetIcon)
         HRESULT ( STDMETHODCALLTYPE *GetIcon )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int i,
             UINT flags,
             /* [annotation][out] */ 
@@ -907,14 +899,14 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IImageList, GetImageInfo)
         HRESULT ( STDMETHODCALLTYPE *GetImageInfo )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int i,
             /* [annotation][out] */ 
             _Out_  IMAGEINFO *pImageInfo);
         
         DECLSPEC_XFGVIRT(IImageList, Copy)
         HRESULT ( STDMETHODCALLTYPE *Copy )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int iDst,
             /* [annotation][in] */ 
             _In_  IUnknown *punkSrc,
@@ -923,34 +915,34 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IImageList, Merge)
         HRESULT ( STDMETHODCALLTYPE *Merge )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int i1,
             /* [annotation][in] */ 
             _In_  IUnknown *punk2,
             int i2,
             int dx,
             int dy,
-            __RPC__in REFIID riid,
+            REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv);
+            _Outptr_  void **ppv);
         
         DECLSPEC_XFGVIRT(IImageList, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
-            __RPC__in IImageList2 * This,
-            __RPC__in REFIID riid,
+            IImageList2 * This,
+            REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv);
+            _Outptr_  void **ppv);
         
         DECLSPEC_XFGVIRT(IImageList, GetImageRect)
         HRESULT ( STDMETHODCALLTYPE *GetImageRect )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int i,
             /* [annotation][out] */ 
             _Out_  RECT *prc);
         
         DECLSPEC_XFGVIRT(IImageList, GetIconSize)
         HRESULT ( STDMETHODCALLTYPE *GetIconSize )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][out] */ 
             _Out_  int *cx,
             /* [annotation][out] */ 
@@ -958,48 +950,48 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IImageList, SetIconSize)
         HRESULT ( STDMETHODCALLTYPE *SetIconSize )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int cx,
             int cy);
         
         DECLSPEC_XFGVIRT(IImageList, GetImageCount)
         HRESULT ( STDMETHODCALLTYPE *GetImageCount )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][out] */ 
             _Out_  int *pi);
         
         DECLSPEC_XFGVIRT(IImageList, SetImageCount)
         HRESULT ( STDMETHODCALLTYPE *SetImageCount )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             UINT uNewCount);
         
         DECLSPEC_XFGVIRT(IImageList, SetBkColor)
         HRESULT ( STDMETHODCALLTYPE *SetBkColor )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             COLORREF clrBk,
             /* [annotation][out] */ 
             _Out_  COLORREF *pclr);
         
         DECLSPEC_XFGVIRT(IImageList, GetBkColor)
         HRESULT ( STDMETHODCALLTYPE *GetBkColor )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][out] */ 
             _Out_  COLORREF *pclr);
         
         DECLSPEC_XFGVIRT(IImageList, BeginDrag)
         HRESULT ( STDMETHODCALLTYPE *BeginDrag )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int iTrack,
             int dxHotspot,
             int dyHotspot);
         
         DECLSPEC_XFGVIRT(IImageList, EndDrag)
         HRESULT ( STDMETHODCALLTYPE *EndDrag )( 
-            __RPC__in IImageList2 * This);
+            IImageList2 * This);
         
         DECLSPEC_XFGVIRT(IImageList, DragEnter)
         HRESULT ( STDMETHODCALLTYPE *DragEnter )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  HWND hwndLock,
             int x,
@@ -1007,19 +999,19 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IImageList, DragLeave)
         HRESULT ( STDMETHODCALLTYPE *DragLeave )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  HWND hwndLock);
         
         DECLSPEC_XFGVIRT(IImageList, DragMove)
         HRESULT ( STDMETHODCALLTYPE *DragMove )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int x,
             int y);
         
         DECLSPEC_XFGVIRT(IImageList, SetDragCursorImage)
         HRESULT ( STDMETHODCALLTYPE *SetDragCursorImage )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][in] */ 
             _In_  IUnknown *punk,
             int iDrag,
@@ -1028,47 +1020,45 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IImageList, DragShowNolock)
         HRESULT ( STDMETHODCALLTYPE *DragShowNolock )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             BOOL fShow);
         
         DECLSPEC_XFGVIRT(IImageList, GetDragImage)
         HRESULT ( STDMETHODCALLTYPE *GetDragImage )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][out] */ 
             _Out_opt_  POINT *ppt,
             /* [annotation][out] */ 
             _Out_opt_  POINT *pptHotspot,
-            __RPC__in REFIID riid,
+            REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv);
+            _Outptr_  void **ppv);
         
         DECLSPEC_XFGVIRT(IImageList, GetItemFlags)
         HRESULT ( STDMETHODCALLTYPE *GetItemFlags )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int i,
             /* [annotation][out] */ 
             _Out_  DWORD *dwFlags);
         
         DECLSPEC_XFGVIRT(IImageList, GetOverlayImage)
         HRESULT ( STDMETHODCALLTYPE *GetOverlayImage )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int iOverlay,
             /* [annotation][out] */ 
             _Out_  int *piIndex);
         
         DECLSPEC_XFGVIRT(IImageList2, Resize)
         HRESULT ( STDMETHODCALLTYPE *Resize )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             int cxNewIconSize,
             int cyNewIconSize);
         
         DECLSPEC_XFGVIRT(IImageList2, GetOriginalSize)
         HRESULT ( STDMETHODCALLTYPE *GetOriginalSize )( 
-            __RPC__in IImageList2 * This,
-            /* [annotation][in] */ 
-            _In_  int iImage,
-            /* [annotation][in] */ 
-            _In_  DWORD dwFlags,
+            IImageList2 * This,
+            /* [in] */ int iImage,
+            /* [in] */ DWORD dwFlags,
             /* [annotation][out] */ 
             _Out_  int *pcx,
             /* [annotation][out] */ 
@@ -1076,7 +1066,7 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IImageList2, SetOriginalSize)
         HRESULT ( STDMETHODCALLTYPE *SetOriginalSize )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][in] */ 
             _In_  int iImage,
             /* [annotation][in] */ 
@@ -1086,28 +1076,27 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IImageList2, SetCallback)
         HRESULT ( STDMETHODCALLTYPE *SetCallback )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *punk);
         
         DECLSPEC_XFGVIRT(IImageList2, GetCallback)
         HRESULT ( STDMETHODCALLTYPE *GetCallback )( 
-            __RPC__in IImageList2 * This,
-            /* [annotation][in] */ 
-            _In_  REFIID riid,
+            IImageList2 * This,
+            /* [in] */ REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv);
+            _Outptr_  void **ppv);
         
         DECLSPEC_XFGVIRT(IImageList2, ForceImagePresent)
         HRESULT ( STDMETHODCALLTYPE *ForceImagePresent )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][in] */ 
             _In_  int iImage,
             DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IImageList2, DiscardImages)
         HRESULT ( STDMETHODCALLTYPE *DiscardImages )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][in] */ 
             _In_  int iFirstImage,
             /* [annotation][in] */ 
@@ -1117,19 +1106,19 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IImageList2, PreloadImages)
         HRESULT ( STDMETHODCALLTYPE *PreloadImages )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][in] */ 
             _In_  IMAGELISTDRAWPARAMS *pimldp);
         
         DECLSPEC_XFGVIRT(IImageList2, GetStatistics)
         HRESULT ( STDMETHODCALLTYPE *GetStatistics )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][out][in] */ 
             _Inout_  IMAGELISTSTATS *pils);
         
         DECLSPEC_XFGVIRT(IImageList2, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            __RPC__in IImageList2 * This,
+            IImageList2 * This,
             /* [annotation][in] */ 
             _In_  int cx,
             /* [annotation][in] */ 
@@ -1143,31 +1132,26 @@ EXTERN_C const IID IID_IImageList2;
         
         DECLSPEC_XFGVIRT(IImageList2, Replace2)
         HRESULT ( STDMETHODCALLTYPE *Replace2 )( 
-            __RPC__in IImageList2 * This,
-            /* [annotation][in] */ 
-            _In_  int i,
+            IImageList2 * This,
+            /* [in] */ int i,
             /* [annotation][in] */ 
             _In_  HBITMAP hbmImage,
             /* [annotation][unique][in] */ 
             _In_opt_  HBITMAP hbmMask,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *punk,
-            /* [annotation][in] */ 
-            _In_  DWORD dwFlags);
+            /* [in] */ DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IImageList2, ReplaceFromImageList)
         HRESULT ( STDMETHODCALLTYPE *ReplaceFromImageList )( 
-            __RPC__in IImageList2 * This,
-            /* [annotation][in] */ 
-            _In_  int i,
+            IImageList2 * This,
+            /* [in] */ int i,
             /* [annotation][in] */ 
             _In_  IImageList *pil,
-            /* [annotation][in] */ 
-            _In_  int iSrc,
+            /* [in] */ int iSrc,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *punk,
-            /* [annotation][in] */ 
-            _In_  DWORD dwFlags);
+            /* [in] */ DWORD dwFlags);
         
         END_INTERFACE
     } IImageList2Vtbl;

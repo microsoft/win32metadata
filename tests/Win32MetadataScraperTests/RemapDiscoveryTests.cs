@@ -731,7 +731,7 @@ namespace Win32MetadataScraperTests
         [Fact]
         public void FnPtr_BareFunctionWithoutAliases_ReducesItsNativeAddressOnly()
         {
-            var result = HeaderSnippetParser.ParseAndResolveFnPtrFixups(@"
+            var discovery = HeaderSnippetParser.ParseAndDiscover(@"
                 typedef int BareCallback(void* context);
                 typedef int (*PointerCallback)(void* context);
                 struct Slots {
@@ -740,6 +740,8 @@ namespace Win32MetadataScraperTests
                     PointerCallback* pointerAddress;
                 };
             ");
+            Assert.Empty(Win32MetadataScraper.RemapDiscovery.ResolveFunctionPointerFixups(discovery).ReducePointerLevel);
+            var result = Win32MetadataScraper.RemapDiscovery.ResolveFunctionPointerFixups(discovery, inferNative: true);
             Assert.Equal(new[] { "BareCallback" }, result.ReducePointerLevel);
             Assert.Empty(result.FnPtrRemaps);
             Assert.Empty(result.FnPtrExcludes);
@@ -756,11 +758,11 @@ namespace Win32MetadataScraperTests
                 typedef AliasedCallback SameLevel;
             ");
             Assert.Empty(Win32MetadataScraper.RemapDiscovery.ResolveFunctionPointerFixups(discovery,
-                configuredExcludes: new HashSet<string> { "BareCallback" }).ReducePointerLevel);
+                configuredExcludes: new HashSet<string> { "BareCallback" }, inferNative: true).ReducePointerLevel);
             Assert.Empty(Win32MetadataScraper.RemapDiscovery.ResolveFunctionPointerFixups(discovery,
-                configuredRemaps: new Dictionary<string, string> { ["BareCallback"] = "SelectedCallback" }).ReducePointerLevel);
+                configuredRemaps: new Dictionary<string, string> { ["BareCallback"] = "SelectedCallback" }, inferNative: true).ReducePointerLevel);
             Assert.Empty(Win32MetadataScraper.RemapDiscovery.ResolveFunctionPointerFixups(discovery,
-                callbacksOutsideTraversal: new HashSet<string> { "BareCallback" }).ReducePointerLevel);
+                callbacksOutsideTraversal: new HashSet<string> { "BareCallback" }, inferNative: true).ReducePointerLevel);
         }
 
         [Fact]
@@ -776,7 +778,7 @@ namespace Win32MetadataScraperTests
                 callbacksOutsideTraversal: new HashSet<string>
                 {
                     "LSA_REDIRECTED_LOGON_CALLBACK", "LSA_REDIRECTED_LOGON_CLEANUP_CALLBACK",
-                });
+                }, inferNative: true);
             Assert.Empty(result.ReducePointerLevel);
             Assert.Empty(result.FnPtrRemaps);
             Assert.Empty(result.FnPtrExcludes);
@@ -831,11 +833,17 @@ namespace Win32MetadataScraperTests
             //   typedef ACMDRIVERPROC *LPACMDRIVERPROC;
             // ACMDRIVERPROC is already a pointer-to-function. LPACMDRIVERPROC adds
             // another * level, which must remain in the emitted signature.
-            var result = HeaderSnippetParser.ParseAndResolveFnPtrFixups(@"
+            var discovery = HeaderSnippetParser.ParseAndDiscover(@"
                 typedef long (*ACMDRIVERPROC)(unsigned long dwId, unsigned int uMsg);
                 typedef ACMDRIVERPROC *LPACMDRIVERPROC;
             ");
 
+            var legacy = Win32MetadataScraper.RemapDiscovery.ResolveFunctionPointerFixups(discovery);
+            Assert.Equal("LPACMDRIVERPROC", legacy.FnPtrRemaps["ACMDRIVERPROC"]);
+            Assert.Contains("LPACMDRIVERPROC", legacy.ReducePointerLevel);
+            Assert.Empty(legacy.FnPtrTypes);
+
+            var result = Win32MetadataScraper.RemapDiscovery.ResolveFunctionPointerFixups(discovery, inferNative: true);
             Assert.True(result.FnPtrRemaps.ContainsKey("ACMDRIVERPROC"));
             Assert.Equal("ACMDRIVERPROC", result.FnPtrRemaps["ACMDRIVERPROC"]);
             Assert.Contains("LPACMDRIVERPROC", result.FnPtrExcludes);
@@ -865,7 +873,7 @@ namespace Win32MetadataScraperTests
                 typedef CALLBACK SAMECALLBACK;
             ");
             var result = Win32MetadataScraper.RemapDiscovery.ResolveFunctionPointerFixups(discovery,
-                configuredRemaps: new Dictionary<string, string> { ["SAMECALLBACK"] = "CALLBACK" });
+                configuredRemaps: new Dictionary<string, string> { ["SAMECALLBACK"] = "CALLBACK" }, inferNative: true);
             Assert.Equal("CALLBACK", result.FnPtrTypes["SAMECALLBACK"]);
             Assert.Empty(result.ReducePointerLevel);
         }
@@ -873,7 +881,7 @@ namespace Win32MetadataScraperTests
         [Fact]
         public void FnPtr_NamespaceQualifiedIdentity_DoesNotUseUnqualifiedTypeOverrides()
         {
-            var result = HeaderSnippetParser.ParseAndResolveFnPtrFixups(@"
+            var discovery = HeaderSnippetParser.ParseAndDiscover(@"
                 namespace Example {
                     extern ""C"" {
                         typedef int (*CALLBACK)(int value);
@@ -881,6 +889,7 @@ namespace Win32MetadataScraperTests
                     }
                 }
             ");
+            var result = Win32MetadataScraper.RemapDiscovery.ResolveFunctionPointerFixups(discovery, inferNative: true);
             Assert.Empty(result.FnPtrTypes);
             Assert.Empty(result.FnPtrExcludes);
         }
@@ -895,7 +904,7 @@ namespace Win32MetadataScraperTests
                 typedef ROOT_CALLBACK *CALLBACK_ADDRESS;
             ");
             var result = Win32MetadataScraper.RemapDiscovery.ResolveFunctionPointerFixups(discovery,
-                configuredRemaps: new Dictionary<string, string> { ["CALLBACK_ADDRESS"] = "CHAIN_CALLBACK*" });
+                configuredRemaps: new Dictionary<string, string> { ["CALLBACK_ADDRESS"] = "CHAIN_CALLBACK*" }, inferNative: true);
             Assert.Equal("CHAIN_CALLBACK*", result.FnPtrTypes["CALLBACK_ADDRESS"]);
             Assert.Equal("PUBLIC_CALLBACK", result.FnPtrTypes["PUBLIC_CALLBACK"]);
             Assert.Contains("CALLBACK_ADDRESS", result.FnPtrExcludes);
@@ -916,7 +925,7 @@ namespace Win32MetadataScraperTests
             ");
             Assert.Throws<System.FormatException>(() =>
                 Win32MetadataScraper.RemapDiscovery.ResolveFunctionPointerFixups(discovery,
-                    configuredRemaps: new Dictionary<string, string> { ["CALLBACK_ADDRESS"] = target }));
+                    configuredRemaps: new Dictionary<string, string> { ["CALLBACK_ADDRESS"] = target }, inferNative: true));
         }
     }
 

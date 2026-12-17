@@ -877,7 +877,7 @@ EXTERN_C const IID IID_IMFMediaBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFMediaBuffer * This,
+            IMFMediaBuffer * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -885,15 +885,15 @@ EXTERN_C const IID IID_IMFMediaBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFMediaBuffer * This);
+            IMFMediaBuffer * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFMediaBuffer * This);
+            IMFMediaBuffer * This);
         
         DECLSPEC_XFGVIRT(IMFMediaBuffer, Lock)
         HRESULT ( STDMETHODCALLTYPE *Lock )( 
-            __RPC__in IMFMediaBuffer * This,
+            IMFMediaBuffer * This,
             /* [annotation][out] */ 
             _Outptr_result_bytebuffer_to_(*pcbMaxLength, *pcbCurrentLength)  BYTE **ppbBuffer,
             /* [annotation][out] */ 
@@ -903,23 +903,23 @@ EXTERN_C const IID IID_IMFMediaBuffer;
         
         DECLSPEC_XFGVIRT(IMFMediaBuffer, Unlock)
         HRESULT ( STDMETHODCALLTYPE *Unlock )( 
-            __RPC__in IMFMediaBuffer * This);
+            IMFMediaBuffer * This);
         
         DECLSPEC_XFGVIRT(IMFMediaBuffer, GetCurrentLength)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentLength )( 
-            __RPC__in IMFMediaBuffer * This,
+            IMFMediaBuffer * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcbCurrentLength);
         
         DECLSPEC_XFGVIRT(IMFMediaBuffer, SetCurrentLength)
         HRESULT ( STDMETHODCALLTYPE *SetCurrentLength )( 
-            __RPC__in IMFMediaBuffer * This,
+            IMFMediaBuffer * This,
             /* [annotation][in] */ 
             _In_  DWORD cbCurrentLength);
         
         DECLSPEC_XFGVIRT(IMFMediaBuffer, GetMaxLength)
         HRESULT ( STDMETHODCALLTYPE *GetMaxLength )( 
-            __RPC__in IMFMediaBuffer * This,
+            IMFMediaBuffer * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcbMaxLength);
         
@@ -1054,7 +1054,7 @@ EXTERN_C const IID IID_IMFSample;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1062,89 +1062,89 @@ EXTERN_C const IID IID_IMFSample;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFSample * This);
+            IMFSample * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFSample * This);
+            IMFSample * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetItem)
         HRESULT ( STDMETHODCALLTYPE *GetItem )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
-            /* [full][out][in] */ __RPC__inout_opt PROPVARIANT *pValue);
+            IMFSample * This,
+            REFGUID guidKey,
+            /* [full][out][in] */ PROPVARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetItemType)
         HRESULT ( STDMETHODCALLTYPE *GetItemType )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  MF_ATTRIBUTE_TYPE *pType);
         
         DECLSPEC_XFGVIRT(IMFAttributes, CompareItem)
         HRESULT ( STDMETHODCALLTYPE *CompareItem )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
-            __RPC__in REFPROPVARIANT Value,
+            IMFSample * This,
+            REFGUID guidKey,
+            REFPROPVARIANT Value,
             /* [annotation][out] */ 
             _Out_  BOOL *pbResult);
         
         DECLSPEC_XFGVIRT(IMFAttributes, Compare)
         HRESULT ( STDMETHODCALLTYPE *Compare )( 
-            __RPC__in IMFSample * This,
-            __RPC__in_opt IMFAttributes *pTheirs,
+            IMFSample * This,
+            IMFAttributes *pTheirs,
             MF_ATTRIBUTES_MATCH_TYPE MatchType,
             /* [annotation][out] */ 
             _Out_  BOOL *pbResult);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetUINT32)
         HRESULT ( STDMETHODCALLTYPE *GetUINT32 )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT32 *punValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetUINT64)
         HRESULT ( STDMETHODCALLTYPE *GetUINT64 )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT64 *punValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetDouble)
         HRESULT ( STDMETHODCALLTYPE *GetDouble )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  double *pfValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetGUID)
         HRESULT ( STDMETHODCALLTYPE *GetGUID )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  GUID *pguidValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetStringLength)
         HRESULT ( STDMETHODCALLTYPE *GetStringLength )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT32 *pcchLength);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetString)
         HRESULT ( STDMETHODCALLTYPE *GetString )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cchBufSize)  LPWSTR pwszValue,
             UINT32 cchBufSize,
-            /* [full][out][in] */ __RPC__inout_opt UINT32 *pcchLength);
+            /* [full][out][in] */ UINT32 *pcchLength);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetAllocatedString)
         HRESULT ( STDMETHODCALLTYPE *GetAllocatedString )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*pcchLength + 1)  LPWSTR *ppwszValue,
             /* [annotation][out] */ 
@@ -1152,24 +1152,24 @@ EXTERN_C const IID IID_IMFSample;
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetBlobSize)
         HRESULT ( STDMETHODCALLTYPE *GetBlobSize )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT32 *pcbBlobSize);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetBlob)
         HRESULT ( STDMETHODCALLTYPE *GetBlob )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cbBufSize)  UINT8 *pBuf,
             UINT32 cbBufSize,
-            /* [full][out][in] */ __RPC__inout_opt UINT32 *pcbBlobSize);
+            /* [full][out][in] */ UINT32 *pcbBlobSize);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetAllocatedBlob)
         HRESULT ( STDMETHODCALLTYPE *GetAllocatedBlob )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*pcbSize)  UINT8 **ppBuf,
             /* [annotation][out] */ 
@@ -1177,146 +1177,146 @@ EXTERN_C const IID IID_IMFSample;
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetUnknown)
         HRESULT ( STDMETHODCALLTYPE *GetUnknown )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
-            __RPC__in REFIID riid,
+            IMFSample * This,
+            REFGUID guidKey,
+            REFIID riid,
             /* [annotation][iid_is][out] */ 
             _COM_Outptr_  LPVOID *ppv);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetItem)
         HRESULT ( STDMETHODCALLTYPE *SetItem )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
-            __RPC__in REFPROPVARIANT Value);
+            IMFSample * This,
+            REFGUID guidKey,
+            REFPROPVARIANT Value);
         
         DECLSPEC_XFGVIRT(IMFAttributes, DeleteItem)
         HRESULT ( STDMETHODCALLTYPE *DeleteItem )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey);
+            IMFSample * This,
+            REFGUID guidKey);
         
         DECLSPEC_XFGVIRT(IMFAttributes, DeleteAllItems)
         HRESULT ( STDMETHODCALLTYPE *DeleteAllItems )( 
-            __RPC__in IMFSample * This);
+            IMFSample * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetUINT32)
         HRESULT ( STDMETHODCALLTYPE *SetUINT32 )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             UINT32 unValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetUINT64)
         HRESULT ( STDMETHODCALLTYPE *SetUINT64 )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             UINT64 unValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetDouble)
         HRESULT ( STDMETHODCALLTYPE *SetDouble )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             double fValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetGUID)
         HRESULT ( STDMETHODCALLTYPE *SetGUID )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
-            __RPC__in REFGUID guidValue);
+            IMFSample * This,
+            REFGUID guidKey,
+            REFGUID guidValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetString)
         HRESULT ( STDMETHODCALLTYPE *SetString )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR wszValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetBlob)
         HRESULT ( STDMETHODCALLTYPE *SetBlob )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][size_is][in] */ 
             _In_reads_(cbBufSize)  const UINT8 *pBuf,
             UINT32 cbBufSize);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetUnknown)
         HRESULT ( STDMETHODCALLTYPE *SetUnknown )( 
-            __RPC__in IMFSample * This,
-            __RPC__in REFGUID guidKey,
+            IMFSample * This,
+            REFGUID guidKey,
             /* [annotation][in] */ 
             _In_  IUnknown *pUnknown);
         
         DECLSPEC_XFGVIRT(IMFAttributes, LockStore)
         HRESULT ( STDMETHODCALLTYPE *LockStore )( 
-            __RPC__in IMFSample * This);
+            IMFSample * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, UnlockStore)
         HRESULT ( STDMETHODCALLTYPE *UnlockStore )( 
-            __RPC__in IMFSample * This);
+            IMFSample * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetCount)
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pcItems);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetItemByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetItemByIndex )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             UINT32 unIndex,
             /* [annotation][out] */ 
             _Out_  GUID *pguidKey,
-            /* [full][out][in] */ __RPC__inout_opt PROPVARIANT *pValue);
+            /* [full][out][in] */ PROPVARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, CopyAllItems)
         HRESULT ( STDMETHODCALLTYPE *CopyAllItems )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][in] */ 
             _In_  IMFAttributes *pDest);
         
         DECLSPEC_XFGVIRT(IMFSample, GetSampleFlags)
         HRESULT ( STDMETHODCALLTYPE *GetSampleFlags )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwSampleFlags);
         
         DECLSPEC_XFGVIRT(IMFSample, SetSampleFlags)
         HRESULT ( STDMETHODCALLTYPE *SetSampleFlags )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][in] */ 
             _In_  DWORD dwSampleFlags);
         
         DECLSPEC_XFGVIRT(IMFSample, GetSampleTime)
         HRESULT ( STDMETHODCALLTYPE *GetSampleTime )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][out] */ 
             _Out_  LONGLONG *phnsSampleTime);
         
         DECLSPEC_XFGVIRT(IMFSample, SetSampleTime)
         HRESULT ( STDMETHODCALLTYPE *SetSampleTime )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][in] */ 
             _In_  LONGLONG hnsSampleTime);
         
         DECLSPEC_XFGVIRT(IMFSample, GetSampleDuration)
         HRESULT ( STDMETHODCALLTYPE *GetSampleDuration )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][out] */ 
             _Out_  LONGLONG *phnsSampleDuration);
         
         DECLSPEC_XFGVIRT(IMFSample, SetSampleDuration)
         HRESULT ( STDMETHODCALLTYPE *SetSampleDuration )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][in] */ 
             _In_  LONGLONG hnsSampleDuration);
         
         DECLSPEC_XFGVIRT(IMFSample, GetBufferCount)
         HRESULT ( STDMETHODCALLTYPE *GetBufferCount )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwBufferCount);
         
         DECLSPEC_XFGVIRT(IMFSample, GetBufferByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetBufferByIndex )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -1324,35 +1324,35 @@ EXTERN_C const IID IID_IMFSample;
         
         DECLSPEC_XFGVIRT(IMFSample, ConvertToContiguousBuffer)
         HRESULT ( STDMETHODCALLTYPE *ConvertToContiguousBuffer )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][out] */ 
             _Out_  IMFMediaBuffer **ppBuffer);
         
         DECLSPEC_XFGVIRT(IMFSample, AddBuffer)
         HRESULT ( STDMETHODCALLTYPE *AddBuffer )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][in] */ 
             _In_  IMFMediaBuffer *pBuffer);
         
         DECLSPEC_XFGVIRT(IMFSample, RemoveBufferByIndex)
         HRESULT ( STDMETHODCALLTYPE *RemoveBufferByIndex )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex);
         
         DECLSPEC_XFGVIRT(IMFSample, RemoveAllBuffers)
         HRESULT ( STDMETHODCALLTYPE *RemoveAllBuffers )( 
-            __RPC__in IMFSample * This);
+            IMFSample * This);
         
         DECLSPEC_XFGVIRT(IMFSample, GetTotalLength)
         HRESULT ( STDMETHODCALLTYPE *GetTotalLength )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcbTotalLength);
         
         DECLSPEC_XFGVIRT(IMFSample, CopyToBuffer)
         HRESULT ( STDMETHODCALLTYPE *CopyToBuffer )( 
-            __RPC__in IMFSample * This,
+            IMFSample * This,
             /* [annotation][in] */ 
             _In_  IMFMediaBuffer *pBuffer);
         
@@ -1583,7 +1583,7 @@ EXTERN_C const IID IID_IMF2DBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMF2DBuffer * This,
+            IMF2DBuffer * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1591,15 +1591,15 @@ EXTERN_C const IID IID_IMF2DBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMF2DBuffer * This);
+            IMF2DBuffer * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMF2DBuffer * This);
+            IMF2DBuffer * This);
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, Lock2D)
         HRESULT ( STDMETHODCALLTYPE *Lock2D )( 
-            __RPC__in IMF2DBuffer * This,
+            IMF2DBuffer * This,
             /* [annotation][out] */ 
             _Outptr_result_bytebuffer_(_Inexpressible_(ComputePlaneSize(*plPitch)))  BYTE **ppbScanline0,
             /* [annotation][out] */ 
@@ -1607,11 +1607,11 @@ EXTERN_C const IID IID_IMF2DBuffer;
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, Unlock2D)
         HRESULT ( STDMETHODCALLTYPE *Unlock2D )( 
-            __RPC__in IMF2DBuffer * This);
+            IMF2DBuffer * This);
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, GetScanline0AndPitch)
         HRESULT ( STDMETHODCALLTYPE *GetScanline0AndPitch )( 
-            __RPC__in IMF2DBuffer * This,
+            IMF2DBuffer * This,
             /* [annotation][out] */ 
             _Out_  BYTE **pbScanline0,
             /* [annotation][out] */ 
@@ -1619,19 +1619,19 @@ EXTERN_C const IID IID_IMF2DBuffer;
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, IsContiguousFormat)
         HRESULT ( STDMETHODCALLTYPE *IsContiguousFormat )( 
-            __RPC__in IMF2DBuffer * This,
+            IMF2DBuffer * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfIsContiguous);
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, GetContiguousLength)
         HRESULT ( STDMETHODCALLTYPE *GetContiguousLength )( 
-            __RPC__in IMF2DBuffer * This,
+            IMF2DBuffer * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcbLength);
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, ContiguousCopyTo)
         HRESULT ( STDMETHODCALLTYPE *ContiguousCopyTo )( 
-            __RPC__in IMF2DBuffer * This,
+            IMF2DBuffer * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_bytes_(cbDestBuffer)  BYTE *pbDestBuffer,
             /* [annotation][in] */ 
@@ -1639,7 +1639,7 @@ EXTERN_C const IID IID_IMF2DBuffer;
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, ContiguousCopyFrom)
         HRESULT ( STDMETHODCALLTYPE *ContiguousCopyFrom )( 
-            __RPC__in IMF2DBuffer * This,
+            IMF2DBuffer * This,
             /* [annotation][size_is][in] */ 
             _In_reads_bytes_(cbSrcBuffer)  const BYTE *pbSrcBuffer,
             /* [annotation][in] */ 
@@ -1760,7 +1760,7 @@ EXTERN_C const IID IID_IMF2DBuffer2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMF2DBuffer2 * This,
+            IMF2DBuffer2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1768,15 +1768,15 @@ EXTERN_C const IID IID_IMF2DBuffer2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMF2DBuffer2 * This);
+            IMF2DBuffer2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMF2DBuffer2 * This);
+            IMF2DBuffer2 * This);
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, Lock2D)
         HRESULT ( STDMETHODCALLTYPE *Lock2D )( 
-            __RPC__in IMF2DBuffer2 * This,
+            IMF2DBuffer2 * This,
             /* [annotation][out] */ 
             _Outptr_result_bytebuffer_(_Inexpressible_(ComputePlaneSize(*plPitch)))  BYTE **ppbScanline0,
             /* [annotation][out] */ 
@@ -1784,11 +1784,11 @@ EXTERN_C const IID IID_IMF2DBuffer2;
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, Unlock2D)
         HRESULT ( STDMETHODCALLTYPE *Unlock2D )( 
-            __RPC__in IMF2DBuffer2 * This);
+            IMF2DBuffer2 * This);
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, GetScanline0AndPitch)
         HRESULT ( STDMETHODCALLTYPE *GetScanline0AndPitch )( 
-            __RPC__in IMF2DBuffer2 * This,
+            IMF2DBuffer2 * This,
             /* [annotation][out] */ 
             _Out_  BYTE **pbScanline0,
             /* [annotation][out] */ 
@@ -1796,19 +1796,19 @@ EXTERN_C const IID IID_IMF2DBuffer2;
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, IsContiguousFormat)
         HRESULT ( STDMETHODCALLTYPE *IsContiguousFormat )( 
-            __RPC__in IMF2DBuffer2 * This,
+            IMF2DBuffer2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfIsContiguous);
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, GetContiguousLength)
         HRESULT ( STDMETHODCALLTYPE *GetContiguousLength )( 
-            __RPC__in IMF2DBuffer2 * This,
+            IMF2DBuffer2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcbLength);
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, ContiguousCopyTo)
         HRESULT ( STDMETHODCALLTYPE *ContiguousCopyTo )( 
-            __RPC__in IMF2DBuffer2 * This,
+            IMF2DBuffer2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_bytes_(cbDestBuffer)  BYTE *pbDestBuffer,
             /* [annotation][in] */ 
@@ -1816,7 +1816,7 @@ EXTERN_C const IID IID_IMF2DBuffer2;
         
         DECLSPEC_XFGVIRT(IMF2DBuffer, ContiguousCopyFrom)
         HRESULT ( STDMETHODCALLTYPE *ContiguousCopyFrom )( 
-            __RPC__in IMF2DBuffer2 * This,
+            IMF2DBuffer2 * This,
             /* [annotation][size_is][in] */ 
             _In_reads_bytes_(cbSrcBuffer)  const BYTE *pbSrcBuffer,
             /* [annotation][in] */ 
@@ -1824,7 +1824,7 @@ EXTERN_C const IID IID_IMF2DBuffer2;
         
         DECLSPEC_XFGVIRT(IMF2DBuffer2, Lock2DSize)
         HRESULT ( STDMETHODCALLTYPE *Lock2DSize )( 
-            __RPC__in IMF2DBuffer2 * This,
+            IMF2DBuffer2 * This,
             /* [annotation][in] */ 
             _In_  MF2DBuffer_LockFlags lockFlags,
             /* [annotation][out] */ 
@@ -1838,7 +1838,7 @@ EXTERN_C const IID IID_IMF2DBuffer2;
         
         DECLSPEC_XFGVIRT(IMF2DBuffer2, Copy2DTo)
         HRESULT ( STDMETHODCALLTYPE *Copy2DTo )( 
-            __RPC__in IMF2DBuffer2 * This,
+            IMF2DBuffer2 * This,
             /* [annotation][in] */ 
             _In_  IMF2DBuffer2 *pDestBuffer);
         
@@ -1923,7 +1923,7 @@ EXTERN_C const IID IID_IMFDXGIBuffer;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _COM_Outptr_  LPVOID *ppvObject) = 0;
+            _Outptr_  LPVOID *ppvObject) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSubresourceIndex( 
             /* [annotation][out] */ 
@@ -1935,7 +1935,7 @@ EXTERN_C const IID IID_IMFDXGIBuffer;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _COM_Outptr_  LPVOID *ppvObject) = 0;
+            _Outptr_  LPVOID *ppvObject) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetUnknown( 
             /* [annotation][in] */ 
@@ -1954,7 +1954,7 @@ EXTERN_C const IID IID_IMFDXGIBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFDXGIBuffer * This,
+            IMFDXGIBuffer * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1962,39 +1962,39 @@ EXTERN_C const IID IID_IMFDXGIBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFDXGIBuffer * This);
+            IMFDXGIBuffer * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFDXGIBuffer * This);
+            IMFDXGIBuffer * This);
         
         DECLSPEC_XFGVIRT(IMFDXGIBuffer, GetResource)
         HRESULT ( STDMETHODCALLTYPE *GetResource )( 
-            __RPC__in IMFDXGIBuffer * This,
+            IMFDXGIBuffer * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _COM_Outptr_  LPVOID *ppvObject);
+            _Outptr_  LPVOID *ppvObject);
         
         DECLSPEC_XFGVIRT(IMFDXGIBuffer, GetSubresourceIndex)
         HRESULT ( STDMETHODCALLTYPE *GetSubresourceIndex )( 
-            __RPC__in IMFDXGIBuffer * This,
+            IMFDXGIBuffer * This,
             /* [annotation][out] */ 
             _Out_  UINT *puSubresource);
         
         DECLSPEC_XFGVIRT(IMFDXGIBuffer, GetUnknown)
         HRESULT ( STDMETHODCALLTYPE *GetUnknown )( 
-            __RPC__in IMFDXGIBuffer * This,
+            IMFDXGIBuffer * This,
             /* [annotation][in] */ 
             _In_  REFIID guid,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _COM_Outptr_  LPVOID *ppvObject);
+            _Outptr_  LPVOID *ppvObject);
         
         DECLSPEC_XFGVIRT(IMFDXGIBuffer, SetUnknown)
         HRESULT ( STDMETHODCALLTYPE *SetUnknown )( 
-            __RPC__in IMFDXGIBuffer * This,
+            IMFDXGIBuffer * This,
             /* [annotation][in] */ 
             _In_  REFIID guid,
             /* [annotation][in] */ 
@@ -2104,7 +2104,7 @@ EXTERN_C const IID IID_IMFDXGICrossAdapterBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFDXGICrossAdapterBuffer * This,
+            IMFDXGICrossAdapterBuffer * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2112,15 +2112,15 @@ EXTERN_C const IID IID_IMFDXGICrossAdapterBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFDXGICrossAdapterBuffer * This);
+            IMFDXGICrossAdapterBuffer * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFDXGICrossAdapterBuffer * This);
+            IMFDXGICrossAdapterBuffer * This);
         
         DECLSPEC_XFGVIRT(IMFDXGICrossAdapterBuffer, GetResourceForDevice)
         HRESULT ( STDMETHODCALLTYPE *GetResourceForDevice )( 
-            __RPC__in IMFDXGICrossAdapterBuffer * This,
+            IMFDXGICrossAdapterBuffer * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pUnkDevice,
             /* [annotation][in] */ 
@@ -2130,7 +2130,7 @@ EXTERN_C const IID IID_IMFDXGICrossAdapterBuffer;
         
         DECLSPEC_XFGVIRT(IMFDXGICrossAdapterBuffer, GetSubresourceIndexForDevice)
         HRESULT ( STDMETHODCALLTYPE *GetSubresourceIndexForDevice )( 
-            __RPC__in IMFDXGICrossAdapterBuffer * This,
+            IMFDXGICrossAdapterBuffer * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pUnkDevice,
             /* [annotation][out] */ 
@@ -2138,7 +2138,7 @@ EXTERN_C const IID IID_IMFDXGICrossAdapterBuffer;
         
         DECLSPEC_XFGVIRT(IMFDXGICrossAdapterBuffer, GetUnknownForDevice)
         HRESULT ( STDMETHODCALLTYPE *GetUnknownForDevice )( 
-            __RPC__in IMFDXGICrossAdapterBuffer * This,
+            IMFDXGICrossAdapterBuffer * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pUnkDevice,
             /* [annotation][in] */ 
@@ -2150,7 +2150,7 @@ EXTERN_C const IID IID_IMFDXGICrossAdapterBuffer;
         
         DECLSPEC_XFGVIRT(IMFDXGICrossAdapterBuffer, SetUnknownForDevice)
         HRESULT ( STDMETHODCALLTYPE *SetUnknownForDevice )( 
-            __RPC__in IMFDXGICrossAdapterBuffer * This,
+            IMFDXGICrossAdapterBuffer * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pUnkDevice,
             /* [annotation][in] */ 
@@ -2496,7 +2496,7 @@ EXTERN_C const IID IID_IMFMediaType;
         
         DECLSPEC_XFGVIRT(IMFMediaType, GetRepresentation)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetRepresentation )( 
-            __RPC__in IMFMediaType * This,
+            IMFMediaType * This,
             /* [annotation][in] */ 
             _In_  GUID guidRepresentation,
             /* [annotation][out] */ 
@@ -2504,7 +2504,7 @@ EXTERN_C const IID IID_IMFMediaType;
         
         DECLSPEC_XFGVIRT(IMFMediaType, FreeRepresentation)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *FreeRepresentation )( 
-            __RPC__in IMFMediaType * This,
+            IMFMediaType * This,
             /* [annotation][in] */ 
             _In_  GUID guidRepresentation,
             /* [annotation][in] */ 
@@ -2695,7 +2695,7 @@ EXTERN_C const IID IID_IMFAudioMediaType;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFAudioMediaType * This,
+            IMFAudioMediaType * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2703,89 +2703,89 @@ EXTERN_C const IID IID_IMFAudioMediaType;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFAudioMediaType * This);
+            IMFAudioMediaType * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFAudioMediaType * This);
+            IMFAudioMediaType * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetItem)
         HRESULT ( STDMETHODCALLTYPE *GetItem )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
-            /* [full][out][in] */ __RPC__inout_opt PROPVARIANT *pValue);
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
+            /* [full][out][in] */ PROPVARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetItemType)
         HRESULT ( STDMETHODCALLTYPE *GetItemType )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  MF_ATTRIBUTE_TYPE *pType);
         
         DECLSPEC_XFGVIRT(IMFAttributes, CompareItem)
         HRESULT ( STDMETHODCALLTYPE *CompareItem )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
-            __RPC__in REFPROPVARIANT Value,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
+            REFPROPVARIANT Value,
             /* [annotation][out] */ 
             _Out_  BOOL *pbResult);
         
         DECLSPEC_XFGVIRT(IMFAttributes, Compare)
         HRESULT ( STDMETHODCALLTYPE *Compare )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in_opt IMFAttributes *pTheirs,
+            IMFAudioMediaType * This,
+            IMFAttributes *pTheirs,
             MF_ATTRIBUTES_MATCH_TYPE MatchType,
             /* [annotation][out] */ 
             _Out_  BOOL *pbResult);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetUINT32)
         HRESULT ( STDMETHODCALLTYPE *GetUINT32 )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT32 *punValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetUINT64)
         HRESULT ( STDMETHODCALLTYPE *GetUINT64 )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT64 *punValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetDouble)
         HRESULT ( STDMETHODCALLTYPE *GetDouble )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  double *pfValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetGUID)
         HRESULT ( STDMETHODCALLTYPE *GetGUID )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  GUID *pguidValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetStringLength)
         HRESULT ( STDMETHODCALLTYPE *GetStringLength )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT32 *pcchLength);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetString)
         HRESULT ( STDMETHODCALLTYPE *GetString )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cchBufSize)  LPWSTR pwszValue,
             UINT32 cchBufSize,
-            /* [full][out][in] */ __RPC__inout_opt UINT32 *pcchLength);
+            /* [full][out][in] */ UINT32 *pcchLength);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetAllocatedString)
         HRESULT ( STDMETHODCALLTYPE *GetAllocatedString )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*pcchLength + 1)  LPWSTR *ppwszValue,
             /* [annotation][out] */ 
@@ -2793,24 +2793,24 @@ EXTERN_C const IID IID_IMFAudioMediaType;
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetBlobSize)
         HRESULT ( STDMETHODCALLTYPE *GetBlobSize )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT32 *pcbBlobSize);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetBlob)
         HRESULT ( STDMETHODCALLTYPE *GetBlob )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cbBufSize)  UINT8 *pBuf,
             UINT32 cbBufSize,
-            /* [full][out][in] */ __RPC__inout_opt UINT32 *pcbBlobSize);
+            /* [full][out][in] */ UINT32 *pcbBlobSize);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetAllocatedBlob)
         HRESULT ( STDMETHODCALLTYPE *GetAllocatedBlob )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*pcbSize)  UINT8 **ppBuf,
             /* [annotation][out] */ 
@@ -2818,116 +2818,116 @@ EXTERN_C const IID IID_IMFAudioMediaType;
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetUnknown)
         HRESULT ( STDMETHODCALLTYPE *GetUnknown )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
-            __RPC__in REFIID riid,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
+            REFIID riid,
             /* [annotation][iid_is][out] */ 
             _COM_Outptr_  LPVOID *ppv);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetItem)
         HRESULT ( STDMETHODCALLTYPE *SetItem )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
-            __RPC__in REFPROPVARIANT Value);
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
+            REFPROPVARIANT Value);
         
         DECLSPEC_XFGVIRT(IMFAttributes, DeleteItem)
         HRESULT ( STDMETHODCALLTYPE *DeleteItem )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey);
+            IMFAudioMediaType * This,
+            REFGUID guidKey);
         
         DECLSPEC_XFGVIRT(IMFAttributes, DeleteAllItems)
         HRESULT ( STDMETHODCALLTYPE *DeleteAllItems )( 
-            __RPC__in IMFAudioMediaType * This);
+            IMFAudioMediaType * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetUINT32)
         HRESULT ( STDMETHODCALLTYPE *SetUINT32 )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             UINT32 unValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetUINT64)
         HRESULT ( STDMETHODCALLTYPE *SetUINT64 )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             UINT64 unValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetDouble)
         HRESULT ( STDMETHODCALLTYPE *SetDouble )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             double fValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetGUID)
         HRESULT ( STDMETHODCALLTYPE *SetGUID )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
-            __RPC__in REFGUID guidValue);
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
+            REFGUID guidValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetString)
         HRESULT ( STDMETHODCALLTYPE *SetString )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR wszValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetBlob)
         HRESULT ( STDMETHODCALLTYPE *SetBlob )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][size_is][in] */ 
             _In_reads_(cbBufSize)  const UINT8 *pBuf,
             UINT32 cbBufSize);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetUnknown)
         HRESULT ( STDMETHODCALLTYPE *SetUnknown )( 
-            __RPC__in IMFAudioMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFAudioMediaType * This,
+            REFGUID guidKey,
             /* [annotation][in] */ 
             _In_  IUnknown *pUnknown);
         
         DECLSPEC_XFGVIRT(IMFAttributes, LockStore)
         HRESULT ( STDMETHODCALLTYPE *LockStore )( 
-            __RPC__in IMFAudioMediaType * This);
+            IMFAudioMediaType * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, UnlockStore)
         HRESULT ( STDMETHODCALLTYPE *UnlockStore )( 
-            __RPC__in IMFAudioMediaType * This);
+            IMFAudioMediaType * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetCount)
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
-            __RPC__in IMFAudioMediaType * This,
+            IMFAudioMediaType * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pcItems);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetItemByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetItemByIndex )( 
-            __RPC__in IMFAudioMediaType * This,
+            IMFAudioMediaType * This,
             UINT32 unIndex,
             /* [annotation][out] */ 
             _Out_  GUID *pguidKey,
-            /* [full][out][in] */ __RPC__inout_opt PROPVARIANT *pValue);
+            /* [full][out][in] */ PROPVARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, CopyAllItems)
         HRESULT ( STDMETHODCALLTYPE *CopyAllItems )( 
-            __RPC__in IMFAudioMediaType * This,
+            IMFAudioMediaType * This,
             /* [annotation][in] */ 
             _In_  IMFAttributes *pDest);
         
         DECLSPEC_XFGVIRT(IMFMediaType, GetMajorType)
         HRESULT ( STDMETHODCALLTYPE *GetMajorType )( 
-            __RPC__in IMFAudioMediaType * This,
+            IMFAudioMediaType * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidMajorType);
         
         DECLSPEC_XFGVIRT(IMFMediaType, IsCompressedFormat)
         HRESULT ( STDMETHODCALLTYPE *IsCompressedFormat )( 
-            __RPC__in IMFAudioMediaType * This,
+            IMFAudioMediaType * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfCompressed);
         
         DECLSPEC_XFGVIRT(IMFMediaType, IsEqual)
         HRESULT ( STDMETHODCALLTYPE *IsEqual )( 
-            __RPC__in IMFAudioMediaType * This,
+            IMFAudioMediaType * This,
             /* [annotation][in] */ 
             _In_  IMFMediaType *pIMediaType,
             /* [annotation][out] */ 
@@ -2935,7 +2935,7 @@ EXTERN_C const IID IID_IMFAudioMediaType;
         
         DECLSPEC_XFGVIRT(IMFMediaType, GetRepresentation)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetRepresentation )( 
-            __RPC__in IMFAudioMediaType * This,
+            IMFAudioMediaType * This,
             /* [annotation][in] */ 
             _In_  GUID guidRepresentation,
             /* [annotation][out] */ 
@@ -2943,7 +2943,7 @@ EXTERN_C const IID IID_IMFAudioMediaType;
         
         DECLSPEC_XFGVIRT(IMFMediaType, FreeRepresentation)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *FreeRepresentation )( 
-            __RPC__in IMFAudioMediaType * This,
+            IMFAudioMediaType * This,
             /* [annotation][in] */ 
             _In_  GUID guidRepresentation,
             /* [annotation][in] */ 
@@ -2951,7 +2951,7 @@ EXTERN_C const IID IID_IMFAudioMediaType;
         
         DECLSPEC_XFGVIRT(IMFAudioMediaType, GetAudioFormat)
         const WAVEFORMATEX *( STDMETHODCALLTYPE *GetAudioFormat )( 
-            __RPC__in IMFAudioMediaType * This);
+            IMFAudioMediaType * This);
         
         END_INTERFACE
     } IMFAudioMediaTypeVtbl;
@@ -3472,7 +3472,7 @@ EXTERN_C const IID IID_IMFVideoMediaType;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFVideoMediaType * This,
+            IMFVideoMediaType * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3480,89 +3480,89 @@ EXTERN_C const IID IID_IMFVideoMediaType;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFVideoMediaType * This);
+            IMFVideoMediaType * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFVideoMediaType * This);
+            IMFVideoMediaType * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetItem)
         HRESULT ( STDMETHODCALLTYPE *GetItem )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
-            /* [full][out][in] */ __RPC__inout_opt PROPVARIANT *pValue);
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
+            /* [full][out][in] */ PROPVARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetItemType)
         HRESULT ( STDMETHODCALLTYPE *GetItemType )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  MF_ATTRIBUTE_TYPE *pType);
         
         DECLSPEC_XFGVIRT(IMFAttributes, CompareItem)
         HRESULT ( STDMETHODCALLTYPE *CompareItem )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
-            __RPC__in REFPROPVARIANT Value,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
+            REFPROPVARIANT Value,
             /* [annotation][out] */ 
             _Out_  BOOL *pbResult);
         
         DECLSPEC_XFGVIRT(IMFAttributes, Compare)
         HRESULT ( STDMETHODCALLTYPE *Compare )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in_opt IMFAttributes *pTheirs,
+            IMFVideoMediaType * This,
+            IMFAttributes *pTheirs,
             MF_ATTRIBUTES_MATCH_TYPE MatchType,
             /* [annotation][out] */ 
             _Out_  BOOL *pbResult);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetUINT32)
         HRESULT ( STDMETHODCALLTYPE *GetUINT32 )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT32 *punValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetUINT64)
         HRESULT ( STDMETHODCALLTYPE *GetUINT64 )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT64 *punValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetDouble)
         HRESULT ( STDMETHODCALLTYPE *GetDouble )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  double *pfValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetGUID)
         HRESULT ( STDMETHODCALLTYPE *GetGUID )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  GUID *pguidValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetStringLength)
         HRESULT ( STDMETHODCALLTYPE *GetStringLength )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT32 *pcchLength);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetString)
         HRESULT ( STDMETHODCALLTYPE *GetString )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cchBufSize)  LPWSTR pwszValue,
             UINT32 cchBufSize,
-            /* [full][out][in] */ __RPC__inout_opt UINT32 *pcchLength);
+            /* [full][out][in] */ UINT32 *pcchLength);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetAllocatedString)
         HRESULT ( STDMETHODCALLTYPE *GetAllocatedString )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*pcchLength + 1)  LPWSTR *ppwszValue,
             /* [annotation][out] */ 
@@ -3570,24 +3570,24 @@ EXTERN_C const IID IID_IMFVideoMediaType;
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetBlobSize)
         HRESULT ( STDMETHODCALLTYPE *GetBlobSize )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT32 *pcbBlobSize);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetBlob)
         HRESULT ( STDMETHODCALLTYPE *GetBlob )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cbBufSize)  UINT8 *pBuf,
             UINT32 cbBufSize,
-            /* [full][out][in] */ __RPC__inout_opt UINT32 *pcbBlobSize);
+            /* [full][out][in] */ UINT32 *pcbBlobSize);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetAllocatedBlob)
         HRESULT ( STDMETHODCALLTYPE *GetAllocatedBlob )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*pcbSize)  UINT8 **ppBuf,
             /* [annotation][out] */ 
@@ -3595,116 +3595,116 @@ EXTERN_C const IID IID_IMFVideoMediaType;
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetUnknown)
         HRESULT ( STDMETHODCALLTYPE *GetUnknown )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
-            __RPC__in REFIID riid,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
+            REFIID riid,
             /* [annotation][iid_is][out] */ 
             _COM_Outptr_  LPVOID *ppv);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetItem)
         HRESULT ( STDMETHODCALLTYPE *SetItem )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
-            __RPC__in REFPROPVARIANT Value);
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
+            REFPROPVARIANT Value);
         
         DECLSPEC_XFGVIRT(IMFAttributes, DeleteItem)
         HRESULT ( STDMETHODCALLTYPE *DeleteItem )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey);
+            IMFVideoMediaType * This,
+            REFGUID guidKey);
         
         DECLSPEC_XFGVIRT(IMFAttributes, DeleteAllItems)
         HRESULT ( STDMETHODCALLTYPE *DeleteAllItems )( 
-            __RPC__in IMFVideoMediaType * This);
+            IMFVideoMediaType * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetUINT32)
         HRESULT ( STDMETHODCALLTYPE *SetUINT32 )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             UINT32 unValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetUINT64)
         HRESULT ( STDMETHODCALLTYPE *SetUINT64 )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             UINT64 unValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetDouble)
         HRESULT ( STDMETHODCALLTYPE *SetDouble )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             double fValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetGUID)
         HRESULT ( STDMETHODCALLTYPE *SetGUID )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
-            __RPC__in REFGUID guidValue);
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
+            REFGUID guidValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetString)
         HRESULT ( STDMETHODCALLTYPE *SetString )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR wszValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetBlob)
         HRESULT ( STDMETHODCALLTYPE *SetBlob )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][size_is][in] */ 
             _In_reads_(cbBufSize)  const UINT8 *pBuf,
             UINT32 cbBufSize);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetUnknown)
         HRESULT ( STDMETHODCALLTYPE *SetUnknown )( 
-            __RPC__in IMFVideoMediaType * This,
-            __RPC__in REFGUID guidKey,
+            IMFVideoMediaType * This,
+            REFGUID guidKey,
             /* [annotation][in] */ 
             _In_  IUnknown *pUnknown);
         
         DECLSPEC_XFGVIRT(IMFAttributes, LockStore)
         HRESULT ( STDMETHODCALLTYPE *LockStore )( 
-            __RPC__in IMFVideoMediaType * This);
+            IMFVideoMediaType * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, UnlockStore)
         HRESULT ( STDMETHODCALLTYPE *UnlockStore )( 
-            __RPC__in IMFVideoMediaType * This);
+            IMFVideoMediaType * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetCount)
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
-            __RPC__in IMFVideoMediaType * This,
+            IMFVideoMediaType * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pcItems);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetItemByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetItemByIndex )( 
-            __RPC__in IMFVideoMediaType * This,
+            IMFVideoMediaType * This,
             UINT32 unIndex,
             /* [annotation][out] */ 
             _Out_  GUID *pguidKey,
-            /* [full][out][in] */ __RPC__inout_opt PROPVARIANT *pValue);
+            /* [full][out][in] */ PROPVARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, CopyAllItems)
         HRESULT ( STDMETHODCALLTYPE *CopyAllItems )( 
-            __RPC__in IMFVideoMediaType * This,
+            IMFVideoMediaType * This,
             /* [annotation][in] */ 
             _In_  IMFAttributes *pDest);
         
         DECLSPEC_XFGVIRT(IMFMediaType, GetMajorType)
         HRESULT ( STDMETHODCALLTYPE *GetMajorType )( 
-            __RPC__in IMFVideoMediaType * This,
+            IMFVideoMediaType * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidMajorType);
         
         DECLSPEC_XFGVIRT(IMFMediaType, IsCompressedFormat)
         HRESULT ( STDMETHODCALLTYPE *IsCompressedFormat )( 
-            __RPC__in IMFVideoMediaType * This,
+            IMFVideoMediaType * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfCompressed);
         
         DECLSPEC_XFGVIRT(IMFMediaType, IsEqual)
         HRESULT ( STDMETHODCALLTYPE *IsEqual )( 
-            __RPC__in IMFVideoMediaType * This,
+            IMFVideoMediaType * This,
             /* [annotation][in] */ 
             _In_  IMFMediaType *pIMediaType,
             /* [annotation][out] */ 
@@ -3712,7 +3712,7 @@ EXTERN_C const IID IID_IMFVideoMediaType;
         
         DECLSPEC_XFGVIRT(IMFMediaType, GetRepresentation)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetRepresentation )( 
-            __RPC__in IMFVideoMediaType * This,
+            IMFVideoMediaType * This,
             /* [annotation][in] */ 
             _In_  GUID guidRepresentation,
             /* [annotation][out] */ 
@@ -3720,7 +3720,7 @@ EXTERN_C const IID IID_IMFVideoMediaType;
         
         DECLSPEC_XFGVIRT(IMFMediaType, FreeRepresentation)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *FreeRepresentation )( 
-            __RPC__in IMFVideoMediaType * This,
+            IMFVideoMediaType * This,
             /* [annotation][in] */ 
             _In_  GUID guidRepresentation,
             /* [annotation][in] */ 
@@ -3728,11 +3728,11 @@ EXTERN_C const IID IID_IMFVideoMediaType;
         
         DECLSPEC_XFGVIRT(IMFVideoMediaType, GetVideoFormat)
         const MFVIDEOFORMAT *( STDMETHODCALLTYPE *GetVideoFormat )( 
-            __RPC__in IMFVideoMediaType * This);
+            IMFVideoMediaType * This);
         
         DECLSPEC_XFGVIRT(IMFVideoMediaType, GetVideoRepresentation)
         HRESULT ( STDMETHODCALLTYPE *GetVideoRepresentation )( 
-            __RPC__in IMFVideoMediaType * This,
+            IMFVideoMediaType * This,
             /* [annotation][in] */ 
             _In_  GUID guidRepresentation,
             /* [annotation][out] */ 
@@ -3979,7 +3979,7 @@ EXTERN_C const IID IID_IMFAsyncResult;
         
         DECLSPEC_XFGVIRT(IMFAsyncResult, GetStateNoAddRef)
         /* [local] */ IUnknown *( STDMETHODCALLTYPE *GetStateNoAddRef )( 
-            __RPC__in IMFAsyncResult * This);
+            IMFAsyncResult * This);
         
         END_INTERFACE
     } IMFAsyncResultVtbl;
@@ -4176,7 +4176,7 @@ EXTERN_C const IID IID_IMFAsyncCallbackLogging;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFAsyncCallbackLogging * This,
+            IMFAsyncCallbackLogging * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4184,15 +4184,15 @@ EXTERN_C const IID IID_IMFAsyncCallbackLogging;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFAsyncCallbackLogging * This);
+            IMFAsyncCallbackLogging * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFAsyncCallbackLogging * This);
+            IMFAsyncCallbackLogging * This);
         
         DECLSPEC_XFGVIRT(IMFAsyncCallback, GetParameters)
         HRESULT ( STDMETHODCALLTYPE *GetParameters )( 
-            __RPC__in IMFAsyncCallbackLogging * This,
+            IMFAsyncCallbackLogging * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwFlags,
             /* [annotation][out] */ 
@@ -4200,17 +4200,17 @@ EXTERN_C const IID IID_IMFAsyncCallbackLogging;
         
         DECLSPEC_XFGVIRT(IMFAsyncCallback, Invoke)
         HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            __RPC__in IMFAsyncCallbackLogging * This,
+            IMFAsyncCallbackLogging * This,
             /* [annotation][in] */ 
             _In_  IMFAsyncResult *pAsyncResult);
         
         DECLSPEC_XFGVIRT(IMFAsyncCallbackLogging, GetObjectPointer)
         void *( STDMETHODCALLTYPE *GetObjectPointer )( 
-            __RPC__in IMFAsyncCallbackLogging * This);
+            IMFAsyncCallbackLogging * This);
         
         DECLSPEC_XFGVIRT(IMFAsyncCallbackLogging, GetObjectTag)
         DWORD ( STDMETHODCALLTYPE *GetObjectTag )( 
-            __RPC__in IMFAsyncCallbackLogging * This);
+            IMFAsyncCallbackLogging * This);
         
         END_INTERFACE
     } IMFAsyncCallbackLoggingVtbl;
@@ -4883,7 +4883,7 @@ EXTERN_C const IID IID_IMFMediaEventGenerator;
             /* [annotation][in] */ 
             _In_  HRESULT hrStatus,
             /* [annotation][unique][in] */ 
-            _In_opt_  const PROPVARIANT *pvValue) = 0;
+            _In_  const PROPVARIANT *pvValue) = 0;
         
     };
     
@@ -4920,7 +4920,7 @@ EXTERN_C const IID IID_IMFMediaEventGenerator;
         
         DECLSPEC_XFGVIRT(IMFMediaEventGenerator, BeginGetEvent)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *BeginGetEvent )( 
-            __RPC__in IMFMediaEventGenerator * This,
+            IMFMediaEventGenerator * This,
             /* [annotation][in] */ 
             _In_  IMFAsyncCallback *pCallback,
             /* [annotation][in] */ 
@@ -4928,7 +4928,7 @@ EXTERN_C const IID IID_IMFMediaEventGenerator;
         
         DECLSPEC_XFGVIRT(IMFMediaEventGenerator, EndGetEvent)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *EndGetEvent )( 
-            __RPC__in IMFMediaEventGenerator * This,
+            IMFMediaEventGenerator * This,
             /* [annotation][in] */ 
             _In_  IMFAsyncResult *pResult,
             /* [annotation][out] */ 
@@ -4944,7 +4944,7 @@ EXTERN_C const IID IID_IMFMediaEventGenerator;
             /* [annotation][in] */ 
             _In_  HRESULT hrStatus,
             /* [annotation][unique][in] */ 
-            _In_opt_  const PROPVARIANT *pvValue);
+            _In_  const PROPVARIANT *pvValue);
         
         END_INTERFACE
     } IMFMediaEventGeneratorVtbl;
@@ -5315,7 +5315,7 @@ EXTERN_C const IID IID_IMFByteStream;
         
         DECLSPEC_XFGVIRT(IMFByteStream, BeginRead)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *BeginRead )( 
-            __RPC__in IMFByteStream * This,
+            IMFByteStream * This,
             /* [annotation][out] */ 
             _Out_writes_bytes_(cb)  BYTE *pb,
             /* [annotation][in] */ 
@@ -5327,7 +5327,7 @@ EXTERN_C const IID IID_IMFByteStream;
         
         DECLSPEC_XFGVIRT(IMFByteStream, EndRead)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *EndRead )( 
-            __RPC__in IMFByteStream * This,
+            IMFByteStream * This,
             /* [annotation][in] */ 
             _In_  IMFAsyncResult *pResult,
             /* [annotation][out] */ 
@@ -5344,7 +5344,7 @@ EXTERN_C const IID IID_IMFByteStream;
         
         DECLSPEC_XFGVIRT(IMFByteStream, BeginWrite)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *BeginWrite )( 
-            __RPC__in IMFByteStream * This,
+            IMFByteStream * This,
             /* [annotation][in] */ 
             _In_reads_bytes_(cb)  const BYTE *pb,
             /* [annotation][in] */ 
@@ -5356,7 +5356,7 @@ EXTERN_C const IID IID_IMFByteStream;
         
         DECLSPEC_XFGVIRT(IMFByteStream, EndWrite)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *EndWrite )( 
-            __RPC__in IMFByteStream * This,
+            IMFByteStream * This,
             /* [annotation][in] */ 
             _In_  IMFAsyncResult *pResult,
             /* [annotation][out] */ 
@@ -5583,7 +5583,7 @@ EXTERN_C const IID IID_IMFByteStreamProxyClassFactory;
             /* [annotation][in] */ 
             _In_  IMFByteStream *pByteStream,
             /* [annotation][unique][in] */ 
-            _In_opt_  IMFAttributes *pAttributes,
+            _In_  IMFAttributes *pAttributes,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5620,7 +5620,7 @@ EXTERN_C const IID IID_IMFByteStreamProxyClassFactory;
             /* [annotation][in] */ 
             _In_  IMFByteStream *pByteStream,
             /* [annotation][unique][in] */ 
-            _In_opt_  IMFAttributes *pAttributes,
+            _In_  IMFAttributes *pAttributes,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6023,7 +6023,7 @@ EXTERN_C const IID IID_IMFMediaEventQueue;
             /* [annotation][in] */ 
             _In_  HRESULT hrStatus,
             /* [annotation][unique][in] */ 
-            _In_opt_  const PROPVARIANT *pvValue) = 0;
+            _In_  const PROPVARIANT *pvValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE QueueEventParamUnk( 
             /* [annotation][in] */ 
@@ -6033,7 +6033,7 @@ EXTERN_C const IID IID_IMFMediaEventQueue;
             /* [annotation][in] */ 
             _In_  HRESULT hrStatus,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *pUnk) = 0;
+            _In_  IUnknown *pUnk) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Shutdown( void) = 0;
         
@@ -6048,7 +6048,7 @@ EXTERN_C const IID IID_IMFMediaEventQueue;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFMediaEventQueue * This,
+            IMFMediaEventQueue * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6056,15 +6056,15 @@ EXTERN_C const IID IID_IMFMediaEventQueue;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFMediaEventQueue * This);
+            IMFMediaEventQueue * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFMediaEventQueue * This);
+            IMFMediaEventQueue * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEventQueue, GetEvent)
         HRESULT ( STDMETHODCALLTYPE *GetEvent )( 
-            __RPC__in IMFMediaEventQueue * This,
+            IMFMediaEventQueue * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][out] */ 
@@ -6072,7 +6072,7 @@ EXTERN_C const IID IID_IMFMediaEventQueue;
         
         DECLSPEC_XFGVIRT(IMFMediaEventQueue, BeginGetEvent)
         HRESULT ( STDMETHODCALLTYPE *BeginGetEvent )( 
-            __RPC__in IMFMediaEventQueue * This,
+            IMFMediaEventQueue * This,
             /* [annotation][in] */ 
             _In_  IMFAsyncCallback *pCallback,
             /* [annotation][in] */ 
@@ -6080,7 +6080,7 @@ EXTERN_C const IID IID_IMFMediaEventQueue;
         
         DECLSPEC_XFGVIRT(IMFMediaEventQueue, EndGetEvent)
         HRESULT ( STDMETHODCALLTYPE *EndGetEvent )( 
-            __RPC__in IMFMediaEventQueue * This,
+            IMFMediaEventQueue * This,
             /* [annotation][in] */ 
             _In_  IMFAsyncResult *pResult,
             /* [annotation][out] */ 
@@ -6088,13 +6088,13 @@ EXTERN_C const IID IID_IMFMediaEventQueue;
         
         DECLSPEC_XFGVIRT(IMFMediaEventQueue, QueueEvent)
         HRESULT ( STDMETHODCALLTYPE *QueueEvent )( 
-            __RPC__in IMFMediaEventQueue * This,
+            IMFMediaEventQueue * This,
             /* [annotation][in] */ 
             _In_  IMFMediaEvent *pEvent);
         
         DECLSPEC_XFGVIRT(IMFMediaEventQueue, QueueEventParamVar)
         HRESULT ( STDMETHODCALLTYPE *QueueEventParamVar )( 
-            __RPC__in IMFMediaEventQueue * This,
+            IMFMediaEventQueue * This,
             /* [annotation][in] */ 
             _In_  MediaEventType met,
             /* [annotation][in] */ 
@@ -6102,11 +6102,11 @@ EXTERN_C const IID IID_IMFMediaEventQueue;
             /* [annotation][in] */ 
             _In_  HRESULT hrStatus,
             /* [annotation][unique][in] */ 
-            _In_opt_  const PROPVARIANT *pvValue);
+            _In_  const PROPVARIANT *pvValue);
         
         DECLSPEC_XFGVIRT(IMFMediaEventQueue, QueueEventParamUnk)
         HRESULT ( STDMETHODCALLTYPE *QueueEventParamUnk )( 
-            __RPC__in IMFMediaEventQueue * This,
+            IMFMediaEventQueue * This,
             /* [annotation][in] */ 
             _In_  MediaEventType met,
             /* [annotation][in] */ 
@@ -6114,11 +6114,11 @@ EXTERN_C const IID IID_IMFMediaEventQueue;
             /* [annotation][in] */ 
             _In_  HRESULT hrStatus,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *pUnk);
+            _In_  IUnknown *pUnk);
         
         DECLSPEC_XFGVIRT(IMFMediaEventQueue, Shutdown)
         HRESULT ( STDMETHODCALLTYPE *Shutdown )( 
-            __RPC__in IMFMediaEventQueue * This);
+            IMFMediaEventQueue * This);
         
         END_INTERFACE
     } IMFMediaEventQueueVtbl;
@@ -6194,7 +6194,7 @@ EXTERN_C const IID IID_IMFActivate;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_  void **ppv) = 0;
+            _COM_Outptr_retval_  void **ppv) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ShutdownObject( void) = 0;
         
@@ -6435,7 +6435,7 @@ EXTERN_C const IID IID_IMFActivate;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_  void **ppv);
+            _COM_Outptr_retval_  void **ppv);
         
         DECLSPEC_XFGVIRT(IMFActivate, ShutdownObject)
         HRESULT ( STDMETHODCALLTYPE *ShutdownObject )( 
@@ -6640,7 +6640,7 @@ EXTERN_C const IID IID_IMFPluginControl;
         
         virtual HRESULT STDMETHODCALLTYPE IsDisabled( 
             DWORD pluginType,
-            __RPC__in REFCLSID clsid) = 0;
+            REFCLSID clsid) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDisabledByIndex( 
             DWORD pluginType,
@@ -6650,7 +6650,7 @@ EXTERN_C const IID IID_IMFPluginControl;
         
         virtual HRESULT STDMETHODCALLTYPE SetDisabled( 
             DWORD pluginType,
-            __RPC__in REFCLSID clsid,
+            REFCLSID clsid,
             BOOL disabled) = 0;
         
     };
@@ -6664,7 +6664,7 @@ EXTERN_C const IID IID_IMFPluginControl;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFPluginControl * This,
+            IMFPluginControl * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6672,15 +6672,15 @@ EXTERN_C const IID IID_IMFPluginControl;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFPluginControl * This);
+            IMFPluginControl * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFPluginControl * This);
+            IMFPluginControl * This);
         
         DECLSPEC_XFGVIRT(IMFPluginControl, GetPreferredClsid)
         HRESULT ( STDMETHODCALLTYPE *GetPreferredClsid )( 
-            __RPC__in IMFPluginControl * This,
+            IMFPluginControl * This,
             DWORD pluginType,
             /* [annotation] */ 
             _In_  LPCWSTR selector,
@@ -6689,7 +6689,7 @@ EXTERN_C const IID IID_IMFPluginControl;
         
         DECLSPEC_XFGVIRT(IMFPluginControl, GetPreferredClsidByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetPreferredClsidByIndex )( 
-            __RPC__in IMFPluginControl * This,
+            IMFPluginControl * This,
             DWORD pluginType,
             DWORD index,
             /* [annotation] */ 
@@ -6699,7 +6699,7 @@ EXTERN_C const IID IID_IMFPluginControl;
         
         DECLSPEC_XFGVIRT(IMFPluginControl, SetPreferredClsid)
         HRESULT ( STDMETHODCALLTYPE *SetPreferredClsid )( 
-            __RPC__in IMFPluginControl * This,
+            IMFPluginControl * This,
             DWORD pluginType,
             /* [annotation] */ 
             _In_  LPCWSTR selector,
@@ -6708,13 +6708,13 @@ EXTERN_C const IID IID_IMFPluginControl;
         
         DECLSPEC_XFGVIRT(IMFPluginControl, IsDisabled)
         HRESULT ( STDMETHODCALLTYPE *IsDisabled )( 
-            __RPC__in IMFPluginControl * This,
+            IMFPluginControl * This,
             DWORD pluginType,
-            __RPC__in REFCLSID clsid);
+            REFCLSID clsid);
         
         DECLSPEC_XFGVIRT(IMFPluginControl, GetDisabledByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetDisabledByIndex )( 
-            __RPC__in IMFPluginControl * This,
+            IMFPluginControl * This,
             DWORD pluginType,
             DWORD index,
             /* [annotation] */ 
@@ -6722,9 +6722,9 @@ EXTERN_C const IID IID_IMFPluginControl;
         
         DECLSPEC_XFGVIRT(IMFPluginControl, SetDisabled)
         HRESULT ( STDMETHODCALLTYPE *SetDisabled )( 
-            __RPC__in IMFPluginControl * This,
+            IMFPluginControl * This,
             DWORD pluginType,
-            __RPC__in REFCLSID clsid,
+            REFCLSID clsid,
             BOOL disabled);
         
         END_INTERFACE
@@ -6826,7 +6826,7 @@ EXTERN_C const IID IID_IMFPluginControl2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFPluginControl2 * This,
+            IMFPluginControl2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6834,15 +6834,15 @@ EXTERN_C const IID IID_IMFPluginControl2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFPluginControl2 * This);
+            IMFPluginControl2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFPluginControl2 * This);
+            IMFPluginControl2 * This);
         
         DECLSPEC_XFGVIRT(IMFPluginControl, GetPreferredClsid)
         HRESULT ( STDMETHODCALLTYPE *GetPreferredClsid )( 
-            __RPC__in IMFPluginControl2 * This,
+            IMFPluginControl2 * This,
             DWORD pluginType,
             /* [annotation] */ 
             _In_  LPCWSTR selector,
@@ -6851,7 +6851,7 @@ EXTERN_C const IID IID_IMFPluginControl2;
         
         DECLSPEC_XFGVIRT(IMFPluginControl, GetPreferredClsidByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetPreferredClsidByIndex )( 
-            __RPC__in IMFPluginControl2 * This,
+            IMFPluginControl2 * This,
             DWORD pluginType,
             DWORD index,
             /* [annotation] */ 
@@ -6861,7 +6861,7 @@ EXTERN_C const IID IID_IMFPluginControl2;
         
         DECLSPEC_XFGVIRT(IMFPluginControl, SetPreferredClsid)
         HRESULT ( STDMETHODCALLTYPE *SetPreferredClsid )( 
-            __RPC__in IMFPluginControl2 * This,
+            IMFPluginControl2 * This,
             DWORD pluginType,
             /* [annotation] */ 
             _In_  LPCWSTR selector,
@@ -6870,13 +6870,13 @@ EXTERN_C const IID IID_IMFPluginControl2;
         
         DECLSPEC_XFGVIRT(IMFPluginControl, IsDisabled)
         HRESULT ( STDMETHODCALLTYPE *IsDisabled )( 
-            __RPC__in IMFPluginControl2 * This,
+            IMFPluginControl2 * This,
             DWORD pluginType,
-            __RPC__in REFCLSID clsid);
+            REFCLSID clsid);
         
         DECLSPEC_XFGVIRT(IMFPluginControl, GetDisabledByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetDisabledByIndex )( 
-            __RPC__in IMFPluginControl2 * This,
+            IMFPluginControl2 * This,
             DWORD pluginType,
             DWORD index,
             /* [annotation] */ 
@@ -6884,14 +6884,14 @@ EXTERN_C const IID IID_IMFPluginControl2;
         
         DECLSPEC_XFGVIRT(IMFPluginControl, SetDisabled)
         HRESULT ( STDMETHODCALLTYPE *SetDisabled )( 
-            __RPC__in IMFPluginControl2 * This,
+            IMFPluginControl2 * This,
             DWORD pluginType,
-            __RPC__in REFCLSID clsid,
+            REFCLSID clsid,
             BOOL disabled);
         
         DECLSPEC_XFGVIRT(IMFPluginControl2, SetPolicy)
         HRESULT ( STDMETHODCALLTYPE *SetPolicy )( 
-            __RPC__in IMFPluginControl2 * This,
+            IMFPluginControl2 * This,
             /* [annotation][in] */ 
             _In_  MF_PLUGIN_CONTROL_POLICY policy);
         
@@ -6988,7 +6988,7 @@ EXTERN_C const IID IID_IMFDXGIDeviceManager;
             /* [annotation] */ 
             _In_  REFIID riid,
             /* [annotation] */ 
-            _COM_Outptr_  void **ppService) = 0;
+            _Outptr_  void **ppService) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE LockDevice( 
             /* [annotation] */ 
@@ -7031,7 +7031,7 @@ EXTERN_C const IID IID_IMFDXGIDeviceManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFDXGIDeviceManager * This,
+            IMFDXGIDeviceManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7039,31 +7039,31 @@ EXTERN_C const IID IID_IMFDXGIDeviceManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFDXGIDeviceManager * This);
+            IMFDXGIDeviceManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFDXGIDeviceManager * This);
+            IMFDXGIDeviceManager * This);
         
         DECLSPEC_XFGVIRT(IMFDXGIDeviceManager, CloseDeviceHandle)
         HRESULT ( STDMETHODCALLTYPE *CloseDeviceHandle )( 
-            __RPC__in IMFDXGIDeviceManager * This,
+            IMFDXGIDeviceManager * This,
             /* [annotation] */ 
             _In_  HANDLE hDevice);
         
         DECLSPEC_XFGVIRT(IMFDXGIDeviceManager, GetVideoService)
         HRESULT ( STDMETHODCALLTYPE *GetVideoService )( 
-            __RPC__in IMFDXGIDeviceManager * This,
+            IMFDXGIDeviceManager * This,
             /* [annotation] */ 
             _In_  HANDLE hDevice,
             /* [annotation] */ 
             _In_  REFIID riid,
             /* [annotation] */ 
-            _COM_Outptr_  void **ppService);
+            _Outptr_  void **ppService);
         
         DECLSPEC_XFGVIRT(IMFDXGIDeviceManager, LockDevice)
         HRESULT ( STDMETHODCALLTYPE *LockDevice )( 
-            __RPC__in IMFDXGIDeviceManager * This,
+            IMFDXGIDeviceManager * This,
             /* [annotation] */ 
             _In_  HANDLE hDevice,
             /* [annotation] */ 
@@ -7075,13 +7075,13 @@ EXTERN_C const IID IID_IMFDXGIDeviceManager;
         
         DECLSPEC_XFGVIRT(IMFDXGIDeviceManager, OpenDeviceHandle)
         HRESULT ( STDMETHODCALLTYPE *OpenDeviceHandle )( 
-            __RPC__in IMFDXGIDeviceManager * This,
+            IMFDXGIDeviceManager * This,
             /* [annotation] */ 
             _Out_  HANDLE *phDevice);
         
         DECLSPEC_XFGVIRT(IMFDXGIDeviceManager, ResetDevice)
         HRESULT ( STDMETHODCALLTYPE *ResetDevice )( 
-            __RPC__in IMFDXGIDeviceManager * This,
+            IMFDXGIDeviceManager * This,
             /* [annotation] */ 
             _In_  IUnknown *pUnkDevice,
             /* [annotation] */ 
@@ -7089,13 +7089,13 @@ EXTERN_C const IID IID_IMFDXGIDeviceManager;
         
         DECLSPEC_XFGVIRT(IMFDXGIDeviceManager, TestDevice)
         HRESULT ( STDMETHODCALLTYPE *TestDevice )( 
-            __RPC__in IMFDXGIDeviceManager * This,
+            IMFDXGIDeviceManager * This,
             /* [annotation] */ 
             _In_  HANDLE hDevice);
         
         DECLSPEC_XFGVIRT(IMFDXGIDeviceManager, UnlockDevice)
         HRESULT ( STDMETHODCALLTYPE *UnlockDevice )( 
-            __RPC__in IMFDXGIDeviceManager * This,
+            IMFDXGIDeviceManager * This,
             /* [annotation] */ 
             _In_  HANDLE hDevice,
             /* [annotation] */ 
@@ -7222,7 +7222,7 @@ EXTERN_C const IID IID_IMFMuxStreamAttributesManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFMuxStreamAttributesManager * This,
+            IMFMuxStreamAttributesManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7230,21 +7230,21 @@ EXTERN_C const IID IID_IMFMuxStreamAttributesManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFMuxStreamAttributesManager * This);
+            IMFMuxStreamAttributesManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFMuxStreamAttributesManager * This);
+            IMFMuxStreamAttributesManager * This);
         
         DECLSPEC_XFGVIRT(IMFMuxStreamAttributesManager, GetStreamCount)
         HRESULT ( STDMETHODCALLTYPE *GetStreamCount )( 
-            __RPC__in IMFMuxStreamAttributesManager * This,
+            IMFMuxStreamAttributesManager * This,
             /* [annotation] */ 
             _Out_  DWORD *pdwMuxStreamCount);
         
         DECLSPEC_XFGVIRT(IMFMuxStreamAttributesManager, GetAttributes)
         HRESULT ( STDMETHODCALLTYPE *GetAttributes )( 
-            __RPC__in IMFMuxStreamAttributesManager * This,
+            IMFMuxStreamAttributesManager * This,
             /* [annotation] */ 
             _In_  DWORD dwMuxStreamIndex,
             /* [annotation] */ 
@@ -7344,7 +7344,7 @@ EXTERN_C const IID IID_IMFMuxStreamMediaTypeManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFMuxStreamMediaTypeManager * This,
+            IMFMuxStreamMediaTypeManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7352,21 +7352,21 @@ EXTERN_C const IID IID_IMFMuxStreamMediaTypeManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFMuxStreamMediaTypeManager * This);
+            IMFMuxStreamMediaTypeManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFMuxStreamMediaTypeManager * This);
+            IMFMuxStreamMediaTypeManager * This);
         
         DECLSPEC_XFGVIRT(IMFMuxStreamMediaTypeManager, GetStreamCount)
         HRESULT ( STDMETHODCALLTYPE *GetStreamCount )( 
-            __RPC__in IMFMuxStreamMediaTypeManager * This,
+            IMFMuxStreamMediaTypeManager * This,
             /* [annotation] */ 
             _Out_  DWORD *pdwMuxStreamCount);
         
         DECLSPEC_XFGVIRT(IMFMuxStreamMediaTypeManager, GetMediaType)
         HRESULT ( STDMETHODCALLTYPE *GetMediaType )( 
-            __RPC__in IMFMuxStreamMediaTypeManager * This,
+            IMFMuxStreamMediaTypeManager * This,
             /* [annotation] */ 
             _In_  DWORD dwMuxStreamIndex,
             /* [annotation] */ 
@@ -7374,25 +7374,25 @@ EXTERN_C const IID IID_IMFMuxStreamMediaTypeManager;
         
         DECLSPEC_XFGVIRT(IMFMuxStreamMediaTypeManager, GetStreamConfigurationCount)
         HRESULT ( STDMETHODCALLTYPE *GetStreamConfigurationCount )( 
-            __RPC__in IMFMuxStreamMediaTypeManager * This,
+            IMFMuxStreamMediaTypeManager * This,
             /* [annotation] */ 
             _Out_  DWORD *pdwCount);
         
         DECLSPEC_XFGVIRT(IMFMuxStreamMediaTypeManager, AddStreamConfiguration)
         HRESULT ( STDMETHODCALLTYPE *AddStreamConfiguration )( 
-            __RPC__in IMFMuxStreamMediaTypeManager * This,
+            IMFMuxStreamMediaTypeManager * This,
             /* [annotation] */ 
             _In_  ULONGLONG ullStreamMask);
         
         DECLSPEC_XFGVIRT(IMFMuxStreamMediaTypeManager, RemoveStreamConfiguration)
         HRESULT ( STDMETHODCALLTYPE *RemoveStreamConfiguration )( 
-            __RPC__in IMFMuxStreamMediaTypeManager * This,
+            IMFMuxStreamMediaTypeManager * This,
             /* [annotation] */ 
             _In_  ULONGLONG ullStreamMask);
         
         DECLSPEC_XFGVIRT(IMFMuxStreamMediaTypeManager, GetStreamConfiguration)
         HRESULT ( STDMETHODCALLTYPE *GetStreamConfiguration )( 
-            __RPC__in IMFMuxStreamMediaTypeManager * This,
+            IMFMuxStreamMediaTypeManager * This,
             /* [annotation] */ 
             _In_  DWORD ulIndex,
             /* [annotation] */ 
@@ -7488,7 +7488,7 @@ EXTERN_C const IID IID_IMFMuxStreamSampleManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFMuxStreamSampleManager * This,
+            IMFMuxStreamSampleManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7496,21 +7496,21 @@ EXTERN_C const IID IID_IMFMuxStreamSampleManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFMuxStreamSampleManager * This);
+            IMFMuxStreamSampleManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFMuxStreamSampleManager * This);
+            IMFMuxStreamSampleManager * This);
         
         DECLSPEC_XFGVIRT(IMFMuxStreamSampleManager, GetStreamCount)
         HRESULT ( STDMETHODCALLTYPE *GetStreamCount )( 
-            __RPC__in IMFMuxStreamSampleManager * This,
+            IMFMuxStreamSampleManager * This,
             /* [annotation] */ 
             _Out_  DWORD *pdwMuxStreamCount);
         
         DECLSPEC_XFGVIRT(IMFMuxStreamSampleManager, GetSample)
         HRESULT ( STDMETHODCALLTYPE *GetSample )( 
-            __RPC__in IMFMuxStreamSampleManager * This,
+            IMFMuxStreamSampleManager * This,
             /* [annotation] */ 
             _In_  DWORD dwMuxStreamIndex,
             /* [annotation] */ 
@@ -7518,7 +7518,7 @@ EXTERN_C const IID IID_IMFMuxStreamSampleManager;
         
         DECLSPEC_XFGVIRT(IMFMuxStreamSampleManager, GetStreamConfiguration)
         ULONGLONG ( STDMETHODCALLTYPE *GetStreamConfiguration )( 
-            __RPC__in IMFMuxStreamSampleManager * This);
+            IMFMuxStreamSampleManager * This);
         
         END_INTERFACE
     } IMFMuxStreamSampleManagerVtbl;
@@ -7593,7 +7593,7 @@ EXTERN_C const IID IID_IMFSecureBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFSecureBuffer * This,
+            IMFSecureBuffer * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7601,15 +7601,15 @@ EXTERN_C const IID IID_IMFSecureBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFSecureBuffer * This);
+            IMFSecureBuffer * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFSecureBuffer * This);
+            IMFSecureBuffer * This);
         
         DECLSPEC_XFGVIRT(IMFSecureBuffer, GetIdentifier)
         HRESULT ( STDMETHODCALLTYPE *GetIdentifier )( 
-            __RPC__in IMFSecureBuffer * This,
+            IMFSecureBuffer * This,
             /* [annotation][out] */ 
             _Out_  GUID *pGuidIdentifier);
         
@@ -7684,7 +7684,7 @@ unsigned char * __RPC_USER  LPSAFEARRAY_UserUnmarshal64(__RPC__in unsigned long 
 void                      __RPC_USER  LPSAFEARRAY_UserFree64(     __RPC__in unsigned long *, __RPC__in LPSAFEARRAY * ); 
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IMFMediaEventGenerator_BeginGetEvent_Proxy( 
-    __RPC__in IMFMediaEventGenerator * This,
+    IMFMediaEventGenerator * This,
     /* [annotation][in] */ 
     _In_  IMFAsyncCallback *pCallback,
     /* [annotation][in] */ 
@@ -7697,7 +7697,7 @@ void                      __RPC_USER  LPSAFEARRAY_UserFree64(     __RPC__in unsi
     _In_  IMFRemoteAsyncCallback *pCallback);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IMFMediaEventGenerator_EndGetEvent_Proxy( 
-    __RPC__in IMFMediaEventGenerator * This,
+    IMFMediaEventGenerator * This,
     /* [annotation][in] */ 
     _In_  IMFAsyncResult *pResult,
     /* [annotation][out] */ 
@@ -7714,7 +7714,7 @@ void                      __RPC_USER  LPSAFEARRAY_UserFree64(     __RPC__in unsi
     _Out_writes_(*pcbEvent)  BYTE **ppbEvent);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IMFByteStream_BeginRead_Proxy( 
-    __RPC__in IMFByteStream * This,
+    IMFByteStream * This,
     /* [annotation][out] */ 
     _Out_writes_bytes_(cb)  BYTE *pb,
     /* [annotation][in] */ 
@@ -7733,7 +7733,7 @@ void                      __RPC_USER  LPSAFEARRAY_UserFree64(     __RPC__in unsi
     _In_  IMFRemoteAsyncCallback *pCallback);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IMFByteStream_EndRead_Proxy( 
-    __RPC__in IMFByteStream * This,
+    IMFByteStream * This,
     /* [annotation][in] */ 
     _In_  IMFAsyncResult *pResult,
     /* [annotation][out] */ 
@@ -7752,7 +7752,7 @@ void                      __RPC_USER  LPSAFEARRAY_UserFree64(     __RPC__in unsi
     _Inout_  ULONG *pcbRead);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IMFByteStream_BeginWrite_Proxy( 
-    __RPC__in IMFByteStream * This,
+    IMFByteStream * This,
     /* [annotation][in] */ 
     _In_reads_bytes_(cb)  const BYTE *pb,
     /* [annotation][in] */ 
@@ -7773,7 +7773,7 @@ void                      __RPC_USER  LPSAFEARRAY_UserFree64(     __RPC__in unsi
     _In_  IMFRemoteAsyncCallback *pCallback);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IMFByteStream_EndWrite_Proxy( 
-    __RPC__in IMFByteStream * This,
+    IMFByteStream * This,
     /* [annotation][in] */ 
     _In_  IMFAsyncResult *pResult,
     /* [annotation][out] */ 

@@ -214,7 +214,7 @@ namespace ClangSharpSourceToWinmdTests
         [DataRow("x86", 4, "/TP")]
         [DataRow("x64", 8, "/TP")]
         [DataRow("arm64", 8, "/TP")]
-        public void NativeSdkPilots_EnumHelpersAndAssociationsAreAbiNoOps(string arch, int pointerSize, string language)
+        public void NativeSdk_EnumHelpersAndAssociationsAreAbiNoOps(string arch, int pointerSize, string language)
         {
             using var fixture = new LastErrorHeaderTests.Fixture();
             string source = ServiceConstants() + Start + Error + NativeRecords() +

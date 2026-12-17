@@ -196,7 +196,7 @@ EXTERN_C const IID IID_ID3D10BlendState1;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in ID3D10BlendState1 * This,
+            ID3D10BlendState1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -204,21 +204,21 @@ EXTERN_C const IID IID_ID3D10BlendState1;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in ID3D10BlendState1 * This);
+            ID3D10BlendState1 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in ID3D10BlendState1 * This);
+            ID3D10BlendState1 * This);
         
         DECLSPEC_XFGVIRT(ID3D10DeviceChild, GetDevice)
         void ( STDMETHODCALLTYPE *GetDevice )( 
-            __RPC__in ID3D10BlendState1 * This,
+            ID3D10BlendState1 * This,
             /* [annotation] */ 
             _Out_  ID3D10Device **ppDevice);
         
         DECLSPEC_XFGVIRT(ID3D10DeviceChild, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in ID3D10BlendState1 * This,
+            ID3D10BlendState1 * This,
             /* [annotation] */ 
             _In_  REFGUID guid,
             /* [annotation] */ 
@@ -228,7 +228,7 @@ EXTERN_C const IID IID_ID3D10BlendState1;
         
         DECLSPEC_XFGVIRT(ID3D10DeviceChild, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in ID3D10BlendState1 * This,
+            ID3D10BlendState1 * This,
             /* [annotation] */ 
             _In_  REFGUID guid,
             /* [annotation] */ 
@@ -238,7 +238,7 @@ EXTERN_C const IID IID_ID3D10BlendState1;
         
         DECLSPEC_XFGVIRT(ID3D10DeviceChild, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in ID3D10BlendState1 * This,
+            ID3D10BlendState1 * This,
             /* [annotation] */ 
             _In_  REFGUID guid,
             /* [annotation] */ 
@@ -246,13 +246,13 @@ EXTERN_C const IID IID_ID3D10BlendState1;
         
         DECLSPEC_XFGVIRT(ID3D10BlendState, GetDesc)
         void ( STDMETHODCALLTYPE *GetDesc )( 
-            __RPC__in ID3D10BlendState1 * This,
+            ID3D10BlendState1 * This,
             /* [annotation] */ 
             _Out_  D3D10_BLEND_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(ID3D10BlendState1, GetDesc1)
         void ( STDMETHODCALLTYPE *GetDesc1 )( 
-            __RPC__in ID3D10BlendState1 * This,
+            ID3D10BlendState1 * This,
             /* [annotation] */ 
             _Out_  D3D10_BLEND_DESC1 *pDesc);
         
@@ -377,7 +377,7 @@ EXTERN_C const IID IID_ID3D10ShaderResourceView1;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in ID3D10ShaderResourceView1 * This,
+            ID3D10ShaderResourceView1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -385,21 +385,21 @@ EXTERN_C const IID IID_ID3D10ShaderResourceView1;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in ID3D10ShaderResourceView1 * This);
+            ID3D10ShaderResourceView1 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in ID3D10ShaderResourceView1 * This);
+            ID3D10ShaderResourceView1 * This);
         
         DECLSPEC_XFGVIRT(ID3D10DeviceChild, GetDevice)
         void ( STDMETHODCALLTYPE *GetDevice )( 
-            __RPC__in ID3D10ShaderResourceView1 * This,
+            ID3D10ShaderResourceView1 * This,
             /* [annotation] */ 
             _Out_  ID3D10Device **ppDevice);
         
         DECLSPEC_XFGVIRT(ID3D10DeviceChild, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in ID3D10ShaderResourceView1 * This,
+            ID3D10ShaderResourceView1 * This,
             /* [annotation] */ 
             _In_  REFGUID guid,
             /* [annotation] */ 
@@ -409,7 +409,7 @@ EXTERN_C const IID IID_ID3D10ShaderResourceView1;
         
         DECLSPEC_XFGVIRT(ID3D10DeviceChild, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in ID3D10ShaderResourceView1 * This,
+            ID3D10ShaderResourceView1 * This,
             /* [annotation] */ 
             _In_  REFGUID guid,
             /* [annotation] */ 
@@ -419,7 +419,7 @@ EXTERN_C const IID IID_ID3D10ShaderResourceView1;
         
         DECLSPEC_XFGVIRT(ID3D10DeviceChild, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in ID3D10ShaderResourceView1 * This,
+            ID3D10ShaderResourceView1 * This,
             /* [annotation] */ 
             _In_  REFGUID guid,
             /* [annotation] */ 
@@ -427,19 +427,19 @@ EXTERN_C const IID IID_ID3D10ShaderResourceView1;
         
         DECLSPEC_XFGVIRT(ID3D10View, GetResource)
         void ( STDMETHODCALLTYPE *GetResource )( 
-            __RPC__in ID3D10ShaderResourceView1 * This,
+            ID3D10ShaderResourceView1 * This,
             /* [annotation] */ 
             _Out_  ID3D10Resource **ppResource);
         
         DECLSPEC_XFGVIRT(ID3D10ShaderResourceView, GetDesc)
         void ( STDMETHODCALLTYPE *GetDesc )( 
-            __RPC__in ID3D10ShaderResourceView1 * This,
+            ID3D10ShaderResourceView1 * This,
             /* [annotation] */ 
             _Out_  D3D10_SHADER_RESOURCE_VIEW_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(ID3D10ShaderResourceView1, GetDesc1)
         void ( STDMETHODCALLTYPE *GetDesc1 )( 
-            __RPC__in ID3D10ShaderResourceView1 * This,
+            ID3D10ShaderResourceView1 * This,
             /* [annotation] */ 
             _Out_  D3D10_SHADER_RESOURCE_VIEW_DESC1 *pDesc);
         
@@ -558,7 +558,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -566,15 +566,15 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in ID3D10Device1 * This);
+            ID3D10Device1 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in ID3D10Device1 * This);
+            ID3D10Device1 * This);
         
         DECLSPEC_XFGVIRT(ID3D10Device, VSSetConstantBuffers)
         void ( STDMETHODCALLTYPE *VSSetConstantBuffers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -584,7 +584,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, PSSetShaderResources)
         void ( STDMETHODCALLTYPE *PSSetShaderResources )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -594,13 +594,13 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, PSSetShader)
         void ( STDMETHODCALLTYPE *PSSetShader )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_opt_  ID3D10PixelShader *pPixelShader);
         
         DECLSPEC_XFGVIRT(ID3D10Device, PSSetSamplers)
         void ( STDMETHODCALLTYPE *PSSetSamplers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_SAMPLER_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -610,13 +610,13 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, VSSetShader)
         void ( STDMETHODCALLTYPE *VSSetShader )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_opt_  ID3D10VertexShader *pVertexShader);
         
         DECLSPEC_XFGVIRT(ID3D10Device, DrawIndexed)
         void ( STDMETHODCALLTYPE *DrawIndexed )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  UINT IndexCount,
             /* [annotation] */ 
@@ -626,7 +626,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, Draw)
         void ( STDMETHODCALLTYPE *Draw )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  UINT VertexCount,
             /* [annotation] */ 
@@ -634,7 +634,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, PSSetConstantBuffers)
         void ( STDMETHODCALLTYPE *PSSetConstantBuffers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -644,13 +644,13 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, IASetInputLayout)
         void ( STDMETHODCALLTYPE *IASetInputLayout )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_opt_  ID3D10InputLayout *pInputLayout);
         
         DECLSPEC_XFGVIRT(ID3D10Device, IASetVertexBuffers)
         void ( STDMETHODCALLTYPE *IASetVertexBuffers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_1_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -664,7 +664,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, IASetIndexBuffer)
         void ( STDMETHODCALLTYPE *IASetIndexBuffer )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_opt_  ID3D10Buffer *pIndexBuffer,
             /* [annotation] */ 
@@ -674,7 +674,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, DrawIndexedInstanced)
         void ( STDMETHODCALLTYPE *DrawIndexedInstanced )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  UINT IndexCountPerInstance,
             /* [annotation] */ 
@@ -688,7 +688,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, DrawInstanced)
         void ( STDMETHODCALLTYPE *DrawInstanced )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  UINT VertexCountPerInstance,
             /* [annotation] */ 
@@ -700,7 +700,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, GSSetConstantBuffers)
         void ( STDMETHODCALLTYPE *GSSetConstantBuffers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -710,19 +710,19 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, GSSetShader)
         void ( STDMETHODCALLTYPE *GSSetShader )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_opt_  ID3D10GeometryShader *pShader);
         
         DECLSPEC_XFGVIRT(ID3D10Device, IASetPrimitiveTopology)
         void ( STDMETHODCALLTYPE *IASetPrimitiveTopology )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  D3D10_PRIMITIVE_TOPOLOGY Topology);
         
         DECLSPEC_XFGVIRT(ID3D10Device, VSSetShaderResources)
         void ( STDMETHODCALLTYPE *VSSetShaderResources )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -732,7 +732,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, VSSetSamplers)
         void ( STDMETHODCALLTYPE *VSSetSamplers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_SAMPLER_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -742,7 +742,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, SetPredication)
         void ( STDMETHODCALLTYPE *SetPredication )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_opt_  ID3D10Predicate *pPredicate,
             /* [annotation] */ 
@@ -750,7 +750,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, GSSetShaderResources)
         void ( STDMETHODCALLTYPE *GSSetShaderResources )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -760,7 +760,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, GSSetSamplers)
         void ( STDMETHODCALLTYPE *GSSetSamplers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_SAMPLER_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -770,7 +770,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, OMSetRenderTargets)
         void ( STDMETHODCALLTYPE *OMSetRenderTargets )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_SIMULTANEOUS_RENDER_TARGET_COUNT )  UINT NumViews,
             /* [annotation] */ 
@@ -780,7 +780,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, OMSetBlendState)
         void ( STDMETHODCALLTYPE *OMSetBlendState )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_opt_  ID3D10BlendState *pBlendState,
             /* [annotation] */ 
@@ -790,7 +790,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, OMSetDepthStencilState)
         void ( STDMETHODCALLTYPE *OMSetDepthStencilState )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_opt_  ID3D10DepthStencilState *pDepthStencilState,
             /* [annotation] */ 
@@ -798,7 +798,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, SOSetTargets)
         void ( STDMETHODCALLTYPE *SOSetTargets )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_SO_BUFFER_SLOT_COUNT)  UINT NumBuffers,
             /* [annotation] */ 
@@ -808,17 +808,17 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, DrawAuto)
         void ( STDMETHODCALLTYPE *DrawAuto )( 
-            __RPC__in ID3D10Device1 * This);
+            ID3D10Device1 * This);
         
         DECLSPEC_XFGVIRT(ID3D10Device, RSSetState)
         void ( STDMETHODCALLTYPE *RSSetState )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_opt_  ID3D10RasterizerState *pRasterizerState);
         
         DECLSPEC_XFGVIRT(ID3D10Device, RSSetViewports)
         void ( STDMETHODCALLTYPE *RSSetViewports )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_(0, D3D10_VIEWPORT_AND_SCISSORRECT_OBJECT_COUNT_PER_PIPELINE)  UINT NumViewports,
             /* [annotation] */ 
@@ -826,7 +826,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, RSSetScissorRects)
         void ( STDMETHODCALLTYPE *RSSetScissorRects )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_(0, D3D10_VIEWPORT_AND_SCISSORRECT_OBJECT_COUNT_PER_PIPELINE)  UINT NumRects,
             /* [annotation] */ 
@@ -834,7 +834,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CopySubresourceRegion)
         void ( STDMETHODCALLTYPE *CopySubresourceRegion )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  ID3D10Resource *pDstResource,
             /* [annotation] */ 
@@ -854,7 +854,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CopyResource)
         void ( STDMETHODCALLTYPE *CopyResource )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  ID3D10Resource *pDstResource,
             /* [annotation] */ 
@@ -862,7 +862,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, UpdateSubresource)
         void ( STDMETHODCALLTYPE *UpdateSubresource )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  ID3D10Resource *pDstResource,
             /* [annotation] */ 
@@ -878,7 +878,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, ClearRenderTargetView)
         void ( STDMETHODCALLTYPE *ClearRenderTargetView )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  ID3D10RenderTargetView *pRenderTargetView,
             /* [annotation] */ 
@@ -886,7 +886,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, ClearDepthStencilView)
         void ( STDMETHODCALLTYPE *ClearDepthStencilView )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  ID3D10DepthStencilView *pDepthStencilView,
             /* [annotation] */ 
@@ -898,13 +898,13 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, GenerateMips)
         void ( STDMETHODCALLTYPE *GenerateMips )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  ID3D10ShaderResourceView *pShaderResourceView);
         
         DECLSPEC_XFGVIRT(ID3D10Device, ResolveSubresource)
         void ( STDMETHODCALLTYPE *ResolveSubresource )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  ID3D10Resource *pDstResource,
             /* [annotation] */ 
@@ -918,7 +918,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, VSGetConstantBuffers)
         void ( STDMETHODCALLTYPE *VSGetConstantBuffers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -928,7 +928,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, PSGetShaderResources)
         void ( STDMETHODCALLTYPE *PSGetShaderResources )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -938,13 +938,13 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, PSGetShader)
         void ( STDMETHODCALLTYPE *PSGetShader )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Out_  ID3D10PixelShader **ppPixelShader);
         
         DECLSPEC_XFGVIRT(ID3D10Device, PSGetSamplers)
         void ( STDMETHODCALLTYPE *PSGetSamplers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_SAMPLER_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -954,13 +954,13 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, VSGetShader)
         void ( STDMETHODCALLTYPE *VSGetShader )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Out_  ID3D10VertexShader **ppVertexShader);
         
         DECLSPEC_XFGVIRT(ID3D10Device, PSGetConstantBuffers)
         void ( STDMETHODCALLTYPE *PSGetConstantBuffers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -970,13 +970,13 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, IAGetInputLayout)
         void ( STDMETHODCALLTYPE *IAGetInputLayout )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Out_  ID3D10InputLayout **ppInputLayout);
         
         DECLSPEC_XFGVIRT(ID3D10Device, IAGetVertexBuffers)
         void ( STDMETHODCALLTYPE *IAGetVertexBuffers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_1_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -990,7 +990,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, IAGetIndexBuffer)
         void ( STDMETHODCALLTYPE *IAGetIndexBuffer )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Out_opt_  ID3D10Buffer **pIndexBuffer,
             /* [annotation] */ 
@@ -1000,7 +1000,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, GSGetConstantBuffers)
         void ( STDMETHODCALLTYPE *GSGetConstantBuffers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -1010,19 +1010,19 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, GSGetShader)
         void ( STDMETHODCALLTYPE *GSGetShader )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Out_  ID3D10GeometryShader **ppGeometryShader);
         
         DECLSPEC_XFGVIRT(ID3D10Device, IAGetPrimitiveTopology)
         void ( STDMETHODCALLTYPE *IAGetPrimitiveTopology )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Out_  D3D10_PRIMITIVE_TOPOLOGY *pTopology);
         
         DECLSPEC_XFGVIRT(ID3D10Device, VSGetShaderResources)
         void ( STDMETHODCALLTYPE *VSGetShaderResources )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -1032,7 +1032,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, VSGetSamplers)
         void ( STDMETHODCALLTYPE *VSGetSamplers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_SAMPLER_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -1042,7 +1042,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, GetPredication)
         void ( STDMETHODCALLTYPE *GetPredication )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Out_opt_  ID3D10Predicate **ppPredicate,
             /* [annotation] */ 
@@ -1050,7 +1050,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, GSGetShaderResources)
         void ( STDMETHODCALLTYPE *GSGetShaderResources )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -1060,7 +1060,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, GSGetSamplers)
         void ( STDMETHODCALLTYPE *GSGetSamplers )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_COMMONSHADER_SAMPLER_SLOT_COUNT - 1 )  UINT StartSlot,
             /* [annotation] */ 
@@ -1070,7 +1070,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, OMGetRenderTargets)
         void ( STDMETHODCALLTYPE *OMGetRenderTargets )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_SIMULTANEOUS_RENDER_TARGET_COUNT )  UINT NumViews,
             /* [annotation] */ 
@@ -1080,7 +1080,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, OMGetBlendState)
         void ( STDMETHODCALLTYPE *OMGetBlendState )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Out_opt_  ID3D10BlendState **ppBlendState,
             /* [annotation] */ 
@@ -1090,7 +1090,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, OMGetDepthStencilState)
         void ( STDMETHODCALLTYPE *OMGetDepthStencilState )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Out_opt_  ID3D10DepthStencilState **ppDepthStencilState,
             /* [annotation] */ 
@@ -1098,7 +1098,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, SOGetTargets)
         void ( STDMETHODCALLTYPE *SOGetTargets )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_range_( 0, D3D10_SO_BUFFER_SLOT_COUNT )  UINT NumBuffers,
             /* [annotation] */ 
@@ -1108,13 +1108,13 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, RSGetState)
         void ( STDMETHODCALLTYPE *RSGetState )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Out_  ID3D10RasterizerState **ppRasterizerState);
         
         DECLSPEC_XFGVIRT(ID3D10Device, RSGetViewports)
         void ( STDMETHODCALLTYPE *RSGetViewports )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Inout_ /*_range(0, D3D10_VIEWPORT_AND_SCISSORRECT_OBJECT_COUNT_PER_PIPELINE )*/   UINT *NumViewports,
             /* [annotation] */ 
@@ -1122,7 +1122,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, RSGetScissorRects)
         void ( STDMETHODCALLTYPE *RSGetScissorRects )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Inout_ /*_range(0, D3D10_VIEWPORT_AND_SCISSORRECT_OBJECT_COUNT_PER_PIPELINE )*/   UINT *NumRects,
             /* [annotation] */ 
@@ -1130,20 +1130,20 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, GetDeviceRemovedReason)
         HRESULT ( STDMETHODCALLTYPE *GetDeviceRemovedReason )( 
-            __RPC__in ID3D10Device1 * This);
+            ID3D10Device1 * This);
         
         DECLSPEC_XFGVIRT(ID3D10Device, SetExceptionMode)
         HRESULT ( STDMETHODCALLTYPE *SetExceptionMode )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             UINT RaiseFlags);
         
         DECLSPEC_XFGVIRT(ID3D10Device, GetExceptionMode)
         UINT ( STDMETHODCALLTYPE *GetExceptionMode )( 
-            __RPC__in ID3D10Device1 * This);
+            ID3D10Device1 * This);
         
         DECLSPEC_XFGVIRT(ID3D10Device, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  REFGUID guid,
             /* [annotation] */ 
@@ -1153,7 +1153,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  REFGUID guid,
             /* [annotation] */ 
@@ -1163,7 +1163,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  REFGUID guid,
             /* [annotation] */ 
@@ -1171,15 +1171,15 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, ClearState)
         void ( STDMETHODCALLTYPE *ClearState )( 
-            __RPC__in ID3D10Device1 * This);
+            ID3D10Device1 * This);
         
         DECLSPEC_XFGVIRT(ID3D10Device, Flush)
         void ( STDMETHODCALLTYPE *Flush )( 
-            __RPC__in ID3D10Device1 * This);
+            ID3D10Device1 * This);
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateBuffer)
         HRESULT ( STDMETHODCALLTYPE *CreateBuffer )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  const D3D10_BUFFER_DESC *pDesc,
             /* [annotation] */ 
@@ -1189,7 +1189,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateTexture1D)
         HRESULT ( STDMETHODCALLTYPE *CreateTexture1D )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  const D3D10_TEXTURE1D_DESC *pDesc,
             /* [annotation] */ 
@@ -1199,7 +1199,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateTexture2D)
         HRESULT ( STDMETHODCALLTYPE *CreateTexture2D )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  const D3D10_TEXTURE2D_DESC *pDesc,
             /* [annotation] */ 
@@ -1209,7 +1209,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateTexture3D)
         HRESULT ( STDMETHODCALLTYPE *CreateTexture3D )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  const D3D10_TEXTURE3D_DESC *pDesc,
             /* [annotation] */ 
@@ -1219,7 +1219,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateShaderResourceView)
         HRESULT ( STDMETHODCALLTYPE *CreateShaderResourceView )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  ID3D10Resource *pResource,
             /* [annotation] */ 
@@ -1229,7 +1229,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateRenderTargetView)
         HRESULT ( STDMETHODCALLTYPE *CreateRenderTargetView )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  ID3D10Resource *pResource,
             /* [annotation] */ 
@@ -1239,7 +1239,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateDepthStencilView)
         HRESULT ( STDMETHODCALLTYPE *CreateDepthStencilView )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  ID3D10Resource *pResource,
             /* [annotation] */ 
@@ -1249,7 +1249,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateInputLayout)
         HRESULT ( STDMETHODCALLTYPE *CreateInputLayout )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_reads_(NumElements)  const D3D10_INPUT_ELEMENT_DESC *pInputElementDescs,
             /* [annotation] */ 
@@ -1263,7 +1263,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateVertexShader)
         HRESULT ( STDMETHODCALLTYPE *CreateVertexShader )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_reads_(BytecodeLength)  const void *pShaderBytecode,
             /* [annotation] */ 
@@ -1273,7 +1273,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateGeometryShader)
         HRESULT ( STDMETHODCALLTYPE *CreateGeometryShader )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_reads_(BytecodeLength)  const void *pShaderBytecode,
             /* [annotation] */ 
@@ -1283,7 +1283,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateGeometryShaderWithStreamOutput)
         HRESULT ( STDMETHODCALLTYPE *CreateGeometryShaderWithStreamOutput )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_reads_(BytecodeLength)  const void *pShaderBytecode,
             /* [annotation] */ 
@@ -1299,7 +1299,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreatePixelShader)
         HRESULT ( STDMETHODCALLTYPE *CreatePixelShader )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_reads_(BytecodeLength)  const void *pShaderBytecode,
             /* [annotation] */ 
@@ -1309,7 +1309,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateBlendState)
         HRESULT ( STDMETHODCALLTYPE *CreateBlendState )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  const D3D10_BLEND_DESC *pBlendStateDesc,
             /* [annotation] */ 
@@ -1317,7 +1317,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateDepthStencilState)
         HRESULT ( STDMETHODCALLTYPE *CreateDepthStencilState )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  const D3D10_DEPTH_STENCIL_DESC *pDepthStencilDesc,
             /* [annotation] */ 
@@ -1325,7 +1325,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateRasterizerState)
         HRESULT ( STDMETHODCALLTYPE *CreateRasterizerState )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  const D3D10_RASTERIZER_DESC *pRasterizerDesc,
             /* [annotation] */ 
@@ -1333,7 +1333,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateSamplerState)
         HRESULT ( STDMETHODCALLTYPE *CreateSamplerState )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  const D3D10_SAMPLER_DESC *pSamplerDesc,
             /* [annotation] */ 
@@ -1341,7 +1341,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateQuery)
         HRESULT ( STDMETHODCALLTYPE *CreateQuery )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  const D3D10_QUERY_DESC *pQueryDesc,
             /* [annotation] */ 
@@ -1349,7 +1349,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreatePredicate)
         HRESULT ( STDMETHODCALLTYPE *CreatePredicate )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  const D3D10_QUERY_DESC *pPredicateDesc,
             /* [annotation] */ 
@@ -1357,7 +1357,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CreateCounter)
         HRESULT ( STDMETHODCALLTYPE *CreateCounter )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  const D3D10_COUNTER_DESC *pCounterDesc,
             /* [annotation] */ 
@@ -1365,7 +1365,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CheckFormatSupport)
         HRESULT ( STDMETHODCALLTYPE *CheckFormatSupport )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  DXGI_FORMAT Format,
             /* [annotation] */ 
@@ -1373,7 +1373,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CheckMultisampleQualityLevels)
         HRESULT ( STDMETHODCALLTYPE *CheckMultisampleQualityLevels )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  DXGI_FORMAT Format,
             /* [annotation] */ 
@@ -1383,13 +1383,13 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, CheckCounterInfo)
         void ( STDMETHODCALLTYPE *CheckCounterInfo )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Out_  D3D10_COUNTER_INFO *pCounterInfo);
         
         DECLSPEC_XFGVIRT(ID3D10Device, CheckCounter)
         HRESULT ( STDMETHODCALLTYPE *CheckCounter )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  const D3D10_COUNTER_DESC *pDesc,
             /* [annotation] */ 
@@ -1411,21 +1411,21 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, GetCreationFlags)
         UINT ( STDMETHODCALLTYPE *GetCreationFlags )( 
-            __RPC__in ID3D10Device1 * This);
+            ID3D10Device1 * This);
         
         DECLSPEC_XFGVIRT(ID3D10Device, OpenSharedResource)
         HRESULT ( STDMETHODCALLTYPE *OpenSharedResource )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  HANDLE hResource,
             /* [annotation] */ 
             _In_  REFIID ReturnedInterface,
             /* [annotation] */ 
-            _COM_Outptr_opt_  void **ppResource);
+            _Out_opt_  void **ppResource);
         
         DECLSPEC_XFGVIRT(ID3D10Device, SetTextFilterSize)
         void ( STDMETHODCALLTYPE *SetTextFilterSize )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  UINT Width,
             /* [annotation] */ 
@@ -1433,7 +1433,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device, GetTextFilterSize)
         void ( STDMETHODCALLTYPE *GetTextFilterSize )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _Out_opt_  UINT *pWidth,
             /* [annotation] */ 
@@ -1441,7 +1441,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device1, CreateShaderResourceView1)
         HRESULT ( STDMETHODCALLTYPE *CreateShaderResourceView1 )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  ID3D10Resource *pResource,
             /* [annotation] */ 
@@ -1451,7 +1451,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device1, CreateBlendState1)
         HRESULT ( STDMETHODCALLTYPE *CreateBlendState1 )( 
-            __RPC__in ID3D10Device1 * This,
+            ID3D10Device1 * This,
             /* [annotation] */ 
             _In_  const D3D10_BLEND_DESC1 *pBlendStateDesc,
             /* [annotation] */ 
@@ -1459,7 +1459,7 @@ EXTERN_C const IID IID_ID3D10Device1;
         
         DECLSPEC_XFGVIRT(ID3D10Device1, GetFeatureLevel)
         D3D10_FEATURE_LEVEL1 ( STDMETHODCALLTYPE *GetFeatureLevel )( 
-            __RPC__in ID3D10Device1 * This);
+            ID3D10Device1 * This);
         
         END_INTERFACE
     } ID3D10Device1Vtbl;

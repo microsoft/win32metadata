@@ -219,10 +219,12 @@ namespace ClangSharpSourceToWinmdTests
             using var fixture = new LastErrorHeaderTests.Fixture();
             string root = LastErrorHeaderTests.RepositoryRoot();
             string owner = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "winhttp.h"));
-            string[] names = { "WINHTTP_OPEN_REQUEST_FLAGS", "WINHTTP_ACCESS_TYPE" };
-            string groups = string.Join("\n", names.Select(name =>
-                Regex.Match(owner, @"_Win32_(?:FlagsEnum|Enum)_\(" + name + @",[\s\S]*?\);").Value));
-            Assert.IsTrue(names.All(name => groups.Contains(name, StringComparison.Ordinal)));
+            const string groups = @"_Win32_FlagsEnum_(WINHTTP_OPEN_REQUEST_FLAGS, DWORD,
+    WINHTTP_FLAG_BYPASS_PROXY_CACHE, WINHTTP_FLAG_ESCAPE_DISABLE, WINHTTP_FLAG_ESCAPE_DISABLE_QUERY,
+    WINHTTP_FLAG_ESCAPE_PERCENT, WINHTTP_FLAG_NULL_CODEPAGE, WINHTTP_FLAG_REFRESH, WINHTTP_FLAG_SECURE);
+_Win32_Enum_(WINHTTP_ACCESS_TYPE, DWORD,
+    WINHTTP_ACCESS_TYPE_NO_PROXY, WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+    WINHTTP_ACCESS_TYPE_NAMED_PROXY, WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY);";
             string[] members = Regex.Matches(groups, @"WINHTTP_(?:FLAG_[A-Z_]+|ACCESS_TYPE_[A-Z_]+)")
                 .Select(match => match.Value).Distinct().ToArray();
             string defines = string.Join("\n", members.Select(member =>
@@ -230,10 +232,12 @@ namespace ClangSharpSourceToWinmdTests
             string record = Regex.Match(owner, @"typedef struct _WINHTTP_PROXY_INFO[\s\S]*?\} WINHTTP_PROXY_INFO,[^;]+;").Value;
             string functions = string.Join("\n", new[] { "WinHttpOpen", "WinHttpOpenRequest" }.Select(name =>
                 Regex.Match(owner, @"WINHTTPAPI\s+HINTERNET\s+WINAPI\s+" + name + @"\s*\([\s\S]*?\);").Value));
-            Assert.IsTrue(functions.Contains("dwAccessType", StringComparison.Ordinal));
-            Assert.IsTrue(functions.Contains("_Win32_AssociatedEnum_(WINHTTP_OPEN_REQUEST_FLAGS)", StringComparison.Ordinal));
-            string source = "#include <windows.h>\n#define WINHTTPAPI DECLSPEC_IMPORT\n" +
-                Regex.Match(owner, @"typedef LPVOID HINTERNET;").Value + "\n" + defines + "\n" + groups + "\n" + record + "\n" + functions;
+            string prefix = "#include <windows.h>\n#define WINHTTPAPI DECLSPEC_IMPORT\n" +
+                Regex.Match(owner, @"typedef LPVOID HINTERNET;").Value + "\n" + defines + "\n";
+            string declarations = record + "\n" + functions;
+            string annotated = Regex.Replace(declarations, @"DWORD\s+dwAccessType\b", "_Win32_AssociatedEnum_(WINHTTP_ACCESS_TYPE) $&")
+                .Replace("IN DWORD dwFlags", "IN _Win32_AssociatedEnum_(WINHTTP_OPEN_REQUEST_FLAGS) DWORD dwFlags");
+            string source = prefix + groups + "\n" + annotated;
             string sdk = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
             var vc = LastErrorHeaderTests.Run("pwsh", "-NoProfile", "-NonInteractive", "-Command",
                 ". '" + Path.Combine(root, "scripts", "CommonUtils.ps1").Replace("'", "''") +
@@ -246,7 +250,7 @@ namespace ClangSharpSourceToWinmdTests
             Assert.AreEqual(0, result.ExitCode, result.Output);
             fixture.ScrapeConstants();
             string expected = Decompile(fixture.Emit());
-            const string retired = @"{""items"":[
+            const string legacyEnums = @"{""items"":[
                 {""name"":""WINHTTP_OPEN_REQUEST_FLAGS"",""flags"":true,""members"":[
                     {""name"":""WINHTTP_FLAG_BYPASS_PROXY_CACHE""},
                     {""name"":""WINHTTP_FLAG_ESCAPE_DISABLE""},
@@ -266,11 +270,10 @@ namespace ClangSharpSourceToWinmdTests
                     {""struct"":""WINHTTP_PROXY_INFO"",""field"":""dwAccessType""}
                 ]}
             ]}";
-            string legacySource = Regex.Replace(source.Replace(groups, ""), @"_Win32_AssociatedEnum_\([^)]+\)\s*", "");
-            result = fixture.Scrape(legacySource, target, sal: true, extraSettings: settings);
+            result = fixture.Scrape(prefix + declarations, target, sal: true, extraSettings: settings);
             Assert.AreEqual(0, result.ExitCode, result.Output);
-            var remaps = fixture.ScrapeConstants(retired);
-            Assert.AreEqual(3, remaps.Count, "All three retired use sites must be exercised.");
+            var remaps = fixture.ScrapeConstants(legacyEnums);
+            Assert.AreEqual(3, remaps.Count, "All three use sites must be exercised.");
             string legacy = Decompile(fixture.Emit(remaps));
             Assert.AreNotEqual(expected, legacy, "Legacy enum substitution is distinct from a native header association.");
             StringAssert.Contains(expected, "uint dwAccessType");
@@ -279,8 +282,6 @@ namespace ClangSharpSourceToWinmdTests
             StringAssert.Contains(expected, "[AssociatedEnum(\"WINHTTP_OPEN_REQUEST_FLAGS\")]");
             StringAssert.Contains(legacy, "WINHTTP_ACCESS_TYPE dwAccessType");
             StringAssert.Contains(legacy, "WINHTTP_OPEN_REQUEST_FLAGS dwFlags");
-            string currentConfig = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "enums.json"));
-            Assert.IsTrue(names.All(name => !currentConfig.Contains("\"" + name + "\"", StringComparison.Ordinal)));
         }
 
         [DataTestMethod]

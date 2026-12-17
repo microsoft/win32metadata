@@ -313,7 +313,7 @@ EXTERN_C const IID IID_IMMNotificationClient;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMMNotificationClient * This,
+            IMMNotificationClient * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -321,15 +321,15 @@ EXTERN_C const IID IID_IMMNotificationClient;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMMNotificationClient * This);
+            IMMNotificationClient * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMMNotificationClient * This);
+            IMMNotificationClient * This);
         
         DECLSPEC_XFGVIRT(IMMNotificationClient, OnDeviceStateChanged)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *OnDeviceStateChanged )( 
-            __RPC__in IMMNotificationClient * This,
+            IMMNotificationClient * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwstrDeviceId,
             /* [annotation][in] */ 
@@ -337,19 +337,19 @@ EXTERN_C const IID IID_IMMNotificationClient;
         
         DECLSPEC_XFGVIRT(IMMNotificationClient, OnDeviceAdded)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *OnDeviceAdded )( 
-            __RPC__in IMMNotificationClient * This,
+            IMMNotificationClient * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwstrDeviceId);
         
         DECLSPEC_XFGVIRT(IMMNotificationClient, OnDeviceRemoved)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *OnDeviceRemoved )( 
-            __RPC__in IMMNotificationClient * This,
+            IMMNotificationClient * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwstrDeviceId);
         
         DECLSPEC_XFGVIRT(IMMNotificationClient, OnDefaultDeviceChanged)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *OnDefaultDeviceChanged )( 
-            __RPC__in IMMNotificationClient * This,
+            IMMNotificationClient * This,
             /* [annotation][in] */ 
             _In_  EDataFlow flow,
             /* [annotation][in] */ 
@@ -359,7 +359,7 @@ EXTERN_C const IID IID_IMMNotificationClient;
         
         DECLSPEC_XFGVIRT(IMMNotificationClient, OnPropertyValueChanged)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *OnPropertyValueChanged )( 
-            __RPC__in IMMNotificationClient * This,
+            IMMNotificationClient * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwstrDeviceId,
             /* [annotation][in] */ 
@@ -437,7 +437,7 @@ EXTERN_C const IID IID_IMMDevice;
             /* [annotation][unique][in] */ 
             _In_opt_  PROPVARIANT *pActivationParams,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppInterface) = 0;
+            _Out_  void **ppInterface) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE OpenPropertyStore( 
             /* [annotation][in] */ 
@@ -464,7 +464,7 @@ EXTERN_C const IID IID_IMMDevice;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMMDevice * This,
+            IMMDevice * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -472,15 +472,15 @@ EXTERN_C const IID IID_IMMDevice;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMMDevice * This);
+            IMMDevice * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMMDevice * This);
+            IMMDevice * This);
         
         DECLSPEC_XFGVIRT(IMMDevice, Activate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Activate )( 
-            __RPC__in IMMDevice * This,
+            IMMDevice * This,
             /* [annotation][in] */ 
             _In_  REFIID iid,
             /* [annotation][in] */ 
@@ -488,11 +488,11 @@ EXTERN_C const IID IID_IMMDevice;
             /* [annotation][unique][in] */ 
             _In_opt_  PROPVARIANT *pActivationParams,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppInterface);
+            _Out_  void **ppInterface);
         
         DECLSPEC_XFGVIRT(IMMDevice, OpenPropertyStore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *OpenPropertyStore )( 
-            __RPC__in IMMDevice * This,
+            IMMDevice * This,
             /* [annotation][in] */ 
             _In_  DWORD stgmAccess,
             /* [annotation][out] */ 
@@ -500,13 +500,13 @@ EXTERN_C const IID IID_IMMDevice;
         
         DECLSPEC_XFGVIRT(IMMDevice, GetId)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetId )( 
-            __RPC__in IMMDevice * This,
+            IMMDevice * This,
             /* [annotation][out] */ 
             _Outptr_  LPWSTR *ppstrId);
         
         DECLSPEC_XFGVIRT(IMMDevice, GetState)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetState )( 
-            __RPC__in IMMDevice * This,
+            IMMDevice * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwState);
         
@@ -592,7 +592,7 @@ EXTERN_C const IID IID_IMMDeviceCollection;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMMDeviceCollection * This,
+            IMMDeviceCollection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -600,21 +600,21 @@ EXTERN_C const IID IID_IMMDeviceCollection;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMMDeviceCollection * This);
+            IMMDeviceCollection * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMMDeviceCollection * This);
+            IMMDeviceCollection * This);
         
         DECLSPEC_XFGVIRT(IMMDeviceCollection, GetCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetCount )( 
-            __RPC__in IMMDeviceCollection * This,
+            IMMDeviceCollection * This,
             /* [annotation][out] */ 
             _Out_  UINT *pcDevices);
         
         DECLSPEC_XFGVIRT(IMMDeviceCollection, Item)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
-            __RPC__in IMMDeviceCollection * This,
+            IMMDeviceCollection * This,
             /* [annotation][in] */ 
             _In_  UINT nDevice,
             /* [annotation][out] */ 
@@ -690,7 +690,7 @@ EXTERN_C const IID IID_IMMEndpoint;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMMEndpoint * This,
+            IMMEndpoint * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -698,15 +698,15 @@ EXTERN_C const IID IID_IMMEndpoint;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMMEndpoint * This);
+            IMMEndpoint * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMMEndpoint * This);
+            IMMEndpoint * This);
         
         DECLSPEC_XFGVIRT(IMMEndpoint, GetDataFlow)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetDataFlow )( 
-            __RPC__in IMMEndpoint * This,
+            IMMEndpoint * This,
             /* [annotation][out] */ 
             _Out_  EDataFlow *pDataFlow);
         
@@ -803,7 +803,7 @@ EXTERN_C const IID IID_IMMDeviceEnumerator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMMDeviceEnumerator * This,
+            IMMDeviceEnumerator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -811,15 +811,15 @@ EXTERN_C const IID IID_IMMDeviceEnumerator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMMDeviceEnumerator * This);
+            IMMDeviceEnumerator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMMDeviceEnumerator * This);
+            IMMDeviceEnumerator * This);
         
         DECLSPEC_XFGVIRT(IMMDeviceEnumerator, EnumAudioEndpoints)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumAudioEndpoints )( 
-            __RPC__in IMMDeviceEnumerator * This,
+            IMMDeviceEnumerator * This,
             /* [annotation][in] */ 
             _In_  EDataFlow dataFlow,
             /* [annotation][in] */ 
@@ -829,7 +829,7 @@ EXTERN_C const IID IID_IMMDeviceEnumerator;
         
         DECLSPEC_XFGVIRT(IMMDeviceEnumerator, GetDefaultAudioEndpoint)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetDefaultAudioEndpoint )( 
-            __RPC__in IMMDeviceEnumerator * This,
+            IMMDeviceEnumerator * This,
             /* [annotation][in] */ 
             _In_  EDataFlow dataFlow,
             /* [annotation][in] */ 
@@ -839,7 +839,7 @@ EXTERN_C const IID IID_IMMDeviceEnumerator;
         
         DECLSPEC_XFGVIRT(IMMDeviceEnumerator, GetDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetDevice )( 
-            __RPC__in IMMDeviceEnumerator * This,
+            IMMDeviceEnumerator * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwstrId,
             /* [annotation][out] */ 
@@ -847,13 +847,13 @@ EXTERN_C const IID IID_IMMDeviceEnumerator;
         
         DECLSPEC_XFGVIRT(IMMDeviceEnumerator, RegisterEndpointNotificationCallback)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RegisterEndpointNotificationCallback )( 
-            __RPC__in IMMDeviceEnumerator * This,
+            IMMDeviceEnumerator * This,
             /* [annotation][in] */ 
             _In_  IMMNotificationClient *pClient);
         
         DECLSPEC_XFGVIRT(IMMDeviceEnumerator, UnregisterEndpointNotificationCallback)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *UnregisterEndpointNotificationCallback )( 
-            __RPC__in IMMDeviceEnumerator * This,
+            IMMDeviceEnumerator * This,
             /* [annotation][in] */ 
             _In_  IMMNotificationClient *pClient);
         
@@ -955,7 +955,7 @@ EXTERN_C const IID IID_IMMDeviceActivator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMMDeviceActivator * This,
+            IMMDeviceActivator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -963,15 +963,15 @@ EXTERN_C const IID IID_IMMDeviceActivator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMMDeviceActivator * This);
+            IMMDeviceActivator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMMDeviceActivator * This);
+            IMMDeviceActivator * This);
         
         DECLSPEC_XFGVIRT(IMMDeviceActivator, Activate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Activate )( 
-            __RPC__in IMMDeviceActivator * This,
+            IMMDeviceActivator * This,
             /* [annotation][in] */ 
             _In_  REFIID iid,
             /* [annotation][in] */ 
@@ -1062,7 +1062,7 @@ EXTERN_C const IID IID_IActivateAudioInterfaceCompletionHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IActivateAudioInterfaceCompletionHandler * This,
+            IActivateAudioInterfaceCompletionHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1070,15 +1070,15 @@ EXTERN_C const IID IID_IActivateAudioInterfaceCompletionHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IActivateAudioInterfaceCompletionHandler * This);
+            IActivateAudioInterfaceCompletionHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IActivateAudioInterfaceCompletionHandler * This);
+            IActivateAudioInterfaceCompletionHandler * This);
         
         DECLSPEC_XFGVIRT(IActivateAudioInterfaceCompletionHandler, ActivateCompleted)
         HRESULT ( STDMETHODCALLTYPE *ActivateCompleted )( 
-            __RPC__in IActivateAudioInterfaceCompletionHandler * This,
+            IActivateAudioInterfaceCompletionHandler * This,
             /* [annotation][in] */ 
             _In_  IActivateAudioInterfaceAsyncOperation *activateOperation);
         
@@ -1151,7 +1151,7 @@ EXTERN_C const IID IID_IActivateAudioInterfaceAsyncOperation;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IActivateAudioInterfaceAsyncOperation * This,
+            IActivateAudioInterfaceAsyncOperation * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1159,15 +1159,15 @@ EXTERN_C const IID IID_IActivateAudioInterfaceAsyncOperation;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IActivateAudioInterfaceAsyncOperation * This);
+            IActivateAudioInterfaceAsyncOperation * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IActivateAudioInterfaceAsyncOperation * This);
+            IActivateAudioInterfaceAsyncOperation * This);
         
         DECLSPEC_XFGVIRT(IActivateAudioInterfaceAsyncOperation, GetActivateResult)
         HRESULT ( STDMETHODCALLTYPE *GetActivateResult )( 
-            __RPC__in IActivateAudioInterfaceAsyncOperation * This,
+            IActivateAudioInterfaceAsyncOperation * This,
             /* [annotation][out] */ 
             _Out_  HRESULT *activateResult,
             /* [annotation][out] */ 
@@ -1294,7 +1294,7 @@ EXTERN_C const IID IID_IAudioSystemEffectsPropertyChangeNotificationClient;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioSystemEffectsPropertyChangeNotificationClient * This,
+            IAudioSystemEffectsPropertyChangeNotificationClient * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1302,15 +1302,15 @@ EXTERN_C const IID IID_IAudioSystemEffectsPropertyChangeNotificationClient;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioSystemEffectsPropertyChangeNotificationClient * This);
+            IAudioSystemEffectsPropertyChangeNotificationClient * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioSystemEffectsPropertyChangeNotificationClient * This);
+            IAudioSystemEffectsPropertyChangeNotificationClient * This);
         
         DECLSPEC_XFGVIRT(IAudioSystemEffectsPropertyChangeNotificationClient, OnPropertyChanged)
         HRESULT ( STDMETHODCALLTYPE *OnPropertyChanged )( 
-            __RPC__in IAudioSystemEffectsPropertyChangeNotificationClient * This,
+            IAudioSystemEffectsPropertyChangeNotificationClient * This,
             /* [annotation][in] */ 
             _In_  AUDIO_SYSTEMEFFECTS_PROPERTYSTORE_TYPE type,
             /* [annotation][in] */ 
@@ -1409,7 +1409,7 @@ EXTERN_C const IID IID_IAudioSystemEffectsPropertyStore;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioSystemEffectsPropertyStore * This,
+            IAudioSystemEffectsPropertyStore * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1417,15 +1417,15 @@ EXTERN_C const IID IID_IAudioSystemEffectsPropertyStore;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioSystemEffectsPropertyStore * This);
+            IAudioSystemEffectsPropertyStore * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioSystemEffectsPropertyStore * This);
+            IAudioSystemEffectsPropertyStore * This);
         
         DECLSPEC_XFGVIRT(IAudioSystemEffectsPropertyStore, OpenDefaultPropertyStore)
         HRESULT ( STDMETHODCALLTYPE *OpenDefaultPropertyStore )( 
-            __RPC__in IAudioSystemEffectsPropertyStore * This,
+            IAudioSystemEffectsPropertyStore * This,
             /* [annotation][in] */ 
             _In_  DWORD stgmAccess,
             /* [annotation][out] */ 
@@ -1433,7 +1433,7 @@ EXTERN_C const IID IID_IAudioSystemEffectsPropertyStore;
         
         DECLSPEC_XFGVIRT(IAudioSystemEffectsPropertyStore, OpenUserPropertyStore)
         HRESULT ( STDMETHODCALLTYPE *OpenUserPropertyStore )( 
-            __RPC__in IAudioSystemEffectsPropertyStore * This,
+            IAudioSystemEffectsPropertyStore * This,
             /* [annotation][in] */ 
             _In_  DWORD stgmAccess,
             /* [annotation][out] */ 
@@ -1441,7 +1441,7 @@ EXTERN_C const IID IID_IAudioSystemEffectsPropertyStore;
         
         DECLSPEC_XFGVIRT(IAudioSystemEffectsPropertyStore, OpenVolatilePropertyStore)
         HRESULT ( STDMETHODCALLTYPE *OpenVolatilePropertyStore )( 
-            __RPC__in IAudioSystemEffectsPropertyStore * This,
+            IAudioSystemEffectsPropertyStore * This,
             /* [annotation][in] */ 
             _In_  DWORD stgmAccess,
             /* [annotation][out] */ 
@@ -1449,21 +1449,21 @@ EXTERN_C const IID IID_IAudioSystemEffectsPropertyStore;
         
         DECLSPEC_XFGVIRT(IAudioSystemEffectsPropertyStore, ResetUserPropertyStore)
         HRESULT ( STDMETHODCALLTYPE *ResetUserPropertyStore )( 
-            __RPC__in IAudioSystemEffectsPropertyStore * This);
+            IAudioSystemEffectsPropertyStore * This);
         
         DECLSPEC_XFGVIRT(IAudioSystemEffectsPropertyStore, ResetVolatilePropertyStore)
         HRESULT ( STDMETHODCALLTYPE *ResetVolatilePropertyStore )( 
-            __RPC__in IAudioSystemEffectsPropertyStore * This);
+            IAudioSystemEffectsPropertyStore * This);
         
         DECLSPEC_XFGVIRT(IAudioSystemEffectsPropertyStore, RegisterPropertyChangeNotification)
         HRESULT ( STDMETHODCALLTYPE *RegisterPropertyChangeNotification )( 
-            __RPC__in IAudioSystemEffectsPropertyStore * This,
+            IAudioSystemEffectsPropertyStore * This,
             /* [annotation][in] */ 
             _In_  IAudioSystemEffectsPropertyChangeNotificationClient *callback);
         
         DECLSPEC_XFGVIRT(IAudioSystemEffectsPropertyStore, UnregisterPropertyChangeNotification)
         HRESULT ( STDMETHODCALLTYPE *UnregisterPropertyChangeNotification )( 
-            __RPC__in IAudioSystemEffectsPropertyStore * This,
+            IAudioSystemEffectsPropertyStore * This,
             /* [annotation][in] */ 
             _In_  IAudioSystemEffectsPropertyChangeNotificationClient *callback);
         

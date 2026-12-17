@@ -14,7 +14,6 @@
 #define _APISETHANDLE_
 
 #include <apiset.h>
-#include <win32metadata_annotations.h>
 #include <apisetcconv.h>
 #include <minwindef.h>
 
@@ -33,7 +32,6 @@ extern "C" {
 //
 // Prototypes
 //
-_Win32_SupportedOS_Windows2000_
 WINBASEAPI
 BOOL
 WINAPI
@@ -41,7 +39,6 @@ CloseHandle(
     _In_ _Post_ptr_invalid_ HANDLE hObject
     );
 
-_Win32_SupportedOS_Windows2000_
 WINBASEAPI
 BOOL
 WINAPI
@@ -61,7 +58,6 @@ DuplicateHandle(
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
-_Win32_SupportedOS_10240_
 WINBASEAPI
 BOOL
 WINAPI
@@ -76,7 +72,6 @@ CompareObjectHandles(
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
-_Win32_SupportedOS_Windows2000_
 WINBASEAPI
 BOOL
 WINAPI
@@ -85,7 +80,6 @@ GetHandleInformation(
     _Out_ LPDWORD lpdwFlags
     );
 
-_Win32_SupportedOS_Windows2000_
 WINBASEAPI
 BOOL
 WINAPI

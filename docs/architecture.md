@@ -27,6 +27,12 @@ translation unit, including expansion offsets for macro-backed declarations.
 It releases native token buffers after copying. Only PCH consumption and explicit
 macro binding requests enable detailed preprocessing records.
 
+The SDK defines `WIN32METADATA` to read explicit annotations alongside existing
+settings. A partition can opt into `--config native-header-inference` to interpret
+MIDL `[retval]` comments, typedef string termination, enum attributes and native
+callback indirection. These rules can change projected signatures even without
+edits to a header, so they are off by default.
+
 Cleanup validation normally requires an exact canonical type match. An explicit
 `AlsoUsableFor` can also connect a strict record-pointer handle to a named
 `void*`-backed handle (for example, `HRGN` to `HGDIOBJ`). This requires the
@@ -48,7 +54,10 @@ The header scraper also supplies compiler-evaluated constants:
   with enums. It is not a public compilation input. Each constants scrape regenerates
   `.headerGlobals.cs` fallbacks from it. If ordinary scraping also declares a constant,
   that declaration supplies the public type, including for forward alias chains.
-  Conversion from the native value is checked. Overlaps must agree in bound type,
+  Root and `common` inputs are shared; each of `x86`, `x64` and `arm64` projects
+  and validates its bindings independently against them. Shared declarations must
+  project identically across architectures. Conversion from the native value is
+  checked. Overlaps must agree in bound type,
   value and all required annotations, including constructor and typed arguments.
 * `.headerConstants.cs` supplies native values for binding `.headerEnums.cs` members,
   not additional public constants. A backing value alone cannot make an alias public.

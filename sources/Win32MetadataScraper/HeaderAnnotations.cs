@@ -13,8 +13,13 @@ namespace Win32MetadataScraper
     {
         private readonly DeclarationPrefixTokens declarationPrefixes;
 
-        public HeaderAnnotations(DeclarationPrefixTokens declarationPrefixes) =>
+        private readonly bool inferNative;
+
+        public HeaderAnnotations(DeclarationPrefixTokens declarationPrefixes, bool inferNative)
+        {
             this.declarationPrefixes = declarationPrefixes;
+            this.inferNative = inferNative;
+        }
 
         private const string Owner = "Win32Metadata.";
         public HashSet<string> FunctionNames { get; } = new(StringComparer.Ordinal);
@@ -46,6 +51,9 @@ namespace Win32MetadataScraper
                     string attribute = fact.Key + "=" + payload;
                     if (fact.Value.Target is not EnumDecl || !attributes.Contains(attribute, StringComparer.Ordinal))
                         attributes.Add(attribute);
+                    // Keep the marker's origin even when --with-attribute already supplied it.
+                    if (payload is "Flags" or "ScopedEnum")
+                        attributes.Add(fact.Key + "=" + NativePayload(Owner + payload));
                 }
         }
 
@@ -203,9 +211,9 @@ namespace Win32MetadataScraper
             if (declaration is EnumDecl nativeEnum)
             {
                 this.nativeEnums.Add(nativeEnum.Name);
-                if (nativeEnum.Name.Length != 0 && nativeEnum.IsScoped)
+                if (this.inferNative && nativeEnum.Name.Length != 0 && nativeEnum.IsScoped)
                     this.AddNativeFact(nativeEnum.CanonicalDecl, "ScopedEnum", selector: QualifiedName(nativeEnum));
-                if (nativeEnum.Name.Length != 0 &&
+                if (this.inferNative && nativeEnum.Name.Length != 0 &&
                     nativeEnum.Attrs.Any(attribute => attribute.Kind == CX_AttrKind.CX_AttrKind_FlagEnum))
                     this.AddNativeFact(nativeEnum.CanonicalDecl, "Flags", selector: QualifiedName(nativeEnum));
             }
@@ -302,35 +310,35 @@ namespace Win32MetadataScraper
 
             if (declaration is FunctionDecl containingFunction)
             {
-                this.VisitNativeParameters(containingFunction, containingFunction.Parameters);
+                if (this.inferNative) this.VisitNativeParameters(containingFunction, containingFunction.Parameters);
                 foreach (var parameter in containingFunction.Parameters)
                 {
                     this.Visit(parameter);
-                    this.VisitTypedefSal(parameter, parameter.Type);
+                    if (this.inferNative) this.VisitTypedefSal(parameter, parameter.Type);
                 }
-                this.VisitTypedefSal(containingFunction, containingFunction.ReturnType, returnValue: true);
+                if (this.inferNative) this.VisitTypedefSal(containingFunction, containingFunction.ReturnType, returnValue: true);
             }
             if (declaration is TypedefDecl containingCallback)
             {
-                this.CallbackFacts.RegisterAlias(containingCallback);
+                if (this.inferNative) this.CallbackFacts.RegisterAlias(containingCallback);
                 var parameters = containingCallback.CursorChildren.OfType<ParmVarDecl>().ToArray();
-                this.VisitNativeParameters(containingCallback, parameters);
                 this.VisitCallbackParameters(containingCallback, parameters);
             }
             if (declaration is FieldDecl field)
             {
                 var parameters = field.CursorChildren.OfType<ParmVarDecl>().ToArray();
-                this.VisitNativeParameters(field, parameters);
                 this.VisitCallbackParameters(field, parameters);
-                this.VisitTypedefSal(field, field.Type);
+                if (this.inferNative) this.VisitTypedefSal(field, field.Type);
             }
         }
 
         private void VisitCallbackParameters(NamedDecl owner, IReadOnlyList<ParmVarDecl> parameters)
         {
+            if (this.inferNative) this.VisitNativeParameters(owner, parameters);
             for (int i = 0; i < parameters.Count; i++)
             {
                 this.Visit(parameters[i]);
+                if (!this.inferNative) continue;
                 this.VisitTypedefSal(parameters[i], parameters[i].Type,
                     callbackFact: () => this.CallbackFacts.AddDoubleNull(owner, parameters, i));
             }

@@ -181,10 +181,7 @@ namespace ClangSharpSourceToWinmd
                 modifiedFiles.Add(modifiedFile);
             }
 
-            foreach (string directory in modifiedFiles.Select(Path.GetDirectoryName).Distinct())
-            {
-                ScraperUtils.PreserveOrdinaryConstantCompilationOwnership(directory);
-            }
+            ScraperUtils.PreserveOrdinaryConstantCompilationOwnership(objDir);
 
             System.Diagnostics.Stopwatch watch = System.Diagnostics.Stopwatch.StartNew();
 

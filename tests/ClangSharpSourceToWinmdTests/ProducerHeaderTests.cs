@@ -87,6 +87,27 @@ HANDLE __stdcall Borrowed(void);
             CollectionAssert.AreEqual(baseline, File.ReadAllBytes(fixture.Emit(remaps)));
         }
 
+        [TestMethod]
+        public void InvalidValues_CompareOrderedInt64ValuesRatherThanLiteralSpellings()
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(Prefix +
+                "_Win32_RAIIFree_(CloseThing, -1, 0xffffffffUL, -1) HANDLE __stdcall Example(void);", sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit());
+            var remaps = new Dictionary<string, string>
+            {
+                ["Example::return"] = "[InvalidHandleValue(-1)][InvalidHandleValue(0xffffffff)][InvalidHandleValueAttribute(-1L)]",
+            };
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(remaps)));
+            foreach (string conflict in new[] { "-1, -1, 4294967295", "-1, 4294967295", "-1, 0, -1" })
+            {
+                remaps["Example::return"] = string.Concat(conflict.Split(", ").Select(value => $"[InvalidHandleValue({value})]"));
+                var error = Assert.ThrowsException<AggregateException>(() => fixture.Emit(remaps));
+                StringAssert.Contains(error.Message, "conflicts with native InvalidHandleValue");
+            }
+        }
+
         [DataTestMethod]
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]

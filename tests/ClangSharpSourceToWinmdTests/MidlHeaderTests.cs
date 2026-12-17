@@ -17,25 +17,25 @@ namespace ClangSharpSourceToWinmdTests
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]
         [DataRow("aarch64-pc-windows-msvc")]
-        public void ProductionSalLocal_ActualNativeDirectionsAndElementCountReachFinalMetadata(string target)
+        public void LocalMidlMethods_ExplicitSalDirectionsAndElementCountReachFinalMetadata(string target)
         {
             const ParameterAttributes inout = ParameterAttributes.In | ParameterAttributes.Out;
             const ParameterAttributes optionalIn = ParameterAttributes.In | ParameterAttributes.Optional;
-            var cases = new (string Header, string Owner, string Method, string Parameter, ParameterAttributes Before,
-                ParameterAttributes After)[]
+            var cases = new (string Header, string Owner, string Method, string Parameter, string Sal, ParameterAttributes After)[]
             {
-                ("d3d12.h", "ID3D12CommandQueue", "Signal", "pFence", inout, optionalIn),
-                ("d3d12.h", "ID3D12CommandQueue", "Wait", "pFence", inout, optionalIn),
-                ("wmsdkidl.h", "IWMProfileManager2", "GetSystemProfileVersion", "pdwVersion", inout, ParameterAttributes.Out),
-                ("wmsdkidl.h", "IWMProfileManagerLanguage", "GetUserLanguageID", "wLangID", inout, ParameterAttributes.Out),
-                ("wmsdkidl.h", "IWMWriterPostView", "SetPostViewCallback", "pCallback", inout, optionalIn),
-                ("wmsdkidl.h", "IWMWriterPostView", "SetPostViewCallback", "pvContext", inout, ParameterAttributes.In),
-                ("wmsdkidl.h", "IWMDRMTranscryptor", "Initialize", "pbLicenseRequestMsg", inout, ParameterAttributes.In),
-                ("strmif.h", "IAMTVAudio", "UnRegisterNotificationCallBack", "pNotify", inout, optionalIn),
-                ("strmif.h", "IGraphConfigCallback", "Reconfigure", "pvContext", inout, ParameterAttributes.In),
-                ("strmif.h", "ICodecAPI", "SetAllSettingsWithNotify", "__MIDL__ICodecAPI0002", inout, optionalIn),
+                ("d3d12.h", "ID3D12CommandQueue", "Signal", "pFence", "__RPC__in_opt", optionalIn),
+                ("d3d12.h", "ID3D12CommandQueue", "Wait", "pFence", "__RPC__in_opt", optionalIn),
+                ("wmsdkidl.h", "IWMProfileManager2", "GetSystemProfileVersion", "pdwVersion", "_Out_", ParameterAttributes.Out),
+                ("wmsdkidl.h", "IWMProfileManagerLanguage", "GetUserLanguageID", "wLangID", "_Out_", ParameterAttributes.Out),
+                ("wmsdkidl.h", "IWMWriterPostView", "SetPostViewCallback", "pCallback", "__RPC__in_opt", optionalIn),
+                ("wmsdkidl.h", "IWMWriterPostView", "SetPostViewCallback", "pvContext", "__RPC__in", ParameterAttributes.In),
+                ("wmsdkidl.h", "IWMDRMTranscryptor", "Initialize", "pbLicenseRequestMsg",
+                    "__RPC__in_ecount_full(cbLicenseRequestMsg)", ParameterAttributes.In),
+                ("strmif.h", "IAMTVAudio", "UnRegisterNotificationCallBack", "pNotify", "__RPC__in_opt", optionalIn),
+                ("strmif.h", "IGraphConfigCallback", "Reconfigure", "pvContext", "__RPC__in", ParameterAttributes.In),
+                ("strmif.h", "ICodecAPI", "SetAllSettingsWithNotify", "__MIDL__ICodecAPI0002", "__RPC__in_opt", optionalIn),
                 ("mfidl.h", "IMFVideoSampleAllocatorNotifyEx", "NotifyPrune",
-                    "__MIDL__IMFVideoSampleAllocatorNotifyEx0000", inout, optionalIn),
+                    "__MIDL__IMFVideoSampleAllocatorNotifyEx0000", "__RPC__in_opt", optionalIn),
             };
             string headers = Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK", "RecompiledIdlHeaders", "um");
             string prefix = @"
@@ -65,14 +65,13 @@ struct IAMTunerNotification {};
             prefix += version.Value + "\n";
             var signatures = new Dictionary<string, byte[]>();
             var parameters = new Dictionary<string, (ParameterAttributes Flags, string[] Facts)>();
-            foreach (bool production in new[] { false, true })
+            foreach (bool annotated in new[] { false, true })
             {
                 string declarations = prefix;
                 foreach (var group in cases.GroupBy(c => (c.Header, c.Owner)))
                 {
-                    string text = production ? File.ReadAllText(Path.Combine(headers, group.Key.Header)) :
-                        SdkBaseline.ReadOriginal("RecompiledIdlHeaders/um/" + group.Key.Header);
-                    string definition = AudioComOutputHeaderTests.Definition(text, group.Key.Owner);
+                    string text = File.ReadAllText(Path.Combine(headers, group.Key.Header));
+                    string definition = InterfaceDefinition(text, group.Key.Owner);
                     Match uuid = Regex.Match(definition, @"MIDL_INTERFACE\(""(?<uuid>[^""]+)""\)");
                     Assert.IsTrue(uuid.Success, group.Key.Owner);
                     declarations += "struct __declspec(uuid(\"" + uuid.Groups["uuid"].Value + "\")) " +
@@ -81,7 +80,13 @@ struct IAMTunerNotification {};
                     {
                         Match declaration = Regex.Match(definition, @"virtual HRESULT STDMETHODCALLTYPE " + method + @"\s*\([^;]+;");
                         Assert.IsTrue(declaration.Success, group.Key.Owner + "::" + method);
-                        declarations += declaration.Value + "\n";
+                        string native = declaration.Value;
+                        if (annotated)
+                        {
+                            foreach (var site in group.Where(c => c.Method == method))
+                                native = Regex.Replace(native, @"\b\w+\s+\*?" + site.Parameter + @"\b", site.Sal + " $&");
+                        }
+                        declarations += native + "\n";
                     }
                     declarations += "};\n";
                 }
@@ -98,7 +103,7 @@ struct IAMTunerNotification {};
                     string owner = reader.GetString(reader.GetTypeDefinition(method.GetDeclaringType()).Name);
                     if (!cases.Any(c => c.Owner == owner)) continue;
                     string selector = owner + "::" + reader.GetString(method.Name);
-                    if (!production) signatures.Add(selector, reader.GetBlobBytes(method.Signature));
+                    if (!annotated) signatures.Add(selector, reader.GetBlobBytes(method.Signature));
                     else CollectionAssert.AreEqual(signatures[selector], reader.GetBlobBytes(method.Signature), selector);
                     foreach (var parameter in method.GetParameters().Select(reader.GetParameter).Where(p => p.SequenceNumber != 0))
                     {
@@ -110,10 +115,8 @@ struct IAMTunerNotification {};
                         if (expected.Length == 1)
                         {
                             Assert.IsTrue(found.Add(key));
-                            Assert.AreEqual(production ? expected[0].After : expected[0].Before, parameter.Attributes, key);
-                            Console.WriteLine("LOCAL_SAL_FINAL " + key + " " + (production ? "production" : "held") +
-                                " flags=" + parameter.Attributes + " facts=" + string.Join(",", facts));
-                            if (key == "IWMDRMTranscryptor::Initialize::pbLicenseRequestMsg" && production)
+                            Assert.AreEqual(annotated ? expected[0].After : inout, parameter.Attributes, key);
+                            if (key == "IWMDRMTranscryptor::Initialize::pbLicenseRequestMsg" && annotated)
                             {
                                 AssertCount(reader, parameter, "NativeArrayInfoAttribute", "CountParamIndex", 2, shortValue: true);
                                 CollectionAssert.AreEqual(new[] { "NativeArrayInfoAttribute" },
@@ -122,7 +125,7 @@ struct IAMTunerNotification {};
                             }
                             else CollectionAssert.AreEqual(Array.Empty<string>(), facts, key);
                         }
-                        if (!production) parameters.Add(key, (parameter.Attributes, facts));
+                        if (!annotated) parameters.Add(key, (parameter.Attributes, facts));
                         else if (expected.Length == 0)
                         {
                             Assert.AreEqual(parameters[key].Flags, parameter.Attributes, key);
@@ -132,6 +135,25 @@ struct IAMTunerNotification {};
                 }
                 CollectionAssert.AreEquivalent(cases.Select(c => c.Owner + "::" + c.Method + "::" + c.Parameter).ToArray(), found.ToArray());
             }
+        }
+
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void NativeRetval_RequiresOptInForUnmarkedHeaders(bool nativeHeaderInference)
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(@"struct __declspec(uuid(""64abea93-aac7-4f3b-a257-976deba89f04"")) IExample {
+    virtual long __stdcall Value(/* [retval][out] */ _Out_ long* result) = 0;
+};", sal: true, nativeHeaderInference: nativeHeaderInference);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            using var pe = new PEReader(File.OpenRead(fixture.Emit()));
+            var reader = pe.GetMetadataReader();
+            var method = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
+                .Single(m => reader.GetString(m.Name) == "Value");
+            var parameter = method.GetParameters().Select(reader.GetParameter).Single(p => p.SequenceNumber == 1);
+            Assert.AreEqual(nativeHeaderInference ? 1 : 0, parameter.GetCustomAttributes().Select(reader.GetCustomAttribute)
+                .Count(a => ParameterHeaderTests.AttributeName(reader, a) == "RetValAttribute"));
         }
 
         [DataTestMethod]
@@ -584,6 +606,9 @@ _Win32_AnnotateMethod_(IExample::Value, _Win32_PreserveResult_);
             StringAssert.Contains(result.Output, diagnostic);
             Assert.IsFalse(File.Exists(fixture.GeneratedSource));
         }
+
+        internal static string InterfaceDefinition(string text, string name) =>
+            Regex.Match(text, @"MIDL_INTERFACE\(""[^""]+""\)\s*" + Regex.Escape(name) + @"\s*:[^{]+\{[\s\S]+?\n\s*\};").Value;
 
         internal static string SharedHeaders() => Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
             "generation", "WinSDK", "RecompiledIdlHeaders", "shared");

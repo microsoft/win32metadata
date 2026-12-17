@@ -632,7 +632,7 @@ EXTERN_C const IID IID_IKsControl;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IKsControl * This,
+            IKsControl * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -640,15 +640,15 @@ EXTERN_C const IID IID_IKsControl;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IKsControl * This);
+            IKsControl * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IKsControl * This);
+            IKsControl * This);
         
         DECLSPEC_XFGVIRT(IKsControl, KsProperty)
         HRESULT ( STDMETHODCALLTYPE *KsProperty )( 
-            __RPC__in IKsControl * This,
+            IKsControl * This,
             /* [annotation][in] */ 
             _In_  PKSPROPERTY Property,
             /* [annotation][in] */ 
@@ -662,7 +662,7 @@ EXTERN_C const IID IID_IKsControl;
         
         DECLSPEC_XFGVIRT(IKsControl, KsMethod)
         HRESULT ( STDMETHODCALLTYPE *KsMethod )( 
-            __RPC__in IKsControl * This,
+            IKsControl * This,
             /* [annotation][in] */ 
             _In_  PKSMETHOD Method,
             /* [annotation][in] */ 
@@ -676,7 +676,7 @@ EXTERN_C const IID IID_IKsControl;
         
         DECLSPEC_XFGVIRT(IKsControl, KsEvent)
         HRESULT ( STDMETHODCALLTYPE *KsEvent )( 
-            __RPC__in IKsControl * This,
+            IKsControl * This,
             /* [annotation][in] */ 
             _In_  PKSEVENT Event,
             /* [annotation][in] */ 
@@ -799,7 +799,7 @@ EXTERN_C const IID IID_IPerChannelDbLevel;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPerChannelDbLevel * This,
+            IPerChannelDbLevel * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -807,21 +807,21 @@ EXTERN_C const IID IID_IPerChannelDbLevel;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPerChannelDbLevel * This);
+            IPerChannelDbLevel * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPerChannelDbLevel * This);
+            IPerChannelDbLevel * This);
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetChannelCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetChannelCount )( 
-            __RPC__in IPerChannelDbLevel * This,
+            IPerChannelDbLevel * This,
             /* [annotation][out] */ 
             _Out_  UINT *pcChannels);
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetLevelRange)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetLevelRange )( 
-            __RPC__in IPerChannelDbLevel * This,
+            IPerChannelDbLevel * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -833,7 +833,7 @@ EXTERN_C const IID IID_IPerChannelDbLevel;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetLevel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetLevel )( 
-            __RPC__in IPerChannelDbLevel * This,
+            IPerChannelDbLevel * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -841,7 +841,7 @@ EXTERN_C const IID IID_IPerChannelDbLevel;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevel )( 
-            __RPC__in IPerChannelDbLevel * This,
+            IPerChannelDbLevel * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][in] */ 
@@ -851,7 +851,7 @@ EXTERN_C const IID IID_IPerChannelDbLevel;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevelUniform)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevelUniform )( 
-            __RPC__in IPerChannelDbLevel * This,
+            IPerChannelDbLevel * This,
             /* [annotation][in] */ 
             _In_  float fLevelDB,
             /* [annotation][unique][in] */ 
@@ -859,7 +859,7 @@ EXTERN_C const IID IID_IPerChannelDbLevel;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevelAllChannels)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevelAllChannels )( 
-            __RPC__in IPerChannelDbLevel * This,
+            IPerChannelDbLevel * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cChannels)  float aLevelsDB[  ],
             /* [annotation][in] */ 
@@ -945,7 +945,7 @@ EXTERN_C const IID IID_IAudioVolumeLevel;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioVolumeLevel * This,
+            IAudioVolumeLevel * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -953,21 +953,21 @@ EXTERN_C const IID IID_IAudioVolumeLevel;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioVolumeLevel * This);
+            IAudioVolumeLevel * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioVolumeLevel * This);
+            IAudioVolumeLevel * This);
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetChannelCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetChannelCount )( 
-            __RPC__in IAudioVolumeLevel * This,
+            IAudioVolumeLevel * This,
             /* [annotation][out] */ 
             _Out_  UINT *pcChannels);
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetLevelRange)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetLevelRange )( 
-            __RPC__in IAudioVolumeLevel * This,
+            IAudioVolumeLevel * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -979,7 +979,7 @@ EXTERN_C const IID IID_IAudioVolumeLevel;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetLevel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetLevel )( 
-            __RPC__in IAudioVolumeLevel * This,
+            IAudioVolumeLevel * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -987,7 +987,7 @@ EXTERN_C const IID IID_IAudioVolumeLevel;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevel )( 
-            __RPC__in IAudioVolumeLevel * This,
+            IAudioVolumeLevel * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][in] */ 
@@ -997,7 +997,7 @@ EXTERN_C const IID IID_IAudioVolumeLevel;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevelUniform)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevelUniform )( 
-            __RPC__in IAudioVolumeLevel * This,
+            IAudioVolumeLevel * This,
             /* [annotation][in] */ 
             _In_  float fLevelDB,
             /* [annotation][unique][in] */ 
@@ -1005,7 +1005,7 @@ EXTERN_C const IID IID_IAudioVolumeLevel;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevelAllChannels)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevelAllChannels )( 
-            __RPC__in IAudioVolumeLevel * This,
+            IAudioVolumeLevel * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cChannels)  float aLevelsDB[  ],
             /* [annotation][in] */ 
@@ -1082,14 +1082,13 @@ EXTERN_C const IID IID_IAudioChannelConfig;
     {
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetChannelConfig( 
-            /* [annotation][in] */ 
-            _In_  DWORD dwConfig,
+            /* [in] */ DWORD dwConfig,
             /* [annotation][unique][in] */ 
             _In_opt_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetChannelConfig( 
             /* [annotation][retval][out] */ 
-            _Out_  DWORD *pdwConfig) = 0;
+            _Out_retval_  DWORD *pdwConfig) = 0;
         
     };
     
@@ -1102,7 +1101,7 @@ EXTERN_C const IID IID_IAudioChannelConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioChannelConfig * This,
+            IAudioChannelConfig * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1110,25 +1109,24 @@ EXTERN_C const IID IID_IAudioChannelConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioChannelConfig * This);
+            IAudioChannelConfig * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioChannelConfig * This);
+            IAudioChannelConfig * This);
         
         DECLSPEC_XFGVIRT(IAudioChannelConfig, SetChannelConfig)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetChannelConfig )( 
-            __RPC__in IAudioChannelConfig * This,
-            /* [annotation][in] */ 
-            _In_  DWORD dwConfig,
+            IAudioChannelConfig * This,
+            /* [in] */ DWORD dwConfig,
             /* [annotation][unique][in] */ 
             _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioChannelConfig, GetChannelConfig)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetChannelConfig )( 
-            __RPC__in IAudioChannelConfig * This,
+            IAudioChannelConfig * This,
             /* [annotation][retval][out] */ 
-            _Out_  DWORD *pdwConfig);
+            _Out_retval_  DWORD *pdwConfig);
         
         END_INTERFACE
     } IAudioChannelConfigVtbl;
@@ -1206,7 +1204,7 @@ EXTERN_C const IID IID_IAudioLoudness;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioLoudness * This,
+            IAudioLoudness * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1214,21 +1212,21 @@ EXTERN_C const IID IID_IAudioLoudness;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioLoudness * This);
+            IAudioLoudness * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioLoudness * This);
+            IAudioLoudness * This);
         
         DECLSPEC_XFGVIRT(IAudioLoudness, GetEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetEnabled )( 
-            __RPC__in IAudioLoudness * This,
+            IAudioLoudness * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbEnabled);
         
         DECLSPEC_XFGVIRT(IAudioLoudness, SetEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetEnabled )( 
-            __RPC__in IAudioLoudness * This,
+            IAudioLoudness * This,
             /* [annotation][in] */ 
             _In_  BOOL bEnable,
             /* [annotation][unique][in] */ 
@@ -1310,7 +1308,7 @@ EXTERN_C const IID IID_IAudioInputSelector;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioInputSelector * This,
+            IAudioInputSelector * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1318,21 +1316,21 @@ EXTERN_C const IID IID_IAudioInputSelector;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioInputSelector * This);
+            IAudioInputSelector * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioInputSelector * This);
+            IAudioInputSelector * This);
         
         DECLSPEC_XFGVIRT(IAudioInputSelector, GetSelection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSelection )( 
-            __RPC__in IAudioInputSelector * This,
+            IAudioInputSelector * This,
             /* [annotation][out] */ 
             _Out_  UINT *pnIdSelected);
         
         DECLSPEC_XFGVIRT(IAudioInputSelector, SetSelection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetSelection )( 
-            __RPC__in IAudioInputSelector * This,
+            IAudioInputSelector * This,
             /* [annotation][in] */ 
             _In_  UINT nIdSelect,
             /* [annotation][unique][in] */ 
@@ -1414,7 +1412,7 @@ EXTERN_C const IID IID_IAudioOutputSelector;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioOutputSelector * This,
+            IAudioOutputSelector * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1422,21 +1420,21 @@ EXTERN_C const IID IID_IAudioOutputSelector;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioOutputSelector * This);
+            IAudioOutputSelector * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioOutputSelector * This);
+            IAudioOutputSelector * This);
         
         DECLSPEC_XFGVIRT(IAudioOutputSelector, GetSelection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSelection )( 
-            __RPC__in IAudioOutputSelector * This,
+            IAudioOutputSelector * This,
             /* [annotation][out] */ 
             _Out_  UINT *pnIdSelected);
         
         DECLSPEC_XFGVIRT(IAudioOutputSelector, SetSelection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetSelection )( 
-            __RPC__in IAudioOutputSelector * This,
+            IAudioOutputSelector * This,
             /* [annotation][in] */ 
             _In_  UINT nIdSelect,
             /* [annotation][unique][in] */ 
@@ -1518,7 +1516,7 @@ EXTERN_C const IID IID_IAudioMute;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioMute * This,
+            IAudioMute * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1526,15 +1524,15 @@ EXTERN_C const IID IID_IAudioMute;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioMute * This);
+            IAudioMute * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioMute * This);
+            IAudioMute * This);
         
         DECLSPEC_XFGVIRT(IAudioMute, SetMute)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetMute )( 
-            __RPC__in IAudioMute * This,
+            IAudioMute * This,
             /* [annotation][in] */ 
             _In_  BOOL bMuted,
             /* [annotation][unique][in] */ 
@@ -1542,7 +1540,7 @@ EXTERN_C const IID IID_IAudioMute;
         
         DECLSPEC_XFGVIRT(IAudioMute, GetMute)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetMute )( 
-            __RPC__in IAudioMute * This,
+            IAudioMute * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbMuted);
         
@@ -1612,7 +1610,7 @@ EXTERN_C const IID IID_IAudioBass;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioBass * This,
+            IAudioBass * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1620,21 +1618,21 @@ EXTERN_C const IID IID_IAudioBass;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioBass * This);
+            IAudioBass * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioBass * This);
+            IAudioBass * This);
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetChannelCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetChannelCount )( 
-            __RPC__in IAudioBass * This,
+            IAudioBass * This,
             /* [annotation][out] */ 
             _Out_  UINT *pcChannels);
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetLevelRange)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetLevelRange )( 
-            __RPC__in IAudioBass * This,
+            IAudioBass * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -1646,7 +1644,7 @@ EXTERN_C const IID IID_IAudioBass;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetLevel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetLevel )( 
-            __RPC__in IAudioBass * This,
+            IAudioBass * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -1654,7 +1652,7 @@ EXTERN_C const IID IID_IAudioBass;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevel )( 
-            __RPC__in IAudioBass * This,
+            IAudioBass * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][in] */ 
@@ -1664,7 +1662,7 @@ EXTERN_C const IID IID_IAudioBass;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevelUniform)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevelUniform )( 
-            __RPC__in IAudioBass * This,
+            IAudioBass * This,
             /* [annotation][in] */ 
             _In_  float fLevelDB,
             /* [annotation][unique][in] */ 
@@ -1672,7 +1670,7 @@ EXTERN_C const IID IID_IAudioBass;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevelAllChannels)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevelAllChannels )( 
-            __RPC__in IAudioBass * This,
+            IAudioBass * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cChannels)  float aLevelsDB[  ],
             /* [annotation][in] */ 
@@ -1759,7 +1757,7 @@ EXTERN_C const IID IID_IAudioMidrange;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioMidrange * This,
+            IAudioMidrange * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1767,21 +1765,21 @@ EXTERN_C const IID IID_IAudioMidrange;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioMidrange * This);
+            IAudioMidrange * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioMidrange * This);
+            IAudioMidrange * This);
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetChannelCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetChannelCount )( 
-            __RPC__in IAudioMidrange * This,
+            IAudioMidrange * This,
             /* [annotation][out] */ 
             _Out_  UINT *pcChannels);
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetLevelRange)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetLevelRange )( 
-            __RPC__in IAudioMidrange * This,
+            IAudioMidrange * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -1793,7 +1791,7 @@ EXTERN_C const IID IID_IAudioMidrange;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetLevel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetLevel )( 
-            __RPC__in IAudioMidrange * This,
+            IAudioMidrange * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -1801,7 +1799,7 @@ EXTERN_C const IID IID_IAudioMidrange;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevel )( 
-            __RPC__in IAudioMidrange * This,
+            IAudioMidrange * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][in] */ 
@@ -1811,7 +1809,7 @@ EXTERN_C const IID IID_IAudioMidrange;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevelUniform)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevelUniform )( 
-            __RPC__in IAudioMidrange * This,
+            IAudioMidrange * This,
             /* [annotation][in] */ 
             _In_  float fLevelDB,
             /* [annotation][unique][in] */ 
@@ -1819,7 +1817,7 @@ EXTERN_C const IID IID_IAudioMidrange;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevelAllChannels)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevelAllChannels )( 
-            __RPC__in IAudioMidrange * This,
+            IAudioMidrange * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cChannels)  float aLevelsDB[  ],
             /* [annotation][in] */ 
@@ -1906,7 +1904,7 @@ EXTERN_C const IID IID_IAudioTreble;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioTreble * This,
+            IAudioTreble * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1914,21 +1912,21 @@ EXTERN_C const IID IID_IAudioTreble;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioTreble * This);
+            IAudioTreble * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioTreble * This);
+            IAudioTreble * This);
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetChannelCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetChannelCount )( 
-            __RPC__in IAudioTreble * This,
+            IAudioTreble * This,
             /* [annotation][out] */ 
             _Out_  UINT *pcChannels);
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetLevelRange)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetLevelRange )( 
-            __RPC__in IAudioTreble * This,
+            IAudioTreble * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -1940,7 +1938,7 @@ EXTERN_C const IID IID_IAudioTreble;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, GetLevel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetLevel )( 
-            __RPC__in IAudioTreble * This,
+            IAudioTreble * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -1948,7 +1946,7 @@ EXTERN_C const IID IID_IAudioTreble;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevel )( 
-            __RPC__in IAudioTreble * This,
+            IAudioTreble * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][in] */ 
@@ -1958,7 +1956,7 @@ EXTERN_C const IID IID_IAudioTreble;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevelUniform)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevelUniform )( 
-            __RPC__in IAudioTreble * This,
+            IAudioTreble * This,
             /* [annotation][in] */ 
             _In_  float fLevelDB,
             /* [annotation][unique][in] */ 
@@ -1966,7 +1964,7 @@ EXTERN_C const IID IID_IAudioTreble;
         
         DECLSPEC_XFGVIRT(IPerChannelDbLevel, SetLevelAllChannels)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetLevelAllChannels )( 
-            __RPC__in IAudioTreble * This,
+            IAudioTreble * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cChannels)  float aLevelsDB[  ],
             /* [annotation][in] */ 
@@ -2063,7 +2061,7 @@ EXTERN_C const IID IID_IAudioAutoGainControl;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioAutoGainControl * This,
+            IAudioAutoGainControl * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2071,21 +2069,21 @@ EXTERN_C const IID IID_IAudioAutoGainControl;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioAutoGainControl * This);
+            IAudioAutoGainControl * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioAutoGainControl * This);
+            IAudioAutoGainControl * This);
         
         DECLSPEC_XFGVIRT(IAudioAutoGainControl, GetEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetEnabled )( 
-            __RPC__in IAudioAutoGainControl * This,
+            IAudioAutoGainControl * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbEnabled);
         
         DECLSPEC_XFGVIRT(IAudioAutoGainControl, SetEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetEnabled )( 
-            __RPC__in IAudioAutoGainControl * This,
+            IAudioAutoGainControl * This,
             /* [annotation][in] */ 
             _In_  BOOL bEnable,
             /* [annotation][unique][in] */ 
@@ -2167,7 +2165,7 @@ EXTERN_C const IID IID_IAudioPeakMeter;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAudioPeakMeter * This,
+            IAudioPeakMeter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2175,21 +2173,21 @@ EXTERN_C const IID IID_IAudioPeakMeter;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAudioPeakMeter * This);
+            IAudioPeakMeter * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAudioPeakMeter * This);
+            IAudioPeakMeter * This);
         
         DECLSPEC_XFGVIRT(IAudioPeakMeter, GetChannelCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetChannelCount )( 
-            __RPC__in IAudioPeakMeter * This,
+            IAudioPeakMeter * This,
             /* [annotation][out] */ 
             _Out_  UINT *pcChannels);
         
         DECLSPEC_XFGVIRT(IAudioPeakMeter, GetLevel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetLevel )( 
-            __RPC__in IAudioPeakMeter * This,
+            IAudioPeakMeter * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -2263,8 +2261,7 @@ EXTERN_C const IID IID_IDeviceSpecificProperty;
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetValue( 
             /* [annotation][in] */ 
             _In_  void *pvValue,
-            /* [annotation][in] */ 
-            _In_  DWORD cbValue,
+            /* [in] */ DWORD cbValue,
             /* [annotation][unique][in] */ 
             _In_opt_  LPCGUID pguidEventContext) = 0;
         
@@ -2287,7 +2284,7 @@ EXTERN_C const IID IID_IDeviceSpecificProperty;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDeviceSpecificProperty * This,
+            IDeviceSpecificProperty * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2295,21 +2292,21 @@ EXTERN_C const IID IID_IDeviceSpecificProperty;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDeviceSpecificProperty * This);
+            IDeviceSpecificProperty * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDeviceSpecificProperty * This);
+            IDeviceSpecificProperty * This);
         
         DECLSPEC_XFGVIRT(IDeviceSpecificProperty, GetType)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetType )( 
-            __RPC__in IDeviceSpecificProperty * This,
+            IDeviceSpecificProperty * This,
             /* [annotation][out] */ 
             _Out_  VARTYPE *pVType);
         
         DECLSPEC_XFGVIRT(IDeviceSpecificProperty, GetValue)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetValue )( 
-            __RPC__in IDeviceSpecificProperty * This,
+            IDeviceSpecificProperty * This,
             /* [annotation][out] */ 
             _Out_  void *pvValue,
             /* [annotation][out][in] */ 
@@ -2317,17 +2314,16 @@ EXTERN_C const IID IID_IDeviceSpecificProperty;
         
         DECLSPEC_XFGVIRT(IDeviceSpecificProperty, SetValue)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetValue )( 
-            __RPC__in IDeviceSpecificProperty * This,
+            IDeviceSpecificProperty * This,
             /* [annotation][in] */ 
             _In_  void *pvValue,
-            /* [annotation][in] */ 
-            _In_  DWORD cbValue,
+            /* [in] */ DWORD cbValue,
             /* [annotation][unique][in] */ 
             _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IDeviceSpecificProperty, Get4BRange)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Get4BRange )( 
-            __RPC__in IDeviceSpecificProperty * This,
+            IDeviceSpecificProperty * This,
             /* [annotation][out] */ 
             _Out_  LONG *plMin,
             /* [annotation][out] */ 
@@ -2397,8 +2393,7 @@ EXTERN_C const IID IID_IKsFormatSupport;
     {
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsFormatSupported( 
-            /* [annotation][size_is][in] */ 
-            _In_reads_(cbFormat)  PKSDATAFORMAT pKsFormat,
+            /* [size_is][in] */ PKSDATAFORMAT pKsFormat,
             /* [annotation][in] */ 
             _In_  DWORD cbFormat,
             /* [annotation][out] */ 
@@ -2419,7 +2414,7 @@ EXTERN_C const IID IID_IKsFormatSupport;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IKsFormatSupport * This,
+            IKsFormatSupport * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2427,17 +2422,16 @@ EXTERN_C const IID IID_IKsFormatSupport;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IKsFormatSupport * This);
+            IKsFormatSupport * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IKsFormatSupport * This);
+            IKsFormatSupport * This);
         
         DECLSPEC_XFGVIRT(IKsFormatSupport, IsFormatSupported)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsFormatSupported )( 
-            __RPC__in IKsFormatSupport * This,
-            /* [annotation][size_is][in] */ 
-            _In_reads_(cbFormat)  PKSDATAFORMAT pKsFormat,
+            IKsFormatSupport * This,
+            /* [size_is][in] */ PKSDATAFORMAT pKsFormat,
             /* [annotation][in] */ 
             _In_  DWORD cbFormat,
             /* [annotation][out] */ 
@@ -2445,7 +2439,7 @@ EXTERN_C const IID IID_IKsFormatSupport;
         
         DECLSPEC_XFGVIRT(IKsFormatSupport, GetDevicePreferredFormat)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetDevicePreferredFormat )( 
-            __RPC__in IKsFormatSupport * This,
+            IKsFormatSupport * This,
             /* [annotation][out] */ 
             _Out_  PKSDATAFORMAT *ppKsFormat);
         
@@ -2509,8 +2503,7 @@ EXTERN_C const IID IID_IKsJackDescription;
             _Out_  UINT *pcJacks) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetJackDescription( 
-            /* [annotation][in] */ 
-            _In_  UINT nJack,
+            /* [in] */ UINT nJack,
             /* [annotation][out] */ 
             _Out_  KSJACK_DESCRIPTION *pDescription) = 0;
         
@@ -2525,7 +2518,7 @@ EXTERN_C const IID IID_IKsJackDescription;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IKsJackDescription * This,
+            IKsJackDescription * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2533,23 +2526,22 @@ EXTERN_C const IID IID_IKsJackDescription;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IKsJackDescription * This);
+            IKsJackDescription * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IKsJackDescription * This);
+            IKsJackDescription * This);
         
         DECLSPEC_XFGVIRT(IKsJackDescription, GetJackCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetJackCount )( 
-            __RPC__in IKsJackDescription * This,
+            IKsJackDescription * This,
             /* [annotation][out] */ 
             _Out_  UINT *pcJacks);
         
         DECLSPEC_XFGVIRT(IKsJackDescription, GetJackDescription)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetJackDescription )( 
-            __RPC__in IKsJackDescription * This,
-            /* [annotation][in] */ 
-            _In_  UINT nJack,
+            IKsJackDescription * This,
+            /* [in] */ UINT nJack,
             /* [annotation][out] */ 
             _Out_  KSJACK_DESCRIPTION *pDescription);
         
@@ -2613,8 +2605,7 @@ EXTERN_C const IID IID_IKsJackDescription2;
             _Out_  UINT *pcJacks) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetJackDescription2( 
-            /* [annotation][in] */ 
-            _In_  UINT nJack,
+            /* [in] */ UINT nJack,
             /* [annotation][out] */ 
             _Out_  KSJACK_DESCRIPTION2 *pDescription2) = 0;
         
@@ -2629,7 +2620,7 @@ EXTERN_C const IID IID_IKsJackDescription2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IKsJackDescription2 * This,
+            IKsJackDescription2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2637,23 +2628,22 @@ EXTERN_C const IID IID_IKsJackDescription2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IKsJackDescription2 * This);
+            IKsJackDescription2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IKsJackDescription2 * This);
+            IKsJackDescription2 * This);
         
         DECLSPEC_XFGVIRT(IKsJackDescription2, GetJackCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetJackCount )( 
-            __RPC__in IKsJackDescription2 * This,
+            IKsJackDescription2 * This,
             /* [annotation][out] */ 
             _Out_  UINT *pcJacks);
         
         DECLSPEC_XFGVIRT(IKsJackDescription2, GetJackDescription2)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetJackDescription2 )( 
-            __RPC__in IKsJackDescription2 * This,
-            /* [annotation][in] */ 
-            _In_  UINT nJack,
+            IKsJackDescription2 * This,
+            /* [in] */ UINT nJack,
             /* [annotation][out] */ 
             _Out_  KSJACK_DESCRIPTION2 *pDescription2);
         
@@ -2726,8 +2716,7 @@ EXTERN_C const IID IID_IKsJackDescription3;
             _Out_  UINT *pcJacks) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetJackDescription3( 
-            /* [annotation][in] */ 
-            _In_  UINT nJack,
+            /* [in] */ UINT nJack,
             /* [annotation][out] */ 
             _Out_  KSJACK_DESCRIPTION3 *pDescription3) = 0;
         
@@ -2742,7 +2731,7 @@ EXTERN_C const IID IID_IKsJackDescription3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IKsJackDescription3 * This,
+            IKsJackDescription3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2750,23 +2739,22 @@ EXTERN_C const IID IID_IKsJackDescription3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IKsJackDescription3 * This);
+            IKsJackDescription3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IKsJackDescription3 * This);
+            IKsJackDescription3 * This);
         
         DECLSPEC_XFGVIRT(IKsJackDescription3, GetJackCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetJackCount )( 
-            __RPC__in IKsJackDescription3 * This,
+            IKsJackDescription3 * This,
             /* [annotation][out] */ 
             _Out_  UINT *pcJacks);
         
         DECLSPEC_XFGVIRT(IKsJackDescription3, GetJackDescription3)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetJackDescription3 )( 
-            __RPC__in IKsJackDescription3 * This,
-            /* [annotation][in] */ 
-            _In_  UINT nJack,
+            IKsJackDescription3 * This,
+            /* [in] */ UINT nJack,
             /* [annotation][out] */ 
             _Out_  KSJACK_DESCRIPTION3 *pDescription3);
         
@@ -2849,7 +2837,7 @@ EXTERN_C const IID IID_IKsJackSinkInformation;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IKsJackSinkInformation * This,
+            IKsJackSinkInformation * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2857,15 +2845,15 @@ EXTERN_C const IID IID_IKsJackSinkInformation;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IKsJackSinkInformation * This);
+            IKsJackSinkInformation * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IKsJackSinkInformation * This);
+            IKsJackSinkInformation * This);
         
         DECLSPEC_XFGVIRT(IKsJackSinkInformation, GetJackSinkInformation)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetJackSinkInformation )( 
-            __RPC__in IKsJackSinkInformation * This,
+            IKsJackSinkInformation * This,
             /* [annotation][out] */ 
             _Out_  KSJACK_SINK_INFORMATION *pJackSinkInformation);
         
@@ -2936,7 +2924,7 @@ EXTERN_C const IID IID_IKsJackContainerId;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IKsJackContainerId * This,
+            IKsJackContainerId * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2944,15 +2932,15 @@ EXTERN_C const IID IID_IKsJackContainerId;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IKsJackContainerId * This);
+            IKsJackContainerId * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IKsJackContainerId * This);
+            IKsJackContainerId * This);
         
         DECLSPEC_XFGVIRT(IKsJackContainerId, GetJackContainerId)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetJackContainerId )( 
-            __RPC__in IKsJackContainerId * This,
+            IKsJackContainerId * This,
             /* [annotation][out] */ 
             _Out_  GUID *pJackContainerId);
         
@@ -3029,7 +3017,7 @@ EXTERN_C const IID IID_IPartsList;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPartsList * This,
+            IPartsList * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3037,21 +3025,21 @@ EXTERN_C const IID IID_IPartsList;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPartsList * This);
+            IPartsList * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPartsList * This);
+            IPartsList * This);
         
         DECLSPEC_XFGVIRT(IPartsList, GetCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetCount )( 
-            __RPC__in IPartsList * This,
+            IPartsList * This,
             /* [annotation][out] */ 
             _Out_  UINT *pCount);
         
         DECLSPEC_XFGVIRT(IPartsList, GetPart)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetPart )( 
-            __RPC__in IPartsList * This,
+            IPartsList * This,
             /* [annotation][in] */ 
             _In_  UINT nIndex,
             /* [annotation][out] */ 
@@ -3160,7 +3148,7 @@ EXTERN_C const IID IID_IPart;
             /* [annotation][in] */ 
             _In_  REFIID refiid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_opt_  void **ppvObject) = 0;
+            _Out_opt_  void **ppvObject) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RegisterControlChangeCallback( 
             /* [annotation][in] */ 
@@ -3183,7 +3171,7 @@ EXTERN_C const IID IID_IPart;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3191,51 +3179,51 @@ EXTERN_C const IID IID_IPart;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPart * This);
+            IPart * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPart * This);
+            IPart * This);
         
         DECLSPEC_XFGVIRT(IPart, GetName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetName )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][out] */ 
             _Outptr_  LPWSTR *ppwstrName);
         
         DECLSPEC_XFGVIRT(IPart, GetLocalId)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetLocalId )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][out] */ 
             _Out_  UINT *pnId);
         
         DECLSPEC_XFGVIRT(IPart, GetGlobalId)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetGlobalId )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][out] */ 
             _Outptr_  LPWSTR *ppwstrGlobalId);
         
         DECLSPEC_XFGVIRT(IPart, GetPartType)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetPartType )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][out] */ 
             _Out_  PartType *pPartType);
         
         DECLSPEC_XFGVIRT(IPart, GetSubType)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSubType )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][out] */ 
             _Out_  GUID *pSubType);
         
         DECLSPEC_XFGVIRT(IPart, GetControlInterfaceCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetControlInterfaceCount )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][out] */ 
             _Out_  UINT *pCount);
         
         DECLSPEC_XFGVIRT(IPart, GetControlInterface)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetControlInterface )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][in] */ 
             _In_  UINT nIndex,
             /* [annotation][out] */ 
@@ -3243,35 +3231,35 @@ EXTERN_C const IID IID_IPart;
         
         DECLSPEC_XFGVIRT(IPart, EnumPartsIncoming)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumPartsIncoming )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][out] */ 
             _Out_  IPartsList **ppParts);
         
         DECLSPEC_XFGVIRT(IPart, EnumPartsOutgoing)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumPartsOutgoing )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][out] */ 
             _Out_  IPartsList **ppParts);
         
         DECLSPEC_XFGVIRT(IPart, GetTopologyObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetTopologyObject )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][out] */ 
             _Out_  IDeviceTopology **ppTopology);
         
         DECLSPEC_XFGVIRT(IPart, Activate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Activate )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][in] */ 
             _In_  DWORD dwClsContext,
             /* [annotation][in] */ 
             _In_  REFIID refiid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_opt_  void **ppvObject);
+            _Out_opt_  void **ppvObject);
         
         DECLSPEC_XFGVIRT(IPart, RegisterControlChangeCallback)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RegisterControlChangeCallback )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][in] */ 
             _In_  REFGUID riid,
             /* [annotation][in] */ 
@@ -3279,7 +3267,7 @@ EXTERN_C const IID IID_IPart;
         
         DECLSPEC_XFGVIRT(IPart, UnregisterControlChangeCallback)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *UnregisterControlChangeCallback )( 
-            __RPC__in IPart * This,
+            IPart * This,
             /* [annotation][in] */ 
             _In_  IControlChangeNotify *pNotify);
         
@@ -3412,7 +3400,7 @@ EXTERN_C const IID IID_IConnector;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IConnector * This,
+            IConnector * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3420,55 +3408,55 @@ EXTERN_C const IID IID_IConnector;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IConnector * This);
+            IConnector * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IConnector * This);
+            IConnector * This);
         
         DECLSPEC_XFGVIRT(IConnector, GetType)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetType )( 
-            __RPC__in IConnector * This,
+            IConnector * This,
             /* [annotation][out] */ 
             _Out_  ConnectorType *pType);
         
         DECLSPEC_XFGVIRT(IConnector, GetDataFlow)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetDataFlow )( 
-            __RPC__in IConnector * This,
+            IConnector * This,
             /* [annotation][out] */ 
             _Out_  DataFlow *pFlow);
         
         DECLSPEC_XFGVIRT(IConnector, ConnectTo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ConnectTo )( 
-            __RPC__in IConnector * This,
+            IConnector * This,
             /* [annotation][in] */ 
             _In_  IConnector *pConnectTo);
         
         DECLSPEC_XFGVIRT(IConnector, Disconnect)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Disconnect )( 
-            __RPC__in IConnector * This);
+            IConnector * This);
         
         DECLSPEC_XFGVIRT(IConnector, IsConnected)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsConnected )( 
-            __RPC__in IConnector * This,
+            IConnector * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbConnected);
         
         DECLSPEC_XFGVIRT(IConnector, GetConnectedTo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetConnectedTo )( 
-            __RPC__in IConnector * This,
+            IConnector * This,
             /* [annotation][out] */ 
             _Out_  IConnector **ppConTo);
         
         DECLSPEC_XFGVIRT(IConnector, GetConnectorIdConnectedTo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetConnectorIdConnectedTo )( 
-            __RPC__in IConnector * This,
+            IConnector * This,
             /* [annotation][out] */ 
             _Outptr_result_z_  LPWSTR *ppwstrConnectorId);
         
         DECLSPEC_XFGVIRT(IConnector, GetDeviceIdConnectedTo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetDeviceIdConnectedTo )( 
-            __RPC__in IConnector * This,
+            IConnector * This,
             /* [annotation][out] */ 
             _Outptr_result_z_  LPWSTR *ppwstrDeviceId);
         
@@ -3556,7 +3544,7 @@ EXTERN_C const IID IID_ISubunit;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in ISubunit * This,
+            ISubunit * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3564,11 +3552,11 @@ EXTERN_C const IID IID_ISubunit;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in ISubunit * This);
+            ISubunit * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in ISubunit * This);
+            ISubunit * This);
         
         END_INTERFACE
     } ISubunitVtbl;
@@ -3638,7 +3626,7 @@ EXTERN_C const IID IID_IControlInterface;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IControlInterface * This,
+            IControlInterface * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3646,21 +3634,21 @@ EXTERN_C const IID IID_IControlInterface;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IControlInterface * This);
+            IControlInterface * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IControlInterface * This);
+            IControlInterface * This);
         
         DECLSPEC_XFGVIRT(IControlInterface, GetName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetName )( 
-            __RPC__in IControlInterface * This,
+            IControlInterface * This,
             /* [annotation][out] */ 
             _Outptr_  LPWSTR *ppwstrName);
         
         DECLSPEC_XFGVIRT(IControlInterface, GetIID)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetIID )( 
-            __RPC__in IControlInterface * This,
+            IControlInterface * This,
             /* [annotation][out] */ 
             _Out_  GUID *pIID);
         
@@ -3736,7 +3724,7 @@ EXTERN_C const IID IID_IControlChangeNotify;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IControlChangeNotify * This,
+            IControlChangeNotify * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3744,15 +3732,15 @@ EXTERN_C const IID IID_IControlChangeNotify;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IControlChangeNotify * This);
+            IControlChangeNotify * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IControlChangeNotify * This);
+            IControlChangeNotify * This);
         
         DECLSPEC_XFGVIRT(IControlChangeNotify, OnNotify)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *OnNotify )( 
-            __RPC__in IControlChangeNotify * This,
+            IControlChangeNotify * This,
             /* [annotation][in] */ 
             _In_  DWORD dwSenderProcessId,
             /* [annotation][unique][in] */ 
@@ -3861,7 +3849,7 @@ EXTERN_C const IID IID_IDeviceTopology;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDeviceTopology * This,
+            IDeviceTopology * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3869,21 +3857,21 @@ EXTERN_C const IID IID_IDeviceTopology;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDeviceTopology * This);
+            IDeviceTopology * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDeviceTopology * This);
+            IDeviceTopology * This);
         
         DECLSPEC_XFGVIRT(IDeviceTopology, GetConnectorCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetConnectorCount )( 
-            __RPC__in IDeviceTopology * This,
+            IDeviceTopology * This,
             /* [annotation][out] */ 
             _Out_  UINT *pCount);
         
         DECLSPEC_XFGVIRT(IDeviceTopology, GetConnector)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetConnector )( 
-            __RPC__in IDeviceTopology * This,
+            IDeviceTopology * This,
             /* [annotation][in] */ 
             _In_  UINT nIndex,
             /* [annotation][out] */ 
@@ -3891,13 +3879,13 @@ EXTERN_C const IID IID_IDeviceTopology;
         
         DECLSPEC_XFGVIRT(IDeviceTopology, GetSubunitCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSubunitCount )( 
-            __RPC__in IDeviceTopology * This,
+            IDeviceTopology * This,
             /* [annotation][out] */ 
             _Out_  UINT *pCount);
         
         DECLSPEC_XFGVIRT(IDeviceTopology, GetSubunit)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSubunit )( 
-            __RPC__in IDeviceTopology * This,
+            IDeviceTopology * This,
             /* [annotation][in] */ 
             _In_  UINT nIndex,
             /* [annotation][out] */ 
@@ -3905,7 +3893,7 @@ EXTERN_C const IID IID_IDeviceTopology;
         
         DECLSPEC_XFGVIRT(IDeviceTopology, GetPartById)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetPartById )( 
-            __RPC__in IDeviceTopology * This,
+            IDeviceTopology * This,
             /* [annotation][in] */ 
             _In_  UINT nId,
             /* [annotation][out] */ 
@@ -3913,13 +3901,13 @@ EXTERN_C const IID IID_IDeviceTopology;
         
         DECLSPEC_XFGVIRT(IDeviceTopology, GetDeviceId)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetDeviceId )( 
-            __RPC__in IDeviceTopology * This,
+            IDeviceTopology * This,
             /* [annotation][out] */ 
             _Outptr_  LPWSTR *ppwstrDeviceId);
         
         DECLSPEC_XFGVIRT(IDeviceTopology, GetSignalPath)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSignalPath )( 
-            __RPC__in IDeviceTopology * This,
+            IDeviceTopology * This,
             /* [annotation][in] */ 
             _In_  IPart *pIPartFrom,
             /* [annotation][in] */ 

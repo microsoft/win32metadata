@@ -195,13 +195,15 @@ namespace ClangSharpSourceToWinmdTests
                 { ["ISequentialStream::Read"] = "[PreserveSig]" })));
         }
 
-        [TestMethod]
-        public void ResultAndNativeRetval_RemainIndependent()
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void ResultAndNativeRetval_RemainIndependent(bool nativeHeaderInference)
         {
             using var fixture = new LastErrorHeaderTests.Fixture();
             var result = fixture.Scrape(@"struct __declspec(uuid(""64abea93-aac7-4f3b-a257-976deba89f04"")) IExample {
 _Win32_PreserveResult_ virtual int __stdcall Method(_Out_ _Win32_Retval_ int* value) = 0;
-};", sal: true);
+};", sal: true, nativeHeaderInference: nativeHeaderInference);
             Assert.AreEqual(0, result.ExitCode, result.Output);
             string output = fixture.Emit();
             AssertResult(output, "Method", true);
@@ -255,7 +257,7 @@ _Win32_PreserveResult_ virtual int __stdcall Method(_Out_ _Win32_Retval_ int* va
         [DataRow("aarch64-pc-windows-msvc")]
         public void NativeResultPrefix_KeepsTheFirstSdkRetvalParameter(string target)
         {
-            string definition = AudioComOutputHeaderTests.Definition(Owner("Iads.h"), "IADsPropertyList");
+            string definition = MidlHeaderTests.InterfaceDefinition(Owner("Iads.h"), "IADsPropertyList");
             Match declaration = Regex.Match(definition, @"virtual[^;]*?\bNext\s*\([^;]+;");
             Assert.IsTrue(declaration.Success);
             byte[]? signature = null;
@@ -281,48 +283,6 @@ _Win32_PreserveResult_ virtual int __stdcall Method(_Out_ _Win32_Retval_ int* va
                 Assert.IsTrue(parameter.Attributes.HasFlag(ParameterAttributes.Out));
                 ParameterHeaderTests.AssertAttribute(reader, parameter, "RetValAttribute");
             }
-        }
-
-        [TestMethod]
-        public void CoreLifetimeInventory_IsExhaustedButLegacyResultFactsRemain()
-        {
-            string root = LastErrorHeaderTests.RepositoryRoot();
-            var names = new HashSet<string>(StringComparer.Ordinal);
-            foreach (string owner in new[] { "winhttp.h", "errhandlingapi.h", "handleapi.h",
-                "combaseapi.h", "objbase.h", "ObjIdl.h", "ObjIdlbase.h" })
-            {
-                string header = Owner(owner);
-                Assert.IsFalse(header.Contains("_Win32_PreserveResult_", StringComparison.Ordinal), owner);
-                foreach (Match match in Regex.Matches(header, @"\b(\w+)\s*\("))
-                    names.Add(match.Groups[1].Value);
-                foreach (Match match in Regex.Matches(header, @"\b(I\w+)\s*:"))
-                    names.Add(match.Groups[1].Value);
-            }
-            foreach (string sidecar in new[] { "emitter.settings.rsp", "scraper.settings.rsp",
-                "Partitions/WinHttp/settings.rsp", "Partitions/Foundation/settings.rsp", "Partitions/Com/settings.rsp" })
-            {
-                string content = File.ReadAllText(Path.Combine(root, "generation", "WinSDK",
-                    sidecar.Replace('/', Path.DirectorySeparatorChar)));
-                Assert.IsFalse(content.Contains("PreserveSig", StringComparison.Ordinal), sidecar);
-                Assert.IsFalse(content.Contains("PreserveResult", StringComparison.Ordinal), sidecar);
-                foreach (string line in content.Split('\n').Where(line => line.Contains("[Retained]") ||
-                    line.Contains("[ContainsInteriorPointers]")))
-                {
-                    string selector = line.Split('=')[0];
-                    Assert.IsFalse(selector.Contains('*'), "A wildcard must not silently resupply a retired marker: " + line);
-                    Assert.IsFalse(names.Contains(selector.Split(new[] { "::" }, StringSplitOptions.None)[0]), line);
-                }
-            }
-            Assert.AreEqual(1, Regex.Matches(Owner("winhttp.h"), "_Win32_ContainsInteriorPointers_").Count);
-            Assert.AreEqual(2, Regex.Matches(Owner("fileapi.h"), "_Win32_Retained_").Count);
-            string emitter = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "emitter.settings.rsp"));
-            foreach (string selector in new[] { "IEnumUnknown::Next", "IEnumString::Next", "IEnumString::Skip",
-                "ISequentialStream::Read", "ISequentialStream::Write", "IEnumMoniker::Next", "IEnumMoniker::Skip",
-                "IPersistStream::IsDirty", "IMoniker::IsEqual", "IPersistFile::IsDirty", "IPersistStorage::IsDirty",
-                "IEnumFORMATETC::Next", "IDataObject::QueryGetData", "IDataObject::GetCanonicalFormatEtc",
-                "CoInitialize", "CoInitializeEx", "CoGetTreatAsClass", "IEnumVARIANT::Next", "IEnumVARIANT::Skip" })
-                StringAssert.Contains(emitter, selector + "=[CanReturnMultipleSuccessValues]");
-            StringAssert.Contains(emitter, "IUnknown::QueryInterface=[CanReturnErrorsAsSuccess]");
         }
 
         [DataTestMethod]

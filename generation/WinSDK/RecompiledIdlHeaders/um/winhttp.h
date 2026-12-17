@@ -16,7 +16,6 @@ Abstract:
 #define _WINHTTPX_
 
 #include <winapifamily.h>
-#include <win32metadata_annotations.h>
 
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -90,15 +89,6 @@ typedef INTERNET_PORT * LPINTERNET_PORT;
                                                  SECURITY_FLAG_IGNORE_CERT_CN_INVALID   | \
                                                  SECURITY_FLAG_IGNORE_CERT_DATE_INVALID)
 
-
-_Win32_FlagsEnum_(WINHTTP_OPEN_REQUEST_FLAGS, DWORD,
-    WINHTTP_FLAG_BYPASS_PROXY_CACHE,
-    WINHTTP_FLAG_ESCAPE_DISABLE,
-    WINHTTP_FLAG_ESCAPE_DISABLE_QUERY,
-    WINHTTP_FLAG_ESCAPE_PERCENT,
-    WINHTTP_FLAG_NULL_CODEPAGE,
-    WINHTTP_FLAG_REFRESH,
-    WINHTTP_FLAG_SECURE);
 
 //
 // WINHTTP_ASYNC_RESULT - this structure is returned to the application via
@@ -206,7 +196,7 @@ typedef LPURL_COMPONENTS LPURL_COMPONENTSW;
 
 typedef struct _WINHTTP_PROXY_INFO
 {
-    _Win32_AssociatedEnum_(WINHTTP_ACCESS_TYPE) DWORD  dwAccessType;      // see WINHTTP_ACCESS_* types below
+    DWORD  dwAccessType;      // see WINHTTP_ACCESS_* types below
     LPWSTR lpszProxy;         // proxy server list
     LPWSTR lpszProxyBypass;   // proxy bypass list
 } WINHTTP_PROXY_INFO, *LPWINHTTP_PROXY_INFO, *PWINHTTP_PROXY_INFO;
@@ -1365,12 +1355,6 @@ typedef WINHTTP_STATUS_CALLBACK * LPWINHTTP_STATUS_CALLBACK;
 #define WINHTTP_ACCESS_TYPE_NAMED_PROXY                 3
 #define WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY             4
 
-_Win32_Enum_(WINHTTP_ACCESS_TYPE, DWORD,
-    WINHTTP_ACCESS_TYPE_NO_PROXY,
-    WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
-    WINHTTP_ACCESS_TYPE_NAMED_PROXY,
-    WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY);
-
 // WinHttpOpen prettifiers for optional parameters
 #define WINHTTP_NO_PROXY_NAME     NULL
 #define WINHTTP_NO_PROXY_BYPASS   NULL
@@ -1600,7 +1584,6 @@ typedef struct _WINHTTP_CURRENT_USER_IE_PROXY_CONFIG
 // prototypes
 //
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 WINHTTP_STATUS_CALLBACK
 WINAPI
@@ -1612,7 +1595,6 @@ WinHttpSetStatusCallback
     IN DWORD_PTR dwReserved
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1622,7 +1604,6 @@ WinHttpTimeFromSystemTime
     _Out_writes_bytes_(WINHTTP_TIME_FORMAT_BUFSIZE) LPWSTR pwszTime // output string buffer
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1632,7 +1613,6 @@ WinHttpTimeToSystemTime
     _Out_ SYSTEMTIME *pst           // output in GMT time
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1645,7 +1625,6 @@ WinHttpCrackUrl
 );
 
 _Success_(return != FALSE)
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1663,12 +1642,9 @@ WinHttpCreateUrl
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI BOOL WINAPI WinHttpCheckPlatform(void);
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI BOOL WINAPI WinHttpGetDefaultProxyConfiguration( IN OUT WINHTTP_PROXY_INFO * pProxyInfo);
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI BOOL WINAPI WinHttpSetDefaultProxyConfiguration( IN WINHTTP_PROXY_INFO * pProxyInfo);
 
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM) */
@@ -1677,20 +1653,18 @@ WINHTTPAPI BOOL WINAPI WinHttpSetDefaultProxyConfiguration( IN WINHTTP_PROXY_INF
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 HINTERNET
 WINAPI
 WinHttpOpen
 (
     _In_opt_z_ LPCWSTR pszAgentW,
-    _In_ _Win32_AssociatedEnum_(WINHTTP_ACCESS_TYPE) DWORD dwAccessType,
+    _In_ DWORD dwAccessType,
     _In_opt_z_ LPCWSTR pszProxyW,
     _In_opt_z_ LPCWSTR pszProxyBypassW,
     _In_ DWORD dwFlags
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1699,7 +1673,6 @@ WinHttpCloseHandle
     IN HINTERNET hInternet
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 HINTERNET
 WINAPI
@@ -1711,8 +1684,6 @@ WinHttpConnect
     IN DWORD dwReserved
 );
 
-_Win32_SetLastError_
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1738,7 +1709,6 @@ WinHttpReadDataEx
     _In_reads_bytes_opt_(cbProperty) PVOID pvProperty
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1750,7 +1720,6 @@ WinHttpWriteData
     OUT LPDWORD lpdwNumberOfBytesWritten
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1761,7 +1730,6 @@ WinHttpQueryDataAvailable
 );
 
 _Success_(return != FALSE)
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1773,7 +1741,6 @@ WinHttpQueryOption
     IN OUT LPDWORD lpdwBufferLength
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1800,7 +1767,6 @@ WinHttpSetOption
     _In_ DWORD dwBufferLength
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1841,7 +1807,6 @@ WinHttpIsHostInProxyBypassList
 // prototypes
 //
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 HINTERNET
 WINAPI
@@ -1853,10 +1818,9 @@ WinHttpOpenRequest
     IN LPCWSTR pwszVersion,
     IN LPCWSTR pwszReferrer OPTIONAL,
     IN LPCWSTR FAR * ppwszAcceptTypes OPTIONAL,
-    IN _Win32_AssociatedEnum_(WINHTTP_OPEN_REQUEST_FLAGS) DWORD dwFlags
+    IN DWORD dwFlags
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1883,8 +1847,6 @@ WinHttpAddRequestHeadersEx
     _In_reads_(cHeaders) WINHTTP_EXTENDED_HEADER *pHeaders
 );
 
-_Win32_SetLastError_
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1899,7 +1861,6 @@ WinHttpSendRequest
     IN DWORD_PTR dwContext
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1920,7 +1881,6 @@ WinHttpSetCredentials
     IN LPVOID      pAuthParams
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1954,8 +1914,6 @@ WinHttpQueryAuthParams
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
-_Win32_SetLastError_
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1966,7 +1924,6 @@ WinHttpReceiveResponse
 );
 
 _Success_(return != FALSE)
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -1991,7 +1948,7 @@ WinHttpQueryHeadersEx
     _In_ UINT uiCodePage,
     _Inout_opt_ PDWORD pdwIndex,
     _In_opt_ PWINHTTP_HEADER_NAME pHeaderName,
-    _Out_writes_bytes_to_opt_(*pdwBufferLength, *pdwBufferLength) _Win32_ContainsInteriorPointers_ PVOID pBuffer,
+    _Out_writes_bytes_to_opt_(*pdwBufferLength, *pdwBufferLength) PVOID pBuffer,
     _Inout_ PDWORD pdwBufferLength,
     _Out_writes_opt_(*pdwHeadersCount) PWINHTTP_EXTENDED_HEADER *ppHeaders,
     _Out_ PDWORD pdwHeadersCount
@@ -2022,7 +1979,6 @@ WinHttpFreeQueryConnectionGroupResult
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -2032,7 +1988,6 @@ WinHttpDetectAutoProxyConfigUrl
     _Outptr_result_maybenull_ LPWSTR * ppwstrAutoConfigUrl
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -2044,7 +1999,6 @@ WinHttpGetProxyForUrl
     OUT WINHTTP_PROXY_INFO *        pProxyInfo
 );
 
-_Win32_SupportedOS_Windows8_
 WINHTTPAPI
 DWORD
 WINAPI
@@ -2054,7 +2008,6 @@ WinHttpCreateProxyResolver
     _Out_ HINTERNET *phResolver
 );
 
-_Win32_SupportedOS_Windows8_
 WINHTTPAPI
 DWORD
 WINAPI
@@ -2079,7 +2032,6 @@ WinHttpGetProxyForUrlEx2
     _In_opt_ DWORD_PTR pContext
 );
 
-_Win32_SupportedOS_Windows8_
 WINHTTPAPI
 DWORD
 WINAPI
@@ -2098,7 +2050,6 @@ WinHttpGetProxyResultEx
     _Out_ WINHTTP_PROXY_RESULT_EX *pProxyResultEx
 );
 
-_Win32_SupportedOS_Windows8_
 WINHTTPAPI
 VOID
 WINAPI
@@ -2115,7 +2066,6 @@ WinHttpFreeProxyResultEx
     _Inout_ WINHTTP_PROXY_RESULT_EX *pProxyResultEx
 );
 
-_Win32_SupportedOS_Windows8_
 WINHTTPAPI
 DWORD
 WINAPI
@@ -2125,7 +2075,6 @@ WinHttpResetAutoProxy
     _In_ DWORD dwFlags
 );
 
-_Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
 WINAPI
@@ -2232,7 +2181,6 @@ typedef struct _WINHTTP_WEB_SOCKET_STATUS
 #define WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH 123
 #define WINHTTP_WEB_SOCKET_MIN_KEEPALIVE_VALUE 15000
 
-_Win32_SupportedOS_Windows8_
 WINHTTPAPI
 HINTERNET
 WINAPI
@@ -2242,7 +2190,6 @@ WinHttpWebSocketCompleteUpgrade
     _In_opt_ DWORD_PTR pContext
 );
 
-_Win32_SupportedOS_Windows8_
 WINHTTPAPI
 DWORD
 WINAPI
@@ -2254,7 +2201,6 @@ WinHttpWebSocketSend
     _In_ DWORD dwBufferLength
 );
 
-_Win32_SupportedOS_Windows8_
 WINHTTPAPI
 DWORD
 WINAPI
@@ -2267,7 +2213,6 @@ WinHttpWebSocketReceive
     _Out_ WINHTTP_WEB_SOCKET_BUFFER_TYPE *peBufferType
 );
 
-_Win32_SupportedOS_Windows8_
 WINHTTPAPI
 DWORD
 WINAPI
@@ -2279,7 +2224,6 @@ WinHttpWebSocketShutdown
     _In_range_(0, WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH) DWORD dwReasonLength
 );
 
-_Win32_SupportedOS_Windows8_
 WINHTTPAPI
 DWORD
 WINAPI
@@ -2291,7 +2235,6 @@ WinHttpWebSocketClose
     _In_range_(0, WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH) DWORD dwReasonLength
 );
 
-_Win32_SupportedOS_Windows8_
 WINHTTPAPI
 DWORD
 WINAPI

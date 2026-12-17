@@ -102,7 +102,7 @@ extern RPC_IF_HANDLE __MIDL_itf_unknwnbase_0000_0000_v0_0_s_ifspec;
 /* interface IUnknown */
 /* [unique][uuid][object][local] */ 
 
-typedef /* [unique] */  __RPC_unique_pointer IUnknown *LPUNKNOWN;
+typedef /* [unique] */ IUnknown *LPUNKNOWN;
 
 //////////////////////////////////////////////////////////////////
 // IID_IUnknown and all other system IIDs are provided in UUID.LIB
@@ -144,7 +144,7 @@ typedef /* [unique] */  __RPC_unique_pointer IUnknown *LPUNKNOWN;
     HRESULT STDMETHODCALLTYPE IUnknown_QueryInterface_Proxy(
         IUnknown __RPC_FAR * This,
         /* [in] */ REFIID riid,
-        /* [iid_is][out] */ _COM_Outptr_ void __RPC_FAR *__RPC_FAR *ppvObject);
+        /* [iid_is][out] */ __RPC__deref_out void __RPC_FAR *__RPC_FAR *ppvObject);
     
     void __RPC_STUB IUnknown_QueryInterface_Stub(
         IRpcStubBuffer *This,
@@ -202,7 +202,7 @@ EXTERN_C const IID IID_IUnknown;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IUnknown * This,
+            IUnknown * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -210,11 +210,11 @@ EXTERN_C const IID IID_IUnknown;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IUnknown * This);
+            IUnknown * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IUnknown * This);
+            IUnknown * This);
         
         END_INTERFACE
     } IUnknownVtbl;
@@ -246,7 +246,7 @@ EXTERN_C const IID IID_IUnknown;
 
 
 HRESULT STDMETHODCALLTYPE IUnknown_QueryInterface_Proxy( 
-    __RPC__in IUnknown * This,
+    IUnknown * This,
     /* [annotation][in] */ 
     _In_  REFIID riid,
     /* [annotation][iid_is][out] */ 
@@ -261,7 +261,7 @@ void __RPC_STUB IUnknown_QueryInterface_Stub(
 
 
 ULONG STDMETHODCALLTYPE IUnknown_AddRef_Proxy( 
-    __RPC__in IUnknown * This);
+    IUnknown * This);
 
 
 void __RPC_STUB IUnknown_AddRef_Stub(
@@ -272,7 +272,7 @@ void __RPC_STUB IUnknown_AddRef_Stub(
 
 
 ULONG STDMETHODCALLTYPE IUnknown_Release_Proxy( 
-    __RPC__in IUnknown * This);
+    IUnknown * This);
 
 
 void __RPC_STUB IUnknown_Release_Stub(
@@ -341,7 +341,7 @@ EXTERN_C const IID IID_AsyncIUnknown;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in AsyncIUnknown * This,
+            AsyncIUnknown * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -349,39 +349,39 @@ EXTERN_C const IID IID_AsyncIUnknown;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in AsyncIUnknown * This);
+            AsyncIUnknown * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in AsyncIUnknown * This);
+            AsyncIUnknown * This);
         
         DECLSPEC_XFGVIRT(AsyncIUnknown, Begin_QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *Begin_QueryInterface )( 
-            __RPC__in AsyncIUnknown * This,
+            AsyncIUnknown * This,
             /* [annotation][in] */ 
             _In_  REFIID riid);
         
         DECLSPEC_XFGVIRT(AsyncIUnknown, Finish_QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *Finish_QueryInterface )( 
-            __RPC__in AsyncIUnknown * This,
+            AsyncIUnknown * This,
             /* [annotation][out] */ 
             __RPC__deref_out  void **ppvObject);
         
         DECLSPEC_XFGVIRT(AsyncIUnknown, Begin_AddRef)
         HRESULT ( STDMETHODCALLTYPE *Begin_AddRef )( 
-            __RPC__in AsyncIUnknown * This);
+            AsyncIUnknown * This);
         
         DECLSPEC_XFGVIRT(AsyncIUnknown, Finish_AddRef)
         ULONG ( STDMETHODCALLTYPE *Finish_AddRef )( 
-            __RPC__in AsyncIUnknown * This);
+            AsyncIUnknown * This);
         
         DECLSPEC_XFGVIRT(AsyncIUnknown, Begin_Release)
         HRESULT ( STDMETHODCALLTYPE *Begin_Release )( 
-            __RPC__in AsyncIUnknown * This);
+            AsyncIUnknown * This);
         
         DECLSPEC_XFGVIRT(AsyncIUnknown, Finish_Release)
         ULONG ( STDMETHODCALLTYPE *Finish_Release )( 
-            __RPC__in AsyncIUnknown * This);
+            AsyncIUnknown * This);
         
         END_INTERFACE
     } AsyncIUnknownVtbl;
@@ -503,7 +503,7 @@ EXTERN_C const IID IID_IClassFactory;
         
         DECLSPEC_XFGVIRT(IClassFactory, CreateInstance)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CreateInstance )( 
-            __RPC__in IClassFactory * This,
+            IClassFactory * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *pUnkOuter,
             /* [annotation][in] */ 
@@ -513,7 +513,7 @@ EXTERN_C const IID IID_IClassFactory;
         
         DECLSPEC_XFGVIRT(IClassFactory, LockServer)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *LockServer )( 
-            __RPC__in IClassFactory * This,
+            IClassFactory * This,
             /* [annotation][in] */ 
             _In_  BOOL fLock);
         
@@ -598,7 +598,7 @@ extern RPC_IF_HANDLE __MIDL_itf_unknwnbase_0000_0003_v0_0_s_ifspec;
 /* Additional Prototypes for ALL interfaces */
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IClassFactory_CreateInstance_Proxy( 
-    __RPC__in IClassFactory * This,
+    IClassFactory * This,
     /* [annotation][unique][in] */ 
     _In_opt_  IUnknown *pUnkOuter,
     /* [annotation][in] */ 
@@ -615,7 +615,7 @@ extern RPC_IF_HANDLE __MIDL_itf_unknwnbase_0000_0003_v0_0_s_ifspec;
     _COM_Outptr_  IUnknown **ppvObject);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IClassFactory_LockServer_Proxy( 
-    __RPC__in IClassFactory * This,
+    IClassFactory * This,
     /* [annotation][in] */ 
     _In_  BOOL fLock);
 

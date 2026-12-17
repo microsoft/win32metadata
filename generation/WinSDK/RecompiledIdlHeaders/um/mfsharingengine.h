@@ -183,7 +183,7 @@ EXTERN_C const IID IID_IMFSharingEngineClassFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFSharingEngineClassFactory * This,
+            IMFSharingEngineClassFactory * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -191,15 +191,15 @@ EXTERN_C const IID IID_IMFSharingEngineClassFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFSharingEngineClassFactory * This);
+            IMFSharingEngineClassFactory * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFSharingEngineClassFactory * This);
+            IMFSharingEngineClassFactory * This);
         
         DECLSPEC_XFGVIRT(IMFSharingEngineClassFactory, CreateInstance)
         HRESULT ( STDMETHODCALLTYPE *CreateInstance )( 
-            __RPC__in IMFSharingEngineClassFactory * This,
+            IMFSharingEngineClassFactory * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][in] */ 
@@ -274,7 +274,7 @@ EXTERN_C const IID IID_IMFMediaSharingEngine;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -282,69 +282,69 @@ EXTERN_C const IID IID_IMFMediaSharingEngine;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetError)
         HRESULT ( STDMETHODCALLTYPE *GetError )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][out] */ 
             _Outptr_  IMFMediaError **ppError);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, SetErrorCode)
         HRESULT ( STDMETHODCALLTYPE *SetErrorCode )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  MF_MEDIA_ENGINE_ERR error);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, SetSourceElements)
         HRESULT ( STDMETHODCALLTYPE *SetSourceElements )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  IMFMediaEngineSrcElements *pSrcElements);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, SetSource)
         HRESULT ( STDMETHODCALLTYPE *SetSource )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  BSTR pUrl);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetCurrentSource)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentSource )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][out] */ 
             _Out_  BSTR *ppUrl);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetNetworkState)
         USHORT ( STDMETHODCALLTYPE *GetNetworkState )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetPreload)
         MF_MEDIA_ENGINE_PRELOAD ( STDMETHODCALLTYPE *GetPreload )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, SetPreload)
         HRESULT ( STDMETHODCALLTYPE *SetPreload )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  MF_MEDIA_ENGINE_PRELOAD Preload);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetBuffered)
         HRESULT ( STDMETHODCALLTYPE *GetBuffered )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][out] */ 
             _Outptr_  IMFMediaTimeRange **ppBuffered);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, Load)
         HRESULT ( STDMETHODCALLTYPE *Load )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, CanPlayType)
         HRESULT ( STDMETHODCALLTYPE *CanPlayType )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  BSTR type,
             /* [annotation][out] */ 
@@ -352,129 +352,129 @@ EXTERN_C const IID IID_IMFMediaSharingEngine;
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetReadyState)
         USHORT ( STDMETHODCALLTYPE *GetReadyState )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, IsSeeking)
         BOOL ( STDMETHODCALLTYPE *IsSeeking )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetCurrentTime)
         double ( STDMETHODCALLTYPE *GetCurrentTime )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, SetCurrentTime)
         HRESULT ( STDMETHODCALLTYPE *SetCurrentTime )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  double seekTime);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetStartTime)
         double ( STDMETHODCALLTYPE *GetStartTime )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetDuration)
         double ( STDMETHODCALLTYPE *GetDuration )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, IsPaused)
         BOOL ( STDMETHODCALLTYPE *IsPaused )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetDefaultPlaybackRate)
         double ( STDMETHODCALLTYPE *GetDefaultPlaybackRate )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, SetDefaultPlaybackRate)
         HRESULT ( STDMETHODCALLTYPE *SetDefaultPlaybackRate )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  double Rate);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetPlaybackRate)
         double ( STDMETHODCALLTYPE *GetPlaybackRate )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, SetPlaybackRate)
         HRESULT ( STDMETHODCALLTYPE *SetPlaybackRate )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  double Rate);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetPlayed)
         HRESULT ( STDMETHODCALLTYPE *GetPlayed )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][out] */ 
             _Outptr_  IMFMediaTimeRange **ppPlayed);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetSeekable)
         HRESULT ( STDMETHODCALLTYPE *GetSeekable )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][out] */ 
             _Outptr_  IMFMediaTimeRange **ppSeekable);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, IsEnded)
         BOOL ( STDMETHODCALLTYPE *IsEnded )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetAutoPlay)
         BOOL ( STDMETHODCALLTYPE *GetAutoPlay )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, SetAutoPlay)
         HRESULT ( STDMETHODCALLTYPE *SetAutoPlay )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  BOOL AutoPlay);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetLoop)
         BOOL ( STDMETHODCALLTYPE *GetLoop )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, SetLoop)
         HRESULT ( STDMETHODCALLTYPE *SetLoop )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  BOOL Loop);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, Play)
         HRESULT ( STDMETHODCALLTYPE *Play )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, Pause)
         HRESULT ( STDMETHODCALLTYPE *Pause )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetMuted)
         BOOL ( STDMETHODCALLTYPE *GetMuted )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, SetMuted)
         HRESULT ( STDMETHODCALLTYPE *SetMuted )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  BOOL Muted);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetVolume)
         double ( STDMETHODCALLTYPE *GetVolume )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, SetVolume)
         HRESULT ( STDMETHODCALLTYPE *SetVolume )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  double Volume);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, HasVideo)
         BOOL ( STDMETHODCALLTYPE *HasVideo )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, HasAudio)
         BOOL ( STDMETHODCALLTYPE *HasAudio )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetNativeVideoSize)
         HRESULT ( STDMETHODCALLTYPE *GetNativeVideoSize )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][out] */ 
             _Out_opt_  DWORD *cx,
             /* [annotation][out] */ 
@@ -482,7 +482,7 @@ EXTERN_C const IID IID_IMFMediaSharingEngine;
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, GetVideoAspectRatio)
         HRESULT ( STDMETHODCALLTYPE *GetVideoAspectRatio )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][out] */ 
             _Out_opt_  DWORD *cx,
             /* [annotation][out] */ 
@@ -490,11 +490,11 @@ EXTERN_C const IID IID_IMFMediaSharingEngine;
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, Shutdown)
         HRESULT ( STDMETHODCALLTYPE *Shutdown )( 
-            __RPC__in IMFMediaSharingEngine * This);
+            IMFMediaSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, TransferVideoFrame)
         HRESULT ( STDMETHODCALLTYPE *TransferVideoFrame )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pDstSurf,
             /* [annotation][in] */ 
@@ -506,13 +506,13 @@ EXTERN_C const IID IID_IMFMediaSharingEngine;
         
         DECLSPEC_XFGVIRT(IMFMediaEngine, OnVideoStreamTick)
         HRESULT ( STDMETHODCALLTYPE *OnVideoStreamTick )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][out] */ 
             _Out_  LONGLONG *pPts);
         
         DECLSPEC_XFGVIRT(IMFMediaSharingEngine, GetDevice)
         HRESULT ( STDMETHODCALLTYPE *GetDevice )( 
-            __RPC__in IMFMediaSharingEngine * This,
+            IMFMediaSharingEngine * This,
             /* [annotation][out] */ 
             _Out_  DEVICE_INFO *pDevice);
         
@@ -736,7 +736,7 @@ EXTERN_C const IID IID_IMFMediaSharingEngineClassFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFMediaSharingEngineClassFactory * This,
+            IMFMediaSharingEngineClassFactory * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -744,15 +744,15 @@ EXTERN_C const IID IID_IMFMediaSharingEngineClassFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFMediaSharingEngineClassFactory * This);
+            IMFMediaSharingEngineClassFactory * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFMediaSharingEngineClassFactory * This);
+            IMFMediaSharingEngineClassFactory * This);
         
         DECLSPEC_XFGVIRT(IMFMediaSharingEngineClassFactory, CreateInstance)
         HRESULT ( STDMETHODCALLTYPE *CreateInstance )( 
-            __RPC__in IMFMediaSharingEngineClassFactory * This,
+            IMFMediaSharingEngineClassFactory * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][in] */ 
@@ -842,7 +842,7 @@ EXTERN_C const IID IID_IMFImageSharingEngine;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFImageSharingEngine * This,
+            IMFImageSharingEngine * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -850,27 +850,27 @@ EXTERN_C const IID IID_IMFImageSharingEngine;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFImageSharingEngine * This);
+            IMFImageSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFImageSharingEngine * This);
+            IMFImageSharingEngine * This);
         
         DECLSPEC_XFGVIRT(IMFImageSharingEngine, SetSource)
         HRESULT ( STDMETHODCALLTYPE *SetSource )( 
-            __RPC__in IMFImageSharingEngine * This,
+            IMFImageSharingEngine * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pStream);
         
         DECLSPEC_XFGVIRT(IMFImageSharingEngine, GetDevice)
         HRESULT ( STDMETHODCALLTYPE *GetDevice )( 
-            __RPC__in IMFImageSharingEngine * This,
+            IMFImageSharingEngine * This,
             /* [annotation][out] */ 
             _Out_  DEVICE_INFO *pDevice);
         
         DECLSPEC_XFGVIRT(IMFImageSharingEngine, Shutdown)
         HRESULT ( STDMETHODCALLTYPE *Shutdown )( 
-            __RPC__in IMFImageSharingEngine * This);
+            IMFImageSharingEngine * This);
         
         END_INTERFACE
     } IMFImageSharingEngineVtbl;
@@ -934,7 +934,7 @@ EXTERN_C const IID IID_IMFImageSharingEngineClassFactory;
             /* [annotation][in] */ 
             _In_  BSTR pUniqueDeviceName,
             /* [annotation][out] */ 
-            _COM_Outptr_  IMFImageSharingEngine **ppEngine) = 0;
+            _Outptr_  IMFImageSharingEngine **ppEngine) = 0;
         
     };
     
@@ -947,7 +947,7 @@ EXTERN_C const IID IID_IMFImageSharingEngineClassFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMFImageSharingEngineClassFactory * This,
+            IMFImageSharingEngineClassFactory * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -955,19 +955,19 @@ EXTERN_C const IID IID_IMFImageSharingEngineClassFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMFImageSharingEngineClassFactory * This);
+            IMFImageSharingEngineClassFactory * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMFImageSharingEngineClassFactory * This);
+            IMFImageSharingEngineClassFactory * This);
         
         DECLSPEC_XFGVIRT(IMFImageSharingEngineClassFactory, CreateInstanceFromUDN)
         HRESULT ( STDMETHODCALLTYPE *CreateInstanceFromUDN )( 
-            __RPC__in IMFImageSharingEngineClassFactory * This,
+            IMFImageSharingEngineClassFactory * This,
             /* [annotation][in] */ 
             _In_  BSTR pUniqueDeviceName,
             /* [annotation][out] */ 
-            _COM_Outptr_  IMFImageSharingEngine **ppEngine);
+            _Outptr_  IMFImageSharingEngine **ppEngine);
         
         END_INTERFACE
     } IMFImageSharingEngineClassFactoryVtbl;
@@ -1260,7 +1260,7 @@ EXTERN_C const IID IID_IPlayToSourceClassFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPlayToSourceClassFactory * This,
+            IPlayToSourceClassFactory * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1268,15 +1268,15 @@ EXTERN_C const IID IID_IPlayToSourceClassFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPlayToSourceClassFactory * This);
+            IPlayToSourceClassFactory * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPlayToSourceClassFactory * This);
+            IPlayToSourceClassFactory * This);
         
         DECLSPEC_XFGVIRT(IPlayToSourceClassFactory, CreateInstance)
         HRESULT ( STDMETHODCALLTYPE *CreateInstance )( 
-            __RPC__in IPlayToSourceClassFactory * This,
+            IPlayToSourceClassFactory * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][in] */ 

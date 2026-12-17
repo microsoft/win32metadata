@@ -2269,7 +2269,7 @@ EXTERN_C const IID IID_IContextMenu;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IContextMenu * This,
+            IContextMenu * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2277,15 +2277,15 @@ EXTERN_C const IID IID_IContextMenu;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IContextMenu * This);
+            IContextMenu * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IContextMenu * This);
+            IContextMenu * This);
         
         DECLSPEC_XFGVIRT(IContextMenu, QueryContextMenu)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *QueryContextMenu )( 
-            __RPC__in IContextMenu * This,
+            IContextMenu * This,
             /* [annotation][in] */ 
             _In_  HMENU hmenu,
             /* [annotation][in] */ 
@@ -2299,13 +2299,13 @@ EXTERN_C const IID IID_IContextMenu;
         
         DECLSPEC_XFGVIRT(IContextMenu, InvokeCommand)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *InvokeCommand )( 
-            __RPC__in IContextMenu * This,
+            IContextMenu * This,
             /* [annotation][in] */ 
             _In_  CMINVOKECOMMANDINFO *pici);
         
         DECLSPEC_XFGVIRT(IContextMenu, GetCommandString)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetCommandString )( 
-            __RPC__in IContextMenu * This,
+            IContextMenu * This,
             /* [annotation][in] */ 
             _In_  UINT_PTR idCmd,
             /* [annotation][in] */ 
@@ -2404,7 +2404,7 @@ EXTERN_C const IID IID_IContextMenu2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IContextMenu2 * This,
+            IContextMenu2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2412,15 +2412,15 @@ EXTERN_C const IID IID_IContextMenu2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IContextMenu2 * This);
+            IContextMenu2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IContextMenu2 * This);
+            IContextMenu2 * This);
         
         DECLSPEC_XFGVIRT(IContextMenu, QueryContextMenu)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *QueryContextMenu )( 
-            __RPC__in IContextMenu2 * This,
+            IContextMenu2 * This,
             /* [annotation][in] */ 
             _In_  HMENU hmenu,
             /* [annotation][in] */ 
@@ -2434,13 +2434,13 @@ EXTERN_C const IID IID_IContextMenu2;
         
         DECLSPEC_XFGVIRT(IContextMenu, InvokeCommand)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *InvokeCommand )( 
-            __RPC__in IContextMenu2 * This,
+            IContextMenu2 * This,
             /* [annotation][in] */ 
             _In_  CMINVOKECOMMANDINFO *pici);
         
         DECLSPEC_XFGVIRT(IContextMenu, GetCommandString)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetCommandString )( 
-            __RPC__in IContextMenu2 * This,
+            IContextMenu2 * This,
             /* [annotation][in] */ 
             _In_  UINT_PTR idCmd,
             /* [annotation][in] */ 
@@ -2454,7 +2454,7 @@ EXTERN_C const IID IID_IContextMenu2;
         
         DECLSPEC_XFGVIRT(IContextMenu2, HandleMenuMsg)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *HandleMenuMsg )( 
-            __RPC__in IContextMenu2 * This,
+            IContextMenu2 * This,
             /* [annotation][in] */ 
             _In_  UINT uMsg,
             /* [annotation][in] */ 
@@ -2555,7 +2555,7 @@ EXTERN_C const IID IID_IContextMenu3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IContextMenu3 * This,
+            IContextMenu3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2563,15 +2563,15 @@ EXTERN_C const IID IID_IContextMenu3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IContextMenu3 * This);
+            IContextMenu3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IContextMenu3 * This);
+            IContextMenu3 * This);
         
         DECLSPEC_XFGVIRT(IContextMenu, QueryContextMenu)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *QueryContextMenu )( 
-            __RPC__in IContextMenu3 * This,
+            IContextMenu3 * This,
             /* [annotation][in] */ 
             _In_  HMENU hmenu,
             /* [annotation][in] */ 
@@ -2585,13 +2585,13 @@ EXTERN_C const IID IID_IContextMenu3;
         
         DECLSPEC_XFGVIRT(IContextMenu, InvokeCommand)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *InvokeCommand )( 
-            __RPC__in IContextMenu3 * This,
+            IContextMenu3 * This,
             /* [annotation][in] */ 
             _In_  CMINVOKECOMMANDINFO *pici);
         
         DECLSPEC_XFGVIRT(IContextMenu, GetCommandString)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetCommandString )( 
-            __RPC__in IContextMenu3 * This,
+            IContextMenu3 * This,
             /* [annotation][in] */ 
             _In_  UINT_PTR idCmd,
             /* [annotation][in] */ 
@@ -2605,7 +2605,7 @@ EXTERN_C const IID IID_IContextMenu3;
         
         DECLSPEC_XFGVIRT(IContextMenu2, HandleMenuMsg)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *HandleMenuMsg )( 
-            __RPC__in IContextMenu3 * This,
+            IContextMenu3 * This,
             /* [annotation][in] */ 
             _In_  UINT uMsg,
             /* [annotation][in] */ 
@@ -2615,7 +2615,7 @@ EXTERN_C const IID IID_IContextMenu3;
         
         DECLSPEC_XFGVIRT(IContextMenu3, HandleMenuMsg2)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *HandleMenuMsg2 )( 
-            __RPC__in IContextMenu3 * This,
+            IContextMenu3 * This,
             /* [annotation][in] */ 
             _In_  UINT uMsg,
             /* [annotation][in] */ 
@@ -3088,7 +3088,7 @@ EXTERN_C const IID IID_IRunnableTask;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IRunnableTask * This,
+            IRunnableTask * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3096,33 +3096,33 @@ EXTERN_C const IID IID_IRunnableTask;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IRunnableTask * This);
+            IRunnableTask * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IRunnableTask * This);
+            IRunnableTask * This);
         
         DECLSPEC_XFGVIRT(IRunnableTask, Run)
         HRESULT ( STDMETHODCALLTYPE *Run )( 
-            __RPC__in IRunnableTask * This);
+            IRunnableTask * This);
         
         DECLSPEC_XFGVIRT(IRunnableTask, Kill)
         HRESULT ( STDMETHODCALLTYPE *Kill )( 
-            __RPC__in IRunnableTask * This,
+            IRunnableTask * This,
             /* [annotation][in] */ 
             _In_  BOOL bWait);
         
         DECLSPEC_XFGVIRT(IRunnableTask, Suspend)
         HRESULT ( STDMETHODCALLTYPE *Suspend )( 
-            __RPC__in IRunnableTask * This);
+            IRunnableTask * This);
         
         DECLSPEC_XFGVIRT(IRunnableTask, Resume)
         HRESULT ( STDMETHODCALLTYPE *Resume )( 
-            __RPC__in IRunnableTask * This);
+            IRunnableTask * This);
         
         DECLSPEC_XFGVIRT(IRunnableTask, IsRunning)
         ULONG ( STDMETHODCALLTYPE *IsRunning )( 
-            __RPC__in IRunnableTask * This);
+            IRunnableTask * This);
         
         END_INTERFACE
     } IRunnableTaskVtbl;
@@ -3246,7 +3246,7 @@ EXTERN_C const IID IID_IShellTaskScheduler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IShellTaskScheduler * This,
+            IShellTaskScheduler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3254,15 +3254,15 @@ EXTERN_C const IID IID_IShellTaskScheduler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IShellTaskScheduler * This);
+            IShellTaskScheduler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IShellTaskScheduler * This);
+            IShellTaskScheduler * This);
         
         DECLSPEC_XFGVIRT(IShellTaskScheduler, AddTask)
         HRESULT ( STDMETHODCALLTYPE *AddTask )( 
-            __RPC__in IShellTaskScheduler * This,
+            IShellTaskScheduler * This,
             /* [annotation][in] */ 
             _In_  IRunnableTask *prt,
             /* [annotation][in] */ 
@@ -3274,7 +3274,7 @@ EXTERN_C const IID IID_IShellTaskScheduler;
         
         DECLSPEC_XFGVIRT(IShellTaskScheduler, RemoveTasks)
         HRESULT ( STDMETHODCALLTYPE *RemoveTasks )( 
-            __RPC__in IShellTaskScheduler * This,
+            IShellTaskScheduler * This,
             /* [annotation][in] */ 
             _In_  REFTASKOWNERID rtoid,
             /* [annotation][in] */ 
@@ -3284,13 +3284,13 @@ EXTERN_C const IID IID_IShellTaskScheduler;
         
         DECLSPEC_XFGVIRT(IShellTaskScheduler, CountTasks)
         UINT ( STDMETHODCALLTYPE *CountTasks )( 
-            __RPC__in IShellTaskScheduler * This,
+            IShellTaskScheduler * This,
             /* [annotation][in] */ 
             _In_  REFTASKOWNERID rtoid);
         
         DECLSPEC_XFGVIRT(IShellTaskScheduler, Status)
         HRESULT ( STDMETHODCALLTYPE *Status )( 
-            __RPC__in IShellTaskScheduler * This,
+            IShellTaskScheduler * This,
             /* [annotation][in] */ 
             _In_  DWORD dwReleaseStatus,
             /* [annotation][in] */ 
@@ -3495,11 +3495,11 @@ EXTERN_C const IID IID_IPersistFolder3;
     public:
         virtual HRESULT STDMETHODCALLTYPE InitializeEx( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  PCIDLIST_ABSOLUTE pidlRoot,
             /* [annotation][unique][in] */ 
-            _In_opt_  const PERSIST_FOLDER_TARGET_INFO *ppfti) = 0;
+            _In_  const PERSIST_FOLDER_TARGET_INFO *ppfti) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFolderTargetInfo( 
             /* [annotation][out] */ 
@@ -3552,11 +3552,11 @@ EXTERN_C const IID IID_IPersistFolder3;
         HRESULT ( STDMETHODCALLTYPE *InitializeEx )( 
             __RPC__in IPersistFolder3 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  PCIDLIST_ABSOLUTE pidlRoot,
             /* [annotation][unique][in] */ 
-            _In_opt_  const PERSIST_FOLDER_TARGET_INFO *ppfti);
+            _In_  const PERSIST_FOLDER_TARGET_INFO *ppfti);
         
         DECLSPEC_XFGVIRT(IPersistFolder3, GetFolderTargetInfo)
         HRESULT ( STDMETHODCALLTYPE *GetFolderTargetInfo )( 
@@ -3804,7 +3804,7 @@ EXTERN_C const IID IID_IEnumIDList;
         
         DECLSPEC_XFGVIRT(IEnumIDList, Next)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Next )( 
-            __RPC__in IEnumIDList * This,
+            IEnumIDList * This,
             /* [annotation][in] */ 
             _In_  ULONG celt,
             /* [annotation][length_is][size_is][out] */ 
@@ -3961,7 +3961,7 @@ EXTERN_C const IID IID_IEnumFullIDList;
         
         DECLSPEC_XFGVIRT(IEnumFullIDList, Next)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Next )( 
-            __RPC__in IEnumFullIDList * This,
+            IEnumFullIDList * This,
             /* [annotation][in] */ 
             _In_  ULONG celt,
             /* [annotation][length_is][size_is][out] */ 
@@ -4198,7 +4198,7 @@ EXTERN_C const IID IID_IFileSyncMergeHandler;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR serverFilePath,
             /* [annotation][retval][out] */ 
-            _Out_  MERGE_UPDATE_STATUS *updateStatus) = 0;
+            _Out_retval_  MERGE_UPDATE_STATUS *updateStatus) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ShowResolveConflictUIAsync( 
             /* [annotation][in] */ 
@@ -4239,7 +4239,7 @@ EXTERN_C const IID IID_IFileSyncMergeHandler;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR serverFilePath,
             /* [annotation][retval][out] */ 
-            _Out_  MERGE_UPDATE_STATUS *updateStatus);
+            _Out_retval_  MERGE_UPDATE_STATUS *updateStatus);
         
         DECLSPEC_XFGVIRT(IFileSyncMergeHandler, ShowResolveConflictUIAsync)
         HRESULT ( STDMETHODCALLTYPE *ShowResolveConflictUIAsync )( 
@@ -4483,7 +4483,7 @@ EXTERN_C const IID IID_IParseAndCreateItem;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IParseAndCreateItem * This,
+            IParseAndCreateItem * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4491,21 +4491,21 @@ EXTERN_C const IID IID_IParseAndCreateItem;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IParseAndCreateItem * This);
+            IParseAndCreateItem * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IParseAndCreateItem * This);
+            IParseAndCreateItem * This);
         
         DECLSPEC_XFGVIRT(IParseAndCreateItem, SetItem)
         HRESULT ( STDMETHODCALLTYPE *SetItem )( 
-            __RPC__in IParseAndCreateItem * This,
+            IParseAndCreateItem * This,
             /* [annotation][in] */ 
             _In_  IShellItem *psi);
         
         DECLSPEC_XFGVIRT(IParseAndCreateItem, GetItem)
         HRESULT ( STDMETHODCALLTYPE *GetItem )( 
-            __RPC__in IParseAndCreateItem * This,
+            IParseAndCreateItem * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4583,9 +4583,9 @@ EXTERN_C const IID IID_IShellFolder;
     public:
         virtual HRESULT STDMETHODCALLTYPE ParseDisplayName( 
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][string][in] */ 
             _In_  LPWSTR pszDisplayName,
             /* [annotation][unique][out][in] */ 
@@ -4593,11 +4593,11 @@ EXTERN_C const IID IID_IShellFolder;
             /* [annotation][out] */ 
             _Out_  PIDLIST_RELATIVE *ppidl,
             /* [annotation][unique][out][in] */ 
-            _Inout_opt_  ULONG *pdwAttributes) = 0;
+            _Inout_  ULONG *pdwAttributes) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE EnumObjects( 
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][in] */ 
             _In_  SHCONTF grfFlags,
             /* [annotation][out] */ 
@@ -4607,7 +4607,7 @@ EXTERN_C const IID IID_IShellFolder;
             /* [annotation][in] */ 
             _In_  PCUIDLIST_RELATIVE pidl,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4617,7 +4617,7 @@ EXTERN_C const IID IID_IShellFolder;
             /* [annotation][in] */ 
             _In_  PCUIDLIST_RELATIVE pidl,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4633,7 +4633,7 @@ EXTERN_C const IID IID_IShellFolder;
         
         virtual HRESULT STDMETHODCALLTYPE CreateViewObject( 
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwndOwner,
+            _In_  HWND hwndOwner,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4643,17 +4643,17 @@ EXTERN_C const IID IID_IShellFolder;
             /* [annotation][in] */ 
             _In_  UINT cidl,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_opt_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
+            _In_reads_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
             /* [annotation][out][in] */ 
             _Inout_  SFGAOF *rgfInOut) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetUIObjectOf( 
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwndOwner,
+            _In_  HWND hwndOwner,
             /* [annotation][in] */ 
             _In_  UINT cidl,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_opt_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
+            _In_reads_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][unique][out][in] */ 
@@ -4663,7 +4663,7 @@ EXTERN_C const IID IID_IShellFolder;
         
         virtual HRESULT STDMETHODCALLTYPE GetDisplayNameOf( 
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidl,
+            _In_  PCUITEMID_CHILD pidl,
             /* [annotation][in] */ 
             _In_  SHGDNF uFlags,
             /* [annotation][out] */ 
@@ -4710,9 +4710,9 @@ EXTERN_C const IID IID_IShellFolder;
         HRESULT ( STDMETHODCALLTYPE *ParseDisplayName )( 
             __RPC__in IShellFolder * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][string][in] */ 
             _In_  LPWSTR pszDisplayName,
             /* [annotation][unique][out][in] */ 
@@ -4720,13 +4720,13 @@ EXTERN_C const IID IID_IShellFolder;
             /* [annotation][out] */ 
             _Out_  PIDLIST_RELATIVE *ppidl,
             /* [annotation][unique][out][in] */ 
-            _Inout_opt_  ULONG *pdwAttributes);
+            _Inout_  ULONG *pdwAttributes);
         
         DECLSPEC_XFGVIRT(IShellFolder, EnumObjects)
         HRESULT ( STDMETHODCALLTYPE *EnumObjects )( 
             __RPC__in IShellFolder * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][in] */ 
             _In_  SHCONTF grfFlags,
             /* [annotation][out] */ 
@@ -4738,7 +4738,7 @@ EXTERN_C const IID IID_IShellFolder;
             /* [annotation][in] */ 
             _In_  PCUIDLIST_RELATIVE pidl,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4750,7 +4750,7 @@ EXTERN_C const IID IID_IShellFolder;
             /* [annotation][in] */ 
             _In_  PCUIDLIST_RELATIVE pidl,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4770,7 +4770,7 @@ EXTERN_C const IID IID_IShellFolder;
         HRESULT ( STDMETHODCALLTYPE *CreateViewObject )( 
             __RPC__in IShellFolder * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwndOwner,
+            _In_  HWND hwndOwner,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4782,7 +4782,7 @@ EXTERN_C const IID IID_IShellFolder;
             /* [annotation][in] */ 
             _In_  UINT cidl,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_opt_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
+            _In_reads_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
             /* [annotation][out][in] */ 
             _Inout_  SFGAOF *rgfInOut);
         
@@ -4790,11 +4790,11 @@ EXTERN_C const IID IID_IShellFolder;
         HRESULT ( STDMETHODCALLTYPE *GetUIObjectOf )( 
             __RPC__in IShellFolder * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwndOwner,
+            _In_  HWND hwndOwner,
             /* [annotation][in] */ 
             _In_  UINT cidl,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_opt_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
+            _In_reads_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][unique][out][in] */ 
@@ -4806,7 +4806,7 @@ EXTERN_C const IID IID_IShellFolder;
         HRESULT ( STDMETHODCALLTYPE *GetDisplayNameOf )( 
             __RPC__in IShellFolder * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidl,
+            _In_  PCUITEMID_CHILD pidl,
             /* [annotation][in] */ 
             _In_  SHGDNF uFlags,
             /* [annotation][out] */ 
@@ -4814,7 +4814,7 @@ EXTERN_C const IID IID_IShellFolder;
         
         DECLSPEC_XFGVIRT(IShellFolder, SetNameOf)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *SetNameOf )( 
-            __RPC__in IShellFolder * This,
+            IShellFolder * This,
             /* [annotation][unique][in] */ 
             _In_opt_  HWND hwnd,
             /* [annotation][in] */ 
@@ -4889,7 +4889,7 @@ EXTERN_C const IID IID_IShellFolder;
 /* [call_as] */ HRESULT STDMETHODCALLTYPE IShellFolder_RemoteSetNameOf_Proxy( 
     __RPC__in IShellFolder * This,
     /* [annotation][unique][in] */ 
-    _In_opt_  HWND hwnd,
+    _In_  HWND hwnd,
     /* [annotation][in] */ 
     _In_  PCUITEMID_CHILD pidl,
     /* [annotation][string][in] */ 
@@ -5109,7 +5109,7 @@ EXTERN_C const IID IID_IShellFolder2;
         
         virtual HRESULT STDMETHODCALLTYPE GetDetailsEx( 
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidl,
+            _In_  PCUITEMID_CHILD pidl,
             /* [annotation][in] */ 
             _In_  const SHCOLUMNID *pscid,
             /* [annotation][out] */ 
@@ -5117,7 +5117,7 @@ EXTERN_C const IID IID_IShellFolder2;
         
         virtual HRESULT STDMETHODCALLTYPE GetDetailsOf( 
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidl,
+            _In_  PCUITEMID_CHILD pidl,
             /* [annotation][in] */ 
             _In_  UINT iColumn,
             /* [annotation][out] */ 
@@ -5158,9 +5158,9 @@ EXTERN_C const IID IID_IShellFolder2;
         HRESULT ( STDMETHODCALLTYPE *ParseDisplayName )( 
             __RPC__in IShellFolder2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][string][in] */ 
             _In_  LPWSTR pszDisplayName,
             /* [annotation][unique][out][in] */ 
@@ -5168,13 +5168,13 @@ EXTERN_C const IID IID_IShellFolder2;
             /* [annotation][out] */ 
             _Out_  PIDLIST_RELATIVE *ppidl,
             /* [annotation][unique][out][in] */ 
-            _Inout_opt_  ULONG *pdwAttributes);
+            _Inout_  ULONG *pdwAttributes);
         
         DECLSPEC_XFGVIRT(IShellFolder, EnumObjects)
         HRESULT ( STDMETHODCALLTYPE *EnumObjects )( 
             __RPC__in IShellFolder2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][in] */ 
             _In_  SHCONTF grfFlags,
             /* [annotation][out] */ 
@@ -5186,7 +5186,7 @@ EXTERN_C const IID IID_IShellFolder2;
             /* [annotation][in] */ 
             _In_  PCUIDLIST_RELATIVE pidl,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5198,7 +5198,7 @@ EXTERN_C const IID IID_IShellFolder2;
             /* [annotation][in] */ 
             _In_  PCUIDLIST_RELATIVE pidl,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5218,7 +5218,7 @@ EXTERN_C const IID IID_IShellFolder2;
         HRESULT ( STDMETHODCALLTYPE *CreateViewObject )( 
             __RPC__in IShellFolder2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwndOwner,
+            _In_  HWND hwndOwner,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5230,7 +5230,7 @@ EXTERN_C const IID IID_IShellFolder2;
             /* [annotation][in] */ 
             _In_  UINT cidl,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_opt_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
+            _In_reads_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
             /* [annotation][out][in] */ 
             _Inout_  SFGAOF *rgfInOut);
         
@@ -5238,11 +5238,11 @@ EXTERN_C const IID IID_IShellFolder2;
         HRESULT ( STDMETHODCALLTYPE *GetUIObjectOf )( 
             __RPC__in IShellFolder2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwndOwner,
+            _In_  HWND hwndOwner,
             /* [annotation][in] */ 
             _In_  UINT cidl,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_opt_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
+            _In_reads_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][unique][out][in] */ 
@@ -5254,7 +5254,7 @@ EXTERN_C const IID IID_IShellFolder2;
         HRESULT ( STDMETHODCALLTYPE *GetDisplayNameOf )( 
             __RPC__in IShellFolder2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidl,
+            _In_  PCUITEMID_CHILD pidl,
             /* [annotation][in] */ 
             _In_  SHGDNF uFlags,
             /* [annotation][out] */ 
@@ -5262,7 +5262,7 @@ EXTERN_C const IID IID_IShellFolder2;
         
         DECLSPEC_XFGVIRT(IShellFolder, SetNameOf)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *SetNameOf )( 
-            __RPC__in IShellFolder2 * This,
+            IShellFolder2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  HWND hwnd,
             /* [annotation][in] */ 
@@ -5308,7 +5308,7 @@ EXTERN_C const IID IID_IShellFolder2;
         HRESULT ( STDMETHODCALLTYPE *GetDetailsEx )( 
             __RPC__in IShellFolder2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidl,
+            _In_  PCUITEMID_CHILD pidl,
             /* [annotation][in] */ 
             _In_  const SHCOLUMNID *pscid,
             /* [annotation][out] */ 
@@ -5318,7 +5318,7 @@ EXTERN_C const IID IID_IShellFolder2;
         HRESULT ( STDMETHODCALLTYPE *GetDetailsOf )( 
             __RPC__in IShellFolder2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidl,
+            _In_  PCUITEMID_CHILD pidl,
             /* [annotation][in] */ 
             _In_  UINT iColumn,
             /* [annotation][out] */ 
@@ -5596,7 +5596,7 @@ EXTERN_C const IID IID_IShellView;
         
         virtual HRESULT STDMETHODCALLTYPE CreateViewWindow( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellView *psvPrevious,
+            _In_  IShellView *psvPrevious,
             /* [annotation][in] */ 
             _In_  LPCFOLDERSETTINGS pfs,
             /* [annotation][in] */ 
@@ -5624,7 +5624,7 @@ EXTERN_C const IID IID_IShellView;
         
         virtual HRESULT STDMETHODCALLTYPE SelectItem( 
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidlItem,
+            _In_  PCUITEMID_CHILD pidlItem,
             /* [annotation][in] */ 
             _In_  SVSIF uFlags) = 0;
         
@@ -5699,7 +5699,7 @@ EXTERN_C const IID IID_IShellView;
         HRESULT ( STDMETHODCALLTYPE *CreateViewWindow )( 
             __RPC__in IShellView * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellView *psvPrevious,
+            _In_  IShellView *psvPrevious,
             /* [annotation][in] */ 
             _In_  LPCFOLDERSETTINGS pfs,
             /* [annotation][in] */ 
@@ -5721,7 +5721,7 @@ EXTERN_C const IID IID_IShellView;
         
         DECLSPEC_XFGVIRT(IShellView, AddPropertySheetPages)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *AddPropertySheetPages )( 
-            __RPC__in IShellView * This,
+            IShellView * This,
             /* [annotation][in] */ 
             _In_  DWORD dwReserved,
             /* [annotation][in] */ 
@@ -5737,7 +5737,7 @@ EXTERN_C const IID IID_IShellView;
         HRESULT ( STDMETHODCALLTYPE *SelectItem )( 
             __RPC__in IShellView * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidlItem,
+            _In_  PCUITEMID_CHILD pidlItem,
             /* [annotation][in] */ 
             _In_  SVSIF uFlags);
         
@@ -5871,15 +5871,15 @@ EXTERN_C const IID IID_IShellView2;
         
         virtual HRESULT STDMETHODCALLTYPE HandleRename( 
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidlNew) = 0;
+            _In_  PCUITEMID_CHILD pidlNew) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SelectAndPositionItem( 
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidlItem,
+            _In_  PCUITEMID_CHILD pidlItem,
             /* [annotation][in] */ 
             _In_  UINT uFlags,
             /* [annotation][unique][in] */ 
-            _In_opt_  POINT *ppt) = 0;
+            _In_  POINT *ppt) = 0;
         
     };
     
@@ -5944,7 +5944,7 @@ EXTERN_C const IID IID_IShellView2;
         HRESULT ( STDMETHODCALLTYPE *CreateViewWindow )( 
             __RPC__in IShellView2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellView *psvPrevious,
+            _In_  IShellView *psvPrevious,
             /* [annotation][in] */ 
             _In_  LPCFOLDERSETTINGS pfs,
             /* [annotation][in] */ 
@@ -5966,7 +5966,7 @@ EXTERN_C const IID IID_IShellView2;
         
         DECLSPEC_XFGVIRT(IShellView, AddPropertySheetPages)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *AddPropertySheetPages )( 
-            __RPC__in IShellView2 * This,
+            IShellView2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwReserved,
             /* [annotation][in] */ 
@@ -5982,7 +5982,7 @@ EXTERN_C const IID IID_IShellView2;
         HRESULT ( STDMETHODCALLTYPE *SelectItem )( 
             __RPC__in IShellView2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidlItem,
+            _In_  PCUITEMID_CHILD pidlItem,
             /* [annotation][in] */ 
             _In_  SVSIF uFlags);
         
@@ -6014,17 +6014,17 @@ EXTERN_C const IID IID_IShellView2;
         HRESULT ( STDMETHODCALLTYPE *HandleRename )( 
             __RPC__in IShellView2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidlNew);
+            _In_  PCUITEMID_CHILD pidlNew);
         
         DECLSPEC_XFGVIRT(IShellView2, SelectAndPositionItem)
         HRESULT ( STDMETHODCALLTYPE *SelectAndPositionItem )( 
             __RPC__in IShellView2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUITEMID_CHILD pidlItem,
+            _In_  PCUITEMID_CHILD pidlItem,
             /* [annotation][in] */ 
             _In_  UINT uFlags,
             /* [annotation][unique][in] */ 
-            _In_opt_  POINT *ppt);
+            _In_  POINT *ppt);
         
         END_INTERFACE
     } IShellView2Vtbl;
@@ -6189,7 +6189,7 @@ EXTERN_C const IID IID_IFolderView;
         
         virtual HRESULT STDMETHODCALLTYPE GetSpacing( 
             /* [annotation][unique][out][in] */ 
-            _Inout_opt_  POINT *ppt) = 0;
+            _Inout_  POINT *ppt) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDefaultSpacing( 
             /* [annotation][out] */ 
@@ -6307,7 +6307,7 @@ EXTERN_C const IID IID_IFolderView;
         HRESULT ( STDMETHODCALLTYPE *GetSpacing )( 
             __RPC__in IFolderView * This,
             /* [annotation][unique][out][in] */ 
-            _Inout_opt_  POINT *ppt);
+            _Inout_  POINT *ppt);
         
         DECLSPEC_XFGVIRT(IFolderView, GetDefaultSpacing)
         HRESULT ( STDMETHODCALLTYPE *GetDefaultSpacing )( 
@@ -6575,7 +6575,7 @@ EXTERN_C const IID IID_IFolderView2;
         
         virtual HRESULT STDMETHODCALLTYPE InvokeVerbOnSelection( 
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCSTR pszVerb) = 0;
+            _In_  LPCSTR pszVerb) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetViewModeAndIconSize( 
             /* [annotation][in] */ 
@@ -6700,7 +6700,7 @@ EXTERN_C const IID IID_IFolderView2;
         HRESULT ( STDMETHODCALLTYPE *GetSpacing )( 
             __RPC__in IFolderView2 * This,
             /* [annotation][unique][out][in] */ 
-            _Inout_opt_  POINT *ppt);
+            _Inout_  POINT *ppt);
         
         DECLSPEC_XFGVIRT(IFolderView, GetDefaultSpacing)
         HRESULT ( STDMETHODCALLTYPE *GetDefaultSpacing )( 
@@ -6741,7 +6741,7 @@ EXTERN_C const IID IID_IFolderView2;
         
         DECLSPEC_XFGVIRT(IFolderView2, GetGroupBy)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetGroupBy )( 
-            __RPC__in IFolderView2 * This,
+            IFolderView2 * This,
             /* [annotation][out] */ 
             _Out_  PROPERTYKEY *pkey,
             /* [annotation][out] */ 
@@ -6875,7 +6875,7 @@ EXTERN_C const IID IID_IFolderView2;
         HRESULT ( STDMETHODCALLTYPE *InvokeVerbOnSelection )( 
             __RPC__in IFolderView2 * This,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCSTR pszVerb);
+            _In_  LPCSTR pszVerb);
         
         DECLSPEC_XFGVIRT(IFolderView2, SetViewModeAndIconSize)
         HRESULT ( STDMETHODCALLTYPE *SetViewModeAndIconSize )( 
@@ -7297,15 +7297,15 @@ EXTERN_C const IID IID_IInitializeNetworkFolder;
     public:
         virtual HRESULT STDMETHODCALLTYPE Initialize( 
             /* [annotation][unique][in] */ 
-            _In_opt_  PCIDLIST_ABSOLUTE pidl,
+            _In_  PCIDLIST_ABSOLUTE pidl,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCIDLIST_ABSOLUTE pidlTarget,
+            _In_  PCIDLIST_ABSOLUTE pidlTarget,
             /* [annotation][in] */ 
             _In_  UINT uDisplayType,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszResName,
+            _In_  LPCWSTR pszResName,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszProvider) = 0;
+            _In_  LPCWSTR pszProvider) = 0;
         
     };
     
@@ -7336,15 +7336,15 @@ EXTERN_C const IID IID_IInitializeNetworkFolder;
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
             __RPC__in IInitializeNetworkFolder * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCIDLIST_ABSOLUTE pidl,
+            _In_  PCIDLIST_ABSOLUTE pidl,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCIDLIST_ABSOLUTE pidlTarget,
+            _In_  PCIDLIST_ABSOLUTE pidlTarget,
             /* [annotation][in] */ 
             _In_  UINT uDisplayType,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszResName,
+            _In_  LPCWSTR pszResName,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszProvider);
+            _In_  LPCWSTR pszProvider);
         
         END_INTERFACE
     } IInitializeNetworkFolderVtbl;
@@ -7410,7 +7410,7 @@ EXTERN_C const IID IID_INetworkFolderInternal;
             /* [annotation][in] */ 
             _In_  UINT itemIdCount,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_opt_(itemIdCount)  PCUITEMID_CHILD_ARRAY itemIds,
+            _In_reads_(itemIdCount)  PCUITEMID_CHILD_ARRAY itemIds,
             /* [annotation][in] */ 
             _In_  UINT providerMaxLength,
             /* [annotation][size_is][out] */ 
@@ -7459,7 +7459,7 @@ EXTERN_C const IID IID_INetworkFolderInternal;
             /* [annotation][in] */ 
             _In_  UINT itemIdCount,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_opt_(itemIdCount)  PCUITEMID_CHILD_ARRAY itemIds,
+            _In_reads_(itemIdCount)  PCUITEMID_CHILD_ARRAY itemIds,
             /* [annotation][in] */ 
             _In_  UINT providerMaxLength,
             /* [annotation][size_is][out] */ 
@@ -7673,7 +7673,7 @@ EXTERN_C const IID IID_ICommDlgBrowser;
         
         virtual HRESULT STDMETHODCALLTYPE IncludeObject( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellView *ppshv,
+            _In_  IShellView *ppshv,
             /* [annotation][in] */ 
             _In_  PCUITEMID_CHILD pidl) = 0;
         
@@ -7720,7 +7720,7 @@ EXTERN_C const IID IID_ICommDlgBrowser;
         HRESULT ( STDMETHODCALLTYPE *IncludeObject )( 
             __RPC__in ICommDlgBrowser * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellView *ppshv,
+            _In_  IShellView *ppshv,
             /* [annotation][in] */ 
             _In_  PCUITEMID_CHILD pidl);
         
@@ -7866,7 +7866,7 @@ EXTERN_C const IID IID_ICommDlgBrowser2;
         HRESULT ( STDMETHODCALLTYPE *IncludeObject )( 
             __RPC__in ICommDlgBrowser2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellView *ppshv,
+            _In_  IShellView *ppshv,
             /* [annotation][in] */ 
             _In_  PCUITEMID_CHILD pidl);
         
@@ -8285,7 +8285,7 @@ EXTERN_C const IID IID_IFolderFilter;
             /* [annotation][in] */ 
             _In_  IShellFolder *psf,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCIDLIST_ABSOLUTE pidlFolder,
+            _In_  PCIDLIST_ABSOLUTE pidlFolder,
             /* [annotation][in] */ 
             _In_  PCUITEMID_CHILD pidlItem) = 0;
         
@@ -8330,7 +8330,7 @@ EXTERN_C const IID IID_IFolderFilter;
             /* [annotation][in] */ 
             _In_  IShellFolder *psf,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCIDLIST_ABSOLUTE pidlFolder,
+            _In_  PCIDLIST_ABSOLUTE pidlFolder,
             /* [annotation][in] */ 
             _In_  PCUITEMID_CHILD pidlItem);
         
@@ -8403,7 +8403,7 @@ EXTERN_C const IID IID_IInputObjectSite;
     public:
         virtual HRESULT STDMETHODCALLTYPE OnFocusChangeIS( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *punkObj,
+            _In_  IUnknown *punkObj,
             /* [annotation][in] */ 
             _In_  BOOL fSetFocus) = 0;
         
@@ -8436,7 +8436,7 @@ EXTERN_C const IID IID_IInputObjectSite;
         HRESULT ( STDMETHODCALLTYPE *OnFocusChangeIS )( 
             __RPC__in IInputObjectSite * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *punkObj,
+            _In_  IUnknown *punkObj,
             /* [annotation][in] */ 
             _In_  BOOL fSetFocus);
         
@@ -8496,7 +8496,7 @@ EXTERN_C const IID IID_IInputObject;
             /* [annotation][in] */ 
             _In_  BOOL fActivate,
             /* [annotation][unique][in] */ 
-            _In_opt_  MSG *pMsg) = 0;
+            _In_  MSG *pMsg) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE HasFocusIO( void) = 0;
         
@@ -8535,7 +8535,7 @@ EXTERN_C const IID IID_IInputObject;
             /* [annotation][in] */ 
             _In_  BOOL fActivate,
             /* [annotation][unique][in] */ 
-            _In_opt_  MSG *pMsg);
+            _In_  MSG *pMsg);
         
         DECLSPEC_XFGVIRT(IInputObject, HasFocusIO)
         HRESULT ( STDMETHODCALLTYPE *HasFocusIO )( 
@@ -8620,7 +8620,7 @@ EXTERN_C const IID IID_IInputObject2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IInputObject2 * This,
+            IInputObject2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -8628,33 +8628,33 @@ EXTERN_C const IID IID_IInputObject2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IInputObject2 * This);
+            IInputObject2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IInputObject2 * This);
+            IInputObject2 * This);
         
         DECLSPEC_XFGVIRT(IInputObject, UIActivateIO)
         HRESULT ( STDMETHODCALLTYPE *UIActivateIO )( 
-            __RPC__in IInputObject2 * This,
+            IInputObject2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fActivate,
             /* [annotation][unique][in] */ 
-            _In_opt_  MSG *pMsg);
+            _In_  MSG *pMsg);
         
         DECLSPEC_XFGVIRT(IInputObject, HasFocusIO)
         HRESULT ( STDMETHODCALLTYPE *HasFocusIO )( 
-            __RPC__in IInputObject2 * This);
+            IInputObject2 * This);
         
         DECLSPEC_XFGVIRT(IInputObject, TranslateAcceleratorIO)
         HRESULT ( STDMETHODCALLTYPE *TranslateAcceleratorIO )( 
-            __RPC__in IInputObject2 * This,
+            IInputObject2 * This,
             /* [annotation][in] */ 
             _In_  MSG *pMsg);
         
         DECLSPEC_XFGVIRT(IInputObject2, TranslateAcceleratorGlobal)
         HRESULT ( STDMETHODCALLTYPE *TranslateAcceleratorGlobal )( 
-            __RPC__in IInputObject2 * This,
+            IInputObject2 * This,
             /* [annotation][in] */ 
             _In_  MSG *pMsg);
         
@@ -8884,11 +8884,11 @@ EXTERN_C const IID IID_IShellBrowser;
         
         virtual HRESULT STDMETHODCALLTYPE SetMenuSB( 
             /* [annotation][unique][in] */ 
-            _In_opt_  HMENU hmenuShared,
+            _In_  HMENU hmenuShared,
             /* [annotation][unique][in] */ 
-            _In_opt_  HOLEMENU holemenuRes,
+            _In_  HOLEMENU holemenuRes,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwndActiveObject) = 0;
+            _In_  HWND hwndActiveObject) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RemoveMenusSB( 
             /* [annotation][in] */ 
@@ -8896,7 +8896,7 @@ EXTERN_C const IID IID_IShellBrowser;
         
         virtual HRESULT STDMETHODCALLTYPE SetStatusTextSB( 
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCWSTR pszStatusText) = 0;
+            _In_  LPCWSTR pszStatusText) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE EnableModelessSB( 
             /* [annotation][in] */ 
@@ -8910,7 +8910,7 @@ EXTERN_C const IID IID_IShellBrowser;
         
         virtual HRESULT STDMETHODCALLTYPE BrowseObject( 
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUIDLIST_RELATIVE pidl,
+            _In_  PCUIDLIST_RELATIVE pidl,
             /* [annotation][in] */ 
             _In_  UINT wFlags) = 0;
         
@@ -9003,11 +9003,11 @@ EXTERN_C const IID IID_IShellBrowser;
         HRESULT ( STDMETHODCALLTYPE *SetMenuSB )( 
             __RPC__in IShellBrowser * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  HMENU hmenuShared,
+            _In_  HMENU hmenuShared,
             /* [annotation][unique][in] */ 
-            _In_opt_  HOLEMENU holemenuRes,
+            _In_  HOLEMENU holemenuRes,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwndActiveObject);
+            _In_  HWND hwndActiveObject);
         
         DECLSPEC_XFGVIRT(IShellBrowser, RemoveMenusSB)
         HRESULT ( STDMETHODCALLTYPE *RemoveMenusSB )( 
@@ -9019,7 +9019,7 @@ EXTERN_C const IID IID_IShellBrowser;
         HRESULT ( STDMETHODCALLTYPE *SetStatusTextSB )( 
             __RPC__in IShellBrowser * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCWSTR pszStatusText);
+            _In_  LPCWSTR pszStatusText);
         
         DECLSPEC_XFGVIRT(IShellBrowser, EnableModelessSB)
         HRESULT ( STDMETHODCALLTYPE *EnableModelessSB )( 
@@ -9039,7 +9039,7 @@ EXTERN_C const IID IID_IShellBrowser;
         HRESULT ( STDMETHODCALLTYPE *BrowseObject )( 
             __RPC__in IShellBrowser * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCUIDLIST_RELATIVE pidl,
+            _In_  PCUIDLIST_RELATIVE pidl,
             /* [annotation][in] */ 
             _In_  UINT wFlags);
         
@@ -9061,7 +9061,7 @@ EXTERN_C const IID IID_IShellBrowser;
         
         DECLSPEC_XFGVIRT(IShellBrowser, SendControlMsg)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *SendControlMsg )( 
-            __RPC__in IShellBrowser * This,
+            IShellBrowser * This,
             /* [annotation][in] */ 
             _In_  UINT id,
             /* [annotation][in] */ 
@@ -9087,7 +9087,7 @@ EXTERN_C const IID IID_IShellBrowser;
         
         DECLSPEC_XFGVIRT(IShellBrowser, SetToolbarItems)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *SetToolbarItems )( 
-            __RPC__in IShellBrowser * This,
+            IShellBrowser * This,
             /* [annotation][in] */ 
             _In_reads_opt_(nButtons)  LPTBBUTTONSB lpButtons,
             /* [annotation][in] */ 
@@ -9447,7 +9447,7 @@ EXTERN_C const IID IID_IShellItem;
     public:
         virtual HRESULT STDMETHODCALLTYPE BindToHandler( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  REFGUID bhid,
             /* [annotation][in] */ 
@@ -9508,7 +9508,7 @@ EXTERN_C const IID IID_IShellItem;
         HRESULT ( STDMETHODCALLTYPE *BindToHandler )( 
             __RPC__in IShellItem * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  REFGUID bhid,
             /* [annotation][in] */ 
@@ -9603,20 +9603,20 @@ EXTERN_C const IID IID_IShellItem;
 SHSTDAPI_(PIDLIST_ABSOLUTE) SHSimpleIDListFromPath(_In_ PCWSTR pszPath);
 #if (_WIN32_IE >= _WIN32_IE_IE70)
 // CLSID_ShellItem create and init helper APIs. produce IShellItem derived interfaces from these different expressions of an item
-SHSTDAPI SHCreateItemFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ REFIID riid, _COM_Outptr_ void **ppv);
-SHSTDAPI SHCreateItemFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ REFIID riid, _COM_Outptr_ void **ppv);
-SHSTDAPI SHCreateItemWithParent(_In_opt_ PCIDLIST_ABSOLUTE pidlParent, _In_opt_ IShellFolder *psfParent, _In_ PCUITEMID_CHILD pidl, _In_ REFIID riid, _COM_Outptr_ void **ppvItem);
-SHSTDAPI SHCreateItemFromRelativeName(_In_ IShellItem *psiParent, _In_ PCWSTR pszName, _In_opt_ IBindCtx* pbc, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+SHSTDAPI SHCreateItemFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ REFIID riid, _Outptr_ void **ppv);
+SHSTDAPI SHCreateItemFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ REFIID riid, _Outptr_ void **ppv);
+SHSTDAPI SHCreateItemWithParent(_In_opt_ PCIDLIST_ABSOLUTE pidlParent, _In_opt_ IShellFolder *psfParent, _In_ PCUITEMID_CHILD pidl, _In_ REFIID riid, _Outptr_ void **ppvItem);
+SHSTDAPI SHCreateItemFromRelativeName(_In_ IShellItem *psiParent, _In_ PCWSTR pszName, _In_opt_ IBindCtx* pbc, _In_ REFIID riid, _Outptr_ void **ppv);
 #endif  // (_WIN32_IE >= _WIN32_IE_IE70)
 #if (NTDDI_VERSION >= NTDDI_VISTA)
-SHSTDAPI SHCreateItemInKnownFolder(_In_ REFKNOWNFOLDERID kfid, DWORD dwKFFlags, _In_opt_ PCWSTR pszItem, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+SHSTDAPI SHCreateItemInKnownFolder(_In_ REFKNOWNFOLDERID kfid, DWORD dwKFFlags, _In_opt_ PCWSTR pszItem, _In_ REFIID riid, _Outptr_ void **ppv);
 // get the IDList expression from an object, works with objects that support IPersistIDlist or IPersistIDlist like CLSID_ShellItem and most shell folders
 SHSTDAPI SHGetIDListFromObject(_In_ IUnknown *punk, _Outptr_ PIDLIST_ABSOLUTE *ppidl);
 // similar to SHGetIDListFromObject but returns an IShellItem-based object (preferred for performance if the IDList is already bound to a folder)
-SHSTDAPI SHGetItemFromObject(_In_ IUnknown *punk, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+SHSTDAPI SHGetItemFromObject(_In_ IUnknown *punk, _In_ REFIID riid, _Outptr_ void **ppv);
 // these APIs return object that support IPropertyStore or related interfaces
-SHSTDAPI SHGetPropertyStoreFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _COM_Outptr_ void **ppv);
-SHSTDAPI SHGetPropertyStoreFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+SHSTDAPI SHGetPropertyStoreFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _Outptr_ void **ppv);
+SHSTDAPI SHGetPropertyStoreFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _Outptr_ void **ppv);
 SHSTDAPI SHGetNameFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ SIGDN sigdnName, _Outptr_ PWSTR *ppszName);
 #endif // (NTDDI_VERSION >= NTDDI_VISTA)
 #if (NTDDI_VERSION >= NTDDI_WIN7)
@@ -9631,7 +9631,7 @@ enum DATAOBJ_GET_ITEM_FLAGS
     } 	DATAOBJ_GET_ITEM_FLAGS;
 
 DEFINE_ENUM_FLAG_OPERATORS(DATAOBJ_GET_ITEM_FLAGS)
-STDAPI SHGetItemFromDataObject(_In_ IDataObject *pdtobj, _In_ DATAOBJ_GET_ITEM_FLAGS dwFlags, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+STDAPI SHGetItemFromDataObject(_In_ IDataObject *pdtobj, _In_ DATAOBJ_GET_ITEM_FLAGS dwFlags, _In_ REFIID riid, _Outptr_ void **ppv);
 #endif // (NTDDI_VERSION >= NTDDI_WIN7)
 #define STR_GPS_HANDLERPROPERTIESONLY      L"GPS_HANDLERPROPERTIESONLY"
 #define STR_GPS_FASTPROPERTIESONLY         L"GPS_FASTPROPERTIESONLY"
@@ -9699,7 +9699,7 @@ EXTERN_C const IID IID_IShellItem2;
         
         virtual HRESULT STDMETHODCALLTYPE Update( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc) = 0;
+            _In_  IBindCtx *pbc) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetProperty( 
             /* [annotation][in] */ 
@@ -9778,7 +9778,7 @@ EXTERN_C const IID IID_IShellItem2;
         HRESULT ( STDMETHODCALLTYPE *BindToHandler )( 
             __RPC__in IShellItem2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  REFGUID bhid,
             /* [annotation][in] */ 
@@ -9868,7 +9868,7 @@ EXTERN_C const IID IID_IShellItem2;
         HRESULT ( STDMETHODCALLTYPE *Update )( 
             __RPC__in IShellItem2 * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc);
+            _In_  IBindCtx *pbc);
         
         DECLSPEC_XFGVIRT(IShellItem2, GetProperty)
         HRESULT ( STDMETHODCALLTYPE *GetProperty )( 
@@ -10211,7 +10211,7 @@ EXTERN_C const IID IID_IEnumShellItems;
         
         DECLSPEC_XFGVIRT(IEnumShellItems, Next)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Next )( 
-            __RPC__in IEnumShellItems * This,
+            IEnumShellItems * This,
             /* [annotation][in] */ 
             _In_  ULONG celt,
             /* [annotation][length_is][size_is][out] */ 
@@ -10403,11 +10403,11 @@ EXTERN_C const IID IID_ITransferAdviseSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psi,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszItem,
+            _In_  LPCWSTR pszItem,
             /* [annotation][in] */ 
             _In_  HRESULT hrError,
             /* [annotation][size_is][unique][out][in] */ 
-            _Inout_updates_opt_(cchRename)  LPWSTR pszRename,
+            _Inout_updates_(cchRename)  LPWSTR pszRename,
             /* [annotation][in] */ 
             _In_  ULONG cchRename) = 0;
         
@@ -10423,7 +10423,7 @@ EXTERN_C const IID IID_ITransferAdviseSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psi,
             /* [annotation][unique][in] */ 
-            _In_opt_  const PROPERTYKEY *pkey,
+            _In_  const PROPERTYKEY *pkey,
             /* [annotation][in] */ 
             _In_  HRESULT hrError) = 0;
         
@@ -10496,11 +10496,11 @@ EXTERN_C const IID IID_ITransferAdviseSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psi,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszItem,
+            _In_  LPCWSTR pszItem,
             /* [annotation][in] */ 
             _In_  HRESULT hrError,
             /* [annotation][size_is][unique][out][in] */ 
-            _Inout_updates_opt_(cchRename)  LPWSTR pszRename,
+            _Inout_updates_(cchRename)  LPWSTR pszRename,
             /* [annotation][in] */ 
             _In_  ULONG cchRename);
         
@@ -10520,7 +10520,7 @@ EXTERN_C const IID IID_ITransferAdviseSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psi,
             /* [annotation][unique][in] */ 
-            _In_opt_  const PROPERTYKEY *pkey,
+            _In_  const PROPERTYKEY *pkey,
             /* [annotation][in] */ 
             _In_  HRESULT hrError);
         
@@ -10626,7 +10626,7 @@ EXTERN_C const IID IID_ITransferSource;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv) = 0;
+            _Outptr_  void **ppv) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveItem( 
             /* [annotation][in] */ 
@@ -10711,7 +10711,7 @@ EXTERN_C const IID IID_ITransferSource;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10719,15 +10719,15 @@ EXTERN_C const IID IID_ITransferSource;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in ITransferSource * This);
+            ITransferSource * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in ITransferSource * This);
+            ITransferSource * This);
         
         DECLSPEC_XFGVIRT(ITransferSource, Advise)
         HRESULT ( STDMETHODCALLTYPE *Advise )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  ITransferAdviseSink *psink,
             /* [annotation][out] */ 
@@ -10735,19 +10735,19 @@ EXTERN_C const IID IID_ITransferSource;
         
         DECLSPEC_XFGVIRT(ITransferSource, Unadvise)
         HRESULT ( STDMETHODCALLTYPE *Unadvise )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  DWORD dwCookie);
         
         DECLSPEC_XFGVIRT(ITransferSource, SetProperties)
         HRESULT ( STDMETHODCALLTYPE *SetProperties )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  IPropertyChangeArray *pproparray);
         
         DECLSPEC_XFGVIRT(ITransferSource, OpenItem)
         HRESULT ( STDMETHODCALLTYPE *OpenItem )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  IShellItem *psi,
             /* [annotation][in] */ 
@@ -10755,11 +10755,11 @@ EXTERN_C const IID IID_ITransferSource;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv);
+            _Outptr_  void **ppv);
         
         DECLSPEC_XFGVIRT(ITransferSource, MoveItem)
         HRESULT ( STDMETHODCALLTYPE *MoveItem )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  IShellItem *psi,
             /* [annotation][in] */ 
@@ -10773,7 +10773,7 @@ EXTERN_C const IID IID_ITransferSource;
         
         DECLSPEC_XFGVIRT(ITransferSource, RecycleItem)
         HRESULT ( STDMETHODCALLTYPE *RecycleItem )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  IShellItem *psiSource,
             /* [annotation][in] */ 
@@ -10785,7 +10785,7 @@ EXTERN_C const IID IID_ITransferSource;
         
         DECLSPEC_XFGVIRT(ITransferSource, RemoveItem)
         HRESULT ( STDMETHODCALLTYPE *RemoveItem )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  IShellItem *psiSource,
             /* [annotation][in] */ 
@@ -10793,7 +10793,7 @@ EXTERN_C const IID IID_ITransferSource;
         
         DECLSPEC_XFGVIRT(ITransferSource, RenameItem)
         HRESULT ( STDMETHODCALLTYPE *RenameItem )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  IShellItem *psiSource,
             /* [annotation][string][in] */ 
@@ -10805,7 +10805,7 @@ EXTERN_C const IID IID_ITransferSource;
         
         DECLSPEC_XFGVIRT(ITransferSource, LinkItem)
         HRESULT ( STDMETHODCALLTYPE *LinkItem )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  IShellItem *psiSource,
             /* [annotation][in] */ 
@@ -10819,7 +10819,7 @@ EXTERN_C const IID IID_ITransferSource;
         
         DECLSPEC_XFGVIRT(ITransferSource, ApplyPropertiesToItem)
         HRESULT ( STDMETHODCALLTYPE *ApplyPropertiesToItem )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  IShellItem *psiSource,
             /* [annotation][out] */ 
@@ -10827,7 +10827,7 @@ EXTERN_C const IID IID_ITransferSource;
         
         DECLSPEC_XFGVIRT(ITransferSource, GetDefaultDestinationName)
         HRESULT ( STDMETHODCALLTYPE *GetDefaultDestinationName )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  IShellItem *psiSource,
             /* [annotation][in] */ 
@@ -10837,13 +10837,13 @@ EXTERN_C const IID IID_ITransferSource;
         
         DECLSPEC_XFGVIRT(ITransferSource, EnterFolder)
         HRESULT ( STDMETHODCALLTYPE *EnterFolder )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  IShellItem *psiChildFolderDest);
         
         DECLSPEC_XFGVIRT(ITransferSource, LeaveFolder)
         HRESULT ( STDMETHODCALLTYPE *LeaveFolder )( 
-            __RPC__in ITransferSource * This,
+            ITransferSource * This,
             /* [annotation][in] */ 
             _In_  IShellItem *psiChildFolderDest);
         
@@ -11098,11 +11098,11 @@ EXTERN_C const IID IID_IShellItemResources;
         
         virtual HRESULT STDMETHODCALLTYPE SetTimes( 
             /* [annotation][unique][in] */ 
-            _In_opt_  const FILETIME *pftCreation,
+            _In_  const FILETIME *pftCreation,
             /* [annotation][unique][in] */ 
-            _In_opt_  const FILETIME *pftWrite,
+            _In_  const FILETIME *pftWrite,
             /* [annotation][unique][in] */ 
-            _In_opt_  const FILETIME *pftAccess) = 0;
+            _In_  const FILETIME *pftAccess) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetResourceDescription( 
             /* [annotation][in] */ 
@@ -11187,11 +11187,11 @@ EXTERN_C const IID IID_IShellItemResources;
         HRESULT ( STDMETHODCALLTYPE *SetTimes )( 
             __RPC__in IShellItemResources * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  const FILETIME *pftCreation,
+            _In_  const FILETIME *pftCreation,
             /* [annotation][unique][in] */ 
-            _In_opt_  const FILETIME *pftWrite,
+            _In_  const FILETIME *pftWrite,
             /* [annotation][unique][in] */ 
-            _In_opt_  const FILETIME *pftAccess);
+            _In_  const FILETIME *pftAccess);
         
         DECLSPEC_XFGVIRT(IShellItemResources, GetResourceDescription)
         HRESULT ( STDMETHODCALLTYPE *GetResourceDescription )( 
@@ -11338,11 +11338,11 @@ EXTERN_C const IID IID_ITransferDestination;
             /* [annotation][in] */ 
             _In_  REFIID riidItem,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppvItem,
+            _Outptr_  void **ppvItem,
             /* [annotation][in] */ 
             _In_  REFIID riidResources,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppvResources) = 0;
+            _Outptr_  void **ppvResources) = 0;
         
     };
     
@@ -11355,7 +11355,7 @@ EXTERN_C const IID IID_ITransferDestination;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in ITransferDestination * This,
+            ITransferDestination * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11363,15 +11363,15 @@ EXTERN_C const IID IID_ITransferDestination;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in ITransferDestination * This);
+            ITransferDestination * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in ITransferDestination * This);
+            ITransferDestination * This);
         
         DECLSPEC_XFGVIRT(ITransferDestination, Advise)
         HRESULT ( STDMETHODCALLTYPE *Advise )( 
-            __RPC__in ITransferDestination * This,
+            ITransferDestination * This,
             /* [annotation][in] */ 
             _In_  ITransferAdviseSink *psink,
             /* [annotation][out] */ 
@@ -11379,13 +11379,13 @@ EXTERN_C const IID IID_ITransferDestination;
         
         DECLSPEC_XFGVIRT(ITransferDestination, Unadvise)
         HRESULT ( STDMETHODCALLTYPE *Unadvise )( 
-            __RPC__in ITransferDestination * This,
+            ITransferDestination * This,
             /* [annotation][in] */ 
             _In_  DWORD dwCookie);
         
         DECLSPEC_XFGVIRT(ITransferDestination, CreateItem)
         HRESULT ( STDMETHODCALLTYPE *CreateItem )( 
-            __RPC__in ITransferDestination * This,
+            ITransferDestination * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][in] */ 
@@ -11397,11 +11397,11 @@ EXTERN_C const IID IID_ITransferDestination;
             /* [annotation][in] */ 
             _In_  REFIID riidItem,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppvItem,
+            _Outptr_  void **ppvItem,
             /* [annotation][in] */ 
             _In_  REFIID riidResources,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppvResources);
+            _Outptr_  void **ppvResources);
         
         END_INTERFACE
     } ITransferDestinationVtbl;
@@ -11482,7 +11482,7 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiItem,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName) = 0;
+            _In_  LPCWSTR pszNewName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE PostRenameItem( 
             /* [annotation][in] */ 
@@ -11504,7 +11504,7 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName) = 0;
+            _In_  LPCWSTR pszNewName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE PostMoveItem( 
             /* [annotation][in] */ 
@@ -11514,7 +11514,7 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName,
+            _In_  LPCWSTR pszNewName,
             /* [annotation][in] */ 
             _In_  HRESULT hrMove,
             /* [annotation][in] */ 
@@ -11528,7 +11528,7 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName) = 0;
+            _In_  LPCWSTR pszNewName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE PostCopyItem( 
             /* [annotation][in] */ 
@@ -11538,7 +11538,7 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName,
+            _In_  LPCWSTR pszNewName,
             /* [annotation][in] */ 
             _In_  HRESULT hrCopy,
             /* [annotation][in] */ 
@@ -11566,7 +11566,7 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName) = 0;
+            _In_  LPCWSTR pszNewName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE PostNewItem( 
             /* [annotation][in] */ 
@@ -11574,9 +11574,9 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName,
+            _In_  LPCWSTR pszNewName,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszTemplateName,
+            _In_  LPCWSTR pszTemplateName,
             /* [annotation][in] */ 
             _In_  DWORD dwFileAttributes,
             /* [annotation][in] */ 
@@ -11639,7 +11639,7 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiItem,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName);
+            _In_  LPCWSTR pszNewName);
         
         DECLSPEC_XFGVIRT(IFileOperationProgressSink, PostRenameItem)
         HRESULT ( STDMETHODCALLTYPE *PostRenameItem )( 
@@ -11665,7 +11665,7 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName);
+            _In_  LPCWSTR pszNewName);
         
         DECLSPEC_XFGVIRT(IFileOperationProgressSink, PostMoveItem)
         HRESULT ( STDMETHODCALLTYPE *PostMoveItem )( 
@@ -11677,7 +11677,7 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName,
+            _In_  LPCWSTR pszNewName,
             /* [annotation][in] */ 
             _In_  HRESULT hrMove,
             /* [annotation][in] */ 
@@ -11693,7 +11693,7 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName);
+            _In_  LPCWSTR pszNewName);
         
         DECLSPEC_XFGVIRT(IFileOperationProgressSink, PostCopyItem)
         HRESULT ( STDMETHODCALLTYPE *PostCopyItem )( 
@@ -11705,7 +11705,7 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName,
+            _In_  LPCWSTR pszNewName,
             /* [annotation][in] */ 
             _In_  HRESULT hrCopy,
             /* [annotation][in] */ 
@@ -11739,7 +11739,7 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName);
+            _In_  LPCWSTR pszNewName);
         
         DECLSPEC_XFGVIRT(IFileOperationProgressSink, PostNewItem)
         HRESULT ( STDMETHODCALLTYPE *PostNewItem )( 
@@ -11749,9 +11749,9 @@ EXTERN_C const IID IID_IFileOperationProgressSink;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName,
+            _In_  LPCWSTR pszNewName,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszTemplateName,
+            _In_  LPCWSTR pszTemplateName,
             /* [annotation][in] */ 
             _In_  DWORD dwFileAttributes,
             /* [annotation][in] */ 
@@ -11898,7 +11898,7 @@ EXTERN_C const IID IID_IShellItemArray;
     public:
         virtual HRESULT STDMETHODCALLTYPE BindToHandler( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  REFGUID bhid,
             /* [annotation][in] */ 
@@ -11973,7 +11973,7 @@ EXTERN_C const IID IID_IShellItemArray;
         HRESULT ( STDMETHODCALLTYPE *BindToHandler )( 
             __RPC__in IShellItemArray * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  REFGUID bhid,
             /* [annotation][in] */ 
@@ -12091,9 +12091,9 @@ EXTERN_C const IID IID_IShellItemArray;
 
 #if (_WIN32_IE >= _WIN32_IE_IE70)
 SHSTDAPI SHCreateShellItemArray(_In_opt_ PCIDLIST_ABSOLUTE pidlParent, _In_opt_ IShellFolder *psf, _In_ UINT cidl, _In_reads_opt_(cidl) PCUITEMID_CHILD_ARRAY ppidl, _Outptr_ IShellItemArray **ppsiItemArray);
-SHSTDAPI SHCreateShellItemArrayFromDataObject(_In_ IDataObject *pdo, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+SHSTDAPI SHCreateShellItemArrayFromDataObject(_In_ IDataObject *pdo, _In_ REFIID riid, _Outptr_ void **ppv);
 SHSTDAPI SHCreateShellItemArrayFromIDLists(_In_ UINT cidl, _In_reads_(cidl) PCIDLIST_ABSOLUTE_ARRAY rgpidl, _Outptr_ IShellItemArray **ppsiItemArray);
-SHSTDAPI SHCreateShellItemArrayFromShellItem(_In_ IShellItem *psi, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+SHSTDAPI SHCreateShellItemArrayFromShellItem(_In_ IShellItem *psi, _In_ REFIID riid, _Outptr_ void **ppv);
 #endif  // (_WIN32_IE >= _WIN32_IE_IE70)
 
 
@@ -13138,7 +13138,7 @@ EXTERN_C const IID IID_IDropTargetHelper;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDropTargetHelper * This,
+            IDropTargetHelper * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13146,15 +13146,15 @@ EXTERN_C const IID IID_IDropTargetHelper;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDropTargetHelper * This);
+            IDropTargetHelper * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDropTargetHelper * This);
+            IDropTargetHelper * This);
         
         DECLSPEC_XFGVIRT(IDropTargetHelper, DragEnter)
         HRESULT ( STDMETHODCALLTYPE *DragEnter )( 
-            __RPC__in IDropTargetHelper * This,
+            IDropTargetHelper * This,
             /* [annotation][in] */ 
             _In_  HWND hwndTarget,
             /* [annotation][in] */ 
@@ -13166,11 +13166,11 @@ EXTERN_C const IID IID_IDropTargetHelper;
         
         DECLSPEC_XFGVIRT(IDropTargetHelper, DragLeave)
         HRESULT ( STDMETHODCALLTYPE *DragLeave )( 
-            __RPC__in IDropTargetHelper * This);
+            IDropTargetHelper * This);
         
         DECLSPEC_XFGVIRT(IDropTargetHelper, DragOver)
         HRESULT ( STDMETHODCALLTYPE *DragOver )( 
-            __RPC__in IDropTargetHelper * This,
+            IDropTargetHelper * This,
             /* [annotation][in] */ 
             _In_  POINT *ppt,
             /* [annotation][in] */ 
@@ -13178,7 +13178,7 @@ EXTERN_C const IID IID_IDropTargetHelper;
         
         DECLSPEC_XFGVIRT(IDropTargetHelper, Drop)
         HRESULT ( STDMETHODCALLTYPE *Drop )( 
-            __RPC__in IDropTargetHelper * This,
+            IDropTargetHelper * This,
             /* [annotation][in] */ 
             _In_  IDataObject *pDataObject,
             /* [annotation][in] */ 
@@ -13188,7 +13188,7 @@ EXTERN_C const IID IID_IDropTargetHelper;
         
         DECLSPEC_XFGVIRT(IDropTargetHelper, Show)
         HRESULT ( STDMETHODCALLTYPE *Show )( 
-            __RPC__in IDropTargetHelper * This,
+            IDropTargetHelper * This,
             /* [annotation][in] */ 
             _In_  BOOL fShow);
         
@@ -13281,7 +13281,7 @@ EXTERN_C const IID IID_IDragSourceHelper;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDragSourceHelper * This,
+            IDragSourceHelper * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13289,15 +13289,15 @@ EXTERN_C const IID IID_IDragSourceHelper;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDragSourceHelper * This);
+            IDragSourceHelper * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDragSourceHelper * This);
+            IDragSourceHelper * This);
         
         DECLSPEC_XFGVIRT(IDragSourceHelper, InitializeFromBitmap)
         HRESULT ( STDMETHODCALLTYPE *InitializeFromBitmap )( 
-            __RPC__in IDragSourceHelper * This,
+            IDragSourceHelper * This,
             /* [annotation][in] */ 
             _In_  LPSHDRAGIMAGE pshdi,
             /* [annotation][in] */ 
@@ -13305,7 +13305,7 @@ EXTERN_C const IID IID_IDragSourceHelper;
         
         DECLSPEC_XFGVIRT(IDragSourceHelper, InitializeFromWindow)
         HRESULT ( STDMETHODCALLTYPE *InitializeFromWindow )( 
-            __RPC__in IDragSourceHelper * This,
+            IDragSourceHelper * This,
             /* [annotation][unique][in] */ 
             _In_opt_  HWND hwnd,
             /* [annotation][unique][in] */ 
@@ -13419,7 +13419,7 @@ EXTERN_C const IID IID_IShellLinkA;
             /* [annotation][in] */ 
             _In_  int cch,
             /* [annotation][unique][out][in] */ 
-            _Inout_opt_  WIN32_FIND_DATAA *pfd,
+            _Inout_  WIN32_FIND_DATAA *pfd,
             /* [annotation][in] */ 
             _In_  DWORD fFlags) = 0;
         
@@ -13499,7 +13499,7 @@ EXTERN_C const IID IID_IShellLinkA;
         
         virtual HRESULT STDMETHODCALLTYPE Resolve( 
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][in] */ 
             _In_  DWORD fFlags) = 0;
         
@@ -13540,7 +13540,7 @@ EXTERN_C const IID IID_IShellLinkA;
             /* [annotation][in] */ 
             _In_  int cch,
             /* [annotation][unique][out][in] */ 
-            _Inout_opt_  WIN32_FIND_DATAA *pfd,
+            _Inout_  WIN32_FIND_DATAA *pfd,
             /* [annotation][in] */ 
             _In_  DWORD fFlags);
         
@@ -13652,7 +13652,7 @@ EXTERN_C const IID IID_IShellLinkA;
         HRESULT ( STDMETHODCALLTYPE *Resolve )( 
             __RPC__in IShellLinkA * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][in] */ 
             _In_  DWORD fFlags);
         
@@ -13771,7 +13771,7 @@ EXTERN_C const IID IID_IShellLinkW;
             /* [annotation][in] */ 
             _In_  int cch,
             /* [annotation][unique][out][in] */ 
-            _Inout_opt_  WIN32_FIND_DATAW *pfd,
+            _Inout_  WIN32_FIND_DATAW *pfd,
             /* [annotation][in] */ 
             _In_  DWORD fFlags) = 0;
         
@@ -13781,7 +13781,7 @@ EXTERN_C const IID IID_IShellLinkW;
         
         virtual HRESULT STDMETHODCALLTYPE SetIDList( 
             /* [annotation][unique][in] */ 
-            _In_opt_  PCIDLIST_ABSOLUTE pidl) = 0;
+            _In_  PCIDLIST_ABSOLUTE pidl) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDescription( 
             /* [annotation][size_is][string][out] */ 
@@ -13849,7 +13849,7 @@ EXTERN_C const IID IID_IShellLinkW;
         
         virtual HRESULT STDMETHODCALLTYPE Resolve( 
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][in] */ 
             _In_  DWORD fFlags) = 0;
         
@@ -13890,7 +13890,7 @@ EXTERN_C const IID IID_IShellLinkW;
             /* [annotation][in] */ 
             _In_  int cch,
             /* [annotation][unique][out][in] */ 
-            _Inout_opt_  WIN32_FIND_DATAW *pfd,
+            _Inout_  WIN32_FIND_DATAW *pfd,
             /* [annotation][in] */ 
             _In_  DWORD fFlags);
         
@@ -13904,7 +13904,7 @@ EXTERN_C const IID IID_IShellLinkW;
         HRESULT ( STDMETHODCALLTYPE *SetIDList )( 
             __RPC__in IShellLinkW * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCIDLIST_ABSOLUTE pidl);
+            _In_  PCIDLIST_ABSOLUTE pidl);
         
         DECLSPEC_XFGVIRT(IShellLinkW, GetDescription)
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
@@ -14000,7 +14000,7 @@ EXTERN_C const IID IID_IShellLinkW;
         HRESULT ( STDMETHODCALLTYPE *Resolve )( 
             __RPC__in IShellLinkW * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][in] */ 
             _In_  DWORD fFlags);
         
@@ -14162,13 +14162,13 @@ EXTERN_C const IID IID_IShellLinkDataList;
         
         DECLSPEC_XFGVIRT(IShellLinkDataList, AddDataBlock)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *AddDataBlock )( 
-            __RPC__in IShellLinkDataList * This,
+            IShellLinkDataList * This,
             /* [annotation][in] */ 
             _In_  void *pDataBlock);
         
         DECLSPEC_XFGVIRT(IShellLinkDataList, CopyDataBlock)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CopyDataBlock )( 
-            __RPC__in IShellLinkDataList * This,
+            IShellLinkDataList * This,
             /* [annotation][in] */ 
             _In_  DWORD dwSig,
             /* [annotation][out] */ 
@@ -14269,7 +14269,7 @@ EXTERN_C const IID IID_IResolveShellLink;
             /* [annotation][in] */ 
             _In_  IUnknown *punkLink,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][in] */ 
             _In_  DWORD fFlags) = 0;
         
@@ -14304,7 +14304,7 @@ EXTERN_C const IID IID_IResolveShellLink;
             /* [annotation][in] */ 
             _In_  IUnknown *punkLink,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][in] */ 
             _In_  DWORD fFlags);
         
@@ -14382,9 +14382,9 @@ EXTERN_C const IID IID_IActionProgressDialog;
             /* [annotation][in] */ 
             _In_  SPINITF flags,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszTitle,
+            _In_  LPCWSTR pszTitle,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszCancel) = 0;
+            _In_  LPCWSTR pszCancel) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Stop( void) = 0;
         
@@ -14419,9 +14419,9 @@ EXTERN_C const IID IID_IActionProgressDialog;
             /* [annotation][in] */ 
             _In_  SPINITF flags,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszTitle,
+            _In_  LPCWSTR pszTitle,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszCancel);
+            _In_  LPCWSTR pszCancel);
         
         DECLSPEC_XFGVIRT(IActionProgressDialog, Stop)
         HRESULT ( STDMETHODCALLTYPE *Stop )( 
@@ -14731,7 +14731,7 @@ EXTERN_C const IID IID_IShellExtInit;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IShellExtInit * This,
+            IShellExtInit * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14739,15 +14739,15 @@ EXTERN_C const IID IID_IShellExtInit;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IShellExtInit * This);
+            IShellExtInit * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IShellExtInit * This);
+            IShellExtInit * This);
         
         DECLSPEC_XFGVIRT(IShellExtInit, Initialize)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            __RPC__in IShellExtInit * This,
+            IShellExtInit * This,
             /* [annotation][unique][in] */ 
             _In_opt_  PCIDLIST_ABSOLUTE pidlFolder,
             /* [annotation][unique][in] */ 
@@ -14849,7 +14849,7 @@ EXTERN_C const IID IID_IShellPropSheetExt;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IShellPropSheetExt * This,
+            IShellPropSheetExt * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14857,15 +14857,15 @@ EXTERN_C const IID IID_IShellPropSheetExt;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IShellPropSheetExt * This);
+            IShellPropSheetExt * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IShellPropSheetExt * This);
+            IShellPropSheetExt * This);
         
         DECLSPEC_XFGVIRT(IShellPropSheetExt, AddPages)
         HRESULT ( STDMETHODCALLTYPE *AddPages )( 
-            __RPC__in IShellPropSheetExt * This,
+            IShellPropSheetExt * This,
             /* [annotation][in] */ 
             _In_  LPFNSVADDPROPSHEETPAGE pfnAddPage,
             /* [annotation][in] */ 
@@ -14873,7 +14873,7 @@ EXTERN_C const IID IID_IShellPropSheetExt;
         
         DECLSPEC_XFGVIRT(IShellPropSheetExt, ReplacePage)
         HRESULT ( STDMETHODCALLTYPE *ReplacePage )( 
-            __RPC__in IShellPropSheetExt * This,
+            IShellPropSheetExt * This,
             /* [annotation][in] */ 
             _In_  EXPPS uPageID,
             /* [annotation][in] */ 
@@ -15135,7 +15135,7 @@ EXTERN_C const IID IID_IObjectWithCancelEvent;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IObjectWithCancelEvent * This,
+            IObjectWithCancelEvent * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -15143,15 +15143,15 @@ EXTERN_C const IID IID_IObjectWithCancelEvent;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IObjectWithCancelEvent * This);
+            IObjectWithCancelEvent * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IObjectWithCancelEvent * This);
+            IObjectWithCancelEvent * This);
         
         DECLSPEC_XFGVIRT(IObjectWithCancelEvent, GetCancelEvent)
         HRESULT ( STDMETHODCALLTYPE *GetCancelEvent )( 
-            __RPC__in IObjectWithCancelEvent * This,
+            IObjectWithCancelEvent * This,
             /* [annotation][out] */ 
             _Out_  HANDLE *phEvent);
         
@@ -15209,9 +15209,9 @@ EXTERN_C const IID IID_IUserNotification;
     public:
         virtual HRESULT STDMETHODCALLTYPE SetBalloonInfo( 
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszTitle,
+            _In_  LPCWSTR pszTitle,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszText,
+            _In_  LPCWSTR pszText,
             /* [annotation][in] */ 
             _In_  DWORD dwInfoFlags) = 0;
         
@@ -15225,13 +15225,13 @@ EXTERN_C const IID IID_IUserNotification;
         
         virtual HRESULT STDMETHODCALLTYPE SetIconInfo( 
             /* [annotation][unique][in] */ 
-            _In_opt_  HICON hIcon,
+            _In_  HICON hIcon,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszToolTip) = 0;
+            _In_  LPCWSTR pszToolTip) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Show( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IQueryContinue *pqc,
+            _In_  IQueryContinue *pqc,
             /* [annotation][in] */ 
             _In_  DWORD dwContinuePollInterval) = 0;
         
@@ -15268,9 +15268,9 @@ EXTERN_C const IID IID_IUserNotification;
         HRESULT ( STDMETHODCALLTYPE *SetBalloonInfo )( 
             __RPC__in IUserNotification * This,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszTitle,
+            _In_  LPCWSTR pszTitle,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszText,
+            _In_  LPCWSTR pszText,
             /* [annotation][in] */ 
             _In_  DWORD dwInfoFlags);
         
@@ -15288,15 +15288,15 @@ EXTERN_C const IID IID_IUserNotification;
         HRESULT ( STDMETHODCALLTYPE *SetIconInfo )( 
             __RPC__in IUserNotification * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  HICON hIcon,
+            _In_  HICON hIcon,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszToolTip);
+            _In_  LPCWSTR pszToolTip);
         
         DECLSPEC_XFGVIRT(IUserNotification, Show)
         HRESULT ( STDMETHODCALLTYPE *Show )( 
             __RPC__in IUserNotification * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IQueryContinue *pqc,
+            _In_  IQueryContinue *pqc,
             /* [annotation][in] */ 
             _In_  DWORD dwContinuePollInterval);
         
@@ -15762,7 +15762,7 @@ EXTERN_C const IID IID_IExtractImage;
             /* [annotation][in] */ 
             _In_  DWORD cch,
             /* [annotation][unique][out][in] */ 
-            _Inout_opt_  DWORD *pdwPriority,
+            _Inout_  DWORD *pdwPriority,
             /* [annotation][in] */ 
             _In_  const SIZE *prgSize,
             /* [annotation][in] */ 
@@ -15807,7 +15807,7 @@ EXTERN_C const IID IID_IExtractImage;
             /* [annotation][in] */ 
             _In_  DWORD cch,
             /* [annotation][unique][out][in] */ 
-            _Inout_opt_  DWORD *pdwPriority,
+            _Inout_  DWORD *pdwPriority,
             /* [annotation][in] */ 
             _In_  const SIZE *prgSize,
             /* [annotation][in] */ 
@@ -15923,7 +15923,7 @@ EXTERN_C const IID IID_IExtractImage2;
             /* [annotation][in] */ 
             _In_  DWORD cch,
             /* [annotation][unique][out][in] */ 
-            _Inout_opt_  DWORD *pdwPriority,
+            _Inout_  DWORD *pdwPriority,
             /* [annotation][in] */ 
             _In_  const SIZE *prgSize,
             /* [annotation][in] */ 
@@ -16016,7 +16016,7 @@ EXTERN_C const IID IID_IThumbnailHandlerFactory;
             /* [annotation][in] */ 
             _In_  PCUITEMID_CHILD pidlChild,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -16053,7 +16053,7 @@ EXTERN_C const IID IID_IThumbnailHandlerFactory;
             /* [annotation][in] */ 
             _In_  PCUITEMID_CHILD pidlChild,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc,
+            _In_  IBindCtx *pbc,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -16113,9 +16113,9 @@ EXTERN_C const IID IID_IParentAndItem;
     public:
         virtual HRESULT STDMETHODCALLTYPE SetParentAndItem( 
             /* [annotation][unique][in] */ 
-            _In_opt_  PCIDLIST_ABSOLUTE pidlParent,
+            _In_  PCIDLIST_ABSOLUTE pidlParent,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellFolder *psf,
+            _In_  IShellFolder *psf,
             /* [annotation][in] */ 
             _In_  PCUITEMID_CHILD pidlChild) = 0;
         
@@ -16156,15 +16156,15 @@ EXTERN_C const IID IID_IParentAndItem;
         HRESULT ( STDMETHODCALLTYPE *SetParentAndItem )( 
             __RPC__in IParentAndItem * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  PCIDLIST_ABSOLUTE pidlParent,
+            _In_  PCIDLIST_ABSOLUTE pidlParent,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellFolder *psf,
+            _In_  IShellFolder *psf,
             /* [annotation][in] */ 
             _In_  PCUITEMID_CHILD pidlChild);
         
         DECLSPEC_XFGVIRT(IParentAndItem, GetParentAndItem)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetParentAndItem )( 
-            __RPC__in IParentAndItem * This,
+            IParentAndItem * This,
             /* [annotation][out] */ 
             _Outptr_opt_  PIDLIST_ABSOLUTE *ppidlParent,
             /* [annotation][out] */ 
@@ -16254,9 +16254,9 @@ EXTERN_C const IID IID_IDockingWindow;
         
         virtual HRESULT STDMETHODCALLTYPE ResizeBorderDW( 
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCRECT prcBorder,
+            _In_  LPCRECT prcBorder,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *punkToolbarSite,
+            _In_  IUnknown *punkToolbarSite,
             /* [annotation][in] */ 
             _In_  BOOL fReserved) = 0;
         
@@ -16313,9 +16313,9 @@ EXTERN_C const IID IID_IDockingWindow;
         HRESULT ( STDMETHODCALLTYPE *ResizeBorderDW )( 
             __RPC__in IDockingWindow * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCRECT prcBorder,
+            _In_  LPCRECT prcBorder,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *punkToolbarSite,
+            _In_  IUnknown *punkToolbarSite,
             /* [annotation][in] */ 
             _In_  BOOL fReserved);
         
@@ -16509,9 +16509,9 @@ EXTERN_C const IID IID_IDeskBand;
         HRESULT ( STDMETHODCALLTYPE *ResizeBorderDW )( 
             __RPC__in IDeskBand * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCRECT prcBorder,
+            _In_  LPCRECT prcBorder,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *punkToolbarSite,
+            _In_  IUnknown *punkToolbarSite,
             /* [annotation][in] */ 
             _In_  BOOL fReserved);
         
@@ -17103,13 +17103,13 @@ EXTERN_C const IID IID_ITaskbarList3;
             /* [annotation][in] */ 
             _In_  HICON hIcon,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszDescription) = 0;
+            _In_  LPCWSTR pszDescription) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetThumbnailTooltip( 
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszTip) = 0;
+            _In_  LPCWSTR pszTip) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetThumbnailClip( 
             /* [annotation][in] */ 
@@ -17264,7 +17264,7 @@ EXTERN_C const IID IID_ITaskbarList3;
             /* [annotation][in] */ 
             _In_  HICON hIcon,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszDescription);
+            _In_  LPCWSTR pszDescription);
         
         DECLSPEC_XFGVIRT(ITaskbarList3, SetThumbnailTooltip)
         HRESULT ( STDMETHODCALLTYPE *SetThumbnailTooltip )( 
@@ -17272,7 +17272,7 @@ EXTERN_C const IID IID_ITaskbarList3;
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszTip);
+            _In_  LPCWSTR pszTip);
         
         DECLSPEC_XFGVIRT(ITaskbarList3, SetThumbnailClip)
         HRESULT ( STDMETHODCALLTYPE *SetThumbnailClip )( 
@@ -17551,7 +17551,7 @@ EXTERN_C const IID IID_ITaskbarList4;
             /* [annotation][in] */ 
             _In_  HICON hIcon,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszDescription);
+            _In_  LPCWSTR pszDescription);
         
         DECLSPEC_XFGVIRT(ITaskbarList3, SetThumbnailTooltip)
         HRESULT ( STDMETHODCALLTYPE *SetThumbnailTooltip )( 
@@ -17559,7 +17559,7 @@ EXTERN_C const IID IID_ITaskbarList4;
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszTip);
+            _In_  LPCWSTR pszTip);
         
         DECLSPEC_XFGVIRT(ITaskbarList3, SetThumbnailClip)
         HRESULT ( STDMETHODCALLTYPE *SetThumbnailClip )( 
@@ -17914,7 +17914,7 @@ EXTERN_C const IID IID_IExplorerBrowser;
         
         virtual HRESULT STDMETHODCALLTYPE FillFromObject( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *punk,
+            _In_  IUnknown *punk,
             /* [annotation][in] */ 
             _In_  EXPLORER_BROWSER_FILL_FLAGS dwFlags) = 0;
         
@@ -17953,7 +17953,7 @@ EXTERN_C const IID IID_IExplorerBrowser;
         
         DECLSPEC_XFGVIRT(IExplorerBrowser, Initialize)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            __RPC__in IExplorerBrowser * This,
+            IExplorerBrowser * This,
             /* [annotation][in] */ 
             _In_  HWND hwndParent,
             /* [annotation][in] */ 
@@ -17967,7 +17967,7 @@ EXTERN_C const IID IID_IExplorerBrowser;
         
         DECLSPEC_XFGVIRT(IExplorerBrowser, SetRect)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *SetRect )( 
-            __RPC__in IExplorerBrowser * This,
+            IExplorerBrowser * This,
             /* [annotation][unique][out][in] */ 
             _Inout_opt_  HDWP *phdwp,
             /* [annotation][in] */ 
@@ -18037,7 +18037,7 @@ EXTERN_C const IID IID_IExplorerBrowser;
         HRESULT ( STDMETHODCALLTYPE *FillFromObject )( 
             __RPC__in IExplorerBrowser * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *punk,
+            _In_  IUnknown *punk,
             /* [annotation][in] */ 
             _In_  EXPLORER_BROWSER_FILL_FLAGS dwFlags);
         
@@ -18204,7 +18204,7 @@ EXTERN_C const IID IID_IEnumObjects;
         
         DECLSPEC_XFGVIRT(IEnumObjects, Next)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Next )( 
-            __RPC__in IEnumObjects * This,
+            IEnumObjects * This,
             /* [annotation][in] */ 
             _In_  ULONG celt,
             /* [annotation][in] */ 
@@ -18355,7 +18355,7 @@ EXTERN_C const IID IID_IOperationsProgressDialog;
     public:
         virtual HRESULT STDMETHODCALLTYPE StartProgressDialog( 
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwndOwner,
+            _In_  HWND hwndOwner,
             /* [annotation][in] */ 
             _In_  OPPROGDLGF flags) = 0;
         
@@ -18385,11 +18385,11 @@ EXTERN_C const IID IID_IOperationsProgressDialog;
         
         virtual HRESULT STDMETHODCALLTYPE UpdateLocations( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItem *psiSource,
+            _In_  IShellItem *psiSource,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItem *psiTarget,
+            _In_  IShellItem *psiTarget,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItem *psiItem) = 0;
+            _In_  IShellItem *psiItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ResetTimer( void) = 0;
         
@@ -18436,7 +18436,7 @@ EXTERN_C const IID IID_IOperationsProgressDialog;
         HRESULT ( STDMETHODCALLTYPE *StartProgressDialog )( 
             __RPC__in IOperationsProgressDialog * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwndOwner,
+            _In_  HWND hwndOwner,
             /* [annotation][in] */ 
             _In_  OPPROGDLGF flags);
         
@@ -18476,11 +18476,11 @@ EXTERN_C const IID IID_IOperationsProgressDialog;
         HRESULT ( STDMETHODCALLTYPE *UpdateLocations )( 
             __RPC__in IOperationsProgressDialog * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItem *psiSource,
+            _In_  IShellItem *psiSource,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItem *psiTarget,
+            _In_  IShellItem *psiTarget,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItem *psiItem);
+            _In_  IShellItem *psiItem);
         
         DECLSPEC_XFGVIRT(IOperationsProgressDialog, ResetTimer)
         HRESULT ( STDMETHODCALLTYPE *ResetTimer )( 
@@ -18613,7 +18613,7 @@ EXTERN_C const IID IID_IIOCancelInformation;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IIOCancelInformation * This,
+            IIOCancelInformation * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -18621,15 +18621,15 @@ EXTERN_C const IID IID_IIOCancelInformation;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IIOCancelInformation * This);
+            IIOCancelInformation * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IIOCancelInformation * This);
+            IIOCancelInformation * This);
         
         DECLSPEC_XFGVIRT(IIOCancelInformation, SetCancelInformation)
         HRESULT ( STDMETHODCALLTYPE *SetCancelInformation )( 
-            __RPC__in IIOCancelInformation * This,
+            IIOCancelInformation * This,
             /* [annotation][in] */ 
             _In_  DWORD dwThreadID,
             /* [annotation][in] */ 
@@ -18637,7 +18637,7 @@ EXTERN_C const IID IID_IIOCancelInformation;
         
         DECLSPEC_XFGVIRT(IIOCancelInformation, GetCancelInformation)
         HRESULT ( STDMETHODCALLTYPE *GetCancelInformation )( 
-            __RPC__in IIOCancelInformation * This,
+            IIOCancelInformation * This,
             /* [annotation][out] */ 
             _Out_opt_  DWORD *pdwThreadID,
             /* [annotation][out] */ 
@@ -18766,7 +18766,7 @@ EXTERN_C const IID IID_IFileOperation;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszNewName,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem) = 0;
+            _In_  IFileOperationProgressSink *pfopsItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RenameItems( 
             /* [annotation][in] */ 
@@ -18780,9 +18780,9 @@ EXTERN_C const IID IID_IFileOperation;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName,
+            _In_  LPCWSTR pszNewName,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem) = 0;
+            _In_  IFileOperationProgressSink *pfopsItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveItems( 
             /* [annotation][in] */ 
@@ -18796,9 +18796,9 @@ EXTERN_C const IID IID_IFileOperation;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszCopyName,
+            _In_  LPCWSTR pszCopyName,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem) = 0;
+            _In_  IFileOperationProgressSink *pfopsItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CopyItems( 
             /* [annotation][in] */ 
@@ -18810,7 +18810,7 @@ EXTERN_C const IID IID_IFileOperation;
             /* [annotation][in] */ 
             _In_  IShellItem *psiItem,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem) = 0;
+            _In_  IFileOperationProgressSink *pfopsItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DeleteItems( 
             /* [annotation][in] */ 
@@ -18824,9 +18824,9 @@ EXTERN_C const IID IID_IFileOperation;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszTemplateName,
+            _In_  LPCWSTR pszTemplateName,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem) = 0;
+            _In_  IFileOperationProgressSink *pfopsItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE PerformOperations( void) = 0;
         
@@ -18923,7 +18923,7 @@ EXTERN_C const IID IID_IFileOperation;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszNewName,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem);
+            _In_  IFileOperationProgressSink *pfopsItem);
         
         DECLSPEC_XFGVIRT(IFileOperation, RenameItems)
         HRESULT ( STDMETHODCALLTYPE *RenameItems )( 
@@ -18941,9 +18941,9 @@ EXTERN_C const IID IID_IFileOperation;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName,
+            _In_  LPCWSTR pszNewName,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem);
+            _In_  IFileOperationProgressSink *pfopsItem);
         
         DECLSPEC_XFGVIRT(IFileOperation, MoveItems)
         HRESULT ( STDMETHODCALLTYPE *MoveItems )( 
@@ -18961,9 +18961,9 @@ EXTERN_C const IID IID_IFileOperation;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszCopyName,
+            _In_  LPCWSTR pszCopyName,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem);
+            _In_  IFileOperationProgressSink *pfopsItem);
         
         DECLSPEC_XFGVIRT(IFileOperation, CopyItems)
         HRESULT ( STDMETHODCALLTYPE *CopyItems )( 
@@ -18979,7 +18979,7 @@ EXTERN_C const IID IID_IFileOperation;
             /* [annotation][in] */ 
             _In_  IShellItem *psiItem,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem);
+            _In_  IFileOperationProgressSink *pfopsItem);
         
         DECLSPEC_XFGVIRT(IFileOperation, DeleteItems)
         HRESULT ( STDMETHODCALLTYPE *DeleteItems )( 
@@ -18997,9 +18997,9 @@ EXTERN_C const IID IID_IFileOperation;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszTemplateName,
+            _In_  LPCWSTR pszTemplateName,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem);
+            _In_  IFileOperationProgressSink *pfopsItem);
         
         DECLSPEC_XFGVIRT(IFileOperation, PerformOperations)
         HRESULT ( STDMETHODCALLTYPE *PerformOperations )( 
@@ -19230,7 +19230,7 @@ EXTERN_C const IID IID_IFileOperation2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszNewName,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem);
+            _In_  IFileOperationProgressSink *pfopsItem);
         
         DECLSPEC_XFGVIRT(IFileOperation, RenameItems)
         HRESULT ( STDMETHODCALLTYPE *RenameItems )( 
@@ -19248,9 +19248,9 @@ EXTERN_C const IID IID_IFileOperation2;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszNewName,
+            _In_  LPCWSTR pszNewName,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem);
+            _In_  IFileOperationProgressSink *pfopsItem);
         
         DECLSPEC_XFGVIRT(IFileOperation, MoveItems)
         HRESULT ( STDMETHODCALLTYPE *MoveItems )( 
@@ -19268,9 +19268,9 @@ EXTERN_C const IID IID_IFileOperation2;
             /* [annotation][in] */ 
             _In_  IShellItem *psiDestinationFolder,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszCopyName,
+            _In_  LPCWSTR pszCopyName,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem);
+            _In_  IFileOperationProgressSink *pfopsItem);
         
         DECLSPEC_XFGVIRT(IFileOperation, CopyItems)
         HRESULT ( STDMETHODCALLTYPE *CopyItems )( 
@@ -19286,7 +19286,7 @@ EXTERN_C const IID IID_IFileOperation2;
             /* [annotation][in] */ 
             _In_  IShellItem *psiItem,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem);
+            _In_  IFileOperationProgressSink *pfopsItem);
         
         DECLSPEC_XFGVIRT(IFileOperation, DeleteItems)
         HRESULT ( STDMETHODCALLTYPE *DeleteItems )( 
@@ -19304,9 +19304,9 @@ EXTERN_C const IID IID_IFileOperation2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszTemplateName,
+            _In_  LPCWSTR pszTemplateName,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pfopsItem);
+            _In_  IFileOperationProgressSink *pfopsItem);
         
         DECLSPEC_XFGVIRT(IFileOperation, PerformOperations)
         HRESULT ( STDMETHODCALLTYPE *PerformOperations )( 
@@ -19873,7 +19873,7 @@ EXTERN_C const IID IID_INamespaceWalk;
             /* [annotation][in] */ 
             _In_  int cDepth,
             /* [annotation][unique][in] */ 
-            _In_opt_  INamespaceWalkCB *pnswcb) = 0;
+            _In_  INamespaceWalkCB *pnswcb) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetIDArrayResult( 
             /* [annotation][out] */ 
@@ -19916,7 +19916,7 @@ EXTERN_C const IID IID_INamespaceWalk;
             /* [annotation][in] */ 
             _In_  int cDepth,
             /* [annotation][unique][in] */ 
-            _In_opt_  INamespaceWalkCB *pnswcb);
+            _In_  INamespaceWalkCB *pnswcb);
         
         DECLSPEC_XFGVIRT(INamespaceWalk, GetIDArrayResult)
         HRESULT ( STDMETHODCALLTYPE *GetIDArrayResult )( 
@@ -20147,7 +20147,7 @@ EXTERN_C const IID IID_IBandSite;
         
         DECLSPEC_XFGVIRT(IBandSite, QueryBand)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *QueryBand )( 
-            __RPC__in IBandSite * This,
+            IBandSite * This,
             /* [annotation][in] */ 
             _In_  DWORD dwBandID,
             /* [annotation][out] */ 
@@ -20331,7 +20331,7 @@ EXTERN_C const IID IID_IModalWindow;
         
         DECLSPEC_XFGVIRT(IModalWindow, Show)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Show )( 
-            __RPC__in IModalWindow * This,
+            IModalWindow * This,
             /* [annotation][unique][in] */ 
             _In_opt_  HWND hwndOwner);
         
@@ -20371,7 +20371,7 @@ EXTERN_C const IID IID_IModalWindow;
 /* [call_as] */ HRESULT STDMETHODCALLTYPE IModalWindow_RemoteShow_Proxy( 
     __RPC__in IModalWindow * This,
     /* [annotation][unique][in] */ 
-    _In_opt_  HWND hwndOwner);
+    _In_  HWND hwndOwner);
 
 
 void __RPC_STUB IModalWindow_RemoteShow_Stub(
@@ -20540,7 +20540,7 @@ EXTERN_C const IID IID_IMenuBand;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMenuBand * This,
+            IMenuBand * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20548,21 +20548,21 @@ EXTERN_C const IID IID_IMenuBand;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMenuBand * This);
+            IMenuBand * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMenuBand * This);
+            IMenuBand * This);
         
         DECLSPEC_XFGVIRT(IMenuBand, IsMenuMessage)
         HRESULT ( STDMETHODCALLTYPE *IsMenuMessage )( 
-            __RPC__in IMenuBand * This,
+            IMenuBand * This,
             /* [annotation][in] */ 
             _In_  MSG *pmsg);
         
         DECLSPEC_XFGVIRT(IMenuBand, TranslateMenuMessage)
         HRESULT ( STDMETHODCALLTYPE *TranslateMenuMessage )( 
-            __RPC__in IMenuBand * This,
+            IMenuBand * This,
             /* [annotation][out][in] */ 
             _Inout_  MSG *pmsg,
             /* [annotation][out] */ 
@@ -20642,7 +20642,7 @@ EXTERN_C const IID IID_IRegTreeItem;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IRegTreeItem * This,
+            IRegTreeItem * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20650,21 +20650,21 @@ EXTERN_C const IID IID_IRegTreeItem;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IRegTreeItem * This);
+            IRegTreeItem * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IRegTreeItem * This);
+            IRegTreeItem * This);
         
         DECLSPEC_XFGVIRT(IRegTreeItem, GetCheckState)
         HRESULT ( STDMETHODCALLTYPE *GetCheckState )( 
-            __RPC__in IRegTreeItem * This,
+            IRegTreeItem * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbCheck);
         
         DECLSPEC_XFGVIRT(IRegTreeItem, SetCheckState)
         HRESULT ( STDMETHODCALLTYPE *SetCheckState )( 
-            __RPC__in IRegTreeItem * This,
+            IRegTreeItem * This,
             /* [annotation][in] */ 
             _In_  BOOL bCheck);
         
@@ -20757,7 +20757,7 @@ EXTERN_C const IID IID_IDeskBar;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDeskBar * This,
+            IDeskBar * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20765,39 +20765,39 @@ EXTERN_C const IID IID_IDeskBar;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDeskBar * This);
+            IDeskBar * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDeskBar * This);
+            IDeskBar * This);
         
         DECLSPEC_XFGVIRT(IOleWindow, GetWindow)
         /* [input_sync] */ HRESULT ( STDMETHODCALLTYPE *GetWindow )( 
-            __RPC__in IDeskBar * This,
+            IDeskBar * This,
             /* [annotation][out] */ 
             _Out_  HWND *phwnd);
         
         DECLSPEC_XFGVIRT(IOleWindow, ContextSensitiveHelp)
         HRESULT ( STDMETHODCALLTYPE *ContextSensitiveHelp )( 
-            __RPC__in IDeskBar * This,
+            IDeskBar * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnterMode);
         
         DECLSPEC_XFGVIRT(IDeskBar, SetClient)
         HRESULT ( STDMETHODCALLTYPE *SetClient )( 
-            __RPC__in IDeskBar * This,
+            IDeskBar * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *punkClient);
         
         DECLSPEC_XFGVIRT(IDeskBar, GetClient)
         HRESULT ( STDMETHODCALLTYPE *GetClient )( 
-            __RPC__in IDeskBar * This,
+            IDeskBar * This,
             /* [annotation][out] */ 
             _Outptr_  IUnknown **ppunkClient);
         
         DECLSPEC_XFGVIRT(IDeskBar, OnPosRectChangeDB)
         HRESULT ( STDMETHODCALLTYPE *OnPosRectChangeDB )( 
-            __RPC__in IDeskBar * This,
+            IDeskBar * This,
             /* [annotation][in] */ 
             _In_  RECT *prc);
         
@@ -20925,7 +20925,7 @@ EXTERN_C const IID IID_IMenuPopup;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IMenuPopup * This,
+            IMenuPopup * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20933,45 +20933,45 @@ EXTERN_C const IID IID_IMenuPopup;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IMenuPopup * This);
+            IMenuPopup * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IMenuPopup * This);
+            IMenuPopup * This);
         
         DECLSPEC_XFGVIRT(IOleWindow, GetWindow)
         /* [input_sync] */ HRESULT ( STDMETHODCALLTYPE *GetWindow )( 
-            __RPC__in IMenuPopup * This,
+            IMenuPopup * This,
             /* [annotation][out] */ 
             _Out_  HWND *phwnd);
         
         DECLSPEC_XFGVIRT(IOleWindow, ContextSensitiveHelp)
         HRESULT ( STDMETHODCALLTYPE *ContextSensitiveHelp )( 
-            __RPC__in IMenuPopup * This,
+            IMenuPopup * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnterMode);
         
         DECLSPEC_XFGVIRT(IDeskBar, SetClient)
         HRESULT ( STDMETHODCALLTYPE *SetClient )( 
-            __RPC__in IMenuPopup * This,
+            IMenuPopup * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *punkClient);
         
         DECLSPEC_XFGVIRT(IDeskBar, GetClient)
         HRESULT ( STDMETHODCALLTYPE *GetClient )( 
-            __RPC__in IMenuPopup * This,
+            IMenuPopup * This,
             /* [annotation][out] */ 
             _Outptr_  IUnknown **ppunkClient);
         
         DECLSPEC_XFGVIRT(IDeskBar, OnPosRectChangeDB)
         HRESULT ( STDMETHODCALLTYPE *OnPosRectChangeDB )( 
-            __RPC__in IMenuPopup * This,
+            IMenuPopup * This,
             /* [annotation][in] */ 
             _In_  RECT *prc);
         
         DECLSPEC_XFGVIRT(IMenuPopup, Popup)
         HRESULT ( STDMETHODCALLTYPE *Popup )( 
-            __RPC__in IMenuPopup * This,
+            IMenuPopup * This,
             /* [annotation][in] */ 
             _In_  POINTL *ppt,
             /* [annotation][unique][in] */ 
@@ -20981,13 +20981,13 @@ EXTERN_C const IID IID_IMenuPopup;
         
         DECLSPEC_XFGVIRT(IMenuPopup, OnSelect)
         HRESULT ( STDMETHODCALLTYPE *OnSelect )( 
-            __RPC__in IMenuPopup * This,
+            IMenuPopup * This,
             /* [annotation][in] */ 
             _In_  DWORD dwSelectType);
         
         DECLSPEC_XFGVIRT(IMenuPopup, SetSubMenu)
         HRESULT ( STDMETHODCALLTYPE *SetSubMenu )( 
-            __RPC__in IMenuPopup * This,
+            IMenuPopup * This,
             /* [annotation][in] */ 
             _In_  IMenuPopup *pmp,
             /* [annotation][in] */ 
@@ -21601,7 +21601,7 @@ EXTERN_C const IID IID_IFileDialog;
         
         DECLSPEC_XFGVIRT(IModalWindow, Show)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Show )( 
-            __RPC__in IFileDialog * This,
+            IFileDialog * This,
             /* [annotation][unique][in] */ 
             _In_opt_  HWND hwndOwner);
         
@@ -21893,9 +21893,9 @@ EXTERN_C const IID IID_IFileSaveDialog;
             /* [annotation][in] */ 
             _In_  IPropertyStore *pStore,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pSink) = 0;
+            _In_  IFileOperationProgressSink *pSink) = 0;
         
     };
     
@@ -21924,7 +21924,7 @@ EXTERN_C const IID IID_IFileSaveDialog;
         
         DECLSPEC_XFGVIRT(IModalWindow, Show)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Show )( 
-            __RPC__in IFileSaveDialog * This,
+            IFileSaveDialog * This,
             /* [annotation][unique][in] */ 
             _In_opt_  HWND hwndOwner);
         
@@ -22104,9 +22104,9 @@ EXTERN_C const IID IID_IFileSaveDialog;
             /* [annotation][in] */ 
             _In_  IPropertyStore *pStore,
             /* [annotation][unique][in] */ 
-            _In_opt_  HWND hwnd,
+            _In_  HWND hwnd,
             /* [annotation][unique][in] */ 
-            _In_opt_  IFileOperationProgressSink *pSink);
+            _In_  IFileOperationProgressSink *pSink);
         
         END_INTERFACE
     } IFileSaveDialogVtbl;
@@ -22281,7 +22281,7 @@ EXTERN_C const IID IID_IFileOpenDialog;
         
         DECLSPEC_XFGVIRT(IModalWindow, Show)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Show )( 
-            __RPC__in IFileOpenDialog * This,
+            IFileOpenDialog * This,
             /* [annotation][unique][in] */ 
             _In_opt_  HWND hwndOwner);
         
@@ -23312,7 +23312,7 @@ EXTERN_C const IID IID_IApplicationAssociationRegistration;
 /* interface __MIDL_itf_shobjidl_core_0000_0108 */
 /* [local] */ 
 
-SHSTDAPI SHCreateAssociationRegistration(_In_ REFIID riid, _COM_Outptr_ void **ppv);
+SHSTDAPI SHCreateAssociationRegistration(_In_ REFIID riid, _Outptr_ void **ppv);
 #endif  // NTDDI_VISTA
 #include <pshpack1.h>
 typedef struct DELEGATEITEMID
@@ -23361,7 +23361,7 @@ EXTERN_C const IID IID_IDelegateFolder;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDelegateFolder * This,
+            IDelegateFolder * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -23369,15 +23369,15 @@ EXTERN_C const IID IID_IDelegateFolder;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDelegateFolder * This);
+            IDelegateFolder * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDelegateFolder * This);
+            IDelegateFolder * This);
         
         DECLSPEC_XFGVIRT(IDelegateFolder, SetItemAlloc)
         HRESULT ( STDMETHODCALLTYPE *SetItemAlloc )( 
-            __RPC__in IDelegateFolder * This,
+            IDelegateFolder * This,
             /* [annotation][in] */ 
             _In_  IMalloc *pmalloc);
         
@@ -23444,7 +23444,7 @@ extern RPC_IF_HANDLE __MIDL_itf_shobjidl_core_0000_0109_v0_0_s_ifspec;
 /* interface IBrowserFrameOptions */
 /* [local][object][uuid] */ 
 
-typedef /* [unique] */  __RPC_unique_pointer IBrowserFrameOptions *LPBROWSERFRAMEOPTIONS;
+typedef /* [unique] */ IBrowserFrameOptions *LPBROWSERFRAMEOPTIONS;
 
 /* [v1_enum] */ 
 enum _BROWSERFRAMEOPTIONS
@@ -23498,7 +23498,7 @@ EXTERN_C const IID IID_IBrowserFrameOptions;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IBrowserFrameOptions * This,
+            IBrowserFrameOptions * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -23506,15 +23506,15 @@ EXTERN_C const IID IID_IBrowserFrameOptions;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IBrowserFrameOptions * This);
+            IBrowserFrameOptions * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IBrowserFrameOptions * This);
+            IBrowserFrameOptions * This);
         
         DECLSPEC_XFGVIRT(IBrowserFrameOptions, GetFrameOptions)
         HRESULT ( STDMETHODCALLTYPE *GetFrameOptions )( 
-            __RPC__in IBrowserFrameOptions * This,
+            IBrowserFrameOptions * This,
             /* [annotation][in] */ 
             _In_  BROWSERFRAMEOPTIONS dwMask,
             /* [annotation][out] */ 
@@ -23792,7 +23792,7 @@ EXTERN_C const IID IID_IAttachmentExecute;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAttachmentExecute * This,
+            IAttachmentExecute * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -23800,55 +23800,55 @@ EXTERN_C const IID IID_IAttachmentExecute;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAttachmentExecute * This);
+            IAttachmentExecute * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAttachmentExecute * This);
+            IAttachmentExecute * This);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SetClientTitle)
         HRESULT ( STDMETHODCALLTYPE *SetClientTitle )( 
-            __RPC__in IAttachmentExecute * This,
+            IAttachmentExecute * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszTitle);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SetClientGuid)
         HRESULT ( STDMETHODCALLTYPE *SetClientGuid )( 
-            __RPC__in IAttachmentExecute * This,
+            IAttachmentExecute * This,
             /* [annotation][in] */ 
             _In_  REFGUID guid);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SetLocalPath)
         HRESULT ( STDMETHODCALLTYPE *SetLocalPath )( 
-            __RPC__in IAttachmentExecute * This,
+            IAttachmentExecute * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszLocalPath);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SetFileName)
         HRESULT ( STDMETHODCALLTYPE *SetFileName )( 
-            __RPC__in IAttachmentExecute * This,
+            IAttachmentExecute * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszFileName);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SetSource)
         HRESULT ( STDMETHODCALLTYPE *SetSource )( 
-            __RPC__in IAttachmentExecute * This,
+            IAttachmentExecute * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszSource);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SetReferrer)
         HRESULT ( STDMETHODCALLTYPE *SetReferrer )( 
-            __RPC__in IAttachmentExecute * This,
+            IAttachmentExecute * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszReferrer);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, CheckPolicy)
         HRESULT ( STDMETHODCALLTYPE *CheckPolicy )( 
-            __RPC__in IAttachmentExecute * This);
+            IAttachmentExecute * This);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, Prompt)
         HRESULT ( STDMETHODCALLTYPE *Prompt )( 
-            __RPC__in IAttachmentExecute * This,
+            IAttachmentExecute * This,
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][in] */ 
@@ -23858,11 +23858,11 @@ EXTERN_C const IID IID_IAttachmentExecute;
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, Save)
         HRESULT ( STDMETHODCALLTYPE *Save )( 
-            __RPC__in IAttachmentExecute * This);
+            IAttachmentExecute * This);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, Execute)
         HRESULT ( STDMETHODCALLTYPE *Execute )( 
-            __RPC__in IAttachmentExecute * This,
+            IAttachmentExecute * This,
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][string][in] */ 
@@ -23872,13 +23872,13 @@ EXTERN_C const IID IID_IAttachmentExecute;
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SaveWithUI)
         HRESULT ( STDMETHODCALLTYPE *SaveWithUI )( 
-            __RPC__in IAttachmentExecute * This,
+            IAttachmentExecute * This,
             /* [annotation][in] */ 
             _In_  HWND hwnd);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, ClearClientState)
         HRESULT ( STDMETHODCALLTYPE *ClearClientState )( 
-            __RPC__in IAttachmentExecute * This);
+            IAttachmentExecute * This);
         
         END_INTERFACE
     } IAttachmentExecuteVtbl;
@@ -23982,7 +23982,7 @@ EXTERN_C const IID IID_IAttachmentExecute2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAttachmentExecute2 * This,
+            IAttachmentExecute2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -23990,55 +23990,55 @@ EXTERN_C const IID IID_IAttachmentExecute2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAttachmentExecute2 * This);
+            IAttachmentExecute2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAttachmentExecute2 * This);
+            IAttachmentExecute2 * This);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SetClientTitle)
         HRESULT ( STDMETHODCALLTYPE *SetClientTitle )( 
-            __RPC__in IAttachmentExecute2 * This,
+            IAttachmentExecute2 * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszTitle);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SetClientGuid)
         HRESULT ( STDMETHODCALLTYPE *SetClientGuid )( 
-            __RPC__in IAttachmentExecute2 * This,
+            IAttachmentExecute2 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guid);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SetLocalPath)
         HRESULT ( STDMETHODCALLTYPE *SetLocalPath )( 
-            __RPC__in IAttachmentExecute2 * This,
+            IAttachmentExecute2 * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszLocalPath);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SetFileName)
         HRESULT ( STDMETHODCALLTYPE *SetFileName )( 
-            __RPC__in IAttachmentExecute2 * This,
+            IAttachmentExecute2 * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszFileName);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SetSource)
         HRESULT ( STDMETHODCALLTYPE *SetSource )( 
-            __RPC__in IAttachmentExecute2 * This,
+            IAttachmentExecute2 * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszSource);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SetReferrer)
         HRESULT ( STDMETHODCALLTYPE *SetReferrer )( 
-            __RPC__in IAttachmentExecute2 * This,
+            IAttachmentExecute2 * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszReferrer);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, CheckPolicy)
         HRESULT ( STDMETHODCALLTYPE *CheckPolicy )( 
-            __RPC__in IAttachmentExecute2 * This);
+            IAttachmentExecute2 * This);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, Prompt)
         HRESULT ( STDMETHODCALLTYPE *Prompt )( 
-            __RPC__in IAttachmentExecute2 * This,
+            IAttachmentExecute2 * This,
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][in] */ 
@@ -24048,11 +24048,11 @@ EXTERN_C const IID IID_IAttachmentExecute2;
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, Save)
         HRESULT ( STDMETHODCALLTYPE *Save )( 
-            __RPC__in IAttachmentExecute2 * This);
+            IAttachmentExecute2 * This);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, Execute)
         HRESULT ( STDMETHODCALLTYPE *Execute )( 
-            __RPC__in IAttachmentExecute2 * This,
+            IAttachmentExecute2 * This,
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][string][in] */ 
@@ -24062,21 +24062,21 @@ EXTERN_C const IID IID_IAttachmentExecute2;
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, SaveWithUI)
         HRESULT ( STDMETHODCALLTYPE *SaveWithUI )( 
-            __RPC__in IAttachmentExecute2 * This,
+            IAttachmentExecute2 * This,
             /* [annotation][in] */ 
             _In_  HWND hwnd);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute, ClearClientState)
         HRESULT ( STDMETHODCALLTYPE *ClearClientState )( 
-            __RPC__in IAttachmentExecute2 * This);
+            IAttachmentExecute2 * This);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute2, SaveNoVirusCheck)
         HRESULT ( STDMETHODCALLTYPE *SaveNoVirusCheck )( 
-            __RPC__in IAttachmentExecute2 * This);
+            IAttachmentExecute2 * This);
         
         DECLSPEC_XFGVIRT(IAttachmentExecute2, SaveWithUINoVirusCheck)
         HRESULT ( STDMETHODCALLTYPE *SaveWithUINoVirusCheck )( 
-            __RPC__in IAttachmentExecute2 * This,
+            IAttachmentExecute2 * This,
             /* [annotation][in] */ 
             _In_  HWND hwnd);
         
@@ -24312,7 +24312,7 @@ EXTERN_C const IID IID_IShellMenuCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IShellMenuCallback * This,
+            IShellMenuCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -24320,15 +24320,15 @@ EXTERN_C const IID IID_IShellMenuCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IShellMenuCallback * This);
+            IShellMenuCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IShellMenuCallback * This);
+            IShellMenuCallback * This);
         
         DECLSPEC_XFGVIRT(IShellMenuCallback, CallbackSM)
         HRESULT ( STDMETHODCALLTYPE *CallbackSM )( 
-            __RPC__in IShellMenuCallback * This,
+            IShellMenuCallback * This,
             /* [annotation][out][in] */ 
             _Inout_  LPSMDATA psmd,
             /* [annotation][in] */ 
@@ -24453,7 +24453,7 @@ EXTERN_C const IID IID_IShellMenu;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv) = 0;
+            _Outptr_  void **ppv) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetMenu( 
             /* [annotation][unique][in] */ 
@@ -24498,7 +24498,7 @@ EXTERN_C const IID IID_IShellMenu;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IShellMenu * This,
+            IShellMenu * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -24506,15 +24506,15 @@ EXTERN_C const IID IID_IShellMenu;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IShellMenu * This);
+            IShellMenu * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IShellMenu * This);
+            IShellMenu * This);
         
         DECLSPEC_XFGVIRT(IShellMenu, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            __RPC__in IShellMenu * This,
+            IShellMenu * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IShellMenuCallback *psmc,
             /* [annotation][in] */ 
@@ -24526,7 +24526,7 @@ EXTERN_C const IID IID_IShellMenu;
         
         DECLSPEC_XFGVIRT(IShellMenu, GetMenuInfo)
         HRESULT ( STDMETHODCALLTYPE *GetMenuInfo )( 
-            __RPC__in IShellMenu * This,
+            IShellMenu * This,
             /* [annotation][out] */ 
             _Outptr_opt_  IShellMenuCallback **ppsmc,
             /* [annotation][out] */ 
@@ -24538,7 +24538,7 @@ EXTERN_C const IID IID_IShellMenu;
         
         DECLSPEC_XFGVIRT(IShellMenu, SetShellFolder)
         HRESULT ( STDMETHODCALLTYPE *SetShellFolder )( 
-            __RPC__in IShellMenu * This,
+            IShellMenu * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IShellFolder *psf,
             /* [annotation][unique][in] */ 
@@ -24550,7 +24550,7 @@ EXTERN_C const IID IID_IShellMenu;
         
         DECLSPEC_XFGVIRT(IShellMenu, GetShellFolder)
         HRESULT ( STDMETHODCALLTYPE *GetShellFolder )( 
-            __RPC__in IShellMenu * This,
+            IShellMenu * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwFlags,
             /* [annotation][out] */ 
@@ -24558,11 +24558,11 @@ EXTERN_C const IID IID_IShellMenu;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _COM_Outptr_  void **ppv);
+            _Outptr_  void **ppv);
         
         DECLSPEC_XFGVIRT(IShellMenu, SetMenu)
         HRESULT ( STDMETHODCALLTYPE *SetMenu )( 
-            __RPC__in IShellMenu * This,
+            IShellMenu * This,
             /* [annotation][unique][in] */ 
             _In_opt_  HMENU hmenu,
             /* [annotation][unique][in] */ 
@@ -24572,7 +24572,7 @@ EXTERN_C const IID IID_IShellMenu;
         
         DECLSPEC_XFGVIRT(IShellMenu, GetMenu)
         HRESULT ( STDMETHODCALLTYPE *GetMenu )( 
-            __RPC__in IShellMenu * This,
+            IShellMenu * This,
             /* [annotation][out] */ 
             _Out_opt_  HMENU *phmenu,
             /* [annotation][out] */ 
@@ -24582,7 +24582,7 @@ EXTERN_C const IID IID_IShellMenu;
         
         DECLSPEC_XFGVIRT(IShellMenu, InvalidateItem)
         HRESULT ( STDMETHODCALLTYPE *InvalidateItem )( 
-            __RPC__in IShellMenu * This,
+            IShellMenu * This,
             /* [annotation][in] */ 
             _In_opt_  LPSMDATA psmd,
             /* [annotation][in] */ 
@@ -24590,13 +24590,13 @@ EXTERN_C const IID IID_IShellMenu;
         
         DECLSPEC_XFGVIRT(IShellMenu, GetState)
         HRESULT ( STDMETHODCALLTYPE *GetState )( 
-            __RPC__in IShellMenu * This,
+            IShellMenu * This,
             /* [annotation][out] */ 
             _Out_  LPSMDATA psmd);
         
         DECLSPEC_XFGVIRT(IShellMenu, SetMenuToolbar)
         HRESULT ( STDMETHODCALLTYPE *SetMenuToolbar )( 
-            __RPC__in IShellMenu * This,
+            IShellMenu * This,
             /* [annotation][in] */ 
             _In_  IUnknown *punk,
             /* [annotation][in] */ 
@@ -25142,7 +25142,7 @@ EXTERN_C const IID IID_IKnownFolderManager;
         
         DECLSPEC_XFGVIRT(IKnownFolderManager, Redirect)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Redirect )( 
-            __RPC__in IKnownFolderManager * This,
+            IKnownFolderManager * This,
             /* [annotation][in] */ 
             _In_  REFKNOWNFOLDERID rfid,
             /* [annotation][unique][in] */ 
@@ -25223,15 +25223,15 @@ EXTERN_C const IID IID_IKnownFolderManager;
     /* [annotation][in] */ 
     _In_  REFKNOWNFOLDERID rfid,
     /* [annotation][unique][in] */ 
-    _In_opt_  HWND hwnd,
+    _In_  HWND hwnd,
     /* [annotation][in] */ 
     _In_  KF_REDIRECT_FLAGS flags,
     /* [annotation][string][unique][in] */ 
-    _In_opt_  LPCWSTR pszTargetPath,
+    _In_  LPCWSTR pszTargetPath,
     /* [annotation][in] */ 
     _In_  UINT cFolders,
     /* [annotation][unique][size_is][in] */ 
-    _In_reads_opt_(cFolders)  const GUID *pExclusion,
+    _In_reads_(cFolders)  const GUID *pExclusion,
     /* [annotation][string][out] */ 
     _Out_  LPWSTR *ppszError);
 
@@ -26368,7 +26368,7 @@ EXTERN_C const IID IID_ICreateProcessInputs;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in ICreateProcessInputs * This,
+            ICreateProcessInputs * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -26376,51 +26376,51 @@ EXTERN_C const IID IID_ICreateProcessInputs;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in ICreateProcessInputs * This);
+            ICreateProcessInputs * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in ICreateProcessInputs * This);
+            ICreateProcessInputs * This);
         
         DECLSPEC_XFGVIRT(ICreateProcessInputs, GetCreateFlags)
         HRESULT ( STDMETHODCALLTYPE *GetCreateFlags )( 
-            __RPC__in ICreateProcessInputs * This,
+            ICreateProcessInputs * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwCreationFlags);
         
         DECLSPEC_XFGVIRT(ICreateProcessInputs, SetCreateFlags)
         HRESULT ( STDMETHODCALLTYPE *SetCreateFlags )( 
-            __RPC__in ICreateProcessInputs * This,
+            ICreateProcessInputs * This,
             /* [annotation][in] */ 
             _In_  DWORD dwCreationFlags);
         
         DECLSPEC_XFGVIRT(ICreateProcessInputs, AddCreateFlags)
         HRESULT ( STDMETHODCALLTYPE *AddCreateFlags )( 
-            __RPC__in ICreateProcessInputs * This,
+            ICreateProcessInputs * This,
             /* [annotation][in] */ 
             _In_  DWORD dwCreationFlags);
         
         DECLSPEC_XFGVIRT(ICreateProcessInputs, SetHotKey)
         HRESULT ( STDMETHODCALLTYPE *SetHotKey )( 
-            __RPC__in ICreateProcessInputs * This,
+            ICreateProcessInputs * This,
             /* [annotation][in] */ 
             _In_  WORD wHotKey);
         
         DECLSPEC_XFGVIRT(ICreateProcessInputs, AddStartupFlags)
         HRESULT ( STDMETHODCALLTYPE *AddStartupFlags )( 
-            __RPC__in ICreateProcessInputs * This,
+            ICreateProcessInputs * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStartupInfoFlags);
         
         DECLSPEC_XFGVIRT(ICreateProcessInputs, SetTitle)
         HRESULT ( STDMETHODCALLTYPE *SetTitle )( 
-            __RPC__in ICreateProcessInputs * This,
+            ICreateProcessInputs * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszTitle);
         
         DECLSPEC_XFGVIRT(ICreateProcessInputs, SetEnvironmentVariable)
         HRESULT ( STDMETHODCALLTYPE *SetEnvironmentVariable )( 
-            __RPC__in ICreateProcessInputs * This,
+            ICreateProcessInputs * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][string][in] */ 
@@ -26511,7 +26511,7 @@ EXTERN_C const IID IID_ICreatingProcess;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in ICreatingProcess * This,
+            ICreatingProcess * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -26519,15 +26519,15 @@ EXTERN_C const IID IID_ICreatingProcess;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in ICreatingProcess * This);
+            ICreatingProcess * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in ICreatingProcess * This);
+            ICreatingProcess * This);
         
         DECLSPEC_XFGVIRT(ICreatingProcess, OnCreating)
         HRESULT ( STDMETHODCALLTYPE *OnCreating )( 
-            __RPC__in ICreatingProcess * This,
+            ICreatingProcess * This,
             /* [annotation][in] */ 
             _In_  ICreateProcessInputs *pcpi);
         
@@ -27196,7 +27196,7 @@ EXTERN_C const IID IID_INameSpaceTreeControl;
             /* [annotation][in] */ 
             _In_  HWND hwndParent,
             /* [annotation][unique][in] */ 
-            _In_opt_  RECT *prc,
+            _In_  RECT *prc,
             /* [annotation][in] */ 
             _In_  NSTCSTYLE nsctsFlags) = 0;
         
@@ -27218,7 +27218,7 @@ EXTERN_C const IID IID_INameSpaceTreeControl;
             /* [annotation][in] */ 
             _In_  NSTCROOTSTYLE grfRootStyle,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemFilter *pif) = 0;
+            _In_  IShellItemFilter *pif) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InsertRoot( 
             /* [annotation][in] */ 
@@ -27230,7 +27230,7 @@ EXTERN_C const IID IID_INameSpaceTreeControl;
             /* [annotation][in] */ 
             _In_  NSTCROOTSTYLE grfRootStyle,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemFilter *pif) = 0;
+            _In_  IShellItemFilter *pif) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RemoveRoot( 
             /* [annotation][in] */ 
@@ -27284,7 +27284,7 @@ EXTERN_C const IID IID_INameSpaceTreeControl;
         
         virtual HRESULT STDMETHODCALLTYPE GetNextItem( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItem *psi,
+            _In_  IShellItem *psi,
             /* [annotation][in] */ 
             _In_  NSTCGNI nstcgi,
             /* [annotation][out] */ 
@@ -27335,7 +27335,7 @@ EXTERN_C const IID IID_INameSpaceTreeControl;
             /* [annotation][in] */ 
             _In_  HWND hwndParent,
             /* [annotation][unique][in] */ 
-            _In_opt_  RECT *prc,
+            _In_  RECT *prc,
             /* [annotation][in] */ 
             _In_  NSTCSTYLE nsctsFlags);
         
@@ -27363,7 +27363,7 @@ EXTERN_C const IID IID_INameSpaceTreeControl;
             /* [annotation][in] */ 
             _In_  NSTCROOTSTYLE grfRootStyle,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemFilter *pif);
+            _In_  IShellItemFilter *pif);
         
         DECLSPEC_XFGVIRT(INameSpaceTreeControl, InsertRoot)
         HRESULT ( STDMETHODCALLTYPE *InsertRoot )( 
@@ -27377,7 +27377,7 @@ EXTERN_C const IID IID_INameSpaceTreeControl;
             /* [annotation][in] */ 
             _In_  NSTCROOTSTYLE grfRootStyle,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemFilter *pif);
+            _In_  IShellItemFilter *pif);
         
         DECLSPEC_XFGVIRT(INameSpaceTreeControl, RemoveRoot)
         HRESULT ( STDMETHODCALLTYPE *RemoveRoot )( 
@@ -27453,7 +27453,7 @@ EXTERN_C const IID IID_INameSpaceTreeControl;
         HRESULT ( STDMETHODCALLTYPE *GetNextItem )( 
             __RPC__in INameSpaceTreeControl * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItem *psi,
+            _In_  IShellItem *psi,
             /* [annotation][in] */ 
             _In_  NSTCGNI nstcgi,
             /* [annotation][out] */ 
@@ -27621,7 +27621,7 @@ EXTERN_C const IID IID_INameSpaceTreeControlFolderCapabilities;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in INameSpaceTreeControlFolderCapabilities * This,
+            INameSpaceTreeControlFolderCapabilities * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -27629,15 +27629,15 @@ EXTERN_C const IID IID_INameSpaceTreeControlFolderCapabilities;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in INameSpaceTreeControlFolderCapabilities * This);
+            INameSpaceTreeControlFolderCapabilities * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in INameSpaceTreeControlFolderCapabilities * This);
+            INameSpaceTreeControlFolderCapabilities * This);
         
         DECLSPEC_XFGVIRT(INameSpaceTreeControlFolderCapabilities, GetFolderCapabilities)
         HRESULT ( STDMETHODCALLTYPE *GetFolderCapabilities )( 
-            __RPC__in INameSpaceTreeControlFolderCapabilities * This,
+            INameSpaceTreeControlFolderCapabilities * This,
             /* [annotation][in] */ 
             _In_  NSTCFOLDERCAPABILITIES nfcMask,
             /* [annotation][out] */ 
@@ -28020,7 +28020,7 @@ EXTERN_C const IID IID_IExplorerPaneVisibility;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IExplorerPaneVisibility * This,
+            IExplorerPaneVisibility * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -28028,15 +28028,15 @@ EXTERN_C const IID IID_IExplorerPaneVisibility;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IExplorerPaneVisibility * This);
+            IExplorerPaneVisibility * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IExplorerPaneVisibility * This);
+            IExplorerPaneVisibility * This);
         
         DECLSPEC_XFGVIRT(IExplorerPaneVisibility, GetPaneState)
         HRESULT ( STDMETHODCALLTYPE *GetPaneState )( 
-            __RPC__in IExplorerPaneVisibility * This,
+            IExplorerPaneVisibility * This,
             /* [annotation][in] */ 
             _In_  REFEXPLORERPANE ep,
             /* [annotation][out] */ 
@@ -28128,7 +28128,7 @@ EXTERN_C const IID IID_IContextMenuCB;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IContextMenuCB * This,
+            IContextMenuCB * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -28136,15 +28136,15 @@ EXTERN_C const IID IID_IContextMenuCB;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IContextMenuCB * This);
+            IContextMenuCB * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IContextMenuCB * This);
+            IContextMenuCB * This);
         
         DECLSPEC_XFGVIRT(IContextMenuCB, CallBack)
         HRESULT ( STDMETHODCALLTYPE *CallBack )( 
-            __RPC__in IContextMenuCB * This,
+            IContextMenuCB * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IShellFolder *psf,
             /* [annotation][unique][in] */ 
@@ -28262,7 +28262,7 @@ EXTERN_C const IID IID_IDefaultExtractIconInit;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDefaultExtractIconInit * This,
+            IDefaultExtractIconInit * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -28270,27 +28270,27 @@ EXTERN_C const IID IID_IDefaultExtractIconInit;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDefaultExtractIconInit * This);
+            IDefaultExtractIconInit * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDefaultExtractIconInit * This);
+            IDefaultExtractIconInit * This);
         
         DECLSPEC_XFGVIRT(IDefaultExtractIconInit, SetFlags)
         HRESULT ( STDMETHODCALLTYPE *SetFlags )( 
-            __RPC__in IDefaultExtractIconInit * This,
+            IDefaultExtractIconInit * This,
             /* [annotation][in] */ 
             _In_  UINT uFlags);
         
         DECLSPEC_XFGVIRT(IDefaultExtractIconInit, SetKey)
         HRESULT ( STDMETHODCALLTYPE *SetKey )( 
-            __RPC__in IDefaultExtractIconInit * This,
+            IDefaultExtractIconInit * This,
             /* [annotation][in] */ 
             _In_  HKEY hkey);
         
         DECLSPEC_XFGVIRT(IDefaultExtractIconInit, SetNormalIcon)
         HRESULT ( STDMETHODCALLTYPE *SetNormalIcon )( 
-            __RPC__in IDefaultExtractIconInit * This,
+            IDefaultExtractIconInit * This,
             /* [annotation][string][unique][in] */ 
             _In_opt_  LPCWSTR pszFile,
             /* [annotation][in] */ 
@@ -28298,7 +28298,7 @@ EXTERN_C const IID IID_IDefaultExtractIconInit;
         
         DECLSPEC_XFGVIRT(IDefaultExtractIconInit, SetOpenIcon)
         HRESULT ( STDMETHODCALLTYPE *SetOpenIcon )( 
-            __RPC__in IDefaultExtractIconInit * This,
+            IDefaultExtractIconInit * This,
             /* [annotation][string][unique][in] */ 
             _In_opt_  LPCWSTR pszFile,
             /* [annotation][in] */ 
@@ -28306,7 +28306,7 @@ EXTERN_C const IID IID_IDefaultExtractIconInit;
         
         DECLSPEC_XFGVIRT(IDefaultExtractIconInit, SetShortcutIcon)
         HRESULT ( STDMETHODCALLTYPE *SetShortcutIcon )( 
-            __RPC__in IDefaultExtractIconInit * This,
+            IDefaultExtractIconInit * This,
             /* [annotation][string][unique][in] */ 
             _In_opt_  LPCWSTR pszFile,
             /* [annotation][in] */ 
@@ -28314,7 +28314,7 @@ EXTERN_C const IID IID_IDefaultExtractIconInit;
         
         DECLSPEC_XFGVIRT(IDefaultExtractIconInit, SetDefaultIcon)
         HRESULT ( STDMETHODCALLTYPE *SetDefaultIcon )( 
-            __RPC__in IDefaultExtractIconInit * This,
+            IDefaultExtractIconInit * This,
             /* [annotation][string][unique][in] */ 
             _In_opt_  LPCWSTR pszFile,
             /* [annotation][in] */ 
@@ -28375,7 +28375,7 @@ EXTERN_C const IID IID_IDefaultExtractIconInit;
 /* interface __MIDL_itf_shobjidl_core_0000_0141 */
 /* [local] */ 
 
-STDAPI SHCreateDefaultExtractIcon(_In_ REFIID riid, _COM_Outptr_ void **ppv);
+STDAPI SHCreateDefaultExtractIcon(_In_ REFIID riid, _Outptr_ void **ppv);
 
 
 
@@ -28428,19 +28428,19 @@ EXTERN_C const IID IID_IExplorerCommand;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetTitle( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemArray *psiItemArray,
+            _In_  IShellItemArray *psiItemArray,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetIcon( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemArray *psiItemArray,
+            _In_  IShellItemArray *psiItemArray,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszIcon) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetToolTip( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemArray *psiItemArray,
+            _In_  IShellItemArray *psiItemArray,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszInfotip) = 0;
         
@@ -28450,7 +28450,7 @@ EXTERN_C const IID IID_IExplorerCommand;
         
         virtual HRESULT STDMETHODCALLTYPE GetState( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemArray *psiItemArray,
+            _In_  IShellItemArray *psiItemArray,
             /* [annotation][in] */ 
             _In_  BOOL fOkToBeSlow,
             /* [annotation][out] */ 
@@ -28458,9 +28458,9 @@ EXTERN_C const IID IID_IExplorerCommand;
         
         virtual HRESULT STDMETHODCALLTYPE Invoke( 
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemArray *psiItemArray,
+            _In_  IShellItemArray *psiItemArray,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc) = 0;
+            _In_  IBindCtx *pbc) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFlags( 
             /* [annotation][out] */ 
@@ -28499,7 +28499,7 @@ EXTERN_C const IID IID_IExplorerCommand;
         HRESULT ( STDMETHODCALLTYPE *GetTitle )( 
             __RPC__in IExplorerCommand * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemArray *psiItemArray,
+            _In_  IShellItemArray *psiItemArray,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszName);
         
@@ -28507,7 +28507,7 @@ EXTERN_C const IID IID_IExplorerCommand;
         HRESULT ( STDMETHODCALLTYPE *GetIcon )( 
             __RPC__in IExplorerCommand * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemArray *psiItemArray,
+            _In_  IShellItemArray *psiItemArray,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszIcon);
         
@@ -28515,7 +28515,7 @@ EXTERN_C const IID IID_IExplorerCommand;
         HRESULT ( STDMETHODCALLTYPE *GetToolTip )( 
             __RPC__in IExplorerCommand * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemArray *psiItemArray,
+            _In_  IShellItemArray *psiItemArray,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszInfotip);
         
@@ -28529,7 +28529,7 @@ EXTERN_C const IID IID_IExplorerCommand;
         HRESULT ( STDMETHODCALLTYPE *GetState )( 
             __RPC__in IExplorerCommand * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemArray *psiItemArray,
+            _In_  IShellItemArray *psiItemArray,
             /* [annotation][in] */ 
             _In_  BOOL fOkToBeSlow,
             /* [annotation][out] */ 
@@ -28539,9 +28539,9 @@ EXTERN_C const IID IID_IExplorerCommand;
         HRESULT ( STDMETHODCALLTYPE *Invoke )( 
             __RPC__in IExplorerCommand * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  IShellItemArray *psiItemArray,
+            _In_  IShellItemArray *psiItemArray,
             /* [annotation][unique][in] */ 
-            _In_opt_  IBindCtx *pbc);
+            _In_  IBindCtx *pbc);
         
         DECLSPEC_XFGVIRT(IExplorerCommand, GetFlags)
         HRESULT ( STDMETHODCALLTYPE *GetFlags )( 
@@ -28859,7 +28859,7 @@ EXTERN_C const IID IID_IEnumExplorerCommand;
         
         DECLSPEC_XFGVIRT(IEnumExplorerCommand, Next)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Next )( 
-            __RPC__in IEnumExplorerCommand * This,
+            IEnumExplorerCommand * This,
             /* [annotation][in] */ 
             _In_  ULONG celt,
             /* [annotation][length_is][size_is][out] */ 
@@ -29098,15 +29098,15 @@ EXTERN_C const IID IID_IOpenControlPanel;
     public:
         virtual HRESULT STDMETHODCALLTYPE Open( 
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszName,
+            _In_  LPCWSTR pszName,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszPage,
+            _In_  LPCWSTR pszPage,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *punkSite) = 0;
+            _In_  IUnknown *punkSite) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPath( 
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszName,
+            _In_  LPCWSTR pszName,
             /* [annotation][size_is][string][out] */ 
             _Out_writes_(cchPath)  LPWSTR pszPath,
             /* [annotation][in] */ 
@@ -29145,17 +29145,17 @@ EXTERN_C const IID IID_IOpenControlPanel;
         HRESULT ( STDMETHODCALLTYPE *Open )( 
             __RPC__in IOpenControlPanel * This,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszName,
+            _In_  LPCWSTR pszName,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszPage,
+            _In_  LPCWSTR pszPage,
             /* [annotation][unique][in] */ 
-            _In_opt_  IUnknown *punkSite);
+            _In_  IUnknown *punkSite);
         
         DECLSPEC_XFGVIRT(IOpenControlPanel, GetPath)
         HRESULT ( STDMETHODCALLTYPE *GetPath )( 
             __RPC__in IOpenControlPanel * This,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszName,
+            _In_  LPCWSTR pszName,
             /* [annotation][size_is][string][out] */ 
             _Out_writes_(cchPath)  LPWSTR pszPath,
             /* [annotation][in] */ 
@@ -29254,7 +29254,7 @@ EXTERN_C const IID IID_IFileSystemBindData;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IFileSystemBindData * This,
+            IFileSystemBindData * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -29262,21 +29262,21 @@ EXTERN_C const IID IID_IFileSystemBindData;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IFileSystemBindData * This);
+            IFileSystemBindData * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IFileSystemBindData * This);
+            IFileSystemBindData * This);
         
         DECLSPEC_XFGVIRT(IFileSystemBindData, SetFindData)
         HRESULT ( STDMETHODCALLTYPE *SetFindData )( 
-            __RPC__in IFileSystemBindData * This,
+            IFileSystemBindData * This,
             /* [annotation][in] */ 
             _In_  const WIN32_FIND_DATAW *pfd);
         
         DECLSPEC_XFGVIRT(IFileSystemBindData, GetFindData)
         HRESULT ( STDMETHODCALLTYPE *GetFindData )( 
-            __RPC__in IFileSystemBindData * This,
+            IFileSystemBindData * This,
             /* [annotation][out] */ 
             _Out_  WIN32_FIND_DATAW *pfd);
         
@@ -29362,7 +29362,7 @@ EXTERN_C const IID IID_IFileSystemBindData2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IFileSystemBindData2 * This,
+            IFileSystemBindData2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -29370,45 +29370,45 @@ EXTERN_C const IID IID_IFileSystemBindData2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IFileSystemBindData2 * This);
+            IFileSystemBindData2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IFileSystemBindData2 * This);
+            IFileSystemBindData2 * This);
         
         DECLSPEC_XFGVIRT(IFileSystemBindData, SetFindData)
         HRESULT ( STDMETHODCALLTYPE *SetFindData )( 
-            __RPC__in IFileSystemBindData2 * This,
+            IFileSystemBindData2 * This,
             /* [annotation][in] */ 
             _In_  const WIN32_FIND_DATAW *pfd);
         
         DECLSPEC_XFGVIRT(IFileSystemBindData, GetFindData)
         HRESULT ( STDMETHODCALLTYPE *GetFindData )( 
-            __RPC__in IFileSystemBindData2 * This,
+            IFileSystemBindData2 * This,
             /* [annotation][out] */ 
             _Out_  WIN32_FIND_DATAW *pfd);
         
         DECLSPEC_XFGVIRT(IFileSystemBindData2, SetFileID)
         HRESULT ( STDMETHODCALLTYPE *SetFileID )( 
-            __RPC__in IFileSystemBindData2 * This,
+            IFileSystemBindData2 * This,
             /* [annotation][in] */ 
             _In_  LARGE_INTEGER liFileID);
         
         DECLSPEC_XFGVIRT(IFileSystemBindData2, GetFileID)
         HRESULT ( STDMETHODCALLTYPE *GetFileID )( 
-            __RPC__in IFileSystemBindData2 * This,
+            IFileSystemBindData2 * This,
             /* [annotation][out] */ 
             _Out_  LARGE_INTEGER *pliFileID);
         
         DECLSPEC_XFGVIRT(IFileSystemBindData2, SetJunctionCLSID)
         HRESULT ( STDMETHODCALLTYPE *SetJunctionCLSID )( 
-            __RPC__in IFileSystemBindData2 * This,
+            IFileSystemBindData2 * This,
             /* [annotation][in] */ 
             _In_  REFCLSID clsid);
         
         DECLSPEC_XFGVIRT(IFileSystemBindData2, GetJunctionCLSID)
         HRESULT ( STDMETHODCALLTYPE *GetJunctionCLSID )( 
-            __RPC__in IFileSystemBindData2 * This,
+            IFileSystemBindData2 * This,
             /* [annotation][out] */ 
             _Out_  CLSID *pclsid);
         
@@ -29532,7 +29532,7 @@ EXTERN_C const IID IID_ICustomDestinationList;
         
         virtual HRESULT STDMETHODCALLTYPE DeleteList( 
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszAppID) = 0;
+            _In_  LPCWSTR pszAppID) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AbortList( void) = 0;
         
@@ -29613,7 +29613,7 @@ EXTERN_C const IID IID_ICustomDestinationList;
         HRESULT ( STDMETHODCALLTYPE *DeleteList )( 
             __RPC__in ICustomDestinationList * This,
             /* [annotation][string][unique][in] */ 
-            _In_opt_  LPCWSTR pszAppID);
+            _In_  LPCWSTR pszAppID);
         
         DECLSPEC_XFGVIRT(ICustomDestinationList, AbortList)
         HRESULT ( STDMETHODCALLTYPE *AbortList )( 
@@ -30227,7 +30227,7 @@ EXTERN_C const IID IID_IUpdateIDList;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IUpdateIDList * This,
+            IUpdateIDList * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -30235,15 +30235,15 @@ EXTERN_C const IID IID_IUpdateIDList;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IUpdateIDList * This);
+            IUpdateIDList * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IUpdateIDList * This);
+            IUpdateIDList * This);
         
         DECLSPEC_XFGVIRT(IUpdateIDList, Update)
         HRESULT ( STDMETHODCALLTYPE *Update )( 
-            __RPC__in IUpdateIDList * This,
+            IUpdateIDList * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IBindCtx *pbc,
             /* [annotation][in] */ 
@@ -30351,13 +30351,13 @@ EXTERN_C const IID IID_IDesktopWallpaper;
     public:
         virtual HRESULT STDMETHODCALLTYPE SetWallpaper( 
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCWSTR monitorID,
+            _In_  LPCWSTR monitorID,
             /* [annotation][in] */ 
             _In_  LPCWSTR wallpaper) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetWallpaper( 
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCWSTR monitorID,
+            _In_  LPCWSTR monitorID,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *wallpaper) = 0;
         
@@ -30415,7 +30415,7 @@ EXTERN_C const IID IID_IDesktopWallpaper;
         
         virtual HRESULT STDMETHODCALLTYPE AdvanceSlideshow( 
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCWSTR monitorID,
+            _In_  LPCWSTR monitorID,
             /* [annotation][in] */ 
             _In_  DESKTOP_SLIDESHOW_DIRECTION direction) = 0;
         
@@ -30456,7 +30456,7 @@ EXTERN_C const IID IID_IDesktopWallpaper;
         HRESULT ( STDMETHODCALLTYPE *SetWallpaper )( 
             __RPC__in IDesktopWallpaper * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCWSTR monitorID,
+            _In_  LPCWSTR monitorID,
             /* [annotation][in] */ 
             _In_  LPCWSTR wallpaper);
         
@@ -30464,7 +30464,7 @@ EXTERN_C const IID IID_IDesktopWallpaper;
         HRESULT ( STDMETHODCALLTYPE *GetWallpaper )( 
             __RPC__in IDesktopWallpaper * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCWSTR monitorID,
+            _In_  LPCWSTR monitorID,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *wallpaper);
         
@@ -30546,7 +30546,7 @@ EXTERN_C const IID IID_IDesktopWallpaper;
         HRESULT ( STDMETHODCALLTYPE *AdvanceSlideshow )( 
             __RPC__in IDesktopWallpaper * This,
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCWSTR monitorID,
+            _In_  LPCWSTR monitorID,
             /* [annotation][in] */ 
             _In_  DESKTOP_SLIDESHOW_DIRECTION direction);
         
@@ -30703,7 +30703,7 @@ EXTERN_C const IID IID_IHomeGroup;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IHomeGroup * This,
+            IHomeGroup * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -30711,21 +30711,21 @@ EXTERN_C const IID IID_IHomeGroup;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IHomeGroup * This);
+            IHomeGroup * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IHomeGroup * This);
+            IHomeGroup * This);
         
         DECLSPEC_XFGVIRT(IHomeGroup, IsMember)
         HRESULT ( STDMETHODCALLTYPE *IsMember )( 
-            __RPC__in IHomeGroup * This,
+            IHomeGroup * This,
             /* [annotation][out] */ 
             _Out_  BOOL *member);
         
         DECLSPEC_XFGVIRT(IHomeGroup, ShowSharingWizard)
         HRESULT ( STDMETHODCALLTYPE *ShowSharingWizard )( 
-            __RPC__in IHomeGroup * This,
+            IHomeGroup * This,
             /* [annotation][in] */ 
             _In_  HWND owner,
             /* [annotation][out] */ 
@@ -31410,7 +31410,7 @@ EXTERN_C const IID IID_IDefaultFolderMenuInitialize;
             /* [annotation][in] */ 
             _In_  UINT cidl,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_opt_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
+            _In_reads_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *punkAssociation,
             /* [annotation][in] */ 
@@ -31443,7 +31443,7 @@ EXTERN_C const IID IID_IDefaultFolderMenuInitialize;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDefaultFolderMenuInitialize * This,
+            IDefaultFolderMenuInitialize * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -31451,15 +31451,15 @@ EXTERN_C const IID IID_IDefaultFolderMenuInitialize;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDefaultFolderMenuInitialize * This);
+            IDefaultFolderMenuInitialize * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDefaultFolderMenuInitialize * This);
+            IDefaultFolderMenuInitialize * This);
         
         DECLSPEC_XFGVIRT(IDefaultFolderMenuInitialize, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            __RPC__in IDefaultFolderMenuInitialize * This,
+            IDefaultFolderMenuInitialize * This,
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][unique][in] */ 
@@ -31471,7 +31471,7 @@ EXTERN_C const IID IID_IDefaultFolderMenuInitialize;
             /* [annotation][in] */ 
             _In_  UINT cidl,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_opt_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
+            _In_reads_(cidl)  PCUITEMID_CHILD_ARRAY apidl,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *punkAssociation,
             /* [annotation][in] */ 
@@ -31481,13 +31481,13 @@ EXTERN_C const IID IID_IDefaultFolderMenuInitialize;
         
         DECLSPEC_XFGVIRT(IDefaultFolderMenuInitialize, SetMenuRestrictions)
         HRESULT ( STDMETHODCALLTYPE *SetMenuRestrictions )( 
-            __RPC__in IDefaultFolderMenuInitialize * This,
+            IDefaultFolderMenuInitialize * This,
             /* [annotation][in] */ 
             _In_  DEFAULT_FOLDER_MENU_RESTRICTIONS dfmrValues);
         
         DECLSPEC_XFGVIRT(IDefaultFolderMenuInitialize, GetMenuRestrictions)
         HRESULT ( STDMETHODCALLTYPE *GetMenuRestrictions )( 
-            __RPC__in IDefaultFolderMenuInitialize * This,
+            IDefaultFolderMenuInitialize * This,
             /* [annotation][in] */ 
             _In_  DEFAULT_FOLDER_MENU_RESTRICTIONS dfmrMask,
             /* [annotation][out] */ 
@@ -31495,7 +31495,7 @@ EXTERN_C const IID IID_IDefaultFolderMenuInitialize;
         
         DECLSPEC_XFGVIRT(IDefaultFolderMenuInitialize, SetHandlerClsid)
         HRESULT ( STDMETHODCALLTYPE *SetHandlerClsid )( 
-            __RPC__in IDefaultFolderMenuInitialize * This,
+            IDefaultFolderMenuInitialize * This,
             /* [annotation][in] */ 
             _In_  REFCLSID rclsid);
         
@@ -31584,7 +31584,7 @@ EXTERN_C const IID IID_IApplicationActivationManager;
             /* [annotation][in] */ 
             _In_  LPCWSTR appUserModelId,
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCWSTR arguments,
+            _In_  LPCWSTR arguments,
             /* [annotation][in] */ 
             _In_  ACTIVATEOPTIONS options,
             /* [annotation][out] */ 
@@ -31596,7 +31596,7 @@ EXTERN_C const IID IID_IApplicationActivationManager;
             /* [annotation][in] */ 
             _In_  IShellItemArray *itemArray,
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCWSTR verb,
+            _In_  LPCWSTR verb,
             /* [annotation][out] */ 
             _Out_  DWORD *processId) = 0;
         
@@ -31639,7 +31639,7 @@ EXTERN_C const IID IID_IApplicationActivationManager;
             /* [annotation][in] */ 
             _In_  LPCWSTR appUserModelId,
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCWSTR arguments,
+            _In_  LPCWSTR arguments,
             /* [annotation][in] */ 
             _In_  ACTIVATEOPTIONS options,
             /* [annotation][out] */ 
@@ -31653,7 +31653,7 @@ EXTERN_C const IID IID_IApplicationActivationManager;
             /* [annotation][in] */ 
             _In_  IShellItemArray *itemArray,
             /* [annotation][unique][in] */ 
-            _In_opt_  LPCWSTR verb,
+            _In_  LPCWSTR verb,
             /* [annotation][out] */ 
             _Out_  DWORD *processId);
         
@@ -32385,7 +32385,7 @@ EXTERN_C const IID IID_IAssocHandlerInvoker;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAssocHandlerInvoker * This,
+            IAssocHandlerInvoker * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -32393,19 +32393,19 @@ EXTERN_C const IID IID_IAssocHandlerInvoker;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAssocHandlerInvoker * This);
+            IAssocHandlerInvoker * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAssocHandlerInvoker * This);
+            IAssocHandlerInvoker * This);
         
         DECLSPEC_XFGVIRT(IAssocHandlerInvoker, SupportsSelection)
         HRESULT ( STDMETHODCALLTYPE *SupportsSelection )( 
-            __RPC__in IAssocHandlerInvoker * This);
+            IAssocHandlerInvoker * This);
         
         DECLSPEC_XFGVIRT(IAssocHandlerInvoker, Invoke)
         HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            __RPC__in IAssocHandlerInvoker * This);
+            IAssocHandlerInvoker * This);
         
         END_INTERFACE
     } IAssocHandlerInvokerVtbl;
@@ -32525,7 +32525,7 @@ EXTERN_C const IID IID_IAssocHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IAssocHandler * This,
+            IAssocHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -32533,27 +32533,27 @@ EXTERN_C const IID IID_IAssocHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IAssocHandler * This);
+            IAssocHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IAssocHandler * This);
+            IAssocHandler * This);
         
         DECLSPEC_XFGVIRT(IAssocHandler, GetName)
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
-            __RPC__in IAssocHandler * This,
+            IAssocHandler * This,
             /* [annotation][out][string] */ 
             _Outptr_  LPWSTR *ppsz);
         
         DECLSPEC_XFGVIRT(IAssocHandler, GetUIName)
         HRESULT ( STDMETHODCALLTYPE *GetUIName )( 
-            __RPC__in IAssocHandler * This,
+            IAssocHandler * This,
             /* [annotation][out][string] */ 
             _Outptr_  LPWSTR *ppsz);
         
         DECLSPEC_XFGVIRT(IAssocHandler, GetIconLocation)
         HRESULT ( STDMETHODCALLTYPE *GetIconLocation )( 
-            __RPC__in IAssocHandler * This,
+            IAssocHandler * This,
             /* [annotation][out][string] */ 
             _Outptr_  LPWSTR *ppszPath,
             /* [annotation][out] */ 
@@ -32561,23 +32561,23 @@ EXTERN_C const IID IID_IAssocHandler;
         
         DECLSPEC_XFGVIRT(IAssocHandler, IsRecommended)
         HRESULT ( STDMETHODCALLTYPE *IsRecommended )( 
-            __RPC__in IAssocHandler * This);
+            IAssocHandler * This);
         
         DECLSPEC_XFGVIRT(IAssocHandler, MakeDefault)
         HRESULT ( STDMETHODCALLTYPE *MakeDefault )( 
-            __RPC__in IAssocHandler * This,
+            IAssocHandler * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszDescription);
         
         DECLSPEC_XFGVIRT(IAssocHandler, Invoke)
         HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            __RPC__in IAssocHandler * This,
+            IAssocHandler * This,
             /* [annotation][in] */ 
             _In_  IDataObject *pdo);
         
         DECLSPEC_XFGVIRT(IAssocHandler, CreateInvoker)
         HRESULT ( STDMETHODCALLTYPE *CreateInvoker )( 
-            __RPC__in IAssocHandler * This,
+            IAssocHandler * This,
             /* [annotation][in] */ 
             _In_  IDataObject *pdo,
             /* [annotation][out] */ 
@@ -32672,7 +32672,7 @@ EXTERN_C const IID IID_IEnumAssocHandlers;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IEnumAssocHandlers * This,
+            IEnumAssocHandlers * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -32680,15 +32680,15 @@ EXTERN_C const IID IID_IEnumAssocHandlers;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IEnumAssocHandlers * This);
+            IEnumAssocHandlers * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IEnumAssocHandlers * This);
+            IEnumAssocHandlers * This);
         
         DECLSPEC_XFGVIRT(IEnumAssocHandlers, Next)
         HRESULT ( STDMETHODCALLTYPE *Next )( 
-            __RPC__in IEnumAssocHandlers * This,
+            IEnumAssocHandlers * This,
             /* [annotation][in] */ 
             _In_  ULONG celt,
             /* [annotation][length_is][size_is][out] */ 
@@ -32747,7 +32747,7 @@ DEFINE_ENUM_FLAG_OPERATORS(ASSOC_FILTER)
 SHSTDAPI SHAssocEnumHandlers(_In_ PCWSTR pszExtra, _In_ ASSOC_FILTER afFilter, _Outptr_ IEnumAssocHandlers **ppEnumHandler);
 #endif  // NTDDI_VISTA
 #if (NTDDI_VERSION >= NTDDI_WIN7)
-SHSTDAPI SHAssocEnumHandlersForProtocolByApplication(_In_ PCWSTR protocol, _In_ REFIID riid, _COM_Outptr_ void **enumHandlers);
+SHSTDAPI SHAssocEnumHandlersForProtocolByApplication(_In_ PCWSTR protocol, _In_ REFIID riid, _Outptr_ void **enumHandlers);
 #endif  // NTDDI_WIN7
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
@@ -32811,7 +32811,7 @@ EXTERN_C const IID IID_IDataObjectProvider;
         
         DECLSPEC_XFGVIRT(IDataObjectProvider, SetDataObject)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *SetDataObject )( 
-            __RPC__in IDataObjectProvider * This,
+            IDataObjectProvider * This,
             /* [annotation][in] */ 
             _In_  IDataObject *dataObject);
         
@@ -32876,7 +32876,7 @@ EXTERN_C const IID IID_IDataTransferManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_  void **dataTransferManager) = 0;
+            _COM_Outptr_retval_  void **dataTransferManager) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ShowShareUIForWindow( 
             /* [annotation][in] */ 
@@ -32915,7 +32915,7 @@ EXTERN_C const IID IID_IDataTransferManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_  void **dataTransferManager);
+            _COM_Outptr_retval_  void **dataTransferManager);
         
         DECLSPEC_XFGVIRT(IDataTransferManagerInterop, ShowShareUIForWindow)
         HRESULT ( STDMETHODCALLTYPE *ShowShareUIForWindow )( 
@@ -33717,7 +33717,7 @@ EXTERN_C const IID IID_IPackageDebugSettings;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -33725,15 +33725,15 @@ EXTERN_C const IID IID_IPackageDebugSettings;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPackageDebugSettings * This);
+            IPackageDebugSettings * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPackageDebugSettings * This);
+            IPackageDebugSettings * This);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, EnableDebugging)
         HRESULT ( STDMETHODCALLTYPE *EnableDebugging )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName,
             /* [annotation][in] */ 
@@ -33743,37 +33743,37 @@ EXTERN_C const IID IID_IPackageDebugSettings;
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, DisableDebugging)
         HRESULT ( STDMETHODCALLTYPE *DisableDebugging )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, Suspend)
         HRESULT ( STDMETHODCALLTYPE *Suspend )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, Resume)
         HRESULT ( STDMETHODCALLTYPE *Resume )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, TerminateAllProcesses)
         HRESULT ( STDMETHODCALLTYPE *TerminateAllProcesses )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, SetTargetSessionId)
         HRESULT ( STDMETHODCALLTYPE *SetTargetSessionId )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  ULONG sessionId);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, EnumerateBackgroundTasks)
         HRESULT ( STDMETHODCALLTYPE *EnumerateBackgroundTasks )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName,
             /* [annotation][out] */ 
@@ -33785,25 +33785,25 @@ EXTERN_C const IID IID_IPackageDebugSettings;
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, ActivateBackgroundTask)
         HRESULT ( STDMETHODCALLTYPE *ActivateBackgroundTask )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  LPCGUID taskId);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, StartServicing)
         HRESULT ( STDMETHODCALLTYPE *StartServicing )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, StopServicing)
         HRESULT ( STDMETHODCALLTYPE *StopServicing )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, StartSessionRedirection)
         HRESULT ( STDMETHODCALLTYPE *StartSessionRedirection )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName,
             /* [annotation][in] */ 
@@ -33811,13 +33811,13 @@ EXTERN_C const IID IID_IPackageDebugSettings;
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, StopSessionRedirection)
         HRESULT ( STDMETHODCALLTYPE *StopSessionRedirection )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, GetPackageExecutionState)
         HRESULT ( STDMETHODCALLTYPE *GetPackageExecutionState )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName,
             /* [annotation][out] */ 
@@ -33825,7 +33825,7 @@ EXTERN_C const IID IID_IPackageDebugSettings;
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, RegisterForPackageStateChanges)
         HRESULT ( STDMETHODCALLTYPE *RegisterForPackageStateChanges )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName,
             /* [annotation][in] */ 
@@ -33835,7 +33835,7 @@ EXTERN_C const IID IID_IPackageDebugSettings;
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, UnregisterForPackageStateChanges)
         HRESULT ( STDMETHODCALLTYPE *UnregisterForPackageStateChanges )( 
-            __RPC__in IPackageDebugSettings * This,
+            IPackageDebugSettings * This,
             /* [annotation][in] */ 
             _In_  DWORD dwCookie);
         
@@ -33954,7 +33954,7 @@ EXTERN_C const IID IID_IPackageDebugSettings2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -33962,15 +33962,15 @@ EXTERN_C const IID IID_IPackageDebugSettings2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPackageDebugSettings2 * This);
+            IPackageDebugSettings2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPackageDebugSettings2 * This);
+            IPackageDebugSettings2 * This);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, EnableDebugging)
         HRESULT ( STDMETHODCALLTYPE *EnableDebugging )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName,
             /* [annotation][in] */ 
@@ -33980,37 +33980,37 @@ EXTERN_C const IID IID_IPackageDebugSettings2;
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, DisableDebugging)
         HRESULT ( STDMETHODCALLTYPE *DisableDebugging )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, Suspend)
         HRESULT ( STDMETHODCALLTYPE *Suspend )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, Resume)
         HRESULT ( STDMETHODCALLTYPE *Resume )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, TerminateAllProcesses)
         HRESULT ( STDMETHODCALLTYPE *TerminateAllProcesses )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, SetTargetSessionId)
         HRESULT ( STDMETHODCALLTYPE *SetTargetSessionId )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  ULONG sessionId);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, EnumerateBackgroundTasks)
         HRESULT ( STDMETHODCALLTYPE *EnumerateBackgroundTasks )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName,
             /* [annotation][out] */ 
@@ -34022,25 +34022,25 @@ EXTERN_C const IID IID_IPackageDebugSettings2;
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, ActivateBackgroundTask)
         HRESULT ( STDMETHODCALLTYPE *ActivateBackgroundTask )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCGUID taskId);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, StartServicing)
         HRESULT ( STDMETHODCALLTYPE *StartServicing )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, StopServicing)
         HRESULT ( STDMETHODCALLTYPE *StopServicing )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, StartSessionRedirection)
         HRESULT ( STDMETHODCALLTYPE *StartSessionRedirection )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName,
             /* [annotation][in] */ 
@@ -34048,13 +34048,13 @@ EXTERN_C const IID IID_IPackageDebugSettings2;
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, StopSessionRedirection)
         HRESULT ( STDMETHODCALLTYPE *StopSessionRedirection )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, GetPackageExecutionState)
         HRESULT ( STDMETHODCALLTYPE *GetPackageExecutionState )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName,
             /* [annotation][out] */ 
@@ -34062,7 +34062,7 @@ EXTERN_C const IID IID_IPackageDebugSettings2;
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, RegisterForPackageStateChanges)
         HRESULT ( STDMETHODCALLTYPE *RegisterForPackageStateChanges )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName,
             /* [annotation][in] */ 
@@ -34072,13 +34072,13 @@ EXTERN_C const IID IID_IPackageDebugSettings2;
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings, UnregisterForPackageStateChanges)
         HRESULT ( STDMETHODCALLTYPE *UnregisterForPackageStateChanges )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwCookie);
         
         DECLSPEC_XFGVIRT(IPackageDebugSettings2, EnumerateApps)
         HRESULT ( STDMETHODCALLTYPE *EnumerateApps )( 
-            __RPC__in IPackageDebugSettings2 * This,
+            IPackageDebugSettings2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName,
             /* [annotation][out] */ 
@@ -34209,7 +34209,7 @@ EXTERN_C const IID IID_ISuspensionDependencyManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in ISuspensionDependencyManager * This,
+            ISuspensionDependencyManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -34217,27 +34217,27 @@ EXTERN_C const IID IID_ISuspensionDependencyManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in ISuspensionDependencyManager * This);
+            ISuspensionDependencyManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in ISuspensionDependencyManager * This);
+            ISuspensionDependencyManager * This);
         
         DECLSPEC_XFGVIRT(ISuspensionDependencyManager, RegisterAsChild)
         HRESULT ( STDMETHODCALLTYPE *RegisterAsChild )( 
-            __RPC__in ISuspensionDependencyManager * This,
+            ISuspensionDependencyManager * This,
             /* [annotation][in] */ 
             _In_  HANDLE processHandle);
         
         DECLSPEC_XFGVIRT(ISuspensionDependencyManager, GroupChildWithParent)
         HRESULT ( STDMETHODCALLTYPE *GroupChildWithParent )( 
-            __RPC__in ISuspensionDependencyManager * This,
+            ISuspensionDependencyManager * This,
             /* [annotation][in] */ 
             _In_  HANDLE childProcessHandle);
         
         DECLSPEC_XFGVIRT(ISuspensionDependencyManager, UngroupChildFromParent)
         HRESULT ( STDMETHODCALLTYPE *UngroupChildFromParent )( 
-            __RPC__in ISuspensionDependencyManager * This,
+            ISuspensionDependencyManager * This,
             /* [annotation][in] */ 
             _In_  HANDLE childProcessHandle);
         
@@ -36810,7 +36810,7 @@ unsigned char * __RPC_USER  VARIANT_UserUnmarshal64(__RPC__in unsigned long *, _
 void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned long *, __RPC__in VARIANT * ); 
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IEnumIDList_Next_Proxy( 
-    __RPC__in IEnumIDList * This,
+    IEnumIDList * This,
     /* [annotation][in] */ 
     _In_  ULONG celt,
     /* [annotation][length_is][size_is][out] */ 
@@ -36829,7 +36829,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _Out_  ULONG *pceltFetched);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IEnumFullIDList_Next_Proxy( 
-    __RPC__in IEnumFullIDList * This,
+    IEnumFullIDList * This,
     /* [annotation][in] */ 
     _In_  ULONG celt,
     /* [annotation][length_is][size_is][out] */ 
@@ -36848,7 +36848,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _Out_  ULONG *pceltFetched);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IShellFolder_SetNameOf_Proxy( 
-    __RPC__in IShellFolder * This,
+    IShellFolder * This,
     /* [annotation][unique][in] */ 
     _In_opt_  HWND hwnd,
     /* [annotation][in] */ 
@@ -36864,7 +36864,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
 /* [call_as] */ HRESULT STDMETHODCALLTYPE IShellFolder_SetNameOf_Stub( 
     __RPC__in IShellFolder * This,
     /* [annotation][unique][in] */ 
-    _In_opt_  HWND hwnd,
+    _In_  HWND hwnd,
     /* [annotation][in] */ 
     _In_  PCUITEMID_CHILD pidl,
     /* [annotation][string][in] */ 
@@ -36875,7 +36875,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _Out_  PITEMID_CHILD *ppidlOut);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IFolderView2_GetGroupBy_Proxy( 
-    __RPC__in IFolderView2 * This,
+    IFolderView2 * This,
     /* [annotation][out] */ 
     _Out_  PROPERTYKEY *pkey,
     /* [annotation][out] */ 
@@ -36890,7 +36890,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _Out_  BOOL *pfAscending);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IEnumShellItems_Next_Proxy( 
-    __RPC__in IEnumShellItems * This,
+    IEnumShellItems * This,
     /* [annotation][in] */ 
     _In_  ULONG celt,
     /* [annotation][length_is][size_is][out] */ 
@@ -36909,7 +36909,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _Out_  ULONG *pceltFetched);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IParentAndItem_GetParentAndItem_Proxy( 
-    __RPC__in IParentAndItem * This,
+    IParentAndItem * This,
     /* [annotation][out] */ 
     _Outptr_opt_  PIDLIST_ABSOLUTE *ppidlParent,
     /* [annotation][out] */ 
@@ -36928,7 +36928,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _Out_  PITEMID_CHILD *ppidlChild);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IEnumObjects_Next_Proxy( 
-    __RPC__in IEnumObjects * This,
+    IEnumObjects * This,
     /* [annotation][in] */ 
     _In_  ULONG celt,
     /* [annotation][in] */ 
@@ -36951,7 +36951,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _Out_  ULONG *pceltFetched);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IBandSite_QueryBand_Proxy( 
-    __RPC__in IBandSite * This,
+    IBandSite * This,
     /* [annotation][in] */ 
     _In_  DWORD dwBandID,
     /* [annotation][out] */ 
@@ -36978,7 +36978,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _In_  int cchName);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IModalWindow_Show_Proxy( 
-    __RPC__in IModalWindow * This,
+    IModalWindow * This,
     /* [annotation][unique][in] */ 
     _In_opt_  HWND hwndOwner);
 
@@ -36986,10 +36986,10 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
 /* [call_as] */ HRESULT STDMETHODCALLTYPE IModalWindow_Show_Stub( 
     __RPC__in IModalWindow * This,
     /* [annotation][unique][in] */ 
-    _In_opt_  HWND hwndOwner);
+    _In_  HWND hwndOwner);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IKnownFolderManager_Redirect_Proxy( 
-    __RPC__in IKnownFolderManager * This,
+    IKnownFolderManager * This,
     /* [annotation][in] */ 
     _In_  REFKNOWNFOLDERID rfid,
     /* [annotation][unique][in] */ 
@@ -37011,20 +37011,20 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     /* [annotation][in] */ 
     _In_  REFKNOWNFOLDERID rfid,
     /* [annotation][unique][in] */ 
-    _In_opt_  HWND hwnd,
+    _In_  HWND hwnd,
     /* [annotation][in] */ 
     _In_  KF_REDIRECT_FLAGS flags,
     /* [annotation][string][unique][in] */ 
-    _In_opt_  LPCWSTR pszTargetPath,
+    _In_  LPCWSTR pszTargetPath,
     /* [annotation][in] */ 
     _In_  UINT cFolders,
     /* [annotation][unique][size_is][in] */ 
-    _In_reads_opt_(cFolders)  const GUID *pExclusion,
+    _In_reads_(cFolders)  const GUID *pExclusion,
     /* [annotation][string][out] */ 
     _Out_  LPWSTR *ppszError);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IEnumExplorerCommand_Next_Proxy( 
-    __RPC__in IEnumExplorerCommand * This,
+    IEnumExplorerCommand * This,
     /* [annotation][in] */ 
     _In_  ULONG celt,
     /* [annotation][length_is][size_is][out] */ 

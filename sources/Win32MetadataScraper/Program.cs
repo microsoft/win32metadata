@@ -186,7 +186,8 @@ class Program
 
             // ── Walk AST to discover all typedef-tag and function pointer relationships ──
             using var declarationPrefixes = new DeclarationPrefixTokens(translationUnit);
-            var annotations = new HeaderAnnotations(declarationPrefixes);
+            bool inferNative = settings.GetValueOrDefault("--config")?.Contains("native-header-inference") == true;
+            var annotations = new HeaderAnnotations(declarationPrefixes, inferNative);
             var nativeTypedefs = new NativeTypedefs(declarationPrefixes);
             var emittedEnumNames = new HashSet<string>(StringComparer.Ordinal);
             var emittedNativeEnums = new HashSet<string>(StringComparer.Ordinal);
@@ -216,7 +217,7 @@ class Program
                         traversalNames.Contains(Path.GetFullPath(fileName.ToString())))
                         emittedEnumNames.Add(group.Name);
                 }
-                if (declaration is TypedefDecl typedef && traversalNames.Count != 0)
+                if (inferNative && declaration is TypedefDecl typedef && traversalNames.Count != 0)
                 {
                     var callbackType = RemapDiscovery.UnwrapType(typedef.UnderlyingType);
                     if (callbackType is FunctionProtoType || callbackType is PointerType pointer &&
@@ -242,7 +243,7 @@ class Program
 
             // Resolve function pointer fixups
             var fnPtrResult = RemapDiscovery.ResolveFunctionPointerFixups(
-                discovery, configuredExcludes, configuredRemaps, callbacksOutsideTraversal);
+                discovery, configuredExcludes, configuredRemaps, callbacksOutsideTraversal, inferNative);
             var preservedFnPtrLevels = settings.GetValueOrDefault("--preserve-auto-fnptr-level") ?? new List<string>();
             foreach (string name in preservedFnPtrLevels)
             {

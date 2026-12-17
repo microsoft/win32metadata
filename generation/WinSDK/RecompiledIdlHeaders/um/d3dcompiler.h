@@ -311,7 +311,7 @@ HRESULT WINAPI
 D3DReflect(_In_reads_bytes_(SrcDataSize) LPCVOID pSrcData,
            _In_ SIZE_T SrcDataSize,
            _In_ REFIID pInterface,
-           _COM_Outptr_ void** ppReflector);
+           _Out_ void** ppReflector);
 
 //----------------------------------------------------------------------------
 // D3DReflectLibrary:
@@ -324,7 +324,7 @@ HRESULT WINAPI
 D3DReflectLibrary(__in_bcount(SrcDataSize) LPCVOID pSrcData,
                   __in SIZE_T SrcDataSize,
 	              __in REFIID riid,
-                  _COM_Outptr_ LPVOID * ppReflector);
+                  __out LPVOID * ppReflector);
 
 //----------------------------------------------------------------------------
 // D3DDisassemble:

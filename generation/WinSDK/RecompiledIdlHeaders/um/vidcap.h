@@ -151,12 +151,10 @@ EXTERN_C const IID IID_IKsTopologyInfo;
             _Out_  KSTOPOLOGY_CONNECTION *pConnectionInfo) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE get_NodeName( 
-            /* [annotation][in] */ 
-            _In_  DWORD dwNodeId,
+            /* [in] */ DWORD dwNodeId,
             /* [annotation][out] */ 
             _Out_writes_bytes_opt_(dwBufSize)  WCHAR *pwchNodeName,
-            /* [annotation][in] */ 
-            _In_  DWORD dwBufSize,
+            /* [in] */ DWORD dwBufSize,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwNameLen) = 0;
         
@@ -176,7 +174,7 @@ EXTERN_C const IID IID_IKsTopologyInfo;
             /* [annotation][in] */ 
             _In_  REFIID iid,
             /* [annotation][out] */ 
-            _COM_Outptr_  void **ppvObject) = 0;
+            _Out_  void **ppvObject) = 0;
         
     };
     
@@ -189,7 +187,7 @@ EXTERN_C const IID IID_IKsTopologyInfo;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IKsTopologyInfo * This,
+            IKsTopologyInfo * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -197,21 +195,21 @@ EXTERN_C const IID IID_IKsTopologyInfo;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IKsTopologyInfo * This);
+            IKsTopologyInfo * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IKsTopologyInfo * This);
+            IKsTopologyInfo * This);
         
         DECLSPEC_XFGVIRT(IKsTopologyInfo, get_NumCategories)
         HRESULT ( STDMETHODCALLTYPE *get_NumCategories )( 
-            __RPC__in IKsTopologyInfo * This,
+            IKsTopologyInfo * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwNumCategories);
         
         DECLSPEC_XFGVIRT(IKsTopologyInfo, get_Category)
         HRESULT ( STDMETHODCALLTYPE *get_Category )( 
-            __RPC__in IKsTopologyInfo * This,
+            IKsTopologyInfo * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -219,13 +217,13 @@ EXTERN_C const IID IID_IKsTopologyInfo;
         
         DECLSPEC_XFGVIRT(IKsTopologyInfo, get_NumConnections)
         HRESULT ( STDMETHODCALLTYPE *get_NumConnections )( 
-            __RPC__in IKsTopologyInfo * This,
+            IKsTopologyInfo * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwNumConnections);
         
         DECLSPEC_XFGVIRT(IKsTopologyInfo, get_ConnectionInfo)
         HRESULT ( STDMETHODCALLTYPE *get_ConnectionInfo )( 
-            __RPC__in IKsTopologyInfo * This,
+            IKsTopologyInfo * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -233,25 +231,23 @@ EXTERN_C const IID IID_IKsTopologyInfo;
         
         DECLSPEC_XFGVIRT(IKsTopologyInfo, get_NodeName)
         HRESULT ( STDMETHODCALLTYPE *get_NodeName )( 
-            __RPC__in IKsTopologyInfo * This,
-            /* [annotation][in] */ 
-            _In_  DWORD dwNodeId,
+            IKsTopologyInfo * This,
+            /* [in] */ DWORD dwNodeId,
             /* [annotation][out] */ 
             _Out_writes_bytes_opt_(dwBufSize)  WCHAR *pwchNodeName,
-            /* [annotation][in] */ 
-            _In_  DWORD dwBufSize,
+            /* [in] */ DWORD dwBufSize,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwNameLen);
         
         DECLSPEC_XFGVIRT(IKsTopologyInfo, get_NumNodes)
         HRESULT ( STDMETHODCALLTYPE *get_NumNodes )( 
-            __RPC__in IKsTopologyInfo * This,
+            IKsTopologyInfo * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwNumNodes);
         
         DECLSPEC_XFGVIRT(IKsTopologyInfo, get_NodeType)
         HRESULT ( STDMETHODCALLTYPE *get_NodeType )( 
-            __RPC__in IKsTopologyInfo * This,
+            IKsTopologyInfo * This,
             /* [annotation][in] */ 
             _In_  DWORD dwNodeId,
             /* [annotation][out] */ 
@@ -259,13 +255,13 @@ EXTERN_C const IID IID_IKsTopologyInfo;
         
         DECLSPEC_XFGVIRT(IKsTopologyInfo, CreateNodeInstance)
         HRESULT ( STDMETHODCALLTYPE *CreateNodeInstance )( 
-            __RPC__in IKsTopologyInfo * This,
+            IKsTopologyInfo * This,
             /* [annotation][in] */ 
             _In_  DWORD dwNodeId,
             /* [annotation][in] */ 
             _In_  REFIID iid,
             /* [annotation][out] */ 
-            _COM_Outptr_  void **ppvObject);
+            _Out_  void **ppvObject);
         
         END_INTERFACE
     } IKsTopologyInfoVtbl;
@@ -363,7 +359,7 @@ EXTERN_C const IID IID_ISelector;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in ISelector * This,
+            ISelector * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -371,27 +367,27 @@ EXTERN_C const IID IID_ISelector;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in ISelector * This);
+            ISelector * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in ISelector * This);
+            ISelector * This);
         
         DECLSPEC_XFGVIRT(ISelector, get_NumSources)
         HRESULT ( STDMETHODCALLTYPE *get_NumSources )( 
-            __RPC__in ISelector * This,
+            ISelector * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwNumSources);
         
         DECLSPEC_XFGVIRT(ISelector, get_SourceNodeId)
         HRESULT ( STDMETHODCALLTYPE *get_SourceNodeId )( 
-            __RPC__in ISelector * This,
+            ISelector * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPinId);
         
         DECLSPEC_XFGVIRT(ISelector, put_SourceNodeId)
         HRESULT ( STDMETHODCALLTYPE *put_SourceNodeId )( 
-            __RPC__in ISelector * This,
+            ISelector * This,
             /* [annotation][in] */ 
             _In_  DWORD dwPinId);
         
@@ -864,7 +860,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -872,15 +868,15 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in ICameraControl * This);
+            ICameraControl * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in ICameraControl * This);
+            ICameraControl * This);
         
         DECLSPEC_XFGVIRT(ICameraControl, get_Exposure)
         HRESULT ( STDMETHODCALLTYPE *get_Exposure )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -888,7 +884,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_Exposure)
         HRESULT ( STDMETHODCALLTYPE *put_Exposure )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -896,7 +892,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_Exposure)
         HRESULT ( STDMETHODCALLTYPE *getRange_Exposure )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -910,7 +906,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_Focus)
         HRESULT ( STDMETHODCALLTYPE *get_Focus )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -918,7 +914,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_Focus)
         HRESULT ( STDMETHODCALLTYPE *put_Focus )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -926,7 +922,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_Focus)
         HRESULT ( STDMETHODCALLTYPE *getRange_Focus )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -940,7 +936,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_Iris)
         HRESULT ( STDMETHODCALLTYPE *get_Iris )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -948,7 +944,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_Iris)
         HRESULT ( STDMETHODCALLTYPE *put_Iris )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -956,7 +952,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_Iris)
         HRESULT ( STDMETHODCALLTYPE *getRange_Iris )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -970,7 +966,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_Zoom)
         HRESULT ( STDMETHODCALLTYPE *get_Zoom )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -978,7 +974,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_Zoom)
         HRESULT ( STDMETHODCALLTYPE *put_Zoom )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -986,7 +982,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_Zoom)
         HRESULT ( STDMETHODCALLTYPE *getRange_Zoom )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -1000,7 +996,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_FocalLengths)
         HRESULT ( STDMETHODCALLTYPE *get_FocalLengths )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *plOcularFocalLength,
             /* [annotation][out] */ 
@@ -1010,7 +1006,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_Pan)
         HRESULT ( STDMETHODCALLTYPE *get_Pan )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1018,7 +1014,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_Pan)
         HRESULT ( STDMETHODCALLTYPE *put_Pan )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1026,7 +1022,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_Pan)
         HRESULT ( STDMETHODCALLTYPE *getRange_Pan )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -1040,7 +1036,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_Tilt)
         HRESULT ( STDMETHODCALLTYPE *get_Tilt )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1048,7 +1044,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_Tilt)
         HRESULT ( STDMETHODCALLTYPE *put_Tilt )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1056,7 +1052,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_Tilt)
         HRESULT ( STDMETHODCALLTYPE *getRange_Tilt )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -1070,7 +1066,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_PanTilt)
         HRESULT ( STDMETHODCALLTYPE *get_PanTilt )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pPanValue,
             /* [annotation][out] */ 
@@ -1080,7 +1076,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_PanTilt)
         HRESULT ( STDMETHODCALLTYPE *put_PanTilt )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long PanValue,
             /* [annotation][in] */ 
@@ -1090,7 +1086,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_Roll)
         HRESULT ( STDMETHODCALLTYPE *get_Roll )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1098,7 +1094,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_Roll)
         HRESULT ( STDMETHODCALLTYPE *put_Roll )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1106,7 +1102,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_Roll)
         HRESULT ( STDMETHODCALLTYPE *getRange_Roll )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -1120,7 +1116,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_ExposureRelative)
         HRESULT ( STDMETHODCALLTYPE *get_ExposureRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1128,7 +1124,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_ExposureRelative)
         HRESULT ( STDMETHODCALLTYPE *put_ExposureRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1136,7 +1132,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_ExposureRelative)
         HRESULT ( STDMETHODCALLTYPE *getRange_ExposureRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -1150,7 +1146,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_FocusRelative)
         HRESULT ( STDMETHODCALLTYPE *get_FocusRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1158,7 +1154,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_FocusRelative)
         HRESULT ( STDMETHODCALLTYPE *put_FocusRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1166,7 +1162,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_FocusRelative)
         HRESULT ( STDMETHODCALLTYPE *getRange_FocusRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -1180,7 +1176,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_IrisRelative)
         HRESULT ( STDMETHODCALLTYPE *get_IrisRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1188,7 +1184,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_IrisRelative)
         HRESULT ( STDMETHODCALLTYPE *put_IrisRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1196,7 +1192,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_IrisRelative)
         HRESULT ( STDMETHODCALLTYPE *getRange_IrisRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -1210,7 +1206,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_ZoomRelative)
         HRESULT ( STDMETHODCALLTYPE *get_ZoomRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1218,7 +1214,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_ZoomRelative)
         HRESULT ( STDMETHODCALLTYPE *put_ZoomRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1226,7 +1222,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_ZoomRelative)
         HRESULT ( STDMETHODCALLTYPE *getRange_ZoomRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -1240,7 +1236,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_PanRelative)
         HRESULT ( STDMETHODCALLTYPE *get_PanRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1248,7 +1244,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_PanRelative)
         HRESULT ( STDMETHODCALLTYPE *put_PanRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1256,7 +1252,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_TiltRelative)
         HRESULT ( STDMETHODCALLTYPE *get_TiltRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1264,7 +1260,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_TiltRelative)
         HRESULT ( STDMETHODCALLTYPE *put_TiltRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1272,7 +1268,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_TiltRelative)
         HRESULT ( STDMETHODCALLTYPE *getRange_TiltRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -1286,7 +1282,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_PanTiltRelative)
         HRESULT ( STDMETHODCALLTYPE *get_PanTiltRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pPanValue,
             /* [annotation][out] */ 
@@ -1296,7 +1292,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_PanTiltRelative)
         HRESULT ( STDMETHODCALLTYPE *put_PanTiltRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long PanValue,
             /* [annotation][in] */ 
@@ -1306,7 +1302,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_PanRelative)
         HRESULT ( STDMETHODCALLTYPE *getRange_PanRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -1320,7 +1316,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_RollRelative)
         HRESULT ( STDMETHODCALLTYPE *get_RollRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1328,7 +1324,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_RollRelative)
         HRESULT ( STDMETHODCALLTYPE *put_RollRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1336,7 +1332,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, getRange_RollRelative)
         HRESULT ( STDMETHODCALLTYPE *getRange_RollRelative )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -1350,7 +1346,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_ScanMode)
         HRESULT ( STDMETHODCALLTYPE *get_ScanMode )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1358,7 +1354,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_ScanMode)
         HRESULT ( STDMETHODCALLTYPE *put_ScanMode )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1366,7 +1362,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, get_PrivacyMode)
         HRESULT ( STDMETHODCALLTYPE *get_PrivacyMode )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1374,7 +1370,7 @@ EXTERN_C const IID IID_ICameraControl;
         
         DECLSPEC_XFGVIRT(ICameraControl, put_PrivacyMode)
         HRESULT ( STDMETHODCALLTYPE *put_PrivacyMode )( 
-            __RPC__in ICameraControl * This,
+            ICameraControl * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1909,7 +1905,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1917,15 +1913,15 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IVideoProcAmp * This);
+            IVideoProcAmp * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IVideoProcAmp * This);
+            IVideoProcAmp * This);
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, get_BacklightCompensation)
         HRESULT ( STDMETHODCALLTYPE *get_BacklightCompensation )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1933,7 +1929,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, put_BacklightCompensation)
         HRESULT ( STDMETHODCALLTYPE *put_BacklightCompensation )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1941,7 +1937,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, getRange_BacklightCompensation)
         HRESULT ( STDMETHODCALLTYPE *getRange_BacklightCompensation )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -1955,7 +1951,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, get_Brightness)
         HRESULT ( STDMETHODCALLTYPE *get_Brightness )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1963,7 +1959,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, put_Brightness)
         HRESULT ( STDMETHODCALLTYPE *put_Brightness )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -1971,7 +1967,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, getRange_Brightness)
         HRESULT ( STDMETHODCALLTYPE *getRange_Brightness )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -1985,7 +1981,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, get_ColorEnable)
         HRESULT ( STDMETHODCALLTYPE *get_ColorEnable )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -1993,7 +1989,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, put_ColorEnable)
         HRESULT ( STDMETHODCALLTYPE *put_ColorEnable )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -2001,7 +1997,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, getRange_ColorEnable)
         HRESULT ( STDMETHODCALLTYPE *getRange_ColorEnable )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -2015,7 +2011,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, get_Contrast)
         HRESULT ( STDMETHODCALLTYPE *get_Contrast )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -2023,7 +2019,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, put_Contrast)
         HRESULT ( STDMETHODCALLTYPE *put_Contrast )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -2031,7 +2027,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, getRange_Contrast)
         HRESULT ( STDMETHODCALLTYPE *getRange_Contrast )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -2045,7 +2041,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, get_Gamma)
         HRESULT ( STDMETHODCALLTYPE *get_Gamma )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -2053,7 +2049,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, put_Gamma)
         HRESULT ( STDMETHODCALLTYPE *put_Gamma )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -2061,7 +2057,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, getRange_Gamma)
         HRESULT ( STDMETHODCALLTYPE *getRange_Gamma )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -2075,7 +2071,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, get_Saturation)
         HRESULT ( STDMETHODCALLTYPE *get_Saturation )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -2083,7 +2079,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, put_Saturation)
         HRESULT ( STDMETHODCALLTYPE *put_Saturation )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -2091,7 +2087,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, getRange_Saturation)
         HRESULT ( STDMETHODCALLTYPE *getRange_Saturation )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -2105,7 +2101,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, get_Sharpness)
         HRESULT ( STDMETHODCALLTYPE *get_Sharpness )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -2113,7 +2109,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, put_Sharpness)
         HRESULT ( STDMETHODCALLTYPE *put_Sharpness )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -2121,7 +2117,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, getRange_Sharpness)
         HRESULT ( STDMETHODCALLTYPE *getRange_Sharpness )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -2135,7 +2131,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, get_WhiteBalance)
         HRESULT ( STDMETHODCALLTYPE *get_WhiteBalance )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -2143,7 +2139,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, put_WhiteBalance)
         HRESULT ( STDMETHODCALLTYPE *put_WhiteBalance )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -2151,7 +2147,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, getRange_WhiteBalance)
         HRESULT ( STDMETHODCALLTYPE *getRange_WhiteBalance )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -2165,7 +2161,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, get_Gain)
         HRESULT ( STDMETHODCALLTYPE *get_Gain )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -2173,7 +2169,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, put_Gain)
         HRESULT ( STDMETHODCALLTYPE *put_Gain )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -2181,7 +2177,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, getRange_Gain)
         HRESULT ( STDMETHODCALLTYPE *getRange_Gain )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -2195,7 +2191,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, get_Hue)
         HRESULT ( STDMETHODCALLTYPE *get_Hue )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -2203,7 +2199,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, put_Hue)
         HRESULT ( STDMETHODCALLTYPE *put_Hue )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -2211,7 +2207,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, getRange_Hue)
         HRESULT ( STDMETHODCALLTYPE *getRange_Hue )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -2225,7 +2221,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, get_DigitalMultiplier)
         HRESULT ( STDMETHODCALLTYPE *get_DigitalMultiplier )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -2233,7 +2229,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, put_DigitalMultiplier)
         HRESULT ( STDMETHODCALLTYPE *put_DigitalMultiplier )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -2241,7 +2237,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, getRange_DigitalMultiplier)
         HRESULT ( STDMETHODCALLTYPE *getRange_DigitalMultiplier )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -2255,7 +2251,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, get_PowerlineFrequency)
         HRESULT ( STDMETHODCALLTYPE *get_PowerlineFrequency )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pValue,
             /* [annotation][out] */ 
@@ -2263,7 +2259,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, put_PowerlineFrequency)
         HRESULT ( STDMETHODCALLTYPE *put_PowerlineFrequency )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  long Value,
             /* [annotation][in] */ 
@@ -2271,7 +2267,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, getRange_PowerlineFrequency)
         HRESULT ( STDMETHODCALLTYPE *getRange_PowerlineFrequency )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -2285,7 +2281,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, get_WhiteBalanceComponent)
         HRESULT ( STDMETHODCALLTYPE *get_WhiteBalanceComponent )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pValue1,
             /* [annotation][out] */ 
@@ -2295,7 +2291,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, put_WhiteBalanceComponent)
         HRESULT ( STDMETHODCALLTYPE *put_WhiteBalanceComponent )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][in] */ 
             _In_  long Value1,
             /* [annotation][in] */ 
@@ -2305,7 +2301,7 @@ EXTERN_C const IID IID_IVideoProcAmp;
         
         DECLSPEC_XFGVIRT(IVideoProcAmp, getRange_WhiteBalanceComponent)
         HRESULT ( STDMETHODCALLTYPE *getRange_WhiteBalanceComponent )( 
-            __RPC__in IVideoProcAmp * This,
+            IVideoProcAmp * This,
             /* [annotation][out] */ 
             _Out_  long *pMin,
             /* [annotation][out] */ 
@@ -2502,7 +2498,7 @@ EXTERN_C const IID IID_IKsNodeControl;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IKsNodeControl * This,
+            IKsNodeControl * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2510,21 +2506,21 @@ EXTERN_C const IID IID_IKsNodeControl;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IKsNodeControl * This);
+            IKsNodeControl * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IKsNodeControl * This);
+            IKsNodeControl * This);
         
         DECLSPEC_XFGVIRT(IKsNodeControl, put_NodeId)
         HRESULT ( STDMETHODCALLTYPE *put_NodeId )( 
-            __RPC__in IKsNodeControl * This,
+            IKsNodeControl * This,
             /* [annotation][in] */ 
             _In_  DWORD dwNodeId);
         
         DECLSPEC_XFGVIRT(IKsNodeControl, put_KsControl)
         HRESULT ( STDMETHODCALLTYPE *put_KsControl )( 
-            __RPC__in IKsNodeControl * This,
+            IKsNodeControl * This,
             /* [annotation][in] */ 
             _In_  PVOID pKsControl);
         

@@ -1,4 +1,3 @@
-using System;
 using System.IO;
 using System.Linq;
 using System.Reflection.Metadata;
@@ -115,40 +114,6 @@ namespace ClangSharpSourceToWinmdTests
             AssertImport(output, "Unmapped", "Unmapped", "test.dll");
         }
 
-        [TestMethod]
-        public void CompleteOwnerFamilies_RetireOnlyMatchingManualRecords()
-        {
-            string root = LastErrorHeaderTests.RepositoryRoot();
-            string old = SdkBaseline.ReadOriginal("libMappingsManual.rsp");
-            var retired = new System.Collections.Generic.Dictionary<string, string>(StringComparer.Ordinal);
-            foreach (var owner in new[] { ("webauthnplugin.h", 27), ("HtmlHelp.h", 2) })
-            {
-                string path = "generation/WinSDK/RecompiledIdlHeaders/um/" + owner.Item1;
-                string header = File.ReadAllText(Path.Combine(root, path)).Replace("\r\n", "\n");
-                string original = SdkBaseline.ReadOriginal("RecompiledIdlHeaders/um/" + owner.Item1);
-                string stripped = Regex.Replace(header, @"_Win32_ImportLibrary_\(""[^""]+""\)(?:\n| )", "")
-                    .Replace("#include <win32metadata_annotations.h>\n", "")
-                    .Replace("// WebAuthnPlugin.dll/lib does not ship; these APIs are exported by webauthn.dll.\n", "");
-                Assert.AreEqual(original, stripped);
-                var declarations = Regex.Matches(header,
-                    @"_Win32_ImportLibrary_\(""([^""]+)""\)\s+(?:HRESULT|void|HWND)\s+(?:WINAPI\s+)(\w+)\(");
-                Assert.AreEqual(owner.Item2, declarations.Count, owner.Item1);
-                foreach (Match declaration in declarations)
-                    retired.Add(declaration.Groups[2].Value, declaration.Groups[1].Value);
-            }
-            Assert.AreEqual(29, retired.Count);
-            foreach (var fact in retired) StringAssert.Contains(old, fact.Key + "=" + fact.Value + "\n");
-            string expected = string.Join("\n", old.Split('\n').Where(line => !retired.ContainsKey(line.Split('=')[0]) &&
-                !line.StartsWith("# webauthnplugin.h APIs", StringComparison.Ordinal) &&
-                !line.StartsWith("# The documentation lists WebAuthnPlugin", StringComparison.Ordinal) &&
-                !line.StartsWith("# or in Windows; LoadLibrary", StringComparison.Ordinal)));
-            Assert.AreEqual(expected, File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "libMappingsManual.rsp"))
-                .Replace("\r\n", "\n"));
-            string inferred = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "libMappings.rsp"));
-            foreach (string name in retired.Keys)
-                Assert.IsFalse(Regex.IsMatch(inferred, @"(?m)^" + name + "="), name);
-        }
-
         internal static void AssertImport(string output, string name, string entrypoint, string module)
         {
             using var pe = new PEReader(File.OpenRead(output));
@@ -173,17 +138,15 @@ namespace ClangSharpSourceToWinmdTests
             string root = LastErrorHeaderTests.RepositoryRoot();
             string include = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
             string header = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", owner));
-            var names = Regex.Matches(header,
-                @"_Win32_ImportLibrary_\(""[^""]+""\)\s+(?:HRESULT|void|HWND)\s+WINAPI\s+(\w+)\(")
-                .Cast<Match>().Select(match => match.Groups[1].Value).ToArray();
-            Assert.AreEqual(count, names.Length);
             string prefix = "#include <windows.h>\n";
             if (owner == "webauthnplugin.h")
                 prefix += File.ReadAllText(Path.Combine(include, "um", "webauthn.h")) + "\n";
             else
-                header = string.Join("\n", Regex.Matches(header,
-                    @"_Win32_ImportLibrary_\(""[^""]+""\) HWND\s+WINAPI\s+\w+\([^;]+;")
+                header = string.Join("\n", Regex.Matches(header, @"(?m)^HWND\s+WINAPI\s+\w+\([^;]+;")
                     .Cast<Match>().Select(match => match.Value));
+            const string declaration = @"(?m)^(?:HRESULT|void|HWND)\s+WINAPI\s+(\w+)\(";
+            var names = Regex.Matches(header, declaration).Select(match => match.Groups[1].Value).ToArray();
+            Assert.AreEqual(count, names.Length);
             var compilerInclude = LastErrorHeaderTests.Run("pwsh", "-NoProfile", "-NonInteractive", "-Command",
                 ". '" + Path.Combine(root, "scripts", "CommonUtils.ps1").Replace("'", "''") +
                 "'; [IO.Path]::GetFullPath((Join-Path (Get-VcDirPath -Arch x64 -HostArch x64) '..\\..\\..\\include'))");
@@ -193,12 +156,12 @@ namespace ClangSharpSourceToWinmdTests
                 "\n" + compilerInclude.Output.Trim() +
                 "\n--remap\nHWND__=void\n--additional\n-DWINVER=0x0A00\n-D_WIN32_WINNT=0x0A00\n-DNTDDI_VERSION=0x0A00000C";
             using var fixture = new LastErrorHeaderTests.Fixture();
-            var legacy = fixture.Scrape(prefix + Regex.Replace(header, @"_Win32_ImportLibrary_\(""[^""]+""\)", ""),
-                target, sal: true, extraSettings: settings + "\n--with-librarypath\n" +
+            var legacy = fixture.Scrape(prefix + header, target, sal: true, extraSettings: settings + "\n--with-librarypath\n" +
                 string.Join("\n", names.Select(name => name + "=" + module)));
             Assert.AreEqual(0, legacy.ExitCode, legacy.Output);
             byte[] expected = File.ReadAllBytes(fixture.Emit());
-            var result = fixture.Scrape(prefix + header, target, sal: true, extraSettings: settings);
+            string annotated = Regex.Replace(header, declaration, $"_Win32_ImportLibrary_(\"{module}\") $&");
+            var result = fixture.Scrape(prefix + annotated, target, sal: true, extraSettings: settings);
             Assert.AreEqual(0, result.ExitCode, result.Output);
             string output = fixture.Emit();
             CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));

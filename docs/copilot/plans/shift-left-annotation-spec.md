@@ -11,6 +11,14 @@ deprecated or experimental surfaces removed from the SDK, are omitted from the
 generated metadata. Consumers that require those surfaces must continue using metadata
 generated from an older SDK.
 
+The C# generator reads explicit `Win32Metadata.*` annotations alongside legacy
+settings. Existing SDK declarations keep their current projection by default.
+To migrate a partition, add `native-header-inference` under `--config` in its
+`settings.rsp` and review the resulting API diff. This enables MIDL `[retval]`
+comments, typedef string termination, native enum flags and scoping, and callback
+alias and pointer-depth inference for the whole partition. Explicit annotations
+and `--native-typedef` do not require that option.
+
 ## SDK ingestion patches
 
 Under `generation/WinSDK/patches`, name each patch `<owner>.patch`. Start with
@@ -22,6 +30,11 @@ selects both wildcards by default:
 * `pre-midl/*.patch` runs before SAL conversion and MIDL. Patch the owning IDL,
   never its regenerated `.h`.
 * `post-midl/*.patch` runs after MIDL for headers consumed directly.
+
+SDK refresh uses the existing SAL conversion and `/sal` for unpatched IDLs.
+Selecting a pre-MIDL IDL patch uses stock SAL and `/sal /sal_local` for that
+owner. Review all consumers of included IDLs and enable native inference for
+partitions that need to read `[retval]` from the generated comments.
 
 `.\scripts\UpdateSDK.ps1 -Version <version>` uses that default. Adding
 `-SelectedPatches 'post-midl/combaseapi.h.patch'` replaces it with just the

@@ -244,7 +244,9 @@ public static class RemapDiscovery
     /// reducePointerLevel entries. Uses AST structure (bare vs pointer-to-function)
     /// to determine direction, replacing the old name-prefix heuristic.
     ///
-    /// An unaliased bare function keeps its own name and reduces one native
+    /// By default a unique pointer-adding alias selects the delegate name and
+    /// reduces one pointer level, even if the original typedef was a pointer.
+    /// With native inference enabled, an unaliased bare function reduces one native
     /// address level, since the generated delegate already represents that pointer.
     /// A unique pointer alias additionally selects the generated callback name:
     ///   typedef void CALLBACK(int x);      // bare function proto
@@ -263,7 +265,8 @@ public static class RemapDiscovery
         DiscoveryResult discovery,
         ISet<string> configuredExcludes = null,
         IReadOnlyDictionary<string, string> configuredRemaps = null,
-        ISet<string> callbacksOutsideTraversal = null)
+        ISet<string> callbacksOutsideTraversal = null,
+        bool inferNative = false)
     {
         configuredExcludes ??= new HashSet<string>(StringComparer.Ordinal);
         var result = new ResolvedRemaps();
@@ -271,11 +274,11 @@ public static class RemapDiscovery
         // Pass 1: bare function typedefs
         foreach (var protoName in discovery.FnBareFunctionTypedefs)
         {
-            if (callbacksOutsideTraversal?.Contains(protoName) == true)
+            if (inferNative && callbacksOutsideTraversal?.Contains(protoName) == true)
                 continue;
             if (!discovery.FnProtoToPointerTypedefs.TryGetValue(protoName, out var aliasNames))
             {
-                if (!discovery.FnSameLevelAliases.ContainsKey(protoName) &&
+                if (inferNative && !discovery.FnSameLevelAliases.ContainsKey(protoName) &&
                     !discovery.NonGlobalTypedefs.Contains(protoName) &&
                     !configuredExcludes.Contains(protoName) &&
                     (configuredRemaps == null || !configuredRemaps.TryGetValue(protoName, out var remap) || remap == protoName))
@@ -303,9 +306,9 @@ public static class RemapDiscovery
         {
             // A transitive header may supply a callback owned by another partition.
             // Do not redirect its uses to a declaration this partition cannot emit.
-            if (callbacksOutsideTraversal?.Contains(protoName) == true)
+            if (inferNative && callbacksOutsideTraversal?.Contains(protoName) == true)
                 continue;
-            if (!configuredExcludes.Contains(protoName) && !discovery.NonGlobalTypedefs.Contains(protoName) &&
+            if (inferNative && !configuredExcludes.Contains(protoName) && !discovery.NonGlobalTypedefs.Contains(protoName) &&
                 (configuredRemaps == null || !configuredRemaps.TryGetValue(protoName, out var remap) || remap == protoName))
             {
                 PreserveAliases(discovery.FnProtoToPointerTypedefs, "*");

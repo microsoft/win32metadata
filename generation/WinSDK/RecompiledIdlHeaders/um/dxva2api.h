@@ -712,7 +712,7 @@ EXTERN_C const IID IID_IDirect3DDeviceManager9;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _COM_Outptr_  void **ppService) = 0;
+            _Outptr_  void **ppService) = 0;
         
     };
     
@@ -725,7 +725,7 @@ EXTERN_C const IID IID_IDirect3DDeviceManager9;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDirect3DDeviceManager9 * This,
+            IDirect3DDeviceManager9 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -733,15 +733,15 @@ EXTERN_C const IID IID_IDirect3DDeviceManager9;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDirect3DDeviceManager9 * This);
+            IDirect3DDeviceManager9 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDirect3DDeviceManager9 * This);
+            IDirect3DDeviceManager9 * This);
         
         DECLSPEC_XFGVIRT(IDirect3DDeviceManager9, ResetDevice)
         HRESULT ( STDMETHODCALLTYPE *ResetDevice )( 
-            __RPC__in IDirect3DDeviceManager9 * This,
+            IDirect3DDeviceManager9 * This,
             /* [annotation][in] */ 
             _In_  IDirect3DDevice9 *pDevice,
             /* [annotation][in] */ 
@@ -749,25 +749,25 @@ EXTERN_C const IID IID_IDirect3DDeviceManager9;
         
         DECLSPEC_XFGVIRT(IDirect3DDeviceManager9, OpenDeviceHandle)
         HRESULT ( STDMETHODCALLTYPE *OpenDeviceHandle )( 
-            __RPC__in IDirect3DDeviceManager9 * This,
+            IDirect3DDeviceManager9 * This,
             /* [annotation][out] */ 
             _Out_  HANDLE *phDevice);
         
         DECLSPEC_XFGVIRT(IDirect3DDeviceManager9, CloseDeviceHandle)
         HRESULT ( STDMETHODCALLTYPE *CloseDeviceHandle )( 
-            __RPC__in IDirect3DDeviceManager9 * This,
+            IDirect3DDeviceManager9 * This,
             /* [annotation][in] */ 
             _In_  HANDLE hDevice);
         
         DECLSPEC_XFGVIRT(IDirect3DDeviceManager9, TestDevice)
         HRESULT ( STDMETHODCALLTYPE *TestDevice )( 
-            __RPC__in IDirect3DDeviceManager9 * This,
+            IDirect3DDeviceManager9 * This,
             /* [annotation][in] */ 
             _In_  HANDLE hDevice);
         
         DECLSPEC_XFGVIRT(IDirect3DDeviceManager9, LockDevice)
         HRESULT ( STDMETHODCALLTYPE *LockDevice )( 
-            __RPC__in IDirect3DDeviceManager9 * This,
+            IDirect3DDeviceManager9 * This,
             /* [annotation][in] */ 
             _In_  HANDLE hDevice,
             /* [annotation][out] */ 
@@ -777,7 +777,7 @@ EXTERN_C const IID IID_IDirect3DDeviceManager9;
         
         DECLSPEC_XFGVIRT(IDirect3DDeviceManager9, UnlockDevice)
         HRESULT ( STDMETHODCALLTYPE *UnlockDevice )( 
-            __RPC__in IDirect3DDeviceManager9 * This,
+            IDirect3DDeviceManager9 * This,
             /* [annotation][in] */ 
             _In_  HANDLE hDevice,
             /* [annotation][in] */ 
@@ -785,13 +785,13 @@ EXTERN_C const IID IID_IDirect3DDeviceManager9;
         
         DECLSPEC_XFGVIRT(IDirect3DDeviceManager9, GetVideoService)
         HRESULT ( STDMETHODCALLTYPE *GetVideoService )( 
-            __RPC__in IDirect3DDeviceManager9 * This,
+            IDirect3DDeviceManager9 * This,
             /* [annotation][in] */ 
             _In_  HANDLE hDevice,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _COM_Outptr_  void **ppService);
+            _Outptr_  void **ppService);
         
         END_INTERFACE
     } IDirect3DDeviceManager9Vtbl;
@@ -894,7 +894,7 @@ EXTERN_C const IID IID_IDirectXVideoAccelerationService;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDirectXVideoAccelerationService * This,
+            IDirectXVideoAccelerationService * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -902,15 +902,15 @@ EXTERN_C const IID IID_IDirectXVideoAccelerationService;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDirectXVideoAccelerationService * This);
+            IDirectXVideoAccelerationService * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDirectXVideoAccelerationService * This);
+            IDirectXVideoAccelerationService * This);
         
         DECLSPEC_XFGVIRT(IDirectXVideoAccelerationService, CreateSurface)
         HRESULT ( STDMETHODCALLTYPE *CreateSurface )( 
-            __RPC__in IDirectXVideoAccelerationService * This,
+            IDirectXVideoAccelerationService * This,
             /* [annotation][in] */ 
             _In_  UINT Width,
             /* [annotation][in] */ 
@@ -1033,7 +1033,7 @@ EXTERN_C const IID IID_IDirectXVideoDecoderService;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDirectXVideoDecoderService * This,
+            IDirectXVideoDecoderService * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1041,15 +1041,15 @@ EXTERN_C const IID IID_IDirectXVideoDecoderService;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDirectXVideoDecoderService * This);
+            IDirectXVideoDecoderService * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDirectXVideoDecoderService * This);
+            IDirectXVideoDecoderService * This);
         
         DECLSPEC_XFGVIRT(IDirectXVideoAccelerationService, CreateSurface)
         HRESULT ( STDMETHODCALLTYPE *CreateSurface )( 
-            __RPC__in IDirectXVideoDecoderService * This,
+            IDirectXVideoDecoderService * This,
             /* [annotation][in] */ 
             _In_  UINT Width,
             /* [annotation][in] */ 
@@ -1071,7 +1071,7 @@ EXTERN_C const IID IID_IDirectXVideoDecoderService;
         
         DECLSPEC_XFGVIRT(IDirectXVideoDecoderService, GetDecoderDeviceGuids)
         HRESULT ( STDMETHODCALLTYPE *GetDecoderDeviceGuids )( 
-            __RPC__in IDirectXVideoDecoderService * This,
+            IDirectXVideoDecoderService * This,
             /* [annotation][out] */ 
             _Out_  UINT *pCount,
             /* [annotation][size_is][unique][out] */ 
@@ -1079,7 +1079,7 @@ EXTERN_C const IID IID_IDirectXVideoDecoderService;
         
         DECLSPEC_XFGVIRT(IDirectXVideoDecoderService, GetDecoderRenderTargets)
         HRESULT ( STDMETHODCALLTYPE *GetDecoderRenderTargets )( 
-            __RPC__in IDirectXVideoDecoderService * This,
+            IDirectXVideoDecoderService * This,
             /* [annotation][in] */ 
             _In_  REFGUID Guid,
             /* [annotation][out] */ 
@@ -1089,7 +1089,7 @@ EXTERN_C const IID IID_IDirectXVideoDecoderService;
         
         DECLSPEC_XFGVIRT(IDirectXVideoDecoderService, GetDecoderConfigurations)
         HRESULT ( STDMETHODCALLTYPE *GetDecoderConfigurations )( 
-            __RPC__in IDirectXVideoDecoderService * This,
+            IDirectXVideoDecoderService * This,
             /* [annotation][in] */ 
             _In_  REFGUID Guid,
             /* [annotation][in] */ 
@@ -1103,7 +1103,7 @@ EXTERN_C const IID IID_IDirectXVideoDecoderService;
         
         DECLSPEC_XFGVIRT(IDirectXVideoDecoderService, CreateVideoDecoder)
         HRESULT ( STDMETHODCALLTYPE *CreateVideoDecoder )( 
-            __RPC__in IDirectXVideoDecoderService * This,
+            IDirectXVideoDecoderService * This,
             /* [annotation][in] */ 
             _In_  REFGUID Guid,
             /* [annotation][in] */ 
@@ -1273,7 +1273,7 @@ EXTERN_C const IID IID_IDirectXVideoProcessorService;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDirectXVideoProcessorService * This,
+            IDirectXVideoProcessorService * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1281,15 +1281,15 @@ EXTERN_C const IID IID_IDirectXVideoProcessorService;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDirectXVideoProcessorService * This);
+            IDirectXVideoProcessorService * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDirectXVideoProcessorService * This);
+            IDirectXVideoProcessorService * This);
         
         DECLSPEC_XFGVIRT(IDirectXVideoAccelerationService, CreateSurface)
         HRESULT ( STDMETHODCALLTYPE *CreateSurface )( 
-            __RPC__in IDirectXVideoProcessorService * This,
+            IDirectXVideoProcessorService * This,
             /* [annotation][in] */ 
             _In_  UINT Width,
             /* [annotation][in] */ 
@@ -1311,13 +1311,13 @@ EXTERN_C const IID IID_IDirectXVideoProcessorService;
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessorService, RegisterVideoProcessorSoftwareDevice)
         HRESULT ( STDMETHODCALLTYPE *RegisterVideoProcessorSoftwareDevice )( 
-            __RPC__in IDirectXVideoProcessorService * This,
+            IDirectXVideoProcessorService * This,
             /* [annotation][in] */ 
             _In_  void *pCallbacks);
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessorService, GetVideoProcessorDeviceGuids)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessorDeviceGuids )( 
-            __RPC__in IDirectXVideoProcessorService * This,
+            IDirectXVideoProcessorService * This,
             /* [annotation][in] */ 
             _In_  const DXVA2_VideoDesc *pVideoDesc,
             /* [annotation][out] */ 
@@ -1327,7 +1327,7 @@ EXTERN_C const IID IID_IDirectXVideoProcessorService;
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessorService, GetVideoProcessorRenderTargets)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessorRenderTargets )( 
-            __RPC__in IDirectXVideoProcessorService * This,
+            IDirectXVideoProcessorService * This,
             /* [annotation][in] */ 
             _In_  REFGUID VideoProcDeviceGuid,
             /* [annotation][in] */ 
@@ -1339,7 +1339,7 @@ EXTERN_C const IID IID_IDirectXVideoProcessorService;
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessorService, GetVideoProcessorSubStreamFormats)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessorSubStreamFormats )( 
-            __RPC__in IDirectXVideoProcessorService * This,
+            IDirectXVideoProcessorService * This,
             /* [annotation][in] */ 
             _In_  REFGUID VideoProcDeviceGuid,
             /* [annotation][in] */ 
@@ -1353,7 +1353,7 @@ EXTERN_C const IID IID_IDirectXVideoProcessorService;
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessorService, GetVideoProcessorCaps)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessorCaps )( 
-            __RPC__in IDirectXVideoProcessorService * This,
+            IDirectXVideoProcessorService * This,
             /* [annotation][in] */ 
             _In_  REFGUID VideoProcDeviceGuid,
             /* [annotation][in] */ 
@@ -1365,7 +1365,7 @@ EXTERN_C const IID IID_IDirectXVideoProcessorService;
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessorService, GetProcAmpRange)
         HRESULT ( STDMETHODCALLTYPE *GetProcAmpRange )( 
-            __RPC__in IDirectXVideoProcessorService * This,
+            IDirectXVideoProcessorService * This,
             /* [annotation][in] */ 
             _In_  REFGUID VideoProcDeviceGuid,
             /* [annotation][in] */ 
@@ -1379,7 +1379,7 @@ EXTERN_C const IID IID_IDirectXVideoProcessorService;
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessorService, GetFilterPropertyRange)
         HRESULT ( STDMETHODCALLTYPE *GetFilterPropertyRange )( 
-            __RPC__in IDirectXVideoProcessorService * This,
+            IDirectXVideoProcessorService * This,
             /* [annotation][in] */ 
             _In_  REFGUID VideoProcDeviceGuid,
             /* [annotation][in] */ 
@@ -1393,7 +1393,7 @@ EXTERN_C const IID IID_IDirectXVideoProcessorService;
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessorService, CreateVideoProcessor)
         HRESULT ( STDMETHODCALLTYPE *CreateVideoProcessor )( 
-            __RPC__in IDirectXVideoProcessorService * This,
+            IDirectXVideoProcessorService * This,
             /* [annotation][in] */ 
             _In_  REFGUID VideoProcDeviceGuid,
             /* [annotation][in] */ 
@@ -1535,7 +1535,7 @@ EXTERN_C const IID IID_IDirectXVideoDecoder;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDirectXVideoDecoder * This,
+            IDirectXVideoDecoder * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1543,21 +1543,21 @@ EXTERN_C const IID IID_IDirectXVideoDecoder;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDirectXVideoDecoder * This);
+            IDirectXVideoDecoder * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDirectXVideoDecoder * This);
+            IDirectXVideoDecoder * This);
         
         DECLSPEC_XFGVIRT(IDirectXVideoDecoder, GetVideoDecoderService)
         HRESULT ( STDMETHODCALLTYPE *GetVideoDecoderService )( 
-            __RPC__in IDirectXVideoDecoder * This,
+            IDirectXVideoDecoder * This,
             /* [annotation][out] */ 
             _Outptr_  IDirectXVideoDecoderService **ppService);
         
         DECLSPEC_XFGVIRT(IDirectXVideoDecoder, GetCreationParameters)
         HRESULT ( STDMETHODCALLTYPE *GetCreationParameters )( 
-            __RPC__in IDirectXVideoDecoder * This,
+            IDirectXVideoDecoder * This,
             /* [annotation][out] */ 
             _Out_opt_  GUID *pDeviceGuid,
             /* [annotation][out] */ 
@@ -1571,7 +1571,7 @@ EXTERN_C const IID IID_IDirectXVideoDecoder;
         
         DECLSPEC_XFGVIRT(IDirectXVideoDecoder, GetBuffer)
         HRESULT ( STDMETHODCALLTYPE *GetBuffer )( 
-            __RPC__in IDirectXVideoDecoder * This,
+            IDirectXVideoDecoder * This,
             /* [annotation][in] */ 
             _In_  UINT BufferType,
             /* [annotation][out] */ 
@@ -1581,13 +1581,13 @@ EXTERN_C const IID IID_IDirectXVideoDecoder;
         
         DECLSPEC_XFGVIRT(IDirectXVideoDecoder, ReleaseBuffer)
         HRESULT ( STDMETHODCALLTYPE *ReleaseBuffer )( 
-            __RPC__in IDirectXVideoDecoder * This,
+            IDirectXVideoDecoder * This,
             /* [annotation][in] */ 
             _In_  UINT BufferType);
         
         DECLSPEC_XFGVIRT(IDirectXVideoDecoder, BeginFrame)
         HRESULT ( STDMETHODCALLTYPE *BeginFrame )( 
-            __RPC__in IDirectXVideoDecoder * This,
+            IDirectXVideoDecoder * This,
             /* [annotation][in] */ 
             _In_  IDirect3DSurface9 *pRenderTarget,
             /* [annotation][in] */ 
@@ -1595,13 +1595,13 @@ EXTERN_C const IID IID_IDirectXVideoDecoder;
         
         DECLSPEC_XFGVIRT(IDirectXVideoDecoder, EndFrame)
         HRESULT ( STDMETHODCALLTYPE *EndFrame )( 
-            __RPC__in IDirectXVideoDecoder * This,
+            IDirectXVideoDecoder * This,
             /* [annotation][out] */ 
             _Inout_opt_  HANDLE *pHandleComplete);
         
         DECLSPEC_XFGVIRT(IDirectXVideoDecoder, Execute)
         HRESULT ( STDMETHODCALLTYPE *Execute )( 
-            __RPC__in IDirectXVideoDecoder * This,
+            IDirectXVideoDecoder * This,
             /* [annotation][in] */ 
             _In_  const DXVA2_DecodeExecuteParams *pExecuteParams);
         
@@ -1728,7 +1728,7 @@ EXTERN_C const IID IID_IDirectXVideoProcessor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDirectXVideoProcessor * This,
+            IDirectXVideoProcessor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1736,21 +1736,21 @@ EXTERN_C const IID IID_IDirectXVideoProcessor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDirectXVideoProcessor * This);
+            IDirectXVideoProcessor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDirectXVideoProcessor * This);
+            IDirectXVideoProcessor * This);
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessor, GetVideoProcessorService)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessorService )( 
-            __RPC__in IDirectXVideoProcessor * This,
+            IDirectXVideoProcessor * This,
             /* [annotation][out] */ 
             _Outptr_  IDirectXVideoProcessorService **ppService);
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessor, GetCreationParameters)
         HRESULT ( STDMETHODCALLTYPE *GetCreationParameters )( 
-            __RPC__in IDirectXVideoProcessor * This,
+            IDirectXVideoProcessor * This,
             /* [annotation][out] */ 
             _Out_opt_  GUID *pDeviceGuid,
             /* [annotation][out] */ 
@@ -1762,13 +1762,13 @@ EXTERN_C const IID IID_IDirectXVideoProcessor;
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessor, GetVideoProcessorCaps)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessorCaps )( 
-            __RPC__in IDirectXVideoProcessor * This,
+            IDirectXVideoProcessor * This,
             /* [annotation][out] */ 
             _Out_  DXVA2_VideoProcessorCaps *pCaps);
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessor, GetProcAmpRange)
         HRESULT ( STDMETHODCALLTYPE *GetProcAmpRange )( 
-            __RPC__in IDirectXVideoProcessor * This,
+            IDirectXVideoProcessor * This,
             /* [annotation][in] */ 
             _In_  UINT ProcAmpCap,
             /* [annotation][out] */ 
@@ -1776,7 +1776,7 @@ EXTERN_C const IID IID_IDirectXVideoProcessor;
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessor, GetFilterPropertyRange)
         HRESULT ( STDMETHODCALLTYPE *GetFilterPropertyRange )( 
-            __RPC__in IDirectXVideoProcessor * This,
+            IDirectXVideoProcessor * This,
             /* [annotation][in] */ 
             _In_  UINT FilterSetting,
             /* [annotation][out] */ 
@@ -1784,7 +1784,7 @@ EXTERN_C const IID IID_IDirectXVideoProcessor;
         
         DECLSPEC_XFGVIRT(IDirectXVideoProcessor, VideoProcessBlt)
         HRESULT ( STDMETHODCALLTYPE *VideoProcessBlt )( 
-            __RPC__in IDirectXVideoProcessor * This,
+            IDirectXVideoProcessor * This,
             /* [annotation][in] */ 
             _In_  IDirect3DSurface9 *pRenderTarget,
             /* [annotation][in] */ 
@@ -1900,7 +1900,7 @@ EXTERN_C const IID IID_IDirectXVideoMemoryConfiguration;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDirectXVideoMemoryConfiguration * This,
+            IDirectXVideoMemoryConfiguration * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1908,15 +1908,15 @@ EXTERN_C const IID IID_IDirectXVideoMemoryConfiguration;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDirectXVideoMemoryConfiguration * This);
+            IDirectXVideoMemoryConfiguration * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDirectXVideoMemoryConfiguration * This);
+            IDirectXVideoMemoryConfiguration * This);
         
         DECLSPEC_XFGVIRT(IDirectXVideoMemoryConfiguration, GetAvailableSurfaceTypeByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetAvailableSurfaceTypeByIndex )( 
-            __RPC__in IDirectXVideoMemoryConfiguration * This,
+            IDirectXVideoMemoryConfiguration * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTypeIndex,
             /* [annotation][out] */ 
@@ -1924,7 +1924,7 @@ EXTERN_C const IID IID_IDirectXVideoMemoryConfiguration;
         
         DECLSPEC_XFGVIRT(IDirectXVideoMemoryConfiguration, SetSurfaceType)
         HRESULT ( STDMETHODCALLTYPE *SetSurfaceType )( 
-            __RPC__in IDirectXVideoMemoryConfiguration * This,
+            IDirectXVideoMemoryConfiguration * This,
             /* [annotation][in] */ 
             _In_  DXVA2_SurfaceType dwType);
         
@@ -1978,7 +1978,7 @@ STDAPI DXVA2CreateDirect3DDeviceManager9(
 STDAPI DXVA2CreateVideoService(
     _In_ IDirect3DDevice9* pDD,
     _In_ REFIID riid,
-    _COM_Outptr_ void** ppService
+    _Outptr_ void** ppService
     );
 #endif  // _D3D9_H_
 __inline DXVA2_Fixed32 DXVA2FloatToFixed(_In_ const float _float_)

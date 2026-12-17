@@ -6,7 +6,9 @@ param
 
     [Parameter(Mandatory = $true)]
     [string]
-    $outputFileName
+    $outputFileName,
+
+    [switch]$Legacy
 )
 
 $ErrorActionPreference = "Stop"
@@ -56,6 +58,7 @@ function Get-SalAnnotation([string]$attributeList) {
         $in = $false
         $out = $false
         $isComPtr = $false
+        $retval = $false
         $optional = $false
         $size_is = $null
         $length_is = $null
@@ -72,7 +75,9 @@ function Get-SalAnnotation([string]$attributeList) {
                 $out = $true
             } elseif ($attribute.StartsWith("iid_is")) {
                 $isComPtr = $true
-            } elseif ($attribute -eq "unique") {
+            } elseif ($attribute -eq "retval") {
+                $retval = $true
+            } elseif (!$Legacy -and $attribute -eq "unique") {
                 $optional = $true
             } elseif ($attribute.StartsWith("size_is")) {
                 $size_is = SALParseSize $attribute "size_is"
@@ -117,8 +122,10 @@ function Get-SalAnnotation([string]$attributeList) {
             $annotation += $parameters
         }
 
-        # Retval stays in MIDL's native comment; derive all other facts using stock SAL.
-        if ($out -and $isComPtr) {
+        # Unmigrated IDLs still use the private SAL forms recognized by the existing emitter.
+        if ($Legacy -and $out -and $retval) {
+            $annotation = if ($isComPtr) { "_COM_Outptr_retval_" } else { "_Out_retval_" }
+        } elseif ($out -and $isComPtr) {
             $annotation = if ($optional) { "_COM_Outptr_opt_" } else { "_COM_Outptr_" }
         }
 
@@ -126,6 +133,30 @@ function Get-SalAnnotation([string]$attributeList) {
 }
 
 $lines = @(Get-Content $inputFileName)
+if ($Legacy) {
+    $stream = [System.IO.StreamWriter]::new($outputFileName)
+    try {
+        foreach ($line in $lines) {
+            if (!$line.Contains("annotation (") -and !$line.Contains("annotation(") -and
+                !$line.Contains("cpp_quote(") -and !$line.StartsWith("#pragma")) {
+                if ($attributeListPattern.Matches($line).Count -gt 1) {
+                    $line = $line -replace "\]\s*\[", ", "
+                }
+                $line = $attributeListPattern.Replace($line, {
+                    param($match)
+                    $annotation = Get-SalAnnotation $match.Groups[1].Value
+                    if ($annotation) { return $match.Value + "[annotation(""$annotation"")]" }
+                    return $match.Value
+                })
+            }
+            $stream.WriteLine($line)
+        }
+    } finally {
+        $stream.Dispose()
+    }
+    return
+}
+
 $text = $lines -join "`n"
 # Keep source offsets while excluding literals and comments, including block comments spanning lines.
 $nonCodePattern = '(?s:/\*.*?\*/)|//[^\r\n]*|(?s:"(?:\\.|[^"\\])*"|''(?:\\.|[^''\\])*'')'
@@ -142,6 +173,9 @@ $attributeGroupPattern = [regex]::new("$attributeBlockPattern(?:\s*$attributeBlo
 $stream = [System.IO.StreamWriter] $outputFileName
 
 $groups = $attributeGroupPattern.Matches($code)
+# Keep diagnostics in reverse order, but assemble changed groups and untouched spans in source order.
+$parts = [System.Collections.Generic.Stack[string]]::new()
+$remainingEnd = $text.Length
 for ($groupIndex = $groups.Count - 1; $groupIndex -ge 0; $groupIndex--) {
     $group = $groups[$groupIndex]
     # An authored annotation owns its adjacent attribute lists, not other parameters.
@@ -150,7 +184,8 @@ for ($groupIndex = $groups.Count - 1; $groupIndex -ge 0; $groupIndex--) {
     }
 
     $groupCode = $group.Value
-    $groupText = $text.Substring($group.Index, $group.Length)
+    $originalGroup = $text.Substring($group.Index, $group.Length)
+    $groupText = $originalGroup
     if ($attributeListPattern.Matches($groupCode).Count -gt 1) {
         $blocks = [regex]::Matches($groupCode, $attributeBlockPattern)
         for ($boundaryIndex = $blocks.Count - 2; $boundaryIndex -ge 0; $boundaryIndex--) {
@@ -177,7 +212,16 @@ for ($groupIndex = $groups.Count - 1; $groupIndex -ge 0; $groupIndex--) {
             $groupText = $groupText.Insert($attribute.Index + $attribute.Length, "[annotation(""$annotation"")]")
         }
     }
-    $text = $text.Remove($group.Index, $group.Length).Insert($group.Index, $groupText)
+    if (!$groupText.Equals($originalGroup)) {
+        $groupEnd = $group.Index + $group.Length
+        $parts.Push($text.Substring($groupEnd, $remainingEnd - $groupEnd))
+        $parts.Push($groupText)
+        $remainingEnd = $group.Index
+    }
+}
+if ($parts.Count -gt 0) {
+    $parts.Push($text.Substring(0, $remainingEnd))
+    $text = [string]::Concat($parts.ToArray())
 }
 
 if ($lines.Count -gt 0) {

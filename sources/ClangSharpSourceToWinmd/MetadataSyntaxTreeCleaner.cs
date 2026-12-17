@@ -266,6 +266,28 @@ namespace ClangSharpSourceToWinmd
                 return attributeName == name + suffix || attributeName == name + "Attribute" + suffix;
             }
 
+            private static long? InvalidHandleValue(AttributeSyntax attribute)
+            {
+                var args = attribute.ArgumentList;
+                if (args?.Arguments.Count != 1 || args.ContainsDiagnostics ||
+                    args.Arguments[0] is not { NameEquals: null, NameColon: null } argument)
+                    return null;
+
+                var expression = argument.Expression;
+                bool negative = expression.IsKind(SyntaxKind.UnaryMinusExpression);
+                if (negative || expression.IsKind(SyntaxKind.UnaryPlusExpression))
+                    expression = ((PrefixUnaryExpressionSyntax)expression).Operand;
+                if (expression is not LiteralExpressionSyntax literal || !literal.IsKind(SyntaxKind.NumericLiteralExpression))
+                    return null;
+                // The magnitude of the decimal long.MinValue literal is itself unsigned.
+                if (negative && literal.Token.Value is 9223372036854775808UL)
+                    return long.MinValue;
+                if (literal.Token.Value is not (int or uint or long))
+                    return null;
+                long value = Convert.ToInt64(literal.Token.Value);
+                return negative ? -value : value;
+            }
+
             private static void VerifyOwnedRemaps(string fullName, string[] ownedNames,
                 SyntaxList<AttributeListSyntax> attributes, List<AttributeSyntax> remaps)
             {
@@ -283,7 +305,9 @@ namespace ClangSharpSourceToWinmd
                         (existing[0].ArgumentList == null || existing[0].ArgumentList.Arguments.Count == 0) &&
                         matching.All(remap => remap.ArgumentList == null || remap.ArgumentList.Arguments.Count == 0);
                     if (matching.Length != 0 && !matchingEnumMarker && (matching.Length != existing.Length ||
-                        matching.Where((remap, index) => !SyntaxFactory.AreEquivalent(existing[index].ArgumentList, remap.ArgumentList)).Any()))
+                        matching.Where((remap, index) => ownedName == "InvalidHandleValue"
+                            ? InvalidHandleValue(existing[index]) is not long value || InvalidHandleValue(remap) != value
+                            : !SyntaxFactory.AreEquivalent(existing[index].ArgumentList, remap.ArgumentList)).Any()))
                         throw new FormatException($"{fullName}: legacy remap conflicts with native {ownedName}.");
                     // Keep the entire native ordered group, including repeated invalid values.
                     remaps?.RemoveAll(remap => matching.Contains(remap));
@@ -578,7 +602,9 @@ namespace ClangSharpSourceToWinmd
             {
                 var firstAttr = node.Attributes[0];
                 var attrName = firstAttr.Name.ToString();
-                if (attrName is "NativeAnnotation" or "SupportedOSPlatform")
+                var payload = attrName == "NativeAnnotation" ?
+                    (firstAttr.ArgumentList?.Arguments.FirstOrDefault()?.Expression as LiteralExpressionSyntax)?.Token.ValueText : null;
+                if (attrName == "SupportedOSPlatform" || payload?.StartsWith(SupportedOSAnnotation.Prefix, StringComparison.Ordinal) == true)
                 {
                     var headerOS = node.Parent.ChildNodes().OfType<AttributeListSyntax>()
                         .SelectMany(list => list.Attributes)
@@ -672,9 +698,11 @@ namespace ClangSharpSourceToWinmd
 
                     case "NativeAnnotation":
                     {
-                        var payload = (firstAttr.ArgumentList?.Arguments.FirstOrDefault()?.Expression as LiteralExpressionSyntax)?.Token.ValueText;
                         if (payload != null && payload.StartsWith(ParameterAnnotation.Owner, StringComparison.Ordinal))
                         {
+                            if (node.Parent is EnumDeclarationSyntax &&
+                                payload is ParameterAnnotation.Owner + "Flags" or ParameterAnnotation.Owner + "ScopedEnum")
+                                return null;
                             if (payload == ParameterAnnotation.Owner + "SetLastError") return null;
                             if (payload.StartsWith(ParameterAnnotation.Owner + "ImportLibrary(", StringComparison.Ordinal)) return null;
                             // Typedef facts are resolved on the compiler-owned nominal declaration, not propagated uses.
@@ -774,11 +802,14 @@ namespace ClangSharpSourceToWinmd
 
             public override SyntaxNode VisitEnumDeclaration(EnumDeclarationSyntax node)
             {
-                var associatedConstants = node.AttributeLists.SelectMany(list => list.Attributes)
+                var nativePayloads = node.AttributeLists.SelectMany(list => list.Attributes)
                     .Where(attribute => attribute.Name.ToString() == "NativeAnnotation")
                     .Select(attribute => (attribute.ArgumentList?.Arguments.FirstOrDefault()?.Expression as LiteralExpressionSyntax)?.Token.ValueText)
+                    .ToArray();
+                var associatedConstants = nativePayloads
                     .Where(payload => payload != null && payload.StartsWith(AssociatedConstantAnnotation.Prefix, StringComparison.Ordinal))
                     .Select(AssociatedConstantAnnotation.Parse).ToArray();
+                bool headerGroup = node.SyntaxTree.FilePath.EndsWith(".headerEnums.modified.cs", StringComparison.Ordinal);
                 node = (EnumDeclarationSyntax)base.VisitEnumDeclaration(node);
 
                 var enumName = node.Identifier.ValueText;
@@ -786,7 +817,9 @@ namespace ClangSharpSourceToWinmd
                 {
                     var nativeEnumFacts = node.AttributeLists.SelectMany(list => list.Attributes)
                         .Select(attribute => attribute.Name.ToString())
-                        .Where(name => name is "Flags" or "ScopedEnum").Distinct(StringComparer.Ordinal).ToArray();
+                        .Where(name => (name is "Flags" or "ScopedEnum") &&
+                            (headerGroup || nativePayloads.Contains(ParameterAnnotation.Owner + name)))
+                        .Distinct(StringComparer.Ordinal).ToArray();
                     VerifyOwnedRemaps(enumName, nativeEnumFacts, node.AttributeLists, listAttributes);
                     if (associatedConstants.Length != 0 && listAttributes != null)
                     {

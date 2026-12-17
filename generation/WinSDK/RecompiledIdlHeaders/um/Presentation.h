@@ -149,11 +149,11 @@ EXTERN_C const IID IID_IPresentationBuffer;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetAvailableEvent( 
             /* [annotation][retval][out] */ 
-            _Out_  HANDLE *availableEventHandle) = 0;
+            _Out_retval_  HANDLE *availableEventHandle) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE IsAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_  boolean *isAvailable) = 0;
+            _Out_retval_  boolean *isAvailable) = 0;
         
     };
     
@@ -166,7 +166,7 @@ EXTERN_C const IID IID_IPresentationBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPresentationBuffer * This,
+            IPresentationBuffer * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -174,23 +174,23 @@ EXTERN_C const IID IID_IPresentationBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPresentationBuffer * This);
+            IPresentationBuffer * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPresentationBuffer * This);
+            IPresentationBuffer * This);
         
         DECLSPEC_XFGVIRT(IPresentationBuffer, GetAvailableEvent)
         HRESULT ( STDMETHODCALLTYPE *GetAvailableEvent )( 
-            __RPC__in IPresentationBuffer * This,
+            IPresentationBuffer * This,
             /* [annotation][retval][out] */ 
-            _Out_  HANDLE *availableEventHandle);
+            _Out_retval_  HANDLE *availableEventHandle);
         
         DECLSPEC_XFGVIRT(IPresentationBuffer, IsAvailable)
         HRESULT ( STDMETHODCALLTYPE *IsAvailable )( 
-            __RPC__in IPresentationBuffer * This,
+            IPresentationBuffer * This,
             /* [annotation][retval][out] */ 
-            _Out_  boolean *isAvailable);
+            _Out_retval_  boolean *isAvailable);
         
         END_INTERFACE
     } IPresentationBufferVtbl;
@@ -262,7 +262,7 @@ EXTERN_C const IID IID_IPresentationContent;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPresentationContent * This,
+            IPresentationContent * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -270,15 +270,15 @@ EXTERN_C const IID IID_IPresentationContent;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPresentationContent * This);
+            IPresentationContent * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPresentationContent * This);
+            IPresentationContent * This);
         
         DECLSPEC_XFGVIRT(IPresentationContent, SetTag)
         void ( STDMETHODCALLTYPE *SetTag )( 
-            __RPC__in IPresentationContent * This,
+            IPresentationContent * This,
             /* [annotation][in] */ 
             _In_  UINT_PTR tag);
         
@@ -383,7 +383,7 @@ EXTERN_C const IID IID_IPresentationSurface;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPresentationSurface * This,
+            IPresentationSurface * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -391,63 +391,63 @@ EXTERN_C const IID IID_IPresentationSurface;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPresentationSurface * This);
+            IPresentationSurface * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPresentationSurface * This);
+            IPresentationSurface * This);
         
         DECLSPEC_XFGVIRT(IPresentationContent, SetTag)
         void ( STDMETHODCALLTYPE *SetTag )( 
-            __RPC__in IPresentationSurface * This,
+            IPresentationSurface * This,
             /* [annotation][in] */ 
             _In_  UINT_PTR tag);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetBuffer)
         HRESULT ( STDMETHODCALLTYPE *SetBuffer )( 
-            __RPC__in IPresentationSurface * This,
+            IPresentationSurface * This,
             /* [annotation][in] */ 
             _In_  IPresentationBuffer *presentationBuffer);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetColorSpace)
         HRESULT ( STDMETHODCALLTYPE *SetColorSpace )( 
-            __RPC__in IPresentationSurface * This,
+            IPresentationSurface * This,
             /* [annotation][in] */ 
             _In_  DXGI_COLOR_SPACE_TYPE colorSpace);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetAlphaMode)
         HRESULT ( STDMETHODCALLTYPE *SetAlphaMode )( 
-            __RPC__in IPresentationSurface * This,
+            IPresentationSurface * This,
             /* [annotation][in] */ 
             _In_  DXGI_ALPHA_MODE alphaMode);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetSourceRect)
         HRESULT ( STDMETHODCALLTYPE *SetSourceRect )( 
-            __RPC__in IPresentationSurface * This,
+            IPresentationSurface * This,
             /* [annotation][in] */ 
             _In_  const RECT *sourceRect);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetTransform)
         HRESULT ( STDMETHODCALLTYPE *SetTransform )( 
-            __RPC__in IPresentationSurface * This,
+            IPresentationSurface * This,
             /* [annotation][in] */ 
             _In_  PresentationTransform *transform);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, RestrictToOutput)
         HRESULT ( STDMETHODCALLTYPE *RestrictToOutput )( 
-            __RPC__in IPresentationSurface * This,
+            IPresentationSurface * This,
             /* [annotation][in] */ 
             _In_  IUnknown *output);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetDisableReadback)
         HRESULT ( STDMETHODCALLTYPE *SetDisableReadback )( 
-            __RPC__in IPresentationSurface * This,
+            IPresentationSurface * This,
             /* [annotation][in] */ 
             _In_  boolean value);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetLetterboxingMargins)
         HRESULT ( STDMETHODCALLTYPE *SetLetterboxingMargins )( 
-            __RPC__in IPresentationSurface * This,
+            IPresentationSurface * This,
             /* [annotation][in] */ 
             _In_  float leftLetterboxSize,
             /* [annotation][in] */ 
@@ -549,7 +549,7 @@ EXTERN_C const IID IID_IPresentationSurface2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPresentationSurface2 * This,
+            IPresentationSurface2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -557,63 +557,63 @@ EXTERN_C const IID IID_IPresentationSurface2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPresentationSurface2 * This);
+            IPresentationSurface2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPresentationSurface2 * This);
+            IPresentationSurface2 * This);
         
         DECLSPEC_XFGVIRT(IPresentationContent, SetTag)
         void ( STDMETHODCALLTYPE *SetTag )( 
-            __RPC__in IPresentationSurface2 * This,
+            IPresentationSurface2 * This,
             /* [annotation][in] */ 
             _In_  UINT_PTR tag);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetBuffer)
         HRESULT ( STDMETHODCALLTYPE *SetBuffer )( 
-            __RPC__in IPresentationSurface2 * This,
+            IPresentationSurface2 * This,
             /* [annotation][in] */ 
             _In_  IPresentationBuffer *presentationBuffer);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetColorSpace)
         HRESULT ( STDMETHODCALLTYPE *SetColorSpace )( 
-            __RPC__in IPresentationSurface2 * This,
+            IPresentationSurface2 * This,
             /* [annotation][in] */ 
             _In_  DXGI_COLOR_SPACE_TYPE colorSpace);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetAlphaMode)
         HRESULT ( STDMETHODCALLTYPE *SetAlphaMode )( 
-            __RPC__in IPresentationSurface2 * This,
+            IPresentationSurface2 * This,
             /* [annotation][in] */ 
             _In_  DXGI_ALPHA_MODE alphaMode);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetSourceRect)
         HRESULT ( STDMETHODCALLTYPE *SetSourceRect )( 
-            __RPC__in IPresentationSurface2 * This,
+            IPresentationSurface2 * This,
             /* [annotation][in] */ 
             _In_  const RECT *sourceRect);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetTransform)
         HRESULT ( STDMETHODCALLTYPE *SetTransform )( 
-            __RPC__in IPresentationSurface2 * This,
+            IPresentationSurface2 * This,
             /* [annotation][in] */ 
             _In_  PresentationTransform *transform);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, RestrictToOutput)
         HRESULT ( STDMETHODCALLTYPE *RestrictToOutput )( 
-            __RPC__in IPresentationSurface2 * This,
+            IPresentationSurface2 * This,
             /* [annotation][in] */ 
             _In_  IUnknown *output);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetDisableReadback)
         HRESULT ( STDMETHODCALLTYPE *SetDisableReadback )( 
-            __RPC__in IPresentationSurface2 * This,
+            IPresentationSurface2 * This,
             /* [annotation][in] */ 
             _In_  boolean value);
         
         DECLSPEC_XFGVIRT(IPresentationSurface, SetLetterboxingMargins)
         HRESULT ( STDMETHODCALLTYPE *SetLetterboxingMargins )( 
-            __RPC__in IPresentationSurface2 * This,
+            IPresentationSurface2 * This,
             /* [annotation][in] */ 
             _In_  float leftLetterboxSize,
             /* [annotation][in] */ 
@@ -625,7 +625,7 @@ EXTERN_C const IID IID_IPresentationSurface2;
         
         DECLSPEC_XFGVIRT(IPresentationSurface2, SetIsHdrContent)
         void ( STDMETHODCALLTYPE *SetIsHdrContent )( 
-            __RPC__in IPresentationSurface2 * This,
+            IPresentationSurface2 * This,
             /* [annotation][in] */ 
             _In_  boolean isHdrContent);
         
@@ -725,7 +725,7 @@ EXTERN_C const IID IID_IPresentStatistics;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPresentStatistics * This,
+            IPresentStatistics * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -733,19 +733,19 @@ EXTERN_C const IID IID_IPresentStatistics;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPresentStatistics * This);
+            IPresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPresentStatistics * This);
+            IPresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IPresentStatistics, GetPresentId)
         UINT64 ( STDMETHODCALLTYPE *GetPresentId )( 
-            __RPC__in IPresentStatistics * This);
+            IPresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IPresentStatistics, GetKind)
         PresentStatisticsKind ( STDMETHODCALLTYPE *GetKind )( 
-            __RPC__in IPresentStatistics * This);
+            IPresentStatistics * This);
         
         END_INTERFACE
     } IPresentStatisticsVtbl;
@@ -806,13 +806,13 @@ EXTERN_C const IID IID_IPresentationManager;
             /* [annotation][in] */ 
             _In_  IUnknown *resource,
             /* [annotation][retval][out] */ 
-            _Out_  IPresentationBuffer **presentationBuffer) = 0;
+            _Out_retval_  IPresentationBuffer **presentationBuffer) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePresentationSurface( 
             /* [annotation][in] */ 
             _In_  HANDLE compositionSurfaceHandle,
             /* [annotation][retval][out] */ 
-            _Out_  IPresentationSurface **presentationSurface) = 0;
+            _Out_retval_  IPresentationSurface **presentationSurface) = 0;
         
         virtual UINT64 STDMETHODCALLTYPE GetNextPresentId( void) = 0;
         
@@ -836,7 +836,7 @@ EXTERN_C const IID IID_IPresentationManager;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
-            _Out_  void **fence) = 0;
+            _Out_retval_  void **fence) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CancelPresentsFrom( 
             /* [annotation][in] */ 
@@ -844,11 +844,11 @@ EXTERN_C const IID IID_IPresentationManager;
         
         virtual HRESULT STDMETHODCALLTYPE GetLostEvent( 
             /* [annotation][retval][out] */ 
-            _Out_  HANDLE *lostEventHandle) = 0;
+            _Out_retval_  HANDLE *lostEventHandle) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPresentStatisticsAvailableEvent( 
             /* [annotation][retval][out] */ 
-            _Out_  HANDLE *presentStatisticsAvailableEventHandle) = 0;
+            _Out_retval_  HANDLE *presentStatisticsAvailableEventHandle) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE EnablePresentStatisticsKind( 
             /* [annotation][in] */ 
@@ -858,7 +858,7 @@ EXTERN_C const IID IID_IPresentationManager;
         
         virtual HRESULT STDMETHODCALLTYPE GetNextPresentStatistics( 
             /* [annotation][retval][out] */ 
-            _Out_  IPresentStatistics **nextPresentStatistics) = 0;
+            _Out_retval_  IPresentStatistics **nextPresentStatistics) = 0;
         
     };
     
@@ -871,7 +871,7 @@ EXTERN_C const IID IID_IPresentationManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPresentationManager * This,
+            IPresentationManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -879,41 +879,41 @@ EXTERN_C const IID IID_IPresentationManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPresentationManager * This);
+            IPresentationManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPresentationManager * This);
+            IPresentationManager * This);
         
         DECLSPEC_XFGVIRT(IPresentationManager, AddBufferFromResource)
         HRESULT ( STDMETHODCALLTYPE *AddBufferFromResource )( 
-            __RPC__in IPresentationManager * This,
+            IPresentationManager * This,
             /* [annotation][in] */ 
             _In_  IUnknown *resource,
             /* [annotation][retval][out] */ 
-            _Out_  IPresentationBuffer **presentationBuffer);
+            _Out_retval_  IPresentationBuffer **presentationBuffer);
         
         DECLSPEC_XFGVIRT(IPresentationManager, CreatePresentationSurface)
         HRESULT ( STDMETHODCALLTYPE *CreatePresentationSurface )( 
-            __RPC__in IPresentationManager * This,
+            IPresentationManager * This,
             /* [annotation][in] */ 
             _In_  HANDLE compositionSurfaceHandle,
             /* [annotation][retval][out] */ 
-            _Out_  IPresentationSurface **presentationSurface);
+            _Out_retval_  IPresentationSurface **presentationSurface);
         
         DECLSPEC_XFGVIRT(IPresentationManager, GetNextPresentId)
         UINT64 ( STDMETHODCALLTYPE *GetNextPresentId )( 
-            __RPC__in IPresentationManager * This);
+            IPresentationManager * This);
         
         DECLSPEC_XFGVIRT(IPresentationManager, SetTargetTime)
         HRESULT ( STDMETHODCALLTYPE *SetTargetTime )( 
-            __RPC__in IPresentationManager * This,
+            IPresentationManager * This,
             /* [annotation][in] */ 
             _In_  SystemInterruptTime targetTime);
         
         DECLSPEC_XFGVIRT(IPresentationManager, SetPreferredPresentDuration)
         HRESULT ( STDMETHODCALLTYPE *SetPreferredPresentDuration )( 
-            __RPC__in IPresentationManager * This,
+            IPresentationManager * This,
             /* [annotation][in] */ 
             _In_  SystemInterruptTime preferredDuration,
             /* [annotation][in] */ 
@@ -921,43 +921,43 @@ EXTERN_C const IID IID_IPresentationManager;
         
         DECLSPEC_XFGVIRT(IPresentationManager, ForceVSyncInterrupt)
         HRESULT ( STDMETHODCALLTYPE *ForceVSyncInterrupt )( 
-            __RPC__in IPresentationManager * This,
+            IPresentationManager * This,
             /* [annotation][in] */ 
             _In_  boolean forceVsyncInterrupt);
         
         DECLSPEC_XFGVIRT(IPresentationManager, Present)
         HRESULT ( STDMETHODCALLTYPE *Present )( 
-            __RPC__in IPresentationManager * This);
+            IPresentationManager * This);
         
         DECLSPEC_XFGVIRT(IPresentationManager, GetPresentRetiringFence)
         HRESULT ( STDMETHODCALLTYPE *GetPresentRetiringFence )( 
-            __RPC__in IPresentationManager * This,
+            IPresentationManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
-            _Out_  void **fence);
+            _Out_retval_  void **fence);
         
         DECLSPEC_XFGVIRT(IPresentationManager, CancelPresentsFrom)
         HRESULT ( STDMETHODCALLTYPE *CancelPresentsFrom )( 
-            __RPC__in IPresentationManager * This,
+            IPresentationManager * This,
             /* [annotation][in] */ 
             _In_  UINT64 presentIdToCancelFrom);
         
         DECLSPEC_XFGVIRT(IPresentationManager, GetLostEvent)
         HRESULT ( STDMETHODCALLTYPE *GetLostEvent )( 
-            __RPC__in IPresentationManager * This,
+            IPresentationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_  HANDLE *lostEventHandle);
+            _Out_retval_  HANDLE *lostEventHandle);
         
         DECLSPEC_XFGVIRT(IPresentationManager, GetPresentStatisticsAvailableEvent)
         HRESULT ( STDMETHODCALLTYPE *GetPresentStatisticsAvailableEvent )( 
-            __RPC__in IPresentationManager * This,
+            IPresentationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_  HANDLE *presentStatisticsAvailableEventHandle);
+            _Out_retval_  HANDLE *presentStatisticsAvailableEventHandle);
         
         DECLSPEC_XFGVIRT(IPresentationManager, EnablePresentStatisticsKind)
         HRESULT ( STDMETHODCALLTYPE *EnablePresentStatisticsKind )( 
-            __RPC__in IPresentationManager * This,
+            IPresentationManager * This,
             /* [annotation][in] */ 
             _In_  PresentStatisticsKind presentStatisticsKind,
             /* [annotation][in] */ 
@@ -965,9 +965,9 @@ EXTERN_C const IID IID_IPresentationManager;
         
         DECLSPEC_XFGVIRT(IPresentationManager, GetNextPresentStatistics)
         HRESULT ( STDMETHODCALLTYPE *GetNextPresentStatistics )( 
-            __RPC__in IPresentationManager * This,
+            IPresentationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_  IPresentStatistics **nextPresentStatistics);
+            _Out_retval_  IPresentStatistics **nextPresentStatistics);
         
         END_INTERFACE
     } IPresentationManagerVtbl;
@@ -1063,7 +1063,7 @@ EXTERN_C const IID IID_IPresentationFactory;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePresentationManager( 
             /* [annotation][retval][out] */ 
-            _Out_  IPresentationManager **ppPresentationManager) = 0;
+            _Out_retval_  IPresentationManager **ppPresentationManager) = 0;
         
     };
     
@@ -1076,7 +1076,7 @@ EXTERN_C const IID IID_IPresentationFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPresentationFactory * This,
+            IPresentationFactory * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1084,25 +1084,25 @@ EXTERN_C const IID IID_IPresentationFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPresentationFactory * This);
+            IPresentationFactory * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPresentationFactory * This);
+            IPresentationFactory * This);
         
         DECLSPEC_XFGVIRT(IPresentationFactory, IsPresentationSupported)
         boolean ( STDMETHODCALLTYPE *IsPresentationSupported )( 
-            __RPC__in IPresentationFactory * This);
+            IPresentationFactory * This);
         
         DECLSPEC_XFGVIRT(IPresentationFactory, IsPresentationSupportedWithIndependentFlip)
         boolean ( STDMETHODCALLTYPE *IsPresentationSupportedWithIndependentFlip )( 
-            __RPC__in IPresentationFactory * This);
+            IPresentationFactory * This);
         
         DECLSPEC_XFGVIRT(IPresentationFactory, CreatePresentationManager)
         HRESULT ( STDMETHODCALLTYPE *CreatePresentationManager )( 
-            __RPC__in IPresentationFactory * This,
+            IPresentationFactory * This,
             /* [annotation][retval][out] */ 
-            _Out_  IPresentationManager **ppPresentationManager);
+            _Out_retval_  IPresentationManager **ppPresentationManager);
         
         END_INTERFACE
     } IPresentationFactoryVtbl;
@@ -1173,7 +1173,7 @@ EXTERN_C const IID IID_IPresentationFactory_SupportHdrAware;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPresentationFactory_SupportHdrAware * This,
+            IPresentationFactory_SupportHdrAware * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1181,11 +1181,11 @@ EXTERN_C const IID IID_IPresentationFactory_SupportHdrAware;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPresentationFactory_SupportHdrAware * This);
+            IPresentationFactory_SupportHdrAware * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPresentationFactory_SupportHdrAware * This);
+            IPresentationFactory_SupportHdrAware * This);
         
         END_INTERFACE
     } IPresentationFactory_SupportHdrAwareVtbl;
@@ -1267,7 +1267,7 @@ EXTERN_C const IID IID_IPresentStatusPresentStatistics;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IPresentStatusPresentStatistics * This,
+            IPresentStatusPresentStatistics * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1275,27 +1275,27 @@ EXTERN_C const IID IID_IPresentStatusPresentStatistics;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IPresentStatusPresentStatistics * This);
+            IPresentStatusPresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IPresentStatusPresentStatistics * This);
+            IPresentStatusPresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IPresentStatistics, GetPresentId)
         UINT64 ( STDMETHODCALLTYPE *GetPresentId )( 
-            __RPC__in IPresentStatusPresentStatistics * This);
+            IPresentStatusPresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IPresentStatistics, GetKind)
         PresentStatisticsKind ( STDMETHODCALLTYPE *GetKind )( 
-            __RPC__in IPresentStatusPresentStatistics * This);
+            IPresentStatusPresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IPresentStatusPresentStatistics, GetCompositionFrameId)
         CompositionFrameId ( STDMETHODCALLTYPE *GetCompositionFrameId )( 
-            __RPC__in IPresentStatusPresentStatistics * This);
+            IPresentStatusPresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IPresentStatusPresentStatistics, GetPresentStatus)
         PresentStatus ( STDMETHODCALLTYPE *GetPresentStatus )( 
-            __RPC__in IPresentStatusPresentStatistics * This);
+            IPresentStatusPresentStatistics * This);
         
         END_INTERFACE
     } IPresentStatusPresentStatisticsVtbl;
@@ -1408,7 +1408,7 @@ EXTERN_C const IID IID_ICompositionFramePresentStatistics;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in ICompositionFramePresentStatistics * This,
+            ICompositionFramePresentStatistics * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1416,31 +1416,31 @@ EXTERN_C const IID IID_ICompositionFramePresentStatistics;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in ICompositionFramePresentStatistics * This);
+            ICompositionFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in ICompositionFramePresentStatistics * This);
+            ICompositionFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IPresentStatistics, GetPresentId)
         UINT64 ( STDMETHODCALLTYPE *GetPresentId )( 
-            __RPC__in ICompositionFramePresentStatistics * This);
+            ICompositionFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IPresentStatistics, GetKind)
         PresentStatisticsKind ( STDMETHODCALLTYPE *GetKind )( 
-            __RPC__in ICompositionFramePresentStatistics * This);
+            ICompositionFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(ICompositionFramePresentStatistics, GetContentTag)
         UINT_PTR ( STDMETHODCALLTYPE *GetContentTag )( 
-            __RPC__in ICompositionFramePresentStatistics * This);
+            ICompositionFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(ICompositionFramePresentStatistics, GetCompositionFrameId)
         CompositionFrameId ( STDMETHODCALLTYPE *GetCompositionFrameId )( 
-            __RPC__in ICompositionFramePresentStatistics * This);
+            ICompositionFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(ICompositionFramePresentStatistics, GetDisplayInstanceArray)
         void ( STDMETHODCALLTYPE *GetDisplayInstanceArray )( 
-            __RPC__in ICompositionFramePresentStatistics * This,
+            ICompositionFramePresentStatistics * This,
             /* [annotation][out] */ 
             _Out_  UINT *displayInstanceArrayCount,
             /* [annotation][out] */ 
@@ -1532,7 +1532,7 @@ EXTERN_C const IID IID_IIndependentFlipFramePresentStatistics;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IIndependentFlipFramePresentStatistics * This,
+            IIndependentFlipFramePresentStatistics * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1540,39 +1540,39 @@ EXTERN_C const IID IID_IIndependentFlipFramePresentStatistics;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IIndependentFlipFramePresentStatistics * This);
+            IIndependentFlipFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IIndependentFlipFramePresentStatistics * This);
+            IIndependentFlipFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IPresentStatistics, GetPresentId)
         UINT64 ( STDMETHODCALLTYPE *GetPresentId )( 
-            __RPC__in IIndependentFlipFramePresentStatistics * This);
+            IIndependentFlipFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IPresentStatistics, GetKind)
         PresentStatisticsKind ( STDMETHODCALLTYPE *GetKind )( 
-            __RPC__in IIndependentFlipFramePresentStatistics * This);
+            IIndependentFlipFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IIndependentFlipFramePresentStatistics, GetOutputAdapterLUID)
         LUID ( STDMETHODCALLTYPE *GetOutputAdapterLUID )( 
-            __RPC__in IIndependentFlipFramePresentStatistics * This);
+            IIndependentFlipFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IIndependentFlipFramePresentStatistics, GetOutputVidPnSourceId)
         UINT ( STDMETHODCALLTYPE *GetOutputVidPnSourceId )( 
-            __RPC__in IIndependentFlipFramePresentStatistics * This);
+            IIndependentFlipFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IIndependentFlipFramePresentStatistics, GetContentTag)
         UINT_PTR ( STDMETHODCALLTYPE *GetContentTag )( 
-            __RPC__in IIndependentFlipFramePresentStatistics * This);
+            IIndependentFlipFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IIndependentFlipFramePresentStatistics, GetDisplayedTime)
         SystemInterruptTime ( STDMETHODCALLTYPE *GetDisplayedTime )( 
-            __RPC__in IIndependentFlipFramePresentStatistics * This);
+            IIndependentFlipFramePresentStatistics * This);
         
         DECLSPEC_XFGVIRT(IIndependentFlipFramePresentStatistics, GetPresentDuration)
         SystemInterruptTime ( STDMETHODCALLTYPE *GetPresentDuration )( 
-            __RPC__in IIndependentFlipFramePresentStatistics * This);
+            IIndependentFlipFramePresentStatistics * This);
         
         END_INTERFACE
     } IIndependentFlipFramePresentStatisticsVtbl;
@@ -1639,7 +1639,7 @@ EXTERN_C const IID IID_IIndependentFlipFramePresentStatistics;
 STDAPI CreatePresentationFactory(
     _In_ IUnknown * d3dDevice,
     _In_ REFIID riid,
-    _COM_Outptr_ void ** presentationFactory);
+    _Outptr_ void ** presentationFactory);
 
 
 

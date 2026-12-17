@@ -14,7 +14,6 @@
 #define _ERRHANDLING_H_
 
 #include <apiset.h>
-#include <win32metadata_annotations.h>
 #include <apisetcconv.h>
 #include <minwindef.h>
 
@@ -39,7 +38,6 @@ typedef PTOP_LEVEL_EXCEPTION_FILTER LPTOP_LEVEL_EXCEPTION_FILTER;
 // Prototypes
 //
 
-_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 VOID
 WINAPI
@@ -57,7 +55,6 @@ RaiseException(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
 __callback
-_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 LONG
 WINAPI
@@ -71,7 +68,6 @@ UnhandledExceptionFilter(
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
-_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 LPTOP_LEVEL_EXCEPTION_FILTER
 WINAPI
@@ -81,7 +77,6 @@ SetUnhandledExceptionFilter(
 
 #ifndef _M_CEE_PURE
 
-_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 _Check_return_
 _Post_equals_last_error_
@@ -93,7 +88,6 @@ GetLastError(
 
 #endif
 
-_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 VOID
 WINAPI
@@ -109,7 +103,6 @@ SetLastError(
 
 #if (_WIN32_WINNT >= 0x0600)
 
-_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 UINT
 WINAPI
@@ -119,7 +112,6 @@ GetErrorMode(
 
 #endif // (_WIN32_WINNT >= 0x0600)
 
-_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 UINT
 WINAPI
@@ -135,7 +127,6 @@ SetErrorMode(
 
 #if (_WIN32_WINNT >= 0x0501)
 
-_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 _Ret_maybenull_
 PVOID
@@ -145,7 +136,6 @@ AddVectoredExceptionHandler(
     _In_ PVECTORED_EXCEPTION_HANDLER Handler
     );
 
-_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 ULONG
 WINAPI
@@ -153,7 +143,6 @@ RemoveVectoredExceptionHandler(
     _In_ PVOID Handle
     );
 
-_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 _Ret_maybenull_
 PVOID
@@ -163,7 +152,6 @@ AddVectoredContinueHandler(
     _In_ PVECTORED_EXCEPTION_HANDLER Handler
     );
 
-_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 ULONG
 WINAPI
@@ -199,7 +187,6 @@ typedef VOID (WINAPI* PRESTORE_LAST_ERROR)(DWORD);
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
-_Win32_SupportedOS_Windows7_
 WINBASEAPI
 VOID
 WINAPI
@@ -215,7 +202,6 @@ RaiseFailFastException(
 #pragma region Desktop Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
-_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 VOID
 WINAPI
@@ -224,7 +210,6 @@ FatalAppExitA(
     _In_ LPCSTR lpMessageText
     );
 
-_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 VOID
 WINAPI
@@ -245,7 +230,6 @@ FatalAppExitW(
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
-_Win32_SupportedOS_Windows7_
 WINBASEAPI
 DWORD
 WINAPI
@@ -253,7 +237,6 @@ GetThreadErrorMode(
     VOID
     );
 
-_Win32_SupportedOS_Windows7_
 WINBASEAPI
 BOOL
 WINAPI

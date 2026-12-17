@@ -246,11 +246,6 @@ typedef struct RPC_MESSAGE* PRPC_MESSAGE;
             var reductions = fixture.DiscoveredRemaps.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
                 .Where(line => line.StartsWith("REDUCE_PTR_LEVEL:", StringComparison.Ordinal))
                 .Select(line => line.Substring("REDUCE_PTR_LEVEL:".Length)).ToHashSet(StringComparer.Ordinal);
-            string[] settings = File.ReadAllLines(Path.Combine(root, "generation", "WinSDK", "emitter.settings.rsp"));
-            int manual = Array.IndexOf(settings, "--reducePointerLevel");
-            if (manual >= 0)
-                reductions.UnionWith(settings.Skip(manual + 1).TakeWhile(line => !line.StartsWith("--", StringComparison.Ordinal))
-                    .Where(line => !string.IsNullOrWhiteSpace(line)));
             using var pe = new PEReader(File.OpenRead(fixture.Emit(reducePointerLevels: reductions)));
             var reader = pe.GetMetadataReader();
             var field = NativeTypedefHeaderTests.Type(reader, "RPC_DISPATCH_TABLE").GetFields()
@@ -606,7 +601,7 @@ typedef long (__stdcall *Second)(NAMES result);
             byte[] legacy = File.ReadAllBytes(fixture.Emit());
             result = fixture.Scrape(header, target, language: language, sal: true);
             Assert.AreEqual(0, result.ExitCode, result.Output);
-            CollectionAssert.AreEqual(legacy, File.ReadAllBytes(fixture.Emit()), "Exact retired-selector parity.");
+            CollectionAssert.AreEqual(legacy, File.ReadAllBytes(fixture.Emit()), "Exact legacy-selector parity.");
 
             // The SDK does not use its LP alias in an API. Exercise that genuine
             // declaration separately without changing a shipped function signature.

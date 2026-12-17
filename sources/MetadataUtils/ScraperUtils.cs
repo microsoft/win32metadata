@@ -234,15 +234,55 @@ namespace MetadataUtils
                 File.Copy(file, file.Replace(".headerBindings.cs", ".headerGlobals.cs", StringComparison.Ordinal), true);
         }
 
+        private static void ProcessConstantScopes(string directory, string headerSuffix, string ordinarySuffix,
+            Action<SyntaxTree[], SyntaxTree[], Action<SyntaxTree, SyntaxNode>> process)
+        {
+            SyntaxTree[] ReadTrees(string suffix) => Directory.GetFiles(directory, "*" + suffix, SearchOption.AllDirectories)
+                .Select(file => CSharpSyntaxTree.ParseText(File.ReadAllText(file), path: file)).ToArray();
+
+            var headers = ReadTrees(headerSuffix);
+            if (headers.Length == 0)
+                return;
+            var ordinary = ReadTrees(ordinarySuffix);
+
+            // Root and common inputs participate in every architecture, but siblings never bind together.
+            string ArchitectureOf(SyntaxTree tree)
+            {
+                string parent = Path.GetDirectoryName(Path.GetRelativePath(directory, tree.FilePath));
+                return parent is "x86" or "x64" or "arm64" ? parent : null;
+            }
+
+            var architectures = headers.Concat(ordinary).Select(ArchitectureOf).Where(arch => arch != null).Distinct();
+            var outputs = new Dictionary<SyntaxTree, SyntaxNode>();
+            foreach (string arch in architectures.DefaultIfEmpty())
+            {
+                bool Included(SyntaxTree tree) => ArchitectureOf(tree) is not string owner || owner == arch;
+                process(headers.Where(Included).ToArray(), ordinary.Where(Included).ToArray(), (tree, root) =>
+                {
+                    if (outputs.TryGetValue(tree, out var prior) && prior != root && !prior.IsEquivalentTo(root))
+                        throw new InvalidOperationException($"Conflicting architecture-specific constant projections for '{tree.FilePath}'.");
+                    outputs[tree] = root;
+                });
+            }
+
+            // Validate all architectures before consuming any shared declarations.
+            foreach (var (tree, root) in outputs)
+            {
+                string path = tree.FilePath.Replace(".headerBindings.cs", ".headerGlobals.cs", StringComparison.Ordinal);
+                if (path != tree.FilePath || root != tree.GetRoot())
+                    File.WriteAllText(path, root.ToFullString());
+            }
+        }
+
         internal static void ProjectHeaderGlobalBindings(string directory)
         {
-            var bindings = Directory.GetFiles(directory, "*.headerBindings.cs", SearchOption.AllDirectories)
-                .Select(file => CSharpSyntaxTree.ParseText(File.ReadAllText(file), path: file)).ToArray();
-            if (bindings.Length == 0)
-                return;
+            ProcessConstantScopes(directory, ".headerBindings.cs", ".constants.cs", ProjectHeaderGlobalBindings);
+        }
+
+        private static void ProjectHeaderGlobalBindings(SyntaxTree[] bindings, SyntaxTree[] ordinaryTrees,
+            Action<SyntaxTree, SyntaxNode> output)
+        {
             var nativeFields = bindings.SelectMany(ApiConstants).ToDictionary(ConstantIdentity, StringComparer.Ordinal);
-            var ordinaryTrees = Directory.GetFiles(directory, "*.constants.cs", SearchOption.AllDirectories)
-                .Select(file => CSharpSyntaxTree.ParseText(File.ReadAllText(file), path: file)).ToArray();
             var ordinaryFields = ordinaryTrees.SelectMany(ApiConstants).ToDictionary(ConstantIdentity, StringComparer.Ordinal);
 
             TypeSyntax AliasType(FieldDeclarationSyntax field, HashSet<string> visiting)
@@ -265,13 +305,10 @@ namespace MetadataUtils
                 var fields = ApiConstants(tree).ToArray();
                 var replacements = fields.Select(field => (Field: field, Type: AliasType(field, new(StringComparer.Ordinal))))
                     .Where(item => item.Type != null).ToDictionary(item => item.Field, item => item.Type);
-                if (replacements.Count != 0)
-                {
-                    var root = tree.GetRoot().ReplaceNodes(replacements.Keys, (original, rewritten) =>
-                        rewritten.WithDeclaration(rewritten.Declaration.WithType(
-                            replacements[original].WithoutTrivia().WithTriviaFrom(rewritten.Declaration.Type))));
-                    File.WriteAllText(tree.FilePath, root.ToFullString());
-                }
+                var root = tree.GetRoot().ReplaceNodes(replacements.Keys, (original, rewritten) =>
+                    rewritten.WithDeclaration(rewritten.Declaration.WithType(
+                        replacements[original].WithoutTrivia().WithTriviaFrom(rewritten.Declaration.Type))));
+                output(tree, root);
             }
 
             foreach (var tree in bindings)
@@ -292,38 +329,32 @@ namespace MetadataUtils
                         .WithVariables(SyntaxFactory.SingletonSeparatedList(variable.WithInitializer(
                             variable.Initializer.WithValue(projectedValue.WithTriviaFrom(nativeValue))))));
                 });
-                File.WriteAllText(tree.FilePath.Replace(".headerBindings.cs", ".headerGlobals.cs", StringComparison.Ordinal),
-                    root.ToFullString());
+                output(tree, root);
             }
         }
 
         internal static void PreserveOrdinaryConstantOwnership(string scraperOutputDir)
         {
-            PreserveOrdinaryConstantOwnership(scraperOutputDir, compilationCopies: false);
+            ProcessConstantScopes(scraperOutputDir, ".headerGlobals.cs", ".constants.cs",
+                (headers, ordinary, _) => PreserveOrdinaryConstantOwnership(headers, ordinary, null));
         }
 
         public static void PreserveOrdinaryConstantCompilationOwnership(string compilationDirectory)
         {
-            PreserveOrdinaryConstantOwnership(compilationDirectory, compilationCopies: true);
+            ProcessConstantScopes(compilationDirectory, ".headerGlobals.modified.cs", ".constants.modified.cs",
+                PreserveOrdinaryConstantOwnership);
         }
 
-        private static void PreserveOrdinaryConstantOwnership(string directory, bool compilationCopies)
+        private static void PreserveOrdinaryConstantOwnership(SyntaxTree[] headers, SyntaxTree[] ordinaryTrees,
+            Action<SyntaxTree, SyntaxNode> output)
         {
-            string suffix = compilationCopies ? ".modified.cs" : ".cs";
-            var search = compilationCopies ? SearchOption.TopDirectoryOnly : SearchOption.AllDirectories;
-            var headerFiles = Directory.GetFiles(directory, "*.headerGlobals" + suffix, search);
-            if (headerFiles.Length == 0)
-                return;
-
-            var ordinaryTrees = Directory.GetFiles(directory, "*.constants" + suffix, search)
-                .Select(file => CSharpSyntaxTree.ParseText(File.ReadAllText(file), path: file)).ToArray();
             var ordinaryFields = ordinaryTrees.SelectMany(ApiConstants)
                 .ToDictionary(ConstantIdentity, StringComparer.Ordinal);
-            var plans = headerFiles.Select(file =>
+            var plans = headers.Select(tree =>
             {
-                var tree = CSharpSyntaxTree.ParseText(File.ReadAllText(file), path: file);
                 var matched = ApiConstants(tree).Where(field => ordinaryFields.ContainsKey(ConstantIdentity(field))).ToArray();
                 var remaining = tree.GetRoot().RemoveNodes(matched, SyntaxRemoveOptions.KeepExteriorTrivia);
+                output?.Invoke(tree, remaining);
                 return (Original: tree, Remaining: tree.WithRootAndOptions(remaining, tree.Options), Matched: matched);
             }).ToArray();
             if (!plans.Any(plan => plan.Matched.Length != 0))
@@ -362,16 +393,9 @@ namespace MetadataUtils
                         ordinarySymbol.Type.SpecialType != fallbackSymbol.Type.SpecialType ||
                         !Equals(ordinarySymbol.ConstantValue, fallbackSymbol.ConstantValue) || !annotationsPreserved)
                     {
-                        throw new InvalidOperationException($"Header global {identity} conflicts with ordinary constant type, value or annotations, or cannot be verified.");
+                        throw new InvalidOperationException($"Header global {identity} conflicts with ordinary constant type, value or annotations, or cannot be verified in '{plan.Original.FilePath}'.");
                     }
                 }
-            }
-
-            // Generated fallbacks remain reusable inputs; consume only private compilation copies.
-            if (compilationCopies)
-            {
-                foreach (var plan in plans.Where(plan => plan.Matched.Length != 0))
-                    File.WriteAllText(plan.Original.FilePath, plan.Remaining.GetRoot().ToFullString());
             }
         }
 

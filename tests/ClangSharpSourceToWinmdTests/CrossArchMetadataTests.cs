@@ -15,18 +15,33 @@ namespace ClangSharpSourceToWinmdTests
     [TestClass]
     public class CrossArchMetadataTests
     {
-        [TestMethod]
-        public void EmitHeaderGlobals_RepeatedScrapeKeepsOrdinaryOwnershipAndInputs()
+        [DataTestMethod]
+        [DataRow("x64")]
+        [DataRow("crossarch")]
+        public void EmitHeaderGlobals_RepeatedScrapeKeepsOrdinaryOwnershipAndInputs(string architecture)
         {
             using var fixture = new MetadataFixture();
             string directory = fixture.SourceDirectory;
             string header = Path.Combine(directory, "input.h");
-            string globals = Path.Combine(directory, "Test.headerGlobals.cs");
-            string unmatched = Path.Combine(directory, "Unmatched.headerGlobals.cs");
             File.WriteAllText(header, "#define FORWARD_ALIAS SHARED_CONTROL\n#define SHARED_CONTROL 0xffffffff\n");
-            File.WriteAllText(globals, "namespace Test { public static partial class Apis { public const uint SHARED_CONTROL = 0xffffffff; } }\n");
+            if (architecture == "crossarch")
+            {
+                foreach (string arch in new[] { "x86", "x64", "arm64" })
+                {
+                    string path = Directory.CreateDirectory(Path.Combine(directory, arch)).FullName;
+                    File.WriteAllText(Path.Combine(path, "Test.headerBindings.cs"),
+                        "namespace Test { public static partial class Apis { public const long SHARED_CONTROL = 4294967295L; } }\n");
+                }
+            }
+            else
+            {
+                File.WriteAllText(Path.Combine(directory, "Test.headerGlobals.cs"),
+                    "namespace Test { public static partial class Apis { public const uint SHARED_CONTROL = 0xffffffff; } }\n");
+            }
+
+            string unmatched = Path.Combine(Directory.CreateDirectory(Path.Combine(directory, "common")).FullName, "Unmatched.headerGlobals.cs");
             File.WriteAllText(unmatched, "namespace Test.Unmatched { public static partial class Apis { public const uint HEADER_ONLY = 42; } }\n");
-            var originalInputs = Directory.GetFiles(directory).ToDictionary(path => path, File.ReadAllBytes);
+            var originalInputs = Directory.GetFiles(directory, "*", SearchOption.AllDirectories).ToDictionary(path => path, File.ReadAllBytes);
             var ordinaryOutputs = new List<byte[]>();
             var images = new List<byte[]>();
             var completeFieldApis = new List<string[]>();
@@ -37,8 +52,9 @@ namespace ClangSharpSourceToWinmdTests
                     new(), new() { [header] = "Test" }, new(), new(), new(), new());
                 AssertOriginalInputs();
                 ordinaryOutputs.Add(File.ReadAllBytes(Path.Combine(directory, "Test.constants.cs")));
-                var beforeEmission = Directory.GetFiles(directory, "*.cs").ToDictionary(path => path, File.ReadAllBytes);
-                string output = fixture.GenerateFromExistingSources("x64");
+                var beforeEmission = Directory.GetFiles(directory, "*.cs", SearchOption.AllDirectories)
+                    .Where(file => !file.EndsWith(".modified.cs", StringComparison.Ordinal)).ToDictionary(path => path, File.ReadAllBytes);
+                string output = fixture.GenerateFromExistingSources(architecture);
                 foreach (var input in beforeEmission)
                 {
                     CollectionAssert.AreEqual(input.Value, File.ReadAllBytes(input.Key), input.Key);
@@ -94,6 +110,63 @@ namespace ClangSharpSourceToWinmdTests
             {
                 Constant constant = reader.GetConstant(handle);
                 return constant.TypeCode + ":" + Convert.ToHexString(reader.GetBlobBytes(constant.Value));
+            }
+        }
+
+        [TestMethod]
+        public void EmitHeaderGlobals_OnlyConsumesOrdinaryOwnersInTheSameArchitecture()
+        {
+            using var fixture = new MetadataFixture();
+            string directory = fixture.SourceDirectory;
+            const string declaration = "namespace Test { public static partial class Apis { public const uint CONTROL = ";
+            foreach (var (arch, value) in new[] { ("x86", 1), ("x64", 2), ("arm64", 3) })
+            {
+                string path = Directory.CreateDirectory(Path.Combine(directory, arch)).FullName;
+                string source = declaration + value + "; } }";
+                File.WriteAllText(Path.Combine(path, "Test.headerGlobals.modified.cs"), source);
+                if (arch != "arm64")
+                    File.WriteAllText(Path.Combine(path, "Test.constants.modified.cs"), source);
+            }
+
+            ScraperUtils.PreserveOrdinaryConstantCompilationOwnership(directory);
+            string Globals(string arch) => File.ReadAllText(Path.Combine(directory, arch, "Test.headerGlobals.modified.cs"));
+            Assert.IsFalse(Globals("x86").Contains("CONTROL"));
+            Assert.IsFalse(Globals("x64").Contains("CONTROL"));
+            StringAssert.Contains(Globals("arm64"), "CONTROL = 3");
+        }
+
+        [DataTestMethod]
+        [DataRow(true)]
+        [DataRow(false)]
+        public void EmitHeaderGlobals_ConflictingArchitectureCannotHideBehindMatchingSibling(bool scrape)
+        {
+            using var fixture = new MetadataFixture();
+            string directory = fixture.SourceDirectory;
+            string header = Path.Combine(directory, "input.h");
+            File.WriteAllText(header, "#define SHARED_CONTROL 7\n");
+            const string declaration = "namespace Test { public static partial class Apis { public const uint SHARED_CONTROL = ";
+            File.WriteAllText(Path.Combine(directory, "Test.constants.cs"), declaration + "7; } }");
+            foreach (string arch in new[] { "x86", "x64", "arm64" })
+            {
+                string path = Directory.CreateDirectory(Path.Combine(directory, arch)).FullName;
+                File.WriteAllText(Path.Combine(path, scrape ? "Test.headerBindings.cs" : "Test.headerGlobals.cs"),
+                    declaration + (arch == "arm64" ? "8" : "7") + "; } }");
+            }
+
+            var error = Assert.ThrowsException<InvalidOperationException>(() =>
+            {
+                if (scrape)
+                    ConstantsScraper.ScrapeConstants(Array.Empty<string>(), "Test", directory, "using System;",
+                        new(), new() { [header] = "Test" }, new(), new(), new(), new());
+                else
+                    fixture.GenerateFromExistingSources();
+            });
+            StringAssert.Contains(error.Message, "SHARED_CONTROL conflicts with ordinary constant");
+            StringAssert.Contains(error.Message, "arm64");
+            if (!scrape)
+            {
+                string copy = Path.Combine(directory, "obj", "crossarch", "x86", "Test.headerGlobals.modified.cs");
+                StringAssert.Contains(File.ReadAllText(copy), "SHARED_CONTROL");
             }
         }
 

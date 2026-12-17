@@ -2253,7 +2253,7 @@ EXTERN_C const IID IID_IWMMediaProps;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMMediaProps * This,
+            IWMMediaProps * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2261,21 +2261,21 @@ EXTERN_C const IID IID_IWMMediaProps;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMMediaProps * This);
+            IWMMediaProps * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMMediaProps * This);
+            IWMMediaProps * This);
         
         DECLSPEC_XFGVIRT(IWMMediaProps, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
-            __RPC__in IWMMediaProps * This,
+            IWMMediaProps * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidType);
         
         DECLSPEC_XFGVIRT(IWMMediaProps, GetMediaType)
         HRESULT ( STDMETHODCALLTYPE *GetMediaType )( 
-            __RPC__in IWMMediaProps * This,
+            IWMMediaProps * This,
             /* [annotation][out] */ 
             _Out_  WM_MEDIA_TYPE *pType,
             /* [annotation][out][in] */ 
@@ -2283,7 +2283,7 @@ EXTERN_C const IID IID_IWMMediaProps;
         
         DECLSPEC_XFGVIRT(IWMMediaProps, SetMediaType)
         HRESULT ( STDMETHODCALLTYPE *SetMediaType )( 
-            __RPC__in IWMMediaProps * This,
+            IWMMediaProps * This,
             /* [annotation][in] */ 
             _In_  WM_MEDIA_TYPE *pType);
         
@@ -2372,7 +2372,7 @@ EXTERN_C const IID IID_IWMVideoMediaProps;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMVideoMediaProps * This,
+            IWMVideoMediaProps * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2380,21 +2380,21 @@ EXTERN_C const IID IID_IWMVideoMediaProps;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMVideoMediaProps * This);
+            IWMVideoMediaProps * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMVideoMediaProps * This);
+            IWMVideoMediaProps * This);
         
         DECLSPEC_XFGVIRT(IWMMediaProps, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
-            __RPC__in IWMVideoMediaProps * This,
+            IWMVideoMediaProps * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidType);
         
         DECLSPEC_XFGVIRT(IWMMediaProps, GetMediaType)
         HRESULT ( STDMETHODCALLTYPE *GetMediaType )( 
-            __RPC__in IWMVideoMediaProps * This,
+            IWMVideoMediaProps * This,
             /* [annotation][out] */ 
             _Out_  WM_MEDIA_TYPE *pType,
             /* [annotation][out][in] */ 
@@ -2402,31 +2402,31 @@ EXTERN_C const IID IID_IWMVideoMediaProps;
         
         DECLSPEC_XFGVIRT(IWMMediaProps, SetMediaType)
         HRESULT ( STDMETHODCALLTYPE *SetMediaType )( 
-            __RPC__in IWMVideoMediaProps * This,
+            IWMVideoMediaProps * This,
             /* [annotation][in] */ 
             _In_  WM_MEDIA_TYPE *pType);
         
         DECLSPEC_XFGVIRT(IWMVideoMediaProps, GetMaxKeyFrameSpacing)
         HRESULT ( STDMETHODCALLTYPE *GetMaxKeyFrameSpacing )( 
-            __RPC__in IWMVideoMediaProps * This,
+            IWMVideoMediaProps * This,
             /* [annotation][out] */ 
             _Out_  LONGLONG *pllTime);
         
         DECLSPEC_XFGVIRT(IWMVideoMediaProps, SetMaxKeyFrameSpacing)
         HRESULT ( STDMETHODCALLTYPE *SetMaxKeyFrameSpacing )( 
-            __RPC__in IWMVideoMediaProps * This,
+            IWMVideoMediaProps * This,
             /* [annotation][in] */ 
             _In_  LONGLONG llTime);
         
         DECLSPEC_XFGVIRT(IWMVideoMediaProps, GetQuality)
         HRESULT ( STDMETHODCALLTYPE *GetQuality )( 
-            __RPC__in IWMVideoMediaProps * This,
+            IWMVideoMediaProps * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwQuality);
         
         DECLSPEC_XFGVIRT(IWMVideoMediaProps, SetQuality)
         HRESULT ( STDMETHODCALLTYPE *SetQuality )( 
-            __RPC__in IWMVideoMediaProps * This,
+            IWMVideoMediaProps * This,
             /* [annotation][in] */ 
             _In_  DWORD dwQuality);
         
@@ -2576,7 +2576,7 @@ EXTERN_C const IID IID_IWMWriter;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWriter * This,
+            IWMWriter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2584,39 +2584,39 @@ EXTERN_C const IID IID_IWMWriter;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWriter * This);
+            IWMWriter * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWriter * This);
+            IWMWriter * This);
         
         DECLSPEC_XFGVIRT(IWMWriter, SetProfileByID)
         HRESULT ( STDMETHODCALLTYPE *SetProfileByID )( 
-            __RPC__in IWMWriter * This,
+            IWMWriter * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidProfile);
         
         DECLSPEC_XFGVIRT(IWMWriter, SetProfile)
         HRESULT ( STDMETHODCALLTYPE *SetProfile )( 
-            __RPC__in IWMWriter * This,
+            IWMWriter * This,
             /* [annotation][in] */ 
             _In_  IWMProfile *pProfile);
         
         DECLSPEC_XFGVIRT(IWMWriter, SetOutputFilename)
         HRESULT ( STDMETHODCALLTYPE *SetOutputFilename )( 
-            __RPC__in IWMWriter * This,
+            IWMWriter * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename);
         
         DECLSPEC_XFGVIRT(IWMWriter, GetInputCount)
         HRESULT ( STDMETHODCALLTYPE *GetInputCount )( 
-            __RPC__in IWMWriter * This,
+            IWMWriter * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcInputs);
         
         DECLSPEC_XFGVIRT(IWMWriter, GetInputProps)
         HRESULT ( STDMETHODCALLTYPE *GetInputProps )( 
-            __RPC__in IWMWriter * This,
+            IWMWriter * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNum,
             /* [annotation][out] */ 
@@ -2624,7 +2624,7 @@ EXTERN_C const IID IID_IWMWriter;
         
         DECLSPEC_XFGVIRT(IWMWriter, SetInputProps)
         HRESULT ( STDMETHODCALLTYPE *SetInputProps )( 
-            __RPC__in IWMWriter * This,
+            IWMWriter * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNum,
             /* [annotation][in] */ 
@@ -2632,7 +2632,7 @@ EXTERN_C const IID IID_IWMWriter;
         
         DECLSPEC_XFGVIRT(IWMWriter, GetInputFormatCount)
         HRESULT ( STDMETHODCALLTYPE *GetInputFormatCount )( 
-            __RPC__in IWMWriter * This,
+            IWMWriter * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNumber,
             /* [annotation][out] */ 
@@ -2640,7 +2640,7 @@ EXTERN_C const IID IID_IWMWriter;
         
         DECLSPEC_XFGVIRT(IWMWriter, GetInputFormat)
         HRESULT ( STDMETHODCALLTYPE *GetInputFormat )( 
-            __RPC__in IWMWriter * This,
+            IWMWriter * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNumber,
             /* [annotation][in] */ 
@@ -2650,15 +2650,15 @@ EXTERN_C const IID IID_IWMWriter;
         
         DECLSPEC_XFGVIRT(IWMWriter, BeginWriting)
         HRESULT ( STDMETHODCALLTYPE *BeginWriting )( 
-            __RPC__in IWMWriter * This);
+            IWMWriter * This);
         
         DECLSPEC_XFGVIRT(IWMWriter, EndWriting)
         HRESULT ( STDMETHODCALLTYPE *EndWriting )( 
-            __RPC__in IWMWriter * This);
+            IWMWriter * This);
         
         DECLSPEC_XFGVIRT(IWMWriter, AllocateSample)
         HRESULT ( STDMETHODCALLTYPE *AllocateSample )( 
-            __RPC__in IWMWriter * This,
+            IWMWriter * This,
             /* [annotation][in] */ 
             _In_  DWORD dwSampleSize,
             /* [annotation][out] */ 
@@ -2666,7 +2666,7 @@ EXTERN_C const IID IID_IWMWriter;
         
         DECLSPEC_XFGVIRT(IWMWriter, WriteSample)
         HRESULT ( STDMETHODCALLTYPE *WriteSample )( 
-            __RPC__in IWMWriter * This,
+            IWMWriter * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNum,
             /* [annotation][in] */ 
@@ -2678,7 +2678,7 @@ EXTERN_C const IID IID_IWMWriter;
         
         DECLSPEC_XFGVIRT(IWMWriter, Flush)
         HRESULT ( STDMETHODCALLTYPE *Flush )( 
-            __RPC__in IWMWriter * This);
+            IWMWriter * This);
         
         END_INTERFACE
     } IWMWriterVtbl;
@@ -2813,7 +2813,7 @@ EXTERN_C const IID IID_IWMDRMWriter;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMDRMWriter * This,
+            IWMDRMWriter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2821,15 +2821,15 @@ EXTERN_C const IID IID_IWMDRMWriter;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMDRMWriter * This);
+            IWMDRMWriter * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMDRMWriter * This);
+            IWMDRMWriter * This);
         
         DECLSPEC_XFGVIRT(IWMDRMWriter, GenerateKeySeed)
         HRESULT ( STDMETHODCALLTYPE *GenerateKeySeed )( 
-            __RPC__in IWMDRMWriter * This,
+            IWMDRMWriter * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcwchLength)  WCHAR *pwszKeySeed,
             /* [annotation][out][in] */ 
@@ -2837,7 +2837,7 @@ EXTERN_C const IID IID_IWMDRMWriter;
         
         DECLSPEC_XFGVIRT(IWMDRMWriter, GenerateKeyID)
         HRESULT ( STDMETHODCALLTYPE *GenerateKeyID )( 
-            __RPC__in IWMDRMWriter * This,
+            IWMDRMWriter * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcwchLength)  WCHAR *pwszKeyID,
             /* [annotation][out][in] */ 
@@ -2845,7 +2845,7 @@ EXTERN_C const IID IID_IWMDRMWriter;
         
         DECLSPEC_XFGVIRT(IWMDRMWriter, GenerateSigningKeyPair)
         HRESULT ( STDMETHODCALLTYPE *GenerateSigningKeyPair )( 
-            __RPC__in IWMDRMWriter * This,
+            IWMDRMWriter * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcwchPrivKeyLength)  WCHAR *pwszPrivKey,
             /* [annotation][out][in] */ 
@@ -2857,7 +2857,7 @@ EXTERN_C const IID IID_IWMDRMWriter;
         
         DECLSPEC_XFGVIRT(IWMDRMWriter, SetDRMAttribute)
         HRESULT ( STDMETHODCALLTYPE *SetDRMAttribute )( 
-            __RPC__in IWMDRMWriter * This,
+            IWMDRMWriter * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -2969,7 +2969,7 @@ EXTERN_C const IID IID_IWMDRMWriter2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMDRMWriter2 * This,
+            IWMDRMWriter2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2977,15 +2977,15 @@ EXTERN_C const IID IID_IWMDRMWriter2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMDRMWriter2 * This);
+            IWMDRMWriter2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMDRMWriter2 * This);
+            IWMDRMWriter2 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMWriter, GenerateKeySeed)
         HRESULT ( STDMETHODCALLTYPE *GenerateKeySeed )( 
-            __RPC__in IWMDRMWriter2 * This,
+            IWMDRMWriter2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcwchLength)  WCHAR *pwszKeySeed,
             /* [annotation][out][in] */ 
@@ -2993,7 +2993,7 @@ EXTERN_C const IID IID_IWMDRMWriter2;
         
         DECLSPEC_XFGVIRT(IWMDRMWriter, GenerateKeyID)
         HRESULT ( STDMETHODCALLTYPE *GenerateKeyID )( 
-            __RPC__in IWMDRMWriter2 * This,
+            IWMDRMWriter2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcwchLength)  WCHAR *pwszKeyID,
             /* [annotation][out][in] */ 
@@ -3001,7 +3001,7 @@ EXTERN_C const IID IID_IWMDRMWriter2;
         
         DECLSPEC_XFGVIRT(IWMDRMWriter, GenerateSigningKeyPair)
         HRESULT ( STDMETHODCALLTYPE *GenerateSigningKeyPair )( 
-            __RPC__in IWMDRMWriter2 * This,
+            IWMDRMWriter2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcwchPrivKeyLength)  WCHAR *pwszPrivKey,
             /* [annotation][out][in] */ 
@@ -3013,7 +3013,7 @@ EXTERN_C const IID IID_IWMDRMWriter2;
         
         DECLSPEC_XFGVIRT(IWMDRMWriter, SetDRMAttribute)
         HRESULT ( STDMETHODCALLTYPE *SetDRMAttribute )( 
-            __RPC__in IWMDRMWriter2 * This,
+            IWMDRMWriter2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -3027,7 +3027,7 @@ EXTERN_C const IID IID_IWMDRMWriter2;
         
         DECLSPEC_XFGVIRT(IWMDRMWriter2, SetWMDRMNetEncryption)
         HRESULT ( STDMETHODCALLTYPE *SetWMDRMNetEncryption )( 
-            __RPC__in IWMDRMWriter2 * This,
+            IWMDRMWriter2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fSamplesEncrypted,
             /* [annotation][in] */ 
@@ -3115,7 +3115,7 @@ EXTERN_C const IID IID_IWMDRMWriter3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMDRMWriter3 * This,
+            IWMDRMWriter3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3123,15 +3123,15 @@ EXTERN_C const IID IID_IWMDRMWriter3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMDRMWriter3 * This);
+            IWMDRMWriter3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMDRMWriter3 * This);
+            IWMDRMWriter3 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMWriter, GenerateKeySeed)
         HRESULT ( STDMETHODCALLTYPE *GenerateKeySeed )( 
-            __RPC__in IWMDRMWriter3 * This,
+            IWMDRMWriter3 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcwchLength)  WCHAR *pwszKeySeed,
             /* [annotation][out][in] */ 
@@ -3139,7 +3139,7 @@ EXTERN_C const IID IID_IWMDRMWriter3;
         
         DECLSPEC_XFGVIRT(IWMDRMWriter, GenerateKeyID)
         HRESULT ( STDMETHODCALLTYPE *GenerateKeyID )( 
-            __RPC__in IWMDRMWriter3 * This,
+            IWMDRMWriter3 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcwchLength)  WCHAR *pwszKeyID,
             /* [annotation][out][in] */ 
@@ -3147,7 +3147,7 @@ EXTERN_C const IID IID_IWMDRMWriter3;
         
         DECLSPEC_XFGVIRT(IWMDRMWriter, GenerateSigningKeyPair)
         HRESULT ( STDMETHODCALLTYPE *GenerateSigningKeyPair )( 
-            __RPC__in IWMDRMWriter3 * This,
+            IWMDRMWriter3 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcwchPrivKeyLength)  WCHAR *pwszPrivKey,
             /* [annotation][out][in] */ 
@@ -3159,7 +3159,7 @@ EXTERN_C const IID IID_IWMDRMWriter3;
         
         DECLSPEC_XFGVIRT(IWMDRMWriter, SetDRMAttribute)
         HRESULT ( STDMETHODCALLTYPE *SetDRMAttribute )( 
-            __RPC__in IWMDRMWriter3 * This,
+            IWMDRMWriter3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -3173,7 +3173,7 @@ EXTERN_C const IID IID_IWMDRMWriter3;
         
         DECLSPEC_XFGVIRT(IWMDRMWriter2, SetWMDRMNetEncryption)
         HRESULT ( STDMETHODCALLTYPE *SetWMDRMNetEncryption )( 
-            __RPC__in IWMDRMWriter3 * This,
+            IWMDRMWriter3 * This,
             /* [annotation][in] */ 
             _In_  BOOL fSamplesEncrypted,
             /* [annotation][in] */ 
@@ -3183,7 +3183,7 @@ EXTERN_C const IID IID_IWMDRMWriter3;
         
         DECLSPEC_XFGVIRT(IWMDRMWriter3, SetProtectStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *SetProtectStreamSamples )( 
-            __RPC__in IWMDRMWriter3 * This,
+            IWMDRMWriter3 * This,
             /* [annotation][in] */ 
             _In_  WMDRM_IMPORT_INIT_STRUCT *pImportInitStruct);
         
@@ -3279,7 +3279,7 @@ EXTERN_C const IID IID_IWMInputMediaProps;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMInputMediaProps * This,
+            IWMInputMediaProps * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3287,21 +3287,21 @@ EXTERN_C const IID IID_IWMInputMediaProps;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMInputMediaProps * This);
+            IWMInputMediaProps * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMInputMediaProps * This);
+            IWMInputMediaProps * This);
         
         DECLSPEC_XFGVIRT(IWMMediaProps, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
-            __RPC__in IWMInputMediaProps * This,
+            IWMInputMediaProps * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidType);
         
         DECLSPEC_XFGVIRT(IWMMediaProps, GetMediaType)
         HRESULT ( STDMETHODCALLTYPE *GetMediaType )( 
-            __RPC__in IWMInputMediaProps * This,
+            IWMInputMediaProps * This,
             /* [annotation][out] */ 
             _Out_  WM_MEDIA_TYPE *pType,
             /* [annotation][out][in] */ 
@@ -3309,13 +3309,13 @@ EXTERN_C const IID IID_IWMInputMediaProps;
         
         DECLSPEC_XFGVIRT(IWMMediaProps, SetMediaType)
         HRESULT ( STDMETHODCALLTYPE *SetMediaType )( 
-            __RPC__in IWMInputMediaProps * This,
+            IWMInputMediaProps * This,
             /* [annotation][in] */ 
             _In_  WM_MEDIA_TYPE *pType);
         
         DECLSPEC_XFGVIRT(IWMInputMediaProps, GetConnectionName)
         HRESULT ( STDMETHODCALLTYPE *GetConnectionName )( 
-            __RPC__in IWMInputMediaProps * This,
+            IWMInputMediaProps * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchName)  WCHAR *pwszName,
             /* [annotation][out][in] */ 
@@ -3323,7 +3323,7 @@ EXTERN_C const IID IID_IWMInputMediaProps;
         
         DECLSPEC_XFGVIRT(IWMInputMediaProps, GetGroupName)
         HRESULT ( STDMETHODCALLTYPE *GetGroupName )( 
-            __RPC__in IWMInputMediaProps * This,
+            IWMInputMediaProps * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchName)  WCHAR *pwszName,
             /* [annotation][out][in] */ 
@@ -3449,7 +3449,7 @@ EXTERN_C const IID IID_IWMPropertyVault;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMPropertyVault * This,
+            IWMPropertyVault * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3457,21 +3457,21 @@ EXTERN_C const IID IID_IWMPropertyVault;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMPropertyVault * This);
+            IWMPropertyVault * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMPropertyVault * This);
+            IWMPropertyVault * This);
         
         DECLSPEC_XFGVIRT(IWMPropertyVault, GetPropertyCount)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyCount )( 
-            __RPC__in IWMPropertyVault * This,
+            IWMPropertyVault * This,
             /* [annotation][in] */ 
             _In_  DWORD *pdwCount);
         
         DECLSPEC_XFGVIRT(IWMPropertyVault, GetPropertyByName)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyByName )( 
-            __RPC__in IWMPropertyVault * This,
+            IWMPropertyVault * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][out] */ 
@@ -3483,7 +3483,7 @@ EXTERN_C const IID IID_IWMPropertyVault;
         
         DECLSPEC_XFGVIRT(IWMPropertyVault, SetProperty)
         HRESULT ( STDMETHODCALLTYPE *SetProperty )( 
-            __RPC__in IWMPropertyVault * This,
+            IWMPropertyVault * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][in] */ 
@@ -3495,7 +3495,7 @@ EXTERN_C const IID IID_IWMPropertyVault;
         
         DECLSPEC_XFGVIRT(IWMPropertyVault, GetPropertyByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyByIndex )( 
-            __RPC__in IWMPropertyVault * This,
+            IWMPropertyVault * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][size_is][out] */ 
@@ -3511,13 +3511,13 @@ EXTERN_C const IID IID_IWMPropertyVault;
         
         DECLSPEC_XFGVIRT(IWMPropertyVault, CopyPropertiesFrom)
         HRESULT ( STDMETHODCALLTYPE *CopyPropertiesFrom )( 
-            __RPC__in IWMPropertyVault * This,
+            IWMPropertyVault * This,
             /* [annotation][in] */ 
             _In_  IWMPropertyVault *pIWMPropertyVault);
         
         DECLSPEC_XFGVIRT(IWMPropertyVault, Clear)
         HRESULT ( STDMETHODCALLTYPE *Clear )( 
-            __RPC__in IWMPropertyVault * This);
+            IWMPropertyVault * This);
         
         END_INTERFACE
     } IWMPropertyVaultVtbl;
@@ -3607,7 +3607,7 @@ EXTERN_C const IID IID_IWMIStreamProps;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMIStreamProps * This,
+            IWMIStreamProps * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3615,15 +3615,15 @@ EXTERN_C const IID IID_IWMIStreamProps;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMIStreamProps * This);
+            IWMIStreamProps * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMIStreamProps * This);
+            IWMIStreamProps * This);
         
         DECLSPEC_XFGVIRT(IWMIStreamProps, GetProperty)
         HRESULT ( STDMETHODCALLTYPE *GetProperty )( 
-            __RPC__in IWMIStreamProps * This,
+            IWMIStreamProps * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][out] */ 
@@ -3752,7 +3752,7 @@ EXTERN_C const IID IID_IWMReader;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReader * This,
+            IWMReader * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3760,15 +3760,15 @@ EXTERN_C const IID IID_IWMReader;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReader * This);
+            IWMReader * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReader * This);
+            IWMReader * This);
         
         DECLSPEC_XFGVIRT(IWMReader, Open)
         HRESULT ( STDMETHODCALLTYPE *Open )( 
-            __RPC__in IWMReader * This,
+            IWMReader * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszURL,
             /* [annotation][in] */ 
@@ -3778,17 +3778,17 @@ EXTERN_C const IID IID_IWMReader;
         
         DECLSPEC_XFGVIRT(IWMReader, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            __RPC__in IWMReader * This);
+            IWMReader * This);
         
         DECLSPEC_XFGVIRT(IWMReader, GetOutputCount)
         HRESULT ( STDMETHODCALLTYPE *GetOutputCount )( 
-            __RPC__in IWMReader * This,
+            IWMReader * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcOutputs);
         
         DECLSPEC_XFGVIRT(IWMReader, GetOutputProps)
         HRESULT ( STDMETHODCALLTYPE *GetOutputProps )( 
-            __RPC__in IWMReader * This,
+            IWMReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -3796,7 +3796,7 @@ EXTERN_C const IID IID_IWMReader;
         
         DECLSPEC_XFGVIRT(IWMReader, SetOutputProps)
         HRESULT ( STDMETHODCALLTYPE *SetOutputProps )( 
-            __RPC__in IWMReader * This,
+            IWMReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -3804,7 +3804,7 @@ EXTERN_C const IID IID_IWMReader;
         
         DECLSPEC_XFGVIRT(IWMReader, GetOutputFormatCount)
         HRESULT ( STDMETHODCALLTYPE *GetOutputFormatCount )( 
-            __RPC__in IWMReader * This,
+            IWMReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNumber,
             /* [annotation][out] */ 
@@ -3812,7 +3812,7 @@ EXTERN_C const IID IID_IWMReader;
         
         DECLSPEC_XFGVIRT(IWMReader, GetOutputFormat)
         HRESULT ( STDMETHODCALLTYPE *GetOutputFormat )( 
-            __RPC__in IWMReader * This,
+            IWMReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNumber,
             /* [annotation][in] */ 
@@ -3822,7 +3822,7 @@ EXTERN_C const IID IID_IWMReader;
         
         DECLSPEC_XFGVIRT(IWMReader, Start)
         HRESULT ( STDMETHODCALLTYPE *Start )( 
-            __RPC__in IWMReader * This,
+            IWMReader * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsStart,
             /* [annotation][in] */ 
@@ -3834,15 +3834,15 @@ EXTERN_C const IID IID_IWMReader;
         
         DECLSPEC_XFGVIRT(IWMReader, Stop)
         HRESULT ( STDMETHODCALLTYPE *Stop )( 
-            __RPC__in IWMReader * This);
+            IWMReader * This);
         
         DECLSPEC_XFGVIRT(IWMReader, Pause)
         HRESULT ( STDMETHODCALLTYPE *Pause )( 
-            __RPC__in IWMReader * This);
+            IWMReader * This);
         
         DECLSPEC_XFGVIRT(IWMReader, Resume)
         HRESULT ( STDMETHODCALLTYPE *Resume )( 
-            __RPC__in IWMReader * This);
+            IWMReader * This);
         
         END_INTERFACE
     } IWMReaderVtbl;
@@ -4081,7 +4081,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4089,25 +4089,25 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMSyncReader * This);
+            IWMSyncReader * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMSyncReader * This);
+            IWMSyncReader * This);
         
         DECLSPEC_XFGVIRT(IWMSyncReader, Open)
         HRESULT ( STDMETHODCALLTYPE *Open )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename);
         
         DECLSPEC_XFGVIRT(IWMSyncReader, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            __RPC__in IWMSyncReader * This);
+            IWMSyncReader * This);
         
         DECLSPEC_XFGVIRT(IWMSyncReader, SetRange)
         HRESULT ( STDMETHODCALLTYPE *SetRange )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsStartTime,
             /* [annotation][in] */ 
@@ -4115,7 +4115,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, SetRangeByFrame)
         HRESULT ( STDMETHODCALLTYPE *SetRangeByFrame )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -4125,7 +4125,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetNextSample)
         HRESULT ( STDMETHODCALLTYPE *GetNextSample )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -4143,7 +4143,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, SetStreamsSelected)
         HRESULT ( STDMETHODCALLTYPE *SetStreamsSelected )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  WORD cStreamCount,
             /* [annotation][in] */ 
@@ -4153,7 +4153,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetStreamSelected)
         HRESULT ( STDMETHODCALLTYPE *GetStreamSelected )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -4161,7 +4161,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, SetReadStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *SetReadStreamSamples )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -4169,7 +4169,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetReadStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *GetReadStreamSamples )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -4177,7 +4177,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *GetOutputSetting )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -4191,7 +4191,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, SetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *SetOutputSetting )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -4205,13 +4205,13 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetOutputCount)
         HRESULT ( STDMETHODCALLTYPE *GetOutputCount )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcOutputs);
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetOutputProps)
         HRESULT ( STDMETHODCALLTYPE *GetOutputProps )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -4219,7 +4219,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, SetOutputProps)
         HRESULT ( STDMETHODCALLTYPE *SetOutputProps )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -4227,7 +4227,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetOutputFormatCount)
         HRESULT ( STDMETHODCALLTYPE *GetOutputFormatCount )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -4235,7 +4235,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetOutputFormat)
         HRESULT ( STDMETHODCALLTYPE *GetOutputFormat )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -4245,7 +4245,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetOutputNumberForStream)
         HRESULT ( STDMETHODCALLTYPE *GetOutputNumberForStream )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -4253,7 +4253,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetStreamNumberForOutput)
         HRESULT ( STDMETHODCALLTYPE *GetStreamNumberForOutput )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -4261,7 +4261,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetMaxOutputSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxOutputSampleSize )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutput,
             /* [annotation][out] */ 
@@ -4269,7 +4269,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetMaxStreamSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxStreamSampleSize )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  WORD wStream,
             /* [annotation][out] */ 
@@ -4277,7 +4277,7 @@ EXTERN_C const IID IID_IWMSyncReader;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, OpenStream)
         HRESULT ( STDMETHODCALLTYPE *OpenStream )( 
-            __RPC__in IWMSyncReader * This,
+            IWMSyncReader * This,
             /* [annotation][in] */ 
             _In_  IStream *pStream);
         
@@ -4446,7 +4446,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4454,25 +4454,25 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMSyncReader2 * This);
+            IWMSyncReader2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMSyncReader2 * This);
+            IWMSyncReader2 * This);
         
         DECLSPEC_XFGVIRT(IWMSyncReader, Open)
         HRESULT ( STDMETHODCALLTYPE *Open )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename);
         
         DECLSPEC_XFGVIRT(IWMSyncReader, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            __RPC__in IWMSyncReader2 * This);
+            IWMSyncReader2 * This);
         
         DECLSPEC_XFGVIRT(IWMSyncReader, SetRange)
         HRESULT ( STDMETHODCALLTYPE *SetRange )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsStartTime,
             /* [annotation][in] */ 
@@ -4480,7 +4480,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, SetRangeByFrame)
         HRESULT ( STDMETHODCALLTYPE *SetRangeByFrame )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -4490,7 +4490,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetNextSample)
         HRESULT ( STDMETHODCALLTYPE *GetNextSample )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -4508,7 +4508,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, SetStreamsSelected)
         HRESULT ( STDMETHODCALLTYPE *SetStreamsSelected )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  WORD cStreamCount,
             /* [annotation][in] */ 
@@ -4518,7 +4518,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetStreamSelected)
         HRESULT ( STDMETHODCALLTYPE *GetStreamSelected )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -4526,7 +4526,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, SetReadStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *SetReadStreamSamples )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -4534,7 +4534,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetReadStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *GetReadStreamSamples )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -4542,7 +4542,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *GetOutputSetting )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -4556,7 +4556,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, SetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *SetOutputSetting )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -4570,13 +4570,13 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetOutputCount)
         HRESULT ( STDMETHODCALLTYPE *GetOutputCount )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcOutputs);
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetOutputProps)
         HRESULT ( STDMETHODCALLTYPE *GetOutputProps )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -4584,7 +4584,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, SetOutputProps)
         HRESULT ( STDMETHODCALLTYPE *SetOutputProps )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -4592,7 +4592,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetOutputFormatCount)
         HRESULT ( STDMETHODCALLTYPE *GetOutputFormatCount )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -4600,7 +4600,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetOutputFormat)
         HRESULT ( STDMETHODCALLTYPE *GetOutputFormat )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -4610,7 +4610,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetOutputNumberForStream)
         HRESULT ( STDMETHODCALLTYPE *GetOutputNumberForStream )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -4618,7 +4618,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetStreamNumberForOutput)
         HRESULT ( STDMETHODCALLTYPE *GetStreamNumberForOutput )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -4626,7 +4626,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetMaxOutputSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxOutputSampleSize )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutput,
             /* [annotation][out] */ 
@@ -4634,7 +4634,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, GetMaxStreamSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxStreamSampleSize )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStream,
             /* [annotation][out] */ 
@@ -4642,13 +4642,13 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader, OpenStream)
         HRESULT ( STDMETHODCALLTYPE *OpenStream )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  IStream *pStream);
         
         DECLSPEC_XFGVIRT(IWMSyncReader2, SetRangeByTimecode)
         HRESULT ( STDMETHODCALLTYPE *SetRangeByTimecode )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -4658,7 +4658,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader2, SetRangeByFrameEx)
         HRESULT ( STDMETHODCALLTYPE *SetRangeByFrameEx )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -4670,7 +4670,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader2, SetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForOutput )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -4678,7 +4678,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader2, GetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForOutput )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -4686,7 +4686,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader2, SetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForStream )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -4694,7 +4694,7 @@ EXTERN_C const IID IID_IWMSyncReader2;
         
         DECLSPEC_XFGVIRT(IWMSyncReader2, GetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForStream )( 
-            __RPC__in IWMSyncReader2 * This,
+            IWMSyncReader2 * This,
             /* [annotation][in] */ 
             _In_  WORD dwSreamNum,
             /* [annotation][out] */ 
@@ -4854,7 +4854,7 @@ EXTERN_C const IID IID_IWMOutputMediaProps;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMOutputMediaProps * This,
+            IWMOutputMediaProps * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4862,21 +4862,21 @@ EXTERN_C const IID IID_IWMOutputMediaProps;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMOutputMediaProps * This);
+            IWMOutputMediaProps * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMOutputMediaProps * This);
+            IWMOutputMediaProps * This);
         
         DECLSPEC_XFGVIRT(IWMMediaProps, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
-            __RPC__in IWMOutputMediaProps * This,
+            IWMOutputMediaProps * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidType);
         
         DECLSPEC_XFGVIRT(IWMMediaProps, GetMediaType)
         HRESULT ( STDMETHODCALLTYPE *GetMediaType )( 
-            __RPC__in IWMOutputMediaProps * This,
+            IWMOutputMediaProps * This,
             /* [annotation][out] */ 
             _Out_  WM_MEDIA_TYPE *pType,
             /* [annotation][out][in] */ 
@@ -4884,13 +4884,13 @@ EXTERN_C const IID IID_IWMOutputMediaProps;
         
         DECLSPEC_XFGVIRT(IWMMediaProps, SetMediaType)
         HRESULT ( STDMETHODCALLTYPE *SetMediaType )( 
-            __RPC__in IWMOutputMediaProps * This,
+            IWMOutputMediaProps * This,
             /* [annotation][in] */ 
             _In_  WM_MEDIA_TYPE *pType);
         
         DECLSPEC_XFGVIRT(IWMOutputMediaProps, GetStreamGroupName)
         HRESULT ( STDMETHODCALLTYPE *GetStreamGroupName )( 
-            __RPC__in IWMOutputMediaProps * This,
+            IWMOutputMediaProps * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchName)  WCHAR *pwszName,
             /* [annotation][out][in] */ 
@@ -4898,7 +4898,7 @@ EXTERN_C const IID IID_IWMOutputMediaProps;
         
         DECLSPEC_XFGVIRT(IWMOutputMediaProps, GetConnectionName)
         HRESULT ( STDMETHODCALLTYPE *GetConnectionName )( 
-            __RPC__in IWMOutputMediaProps * This,
+            IWMOutputMediaProps * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchName)  WCHAR *pwszName,
             /* [annotation][out][in] */ 
@@ -4992,7 +4992,7 @@ EXTERN_C const IID IID_IWMStatusCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMStatusCallback * This,
+            IWMStatusCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5000,15 +5000,15 @@ EXTERN_C const IID IID_IWMStatusCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMStatusCallback * This);
+            IWMStatusCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMStatusCallback * This);
+            IWMStatusCallback * This);
         
         DECLSPEC_XFGVIRT(IWMStatusCallback, OnStatus)
         HRESULT ( STDMETHODCALLTYPE *OnStatus )( 
-            __RPC__in IWMStatusCallback * This,
+            IWMStatusCallback * This,
             /* [annotation][in] */ 
             _In_  WMT_STATUS Status,
             /* [annotation][in] */ 
@@ -5097,7 +5097,7 @@ EXTERN_C const IID IID_IWMReaderCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderCallback * This,
+            IWMReaderCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5105,15 +5105,15 @@ EXTERN_C const IID IID_IWMReaderCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderCallback * This);
+            IWMReaderCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderCallback * This);
+            IWMReaderCallback * This);
         
         DECLSPEC_XFGVIRT(IWMStatusCallback, OnStatus)
         HRESULT ( STDMETHODCALLTYPE *OnStatus )( 
-            __RPC__in IWMReaderCallback * This,
+            IWMReaderCallback * This,
             /* [annotation][in] */ 
             _In_  WMT_STATUS Status,
             /* [annotation][in] */ 
@@ -5127,7 +5127,7 @@ EXTERN_C const IID IID_IWMReaderCallback;
         
         DECLSPEC_XFGVIRT(IWMReaderCallback, OnSample)
         HRESULT ( STDMETHODCALLTYPE *OnSample )( 
-            __RPC__in IWMReaderCallback * This,
+            IWMReaderCallback * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -5226,7 +5226,7 @@ EXTERN_C const IID IID_IWMCredentialCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMCredentialCallback * This,
+            IWMCredentialCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5234,15 +5234,15 @@ EXTERN_C const IID IID_IWMCredentialCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMCredentialCallback * This);
+            IWMCredentialCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMCredentialCallback * This);
+            IWMCredentialCallback * This);
         
         DECLSPEC_XFGVIRT(IWMCredentialCallback, AcquireCredentials)
         HRESULT ( STDMETHODCALLTYPE *AcquireCredentials )( 
-            __RPC__in IWMCredentialCallback * This,
+            IWMCredentialCallback * This,
             /* [annotation][in] */ 
             _In_  WCHAR *pwszRealm,
             /* [annotation][in] */ 
@@ -5331,7 +5331,7 @@ EXTERN_C const IID IID_IWMMetadataEditor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMMetadataEditor * This,
+            IWMMetadataEditor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5339,25 +5339,25 @@ EXTERN_C const IID IID_IWMMetadataEditor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMMetadataEditor * This);
+            IWMMetadataEditor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMMetadataEditor * This);
+            IWMMetadataEditor * This);
         
         DECLSPEC_XFGVIRT(IWMMetadataEditor, Open)
         HRESULT ( STDMETHODCALLTYPE *Open )( 
-            __RPC__in IWMMetadataEditor * This,
+            IWMMetadataEditor * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename);
         
         DECLSPEC_XFGVIRT(IWMMetadataEditor, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            __RPC__in IWMMetadataEditor * This);
+            IWMMetadataEditor * This);
         
         DECLSPEC_XFGVIRT(IWMMetadataEditor, Flush)
         HRESULT ( STDMETHODCALLTYPE *Flush )( 
-            __RPC__in IWMMetadataEditor * This);
+            IWMMetadataEditor * This);
         
         END_INTERFACE
     } IWMMetadataEditorVtbl;
@@ -5436,7 +5436,7 @@ EXTERN_C const IID IID_IWMMetadataEditor2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMMetadataEditor2 * This,
+            IWMMetadataEditor2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5444,29 +5444,29 @@ EXTERN_C const IID IID_IWMMetadataEditor2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMMetadataEditor2 * This);
+            IWMMetadataEditor2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMMetadataEditor2 * This);
+            IWMMetadataEditor2 * This);
         
         DECLSPEC_XFGVIRT(IWMMetadataEditor, Open)
         HRESULT ( STDMETHODCALLTYPE *Open )( 
-            __RPC__in IWMMetadataEditor2 * This,
+            IWMMetadataEditor2 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename);
         
         DECLSPEC_XFGVIRT(IWMMetadataEditor, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            __RPC__in IWMMetadataEditor2 * This);
+            IWMMetadataEditor2 * This);
         
         DECLSPEC_XFGVIRT(IWMMetadataEditor, Flush)
         HRESULT ( STDMETHODCALLTYPE *Flush )( 
-            __RPC__in IWMMetadataEditor2 * This);
+            IWMMetadataEditor2 * This);
         
         DECLSPEC_XFGVIRT(IWMMetadataEditor2, OpenEx)
         HRESULT ( STDMETHODCALLTYPE *OpenEx )( 
-            __RPC__in IWMMetadataEditor2 * This,
+            IWMMetadataEditor2 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename,
             /* [annotation][in] */ 
@@ -5557,7 +5557,7 @@ EXTERN_C const IID IID_IWMDRMEditor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMDRMEditor * This,
+            IWMDRMEditor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5565,15 +5565,15 @@ EXTERN_C const IID IID_IWMDRMEditor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMDRMEditor * This);
+            IWMDRMEditor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMDRMEditor * This);
+            IWMDRMEditor * This);
         
         DECLSPEC_XFGVIRT(IWMDRMEditor, GetDRMProperty)
         HRESULT ( STDMETHODCALLTYPE *GetDRMProperty )( 
-            __RPC__in IWMDRMEditor * This,
+            IWMDRMEditor * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwstrName,
             /* [annotation][out] */ 
@@ -5746,7 +5746,7 @@ EXTERN_C const IID IID_IWMHeaderInfo;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMHeaderInfo * This,
+            IWMHeaderInfo * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5754,15 +5754,15 @@ EXTERN_C const IID IID_IWMHeaderInfo;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMHeaderInfo * This);
+            IWMHeaderInfo * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMHeaderInfo * This);
+            IWMHeaderInfo * This);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetAttributeCount)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeCount )( 
-            __RPC__in IWMHeaderInfo * This,
+            IWMHeaderInfo * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -5770,7 +5770,7 @@ EXTERN_C const IID IID_IWMHeaderInfo;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetAttributeByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeByIndex )( 
-            __RPC__in IWMHeaderInfo * This,
+            IWMHeaderInfo * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex,
             /* [annotation][out][in] */ 
@@ -5788,7 +5788,7 @@ EXTERN_C const IID IID_IWMHeaderInfo;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetAttributeByName)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeByName )( 
-            __RPC__in IWMHeaderInfo * This,
+            IWMHeaderInfo * This,
             /* [annotation][out][in] */ 
             _Inout_  WORD *pwStreamNum,
             /* [annotation][in] */ 
@@ -5802,7 +5802,7 @@ EXTERN_C const IID IID_IWMHeaderInfo;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, SetAttribute)
         HRESULT ( STDMETHODCALLTYPE *SetAttribute )( 
-            __RPC__in IWMHeaderInfo * This,
+            IWMHeaderInfo * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -5816,13 +5816,13 @@ EXTERN_C const IID IID_IWMHeaderInfo;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetMarkerCount)
         HRESULT ( STDMETHODCALLTYPE *GetMarkerCount )( 
-            __RPC__in IWMHeaderInfo * This,
+            IWMHeaderInfo * This,
             /* [annotation][out] */ 
             _Out_  WORD *pcMarkers);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetMarker)
         HRESULT ( STDMETHODCALLTYPE *GetMarker )( 
-            __RPC__in IWMHeaderInfo * This,
+            IWMHeaderInfo * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex,
             /* [annotation][size_is][out] */ 
@@ -5834,7 +5834,7 @@ EXTERN_C const IID IID_IWMHeaderInfo;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, AddMarker)
         HRESULT ( STDMETHODCALLTYPE *AddMarker )( 
-            __RPC__in IWMHeaderInfo * This,
+            IWMHeaderInfo * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszMarkerName,
             /* [annotation][in] */ 
@@ -5842,19 +5842,19 @@ EXTERN_C const IID IID_IWMHeaderInfo;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, RemoveMarker)
         HRESULT ( STDMETHODCALLTYPE *RemoveMarker )( 
-            __RPC__in IWMHeaderInfo * This,
+            IWMHeaderInfo * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetScriptCount)
         HRESULT ( STDMETHODCALLTYPE *GetScriptCount )( 
-            __RPC__in IWMHeaderInfo * This,
+            IWMHeaderInfo * This,
             /* [annotation][out] */ 
             _Out_  WORD *pcScripts);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetScript)
         HRESULT ( STDMETHODCALLTYPE *GetScript )( 
-            __RPC__in IWMHeaderInfo * This,
+            IWMHeaderInfo * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex,
             /* [annotation][size_is][out] */ 
@@ -5870,7 +5870,7 @@ EXTERN_C const IID IID_IWMHeaderInfo;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, AddScript)
         HRESULT ( STDMETHODCALLTYPE *AddScript )( 
-            __RPC__in IWMHeaderInfo * This,
+            IWMHeaderInfo * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszType,
             /* [annotation][in] */ 
@@ -5880,7 +5880,7 @@ EXTERN_C const IID IID_IWMHeaderInfo;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, RemoveScript)
         HRESULT ( STDMETHODCALLTYPE *RemoveScript )( 
-            __RPC__in IWMHeaderInfo * This,
+            IWMHeaderInfo * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex);
         
@@ -6002,7 +6002,7 @@ EXTERN_C const IID IID_IWMHeaderInfo2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6010,15 +6010,15 @@ EXTERN_C const IID IID_IWMHeaderInfo2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMHeaderInfo2 * This);
+            IWMHeaderInfo2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMHeaderInfo2 * This);
+            IWMHeaderInfo2 * This);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetAttributeCount)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeCount )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -6026,7 +6026,7 @@ EXTERN_C const IID IID_IWMHeaderInfo2;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetAttributeByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeByIndex )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex,
             /* [annotation][out][in] */ 
@@ -6044,7 +6044,7 @@ EXTERN_C const IID IID_IWMHeaderInfo2;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetAttributeByName)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeByName )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][out][in] */ 
             _Inout_  WORD *pwStreamNum,
             /* [annotation][in] */ 
@@ -6058,7 +6058,7 @@ EXTERN_C const IID IID_IWMHeaderInfo2;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, SetAttribute)
         HRESULT ( STDMETHODCALLTYPE *SetAttribute )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -6072,13 +6072,13 @@ EXTERN_C const IID IID_IWMHeaderInfo2;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetMarkerCount)
         HRESULT ( STDMETHODCALLTYPE *GetMarkerCount )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][out] */ 
             _Out_  WORD *pcMarkers);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetMarker)
         HRESULT ( STDMETHODCALLTYPE *GetMarker )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex,
             /* [annotation][size_is][out] */ 
@@ -6090,7 +6090,7 @@ EXTERN_C const IID IID_IWMHeaderInfo2;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, AddMarker)
         HRESULT ( STDMETHODCALLTYPE *AddMarker )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszMarkerName,
             /* [annotation][in] */ 
@@ -6098,19 +6098,19 @@ EXTERN_C const IID IID_IWMHeaderInfo2;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, RemoveMarker)
         HRESULT ( STDMETHODCALLTYPE *RemoveMarker )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetScriptCount)
         HRESULT ( STDMETHODCALLTYPE *GetScriptCount )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][out] */ 
             _Out_  WORD *pcScripts);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetScript)
         HRESULT ( STDMETHODCALLTYPE *GetScript )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex,
             /* [annotation][size_is][out] */ 
@@ -6126,7 +6126,7 @@ EXTERN_C const IID IID_IWMHeaderInfo2;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, AddScript)
         HRESULT ( STDMETHODCALLTYPE *AddScript )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszType,
             /* [annotation][in] */ 
@@ -6136,19 +6136,19 @@ EXTERN_C const IID IID_IWMHeaderInfo2;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, RemoveScript)
         HRESULT ( STDMETHODCALLTYPE *RemoveScript )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo2, GetCodecInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetCodecInfoCount )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcCodecInfos);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo2, GetCodecInfo)
         HRESULT ( STDMETHODCALLTYPE *GetCodecInfo )( 
-            __RPC__in IWMHeaderInfo2 * This,
+            IWMHeaderInfo2 * This,
             /* [annotation][in] */ 
             _In_  DWORD wIndex,
             /* [annotation][out][in] */ 
@@ -6353,7 +6353,7 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6361,15 +6361,15 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMHeaderInfo3 * This);
+            IWMHeaderInfo3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMHeaderInfo3 * This);
+            IWMHeaderInfo3 * This);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetAttributeCount)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeCount )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -6377,7 +6377,7 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetAttributeByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeByIndex )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex,
             /* [annotation][out][in] */ 
@@ -6395,7 +6395,7 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetAttributeByName)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeByName )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][out][in] */ 
             _Inout_  WORD *pwStreamNum,
             /* [annotation][in] */ 
@@ -6409,7 +6409,7 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, SetAttribute)
         HRESULT ( STDMETHODCALLTYPE *SetAttribute )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -6423,13 +6423,13 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetMarkerCount)
         HRESULT ( STDMETHODCALLTYPE *GetMarkerCount )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][out] */ 
             _Out_  WORD *pcMarkers);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetMarker)
         HRESULT ( STDMETHODCALLTYPE *GetMarker )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex,
             /* [annotation][size_is][out] */ 
@@ -6441,7 +6441,7 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, AddMarker)
         HRESULT ( STDMETHODCALLTYPE *AddMarker )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszMarkerName,
             /* [annotation][in] */ 
@@ -6449,19 +6449,19 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, RemoveMarker)
         HRESULT ( STDMETHODCALLTYPE *RemoveMarker )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetScriptCount)
         HRESULT ( STDMETHODCALLTYPE *GetScriptCount )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][out] */ 
             _Out_  WORD *pcScripts);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, GetScript)
         HRESULT ( STDMETHODCALLTYPE *GetScript )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex,
             /* [annotation][size_is][out] */ 
@@ -6477,7 +6477,7 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, AddScript)
         HRESULT ( STDMETHODCALLTYPE *AddScript )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszType,
             /* [annotation][in] */ 
@@ -6487,19 +6487,19 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo, RemoveScript)
         HRESULT ( STDMETHODCALLTYPE *RemoveScript )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo2, GetCodecInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetCodecInfoCount )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcCodecInfos);
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo2, GetCodecInfo)
         HRESULT ( STDMETHODCALLTYPE *GetCodecInfo )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  DWORD wIndex,
             /* [annotation][out][in] */ 
@@ -6519,7 +6519,7 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo3, GetAttributeCountEx)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeCountEx )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -6527,7 +6527,7 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo3, GetAttributeIndices)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeIndices )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -6541,7 +6541,7 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo3, GetAttributeByIndexEx)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeByIndexEx )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -6561,7 +6561,7 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo3, ModifyAttribute)
         HRESULT ( STDMETHODCALLTYPE *ModifyAttribute )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -6577,7 +6577,7 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo3, AddAttribute)
         HRESULT ( STDMETHODCALLTYPE *AddAttribute )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -6595,7 +6595,7 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo3, DeleteAttribute)
         HRESULT ( STDMETHODCALLTYPE *DeleteAttribute )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -6603,7 +6603,7 @@ EXTERN_C const IID IID_IWMHeaderInfo3;
         
         DECLSPEC_XFGVIRT(IWMHeaderInfo3, AddCodecInfo)
         HRESULT ( STDMETHODCALLTYPE *AddCodecInfo )( 
-            __RPC__in IWMHeaderInfo3 * This,
+            IWMHeaderInfo3 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszName,
             /* [annotation][in] */ 
@@ -6776,7 +6776,7 @@ EXTERN_C const IID IID_IWMProfileManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMProfileManager * This,
+            IWMProfileManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6784,15 +6784,15 @@ EXTERN_C const IID IID_IWMProfileManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMProfileManager * This);
+            IWMProfileManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMProfileManager * This);
+            IWMProfileManager * This);
         
         DECLSPEC_XFGVIRT(IWMProfileManager, CreateEmptyProfile)
         HRESULT ( STDMETHODCALLTYPE *CreateEmptyProfile )( 
-            __RPC__in IWMProfileManager * This,
+            IWMProfileManager * This,
             /* [annotation][in] */ 
             _In_  WMT_VERSION dwVersion,
             /* [annotation][out] */ 
@@ -6800,7 +6800,7 @@ EXTERN_C const IID IID_IWMProfileManager;
         
         DECLSPEC_XFGVIRT(IWMProfileManager, LoadProfileByID)
         HRESULT ( STDMETHODCALLTYPE *LoadProfileByID )( 
-            __RPC__in IWMProfileManager * This,
+            IWMProfileManager * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidProfile,
             /* [annotation][out] */ 
@@ -6808,7 +6808,7 @@ EXTERN_C const IID IID_IWMProfileManager;
         
         DECLSPEC_XFGVIRT(IWMProfileManager, LoadProfileByData)
         HRESULT ( STDMETHODCALLTYPE *LoadProfileByData )( 
-            __RPC__in IWMProfileManager * This,
+            IWMProfileManager * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszProfile,
             /* [annotation][out] */ 
@@ -6816,7 +6816,7 @@ EXTERN_C const IID IID_IWMProfileManager;
         
         DECLSPEC_XFGVIRT(IWMProfileManager, SaveProfile)
         HRESULT ( STDMETHODCALLTYPE *SaveProfile )( 
-            __RPC__in IWMProfileManager * This,
+            IWMProfileManager * This,
             /* [annotation][in] */ 
             _In_  IWMProfile *pIWMProfile,
             /* [annotation][in] */ 
@@ -6826,13 +6826,13 @@ EXTERN_C const IID IID_IWMProfileManager;
         
         DECLSPEC_XFGVIRT(IWMProfileManager, GetSystemProfileCount)
         HRESULT ( STDMETHODCALLTYPE *GetSystemProfileCount )( 
-            __RPC__in IWMProfileManager * This,
+            IWMProfileManager * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcProfiles);
         
         DECLSPEC_XFGVIRT(IWMProfileManager, LoadSystemProfile)
         HRESULT ( STDMETHODCALLTYPE *LoadSystemProfile )( 
-            __RPC__in IWMProfileManager * This,
+            IWMProfileManager * This,
             /* [annotation][in] */ 
             _In_  DWORD dwProfileIndex,
             /* [annotation][out] */ 
@@ -6906,8 +6906,7 @@ EXTERN_C const IID IID_IWMProfileManager2;
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE GetSystemProfileVersion( 
-            /* [annotation][out] */ 
-            _Out_  WMT_VERSION *pdwVersion) = 0;
+            WMT_VERSION *pdwVersion) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSystemProfileVersion( 
             WMT_VERSION dwVersion) = 0;
@@ -6923,7 +6922,7 @@ EXTERN_C const IID IID_IWMProfileManager2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMProfileManager2 * This,
+            IWMProfileManager2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6931,15 +6930,15 @@ EXTERN_C const IID IID_IWMProfileManager2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMProfileManager2 * This);
+            IWMProfileManager2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMProfileManager2 * This);
+            IWMProfileManager2 * This);
         
         DECLSPEC_XFGVIRT(IWMProfileManager, CreateEmptyProfile)
         HRESULT ( STDMETHODCALLTYPE *CreateEmptyProfile )( 
-            __RPC__in IWMProfileManager2 * This,
+            IWMProfileManager2 * This,
             /* [annotation][in] */ 
             _In_  WMT_VERSION dwVersion,
             /* [annotation][out] */ 
@@ -6947,7 +6946,7 @@ EXTERN_C const IID IID_IWMProfileManager2;
         
         DECLSPEC_XFGVIRT(IWMProfileManager, LoadProfileByID)
         HRESULT ( STDMETHODCALLTYPE *LoadProfileByID )( 
-            __RPC__in IWMProfileManager2 * This,
+            IWMProfileManager2 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidProfile,
             /* [annotation][out] */ 
@@ -6955,7 +6954,7 @@ EXTERN_C const IID IID_IWMProfileManager2;
         
         DECLSPEC_XFGVIRT(IWMProfileManager, LoadProfileByData)
         HRESULT ( STDMETHODCALLTYPE *LoadProfileByData )( 
-            __RPC__in IWMProfileManager2 * This,
+            IWMProfileManager2 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszProfile,
             /* [annotation][out] */ 
@@ -6963,7 +6962,7 @@ EXTERN_C const IID IID_IWMProfileManager2;
         
         DECLSPEC_XFGVIRT(IWMProfileManager, SaveProfile)
         HRESULT ( STDMETHODCALLTYPE *SaveProfile )( 
-            __RPC__in IWMProfileManager2 * This,
+            IWMProfileManager2 * This,
             /* [annotation][in] */ 
             _In_  IWMProfile *pIWMProfile,
             /* [annotation][in] */ 
@@ -6973,13 +6972,13 @@ EXTERN_C const IID IID_IWMProfileManager2;
         
         DECLSPEC_XFGVIRT(IWMProfileManager, GetSystemProfileCount)
         HRESULT ( STDMETHODCALLTYPE *GetSystemProfileCount )( 
-            __RPC__in IWMProfileManager2 * This,
+            IWMProfileManager2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcProfiles);
         
         DECLSPEC_XFGVIRT(IWMProfileManager, LoadSystemProfile)
         HRESULT ( STDMETHODCALLTYPE *LoadSystemProfile )( 
-            __RPC__in IWMProfileManager2 * This,
+            IWMProfileManager2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwProfileIndex,
             /* [annotation][out] */ 
@@ -6987,13 +6986,12 @@ EXTERN_C const IID IID_IWMProfileManager2;
         
         DECLSPEC_XFGVIRT(IWMProfileManager2, GetSystemProfileVersion)
         HRESULT ( STDMETHODCALLTYPE *GetSystemProfileVersion )( 
-            __RPC__in IWMProfileManager2 * This,
-            /* [annotation][out] */ 
-            _Out_  WMT_VERSION *pdwVersion);
+            IWMProfileManager2 * This,
+            WMT_VERSION *pdwVersion);
         
         DECLSPEC_XFGVIRT(IWMProfileManager2, SetSystemProfileVersion)
         HRESULT ( STDMETHODCALLTYPE *SetSystemProfileVersion )( 
-            __RPC__in IWMProfileManager2 * This,
+            IWMProfileManager2 * This,
             WMT_VERSION dwVersion);
         
         END_INTERFACE
@@ -7071,8 +7069,7 @@ EXTERN_C const IID IID_IWMProfileManagerLanguage;
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE GetUserLanguageID( 
-            /* [annotation][out] */ 
-            _Out_  WORD *wLangID) = 0;
+            WORD *wLangID) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetUserLanguageID( 
             WORD wLangID) = 0;
@@ -7088,7 +7085,7 @@ EXTERN_C const IID IID_IWMProfileManagerLanguage;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMProfileManagerLanguage * This,
+            IWMProfileManagerLanguage * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7096,21 +7093,20 @@ EXTERN_C const IID IID_IWMProfileManagerLanguage;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMProfileManagerLanguage * This);
+            IWMProfileManagerLanguage * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMProfileManagerLanguage * This);
+            IWMProfileManagerLanguage * This);
         
         DECLSPEC_XFGVIRT(IWMProfileManagerLanguage, GetUserLanguageID)
         HRESULT ( STDMETHODCALLTYPE *GetUserLanguageID )( 
-            __RPC__in IWMProfileManagerLanguage * This,
-            /* [annotation][out] */ 
-            _Out_  WORD *wLangID);
+            IWMProfileManagerLanguage * This,
+            WORD *wLangID);
         
         DECLSPEC_XFGVIRT(IWMProfileManagerLanguage, SetUserLanguageID)
         HRESULT ( STDMETHODCALLTYPE *SetUserLanguageID )( 
-            __RPC__in IWMProfileManagerLanguage * This,
+            IWMProfileManagerLanguage * This,
             WORD wLangID);
         
         END_INTERFACE
@@ -7263,7 +7259,7 @@ EXTERN_C const IID IID_IWMProfile;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7271,21 +7267,21 @@ EXTERN_C const IID IID_IWMProfile;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMProfile * This);
+            IWMProfile * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMProfile * This);
+            IWMProfile * This);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetVersion)
         HRESULT ( STDMETHODCALLTYPE *GetVersion )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][out] */ 
             _Out_  WMT_VERSION *pdwVersion);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetName)
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchName)  WCHAR *pwszName,
             /* [annotation][out][in] */ 
@@ -7293,13 +7289,13 @@ EXTERN_C const IID IID_IWMProfile;
         
         DECLSPEC_XFGVIRT(IWMProfile, SetName)
         HRESULT ( STDMETHODCALLTYPE *SetName )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszName);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetDescription)
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchDescription)  WCHAR *pwszDescription,
             /* [annotation][out][in] */ 
@@ -7307,19 +7303,19 @@ EXTERN_C const IID IID_IWMProfile;
         
         DECLSPEC_XFGVIRT(IWMProfile, SetDescription)
         HRESULT ( STDMETHODCALLTYPE *SetDescription )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszDescription);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetStreamCount)
         HRESULT ( STDMETHODCALLTYPE *GetStreamCount )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcStreams);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamIndex,
             /* [annotation][out] */ 
@@ -7327,7 +7323,7 @@ EXTERN_C const IID IID_IWMProfile;
         
         DECLSPEC_XFGVIRT(IWMProfile, GetStreamByNumber)
         HRESULT ( STDMETHODCALLTYPE *GetStreamByNumber )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -7335,31 +7331,31 @@ EXTERN_C const IID IID_IWMProfile;
         
         DECLSPEC_XFGVIRT(IWMProfile, RemoveStream)
         HRESULT ( STDMETHODCALLTYPE *RemoveStream )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][in] */ 
             _In_  IWMStreamConfig *pConfig);
         
         DECLSPEC_XFGVIRT(IWMProfile, RemoveStreamByNumber)
         HRESULT ( STDMETHODCALLTYPE *RemoveStreamByNumber )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
         DECLSPEC_XFGVIRT(IWMProfile, AddStream)
         HRESULT ( STDMETHODCALLTYPE *AddStream )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][in] */ 
             _In_  IWMStreamConfig *pConfig);
         
         DECLSPEC_XFGVIRT(IWMProfile, ReconfigStream)
         HRESULT ( STDMETHODCALLTYPE *ReconfigStream )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][in] */ 
             _In_  IWMStreamConfig *pConfig);
         
         DECLSPEC_XFGVIRT(IWMProfile, CreateNewStream)
         HRESULT ( STDMETHODCALLTYPE *CreateNewStream )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidStreamType,
             /* [annotation][out] */ 
@@ -7367,13 +7363,13 @@ EXTERN_C const IID IID_IWMProfile;
         
         DECLSPEC_XFGVIRT(IWMProfile, GetMutualExclusionCount)
         HRESULT ( STDMETHODCALLTYPE *GetMutualExclusionCount )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcME);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetMutualExclusion)
         HRESULT ( STDMETHODCALLTYPE *GetMutualExclusion )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][in] */ 
             _In_  DWORD dwMEIndex,
             /* [annotation][out] */ 
@@ -7381,19 +7377,19 @@ EXTERN_C const IID IID_IWMProfile;
         
         DECLSPEC_XFGVIRT(IWMProfile, RemoveMutualExclusion)
         HRESULT ( STDMETHODCALLTYPE *RemoveMutualExclusion )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][in] */ 
             _In_  IWMMutualExclusion *pME);
         
         DECLSPEC_XFGVIRT(IWMProfile, AddMutualExclusion)
         HRESULT ( STDMETHODCALLTYPE *AddMutualExclusion )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][in] */ 
             _In_  IWMMutualExclusion *pME);
         
         DECLSPEC_XFGVIRT(IWMProfile, CreateNewMutualExclusion)
         HRESULT ( STDMETHODCALLTYPE *CreateNewMutualExclusion )( 
-            __RPC__in IWMProfile * This,
+            IWMProfile * This,
             /* [annotation][out] */ 
             _Out_  IWMMutualExclusion **ppME);
         
@@ -7515,7 +7511,7 @@ EXTERN_C const IID IID_IWMProfile2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7523,21 +7519,21 @@ EXTERN_C const IID IID_IWMProfile2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMProfile2 * This);
+            IWMProfile2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMProfile2 * This);
+            IWMProfile2 * This);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetVersion)
         HRESULT ( STDMETHODCALLTYPE *GetVersion )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][out] */ 
             _Out_  WMT_VERSION *pdwVersion);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetName)
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchName)  WCHAR *pwszName,
             /* [annotation][out][in] */ 
@@ -7545,13 +7541,13 @@ EXTERN_C const IID IID_IWMProfile2;
         
         DECLSPEC_XFGVIRT(IWMProfile, SetName)
         HRESULT ( STDMETHODCALLTYPE *SetName )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszName);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetDescription)
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchDescription)  WCHAR *pwszDescription,
             /* [annotation][out][in] */ 
@@ -7559,19 +7555,19 @@ EXTERN_C const IID IID_IWMProfile2;
         
         DECLSPEC_XFGVIRT(IWMProfile, SetDescription)
         HRESULT ( STDMETHODCALLTYPE *SetDescription )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszDescription);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetStreamCount)
         HRESULT ( STDMETHODCALLTYPE *GetStreamCount )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcStreams);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamIndex,
             /* [annotation][out] */ 
@@ -7579,7 +7575,7 @@ EXTERN_C const IID IID_IWMProfile2;
         
         DECLSPEC_XFGVIRT(IWMProfile, GetStreamByNumber)
         HRESULT ( STDMETHODCALLTYPE *GetStreamByNumber )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -7587,31 +7583,31 @@ EXTERN_C const IID IID_IWMProfile2;
         
         DECLSPEC_XFGVIRT(IWMProfile, RemoveStream)
         HRESULT ( STDMETHODCALLTYPE *RemoveStream )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][in] */ 
             _In_  IWMStreamConfig *pConfig);
         
         DECLSPEC_XFGVIRT(IWMProfile, RemoveStreamByNumber)
         HRESULT ( STDMETHODCALLTYPE *RemoveStreamByNumber )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
         DECLSPEC_XFGVIRT(IWMProfile, AddStream)
         HRESULT ( STDMETHODCALLTYPE *AddStream )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][in] */ 
             _In_  IWMStreamConfig *pConfig);
         
         DECLSPEC_XFGVIRT(IWMProfile, ReconfigStream)
         HRESULT ( STDMETHODCALLTYPE *ReconfigStream )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][in] */ 
             _In_  IWMStreamConfig *pConfig);
         
         DECLSPEC_XFGVIRT(IWMProfile, CreateNewStream)
         HRESULT ( STDMETHODCALLTYPE *CreateNewStream )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidStreamType,
             /* [annotation][out] */ 
@@ -7619,13 +7615,13 @@ EXTERN_C const IID IID_IWMProfile2;
         
         DECLSPEC_XFGVIRT(IWMProfile, GetMutualExclusionCount)
         HRESULT ( STDMETHODCALLTYPE *GetMutualExclusionCount )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcME);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetMutualExclusion)
         HRESULT ( STDMETHODCALLTYPE *GetMutualExclusion )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwMEIndex,
             /* [annotation][out] */ 
@@ -7633,25 +7629,25 @@ EXTERN_C const IID IID_IWMProfile2;
         
         DECLSPEC_XFGVIRT(IWMProfile, RemoveMutualExclusion)
         HRESULT ( STDMETHODCALLTYPE *RemoveMutualExclusion )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][in] */ 
             _In_  IWMMutualExclusion *pME);
         
         DECLSPEC_XFGVIRT(IWMProfile, AddMutualExclusion)
         HRESULT ( STDMETHODCALLTYPE *AddMutualExclusion )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][in] */ 
             _In_  IWMMutualExclusion *pME);
         
         DECLSPEC_XFGVIRT(IWMProfile, CreateNewMutualExclusion)
         HRESULT ( STDMETHODCALLTYPE *CreateNewMutualExclusion )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][out] */ 
             _Out_  IWMMutualExclusion **ppME);
         
         DECLSPEC_XFGVIRT(IWMProfile2, GetProfileID)
         HRESULT ( STDMETHODCALLTYPE *GetProfileID )( 
-            __RPC__in IWMProfile2 * This,
+            IWMProfile2 * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidID);
         
@@ -7823,7 +7819,7 @@ EXTERN_C const IID IID_IWMProfile3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7831,21 +7827,21 @@ EXTERN_C const IID IID_IWMProfile3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMProfile3 * This);
+            IWMProfile3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMProfile3 * This);
+            IWMProfile3 * This);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetVersion)
         HRESULT ( STDMETHODCALLTYPE *GetVersion )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][out] */ 
             _Out_  WMT_VERSION *pdwVersion);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetName)
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchName)  WCHAR *pwszName,
             /* [annotation][out][in] */ 
@@ -7853,13 +7849,13 @@ EXTERN_C const IID IID_IWMProfile3;
         
         DECLSPEC_XFGVIRT(IWMProfile, SetName)
         HRESULT ( STDMETHODCALLTYPE *SetName )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszName);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetDescription)
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchDescription)  WCHAR *pwszDescription,
             /* [annotation][out][in] */ 
@@ -7867,19 +7863,19 @@ EXTERN_C const IID IID_IWMProfile3;
         
         DECLSPEC_XFGVIRT(IWMProfile, SetDescription)
         HRESULT ( STDMETHODCALLTYPE *SetDescription )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszDescription);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetStreamCount)
         HRESULT ( STDMETHODCALLTYPE *GetStreamCount )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcStreams);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamIndex,
             /* [annotation][out] */ 
@@ -7887,7 +7883,7 @@ EXTERN_C const IID IID_IWMProfile3;
         
         DECLSPEC_XFGVIRT(IWMProfile, GetStreamByNumber)
         HRESULT ( STDMETHODCALLTYPE *GetStreamByNumber )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -7895,31 +7891,31 @@ EXTERN_C const IID IID_IWMProfile3;
         
         DECLSPEC_XFGVIRT(IWMProfile, RemoveStream)
         HRESULT ( STDMETHODCALLTYPE *RemoveStream )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  IWMStreamConfig *pConfig);
         
         DECLSPEC_XFGVIRT(IWMProfile, RemoveStreamByNumber)
         HRESULT ( STDMETHODCALLTYPE *RemoveStreamByNumber )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
         DECLSPEC_XFGVIRT(IWMProfile, AddStream)
         HRESULT ( STDMETHODCALLTYPE *AddStream )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  IWMStreamConfig *pConfig);
         
         DECLSPEC_XFGVIRT(IWMProfile, ReconfigStream)
         HRESULT ( STDMETHODCALLTYPE *ReconfigStream )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  IWMStreamConfig *pConfig);
         
         DECLSPEC_XFGVIRT(IWMProfile, CreateNewStream)
         HRESULT ( STDMETHODCALLTYPE *CreateNewStream )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidStreamType,
             /* [annotation][out] */ 
@@ -7927,13 +7923,13 @@ EXTERN_C const IID IID_IWMProfile3;
         
         DECLSPEC_XFGVIRT(IWMProfile, GetMutualExclusionCount)
         HRESULT ( STDMETHODCALLTYPE *GetMutualExclusionCount )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcME);
         
         DECLSPEC_XFGVIRT(IWMProfile, GetMutualExclusion)
         HRESULT ( STDMETHODCALLTYPE *GetMutualExclusion )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwMEIndex,
             /* [annotation][out] */ 
@@ -7941,49 +7937,49 @@ EXTERN_C const IID IID_IWMProfile3;
         
         DECLSPEC_XFGVIRT(IWMProfile, RemoveMutualExclusion)
         HRESULT ( STDMETHODCALLTYPE *RemoveMutualExclusion )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  IWMMutualExclusion *pME);
         
         DECLSPEC_XFGVIRT(IWMProfile, AddMutualExclusion)
         HRESULT ( STDMETHODCALLTYPE *AddMutualExclusion )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  IWMMutualExclusion *pME);
         
         DECLSPEC_XFGVIRT(IWMProfile, CreateNewMutualExclusion)
         HRESULT ( STDMETHODCALLTYPE *CreateNewMutualExclusion )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][out] */ 
             _Out_  IWMMutualExclusion **ppME);
         
         DECLSPEC_XFGVIRT(IWMProfile2, GetProfileID)
         HRESULT ( STDMETHODCALLTYPE *GetProfileID )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidID);
         
         DECLSPEC_XFGVIRT(IWMProfile3, GetStorageFormat)
         HRESULT ( STDMETHODCALLTYPE *GetStorageFormat )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][out] */ 
             _Out_  WMT_STORAGE_FORMAT *pnStorageFormat);
         
         DECLSPEC_XFGVIRT(IWMProfile3, SetStorageFormat)
         HRESULT ( STDMETHODCALLTYPE *SetStorageFormat )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  WMT_STORAGE_FORMAT nStorageFormat);
         
         DECLSPEC_XFGVIRT(IWMProfile3, GetBandwidthSharingCount)
         HRESULT ( STDMETHODCALLTYPE *GetBandwidthSharingCount )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcBS);
         
         DECLSPEC_XFGVIRT(IWMProfile3, GetBandwidthSharing)
         HRESULT ( STDMETHODCALLTYPE *GetBandwidthSharing )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwBSIndex,
             /* [annotation][out] */ 
@@ -7991,47 +7987,47 @@ EXTERN_C const IID IID_IWMProfile3;
         
         DECLSPEC_XFGVIRT(IWMProfile3, RemoveBandwidthSharing)
         HRESULT ( STDMETHODCALLTYPE *RemoveBandwidthSharing )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  IWMBandwidthSharing *pBS);
         
         DECLSPEC_XFGVIRT(IWMProfile3, AddBandwidthSharing)
         HRESULT ( STDMETHODCALLTYPE *AddBandwidthSharing )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  IWMBandwidthSharing *pBS);
         
         DECLSPEC_XFGVIRT(IWMProfile3, CreateNewBandwidthSharing)
         HRESULT ( STDMETHODCALLTYPE *CreateNewBandwidthSharing )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][out] */ 
             _Out_  IWMBandwidthSharing **ppBS);
         
         DECLSPEC_XFGVIRT(IWMProfile3, GetStreamPrioritization)
         HRESULT ( STDMETHODCALLTYPE *GetStreamPrioritization )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][out] */ 
             _Out_  IWMStreamPrioritization **ppSP);
         
         DECLSPEC_XFGVIRT(IWMProfile3, SetStreamPrioritization)
         HRESULT ( STDMETHODCALLTYPE *SetStreamPrioritization )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  IWMStreamPrioritization *pSP);
         
         DECLSPEC_XFGVIRT(IWMProfile3, RemoveStreamPrioritization)
         HRESULT ( STDMETHODCALLTYPE *RemoveStreamPrioritization )( 
-            __RPC__in IWMProfile3 * This);
+            IWMProfile3 * This);
         
         DECLSPEC_XFGVIRT(IWMProfile3, CreateNewStreamPrioritization)
         HRESULT ( STDMETHODCALLTYPE *CreateNewStreamPrioritization )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][out] */ 
             _Out_  IWMStreamPrioritization **ppSP);
         
         DECLSPEC_XFGVIRT(IWMProfile3, GetExpectedPacketCount)
         HRESULT ( STDMETHODCALLTYPE *GetExpectedPacketCount )( 
-            __RPC__in IWMProfile3 * This,
+            IWMProfile3 * This,
             /* [annotation][in] */ 
             _In_  QWORD msDuration,
             /* [annotation][out] */ 
@@ -8240,7 +8236,7 @@ EXTERN_C const IID IID_IWMStreamConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMStreamConfig * This,
+            IWMStreamConfig * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -8248,33 +8244,33 @@ EXTERN_C const IID IID_IWMStreamConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMStreamConfig * This);
+            IWMStreamConfig * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMStreamConfig * This);
+            IWMStreamConfig * This);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetStreamType)
         HRESULT ( STDMETHODCALLTYPE *GetStreamType )( 
-            __RPC__in IWMStreamConfig * This,
+            IWMStreamConfig * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidStreamType);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetStreamNumber)
         HRESULT ( STDMETHODCALLTYPE *GetStreamNumber )( 
-            __RPC__in IWMStreamConfig * This,
+            IWMStreamConfig * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwStreamNum);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetStreamNumber)
         HRESULT ( STDMETHODCALLTYPE *SetStreamNumber )( 
-            __RPC__in IWMStreamConfig * This,
+            IWMStreamConfig * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetStreamName)
         HRESULT ( STDMETHODCALLTYPE *GetStreamName )( 
-            __RPC__in IWMStreamConfig * This,
+            IWMStreamConfig * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchStreamName)  WCHAR *pwszStreamName,
             /* [annotation][out][in] */ 
@@ -8282,13 +8278,13 @@ EXTERN_C const IID IID_IWMStreamConfig;
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetStreamName)
         HRESULT ( STDMETHODCALLTYPE *SetStreamName )( 
-            __RPC__in IWMStreamConfig * This,
+            IWMStreamConfig * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszStreamName);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetConnectionName)
         HRESULT ( STDMETHODCALLTYPE *GetConnectionName )( 
-            __RPC__in IWMStreamConfig * This,
+            IWMStreamConfig * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchInputName)  WCHAR *pwszInputName,
             /* [annotation][out][in] */ 
@@ -8296,31 +8292,31 @@ EXTERN_C const IID IID_IWMStreamConfig;
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetConnectionName)
         HRESULT ( STDMETHODCALLTYPE *SetConnectionName )( 
-            __RPC__in IWMStreamConfig * This,
+            IWMStreamConfig * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszInputName);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetBitrate)
         HRESULT ( STDMETHODCALLTYPE *GetBitrate )( 
-            __RPC__in IWMStreamConfig * This,
+            IWMStreamConfig * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwBitrate);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetBitrate)
         HRESULT ( STDMETHODCALLTYPE *SetBitrate )( 
-            __RPC__in IWMStreamConfig * This,
+            IWMStreamConfig * This,
             /* [annotation][in] */ 
             _In_  DWORD pdwBitrate);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetBufferWindow)
         HRESULT ( STDMETHODCALLTYPE *GetBufferWindow )( 
-            __RPC__in IWMStreamConfig * This,
+            IWMStreamConfig * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pmsBufferWindow);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetBufferWindow)
         HRESULT ( STDMETHODCALLTYPE *SetBufferWindow )( 
-            __RPC__in IWMStreamConfig * This,
+            IWMStreamConfig * This,
             /* [annotation][in] */ 
             _In_  DWORD msBufferWindow);
         
@@ -8453,7 +8449,7 @@ EXTERN_C const IID IID_IWMStreamConfig2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -8461,33 +8457,33 @@ EXTERN_C const IID IID_IWMStreamConfig2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMStreamConfig2 * This);
+            IWMStreamConfig2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMStreamConfig2 * This);
+            IWMStreamConfig2 * This);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetStreamType)
         HRESULT ( STDMETHODCALLTYPE *GetStreamType )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidStreamType);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetStreamNumber)
         HRESULT ( STDMETHODCALLTYPE *GetStreamNumber )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwStreamNum);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetStreamNumber)
         HRESULT ( STDMETHODCALLTYPE *SetStreamNumber )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetStreamName)
         HRESULT ( STDMETHODCALLTYPE *GetStreamName )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchStreamName)  WCHAR *pwszStreamName,
             /* [annotation][out][in] */ 
@@ -8495,13 +8491,13 @@ EXTERN_C const IID IID_IWMStreamConfig2;
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetStreamName)
         HRESULT ( STDMETHODCALLTYPE *SetStreamName )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszStreamName);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetConnectionName)
         HRESULT ( STDMETHODCALLTYPE *GetConnectionName )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchInputName)  WCHAR *pwszInputName,
             /* [annotation][out][in] */ 
@@ -8509,49 +8505,49 @@ EXTERN_C const IID IID_IWMStreamConfig2;
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetConnectionName)
         HRESULT ( STDMETHODCALLTYPE *SetConnectionName )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszInputName);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetBitrate)
         HRESULT ( STDMETHODCALLTYPE *GetBitrate )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwBitrate);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetBitrate)
         HRESULT ( STDMETHODCALLTYPE *SetBitrate )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][in] */ 
             _In_  DWORD pdwBitrate);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetBufferWindow)
         HRESULT ( STDMETHODCALLTYPE *GetBufferWindow )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pmsBufferWindow);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetBufferWindow)
         HRESULT ( STDMETHODCALLTYPE *SetBufferWindow )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][in] */ 
             _In_  DWORD msBufferWindow);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig2, GetTransportType)
         HRESULT ( STDMETHODCALLTYPE *GetTransportType )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][out] */ 
             _Out_  WMT_TRANSPORT_TYPE *pnTransportType);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig2, SetTransportType)
         HRESULT ( STDMETHODCALLTYPE *SetTransportType )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][in] */ 
             _In_  WMT_TRANSPORT_TYPE nTransportType);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig2, AddDataUnitExtension)
         HRESULT ( STDMETHODCALLTYPE *AddDataUnitExtension )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][in] */ 
             _In_  GUID guidExtensionSystemID,
             /* [annotation][in] */ 
@@ -8563,13 +8559,13 @@ EXTERN_C const IID IID_IWMStreamConfig2;
         
         DECLSPEC_XFGVIRT(IWMStreamConfig2, GetDataUnitExtensionCount)
         HRESULT ( STDMETHODCALLTYPE *GetDataUnitExtensionCount )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][out] */ 
             _Out_  WORD *pcDataUnitExtensions);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig2, GetDataUnitExtension)
         HRESULT ( STDMETHODCALLTYPE *GetDataUnitExtension )( 
-            __RPC__in IWMStreamConfig2 * This,
+            IWMStreamConfig2 * This,
             /* [annotation][in] */ 
             _In_  WORD wDataUnitExtensionNumber,
             /* [annotation][out] */ 
@@ -8583,7 +8579,7 @@ EXTERN_C const IID IID_IWMStreamConfig2;
         
         DECLSPEC_XFGVIRT(IWMStreamConfig2, RemoveAllDataUnitExtensions)
         HRESULT ( STDMETHODCALLTYPE *RemoveAllDataUnitExtensions )( 
-            __RPC__in IWMStreamConfig2 * This);
+            IWMStreamConfig2 * This);
         
         END_INTERFACE
     } IWMStreamConfig2Vtbl;
@@ -8707,7 +8703,7 @@ EXTERN_C const IID IID_IWMStreamConfig3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -8715,33 +8711,33 @@ EXTERN_C const IID IID_IWMStreamConfig3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMStreamConfig3 * This);
+            IWMStreamConfig3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMStreamConfig3 * This);
+            IWMStreamConfig3 * This);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetStreamType)
         HRESULT ( STDMETHODCALLTYPE *GetStreamType )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidStreamType);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetStreamNumber)
         HRESULT ( STDMETHODCALLTYPE *GetStreamNumber )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwStreamNum);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetStreamNumber)
         HRESULT ( STDMETHODCALLTYPE *SetStreamNumber )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetStreamName)
         HRESULT ( STDMETHODCALLTYPE *GetStreamName )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchStreamName)  WCHAR *pwszStreamName,
             /* [annotation][out][in] */ 
@@ -8749,13 +8745,13 @@ EXTERN_C const IID IID_IWMStreamConfig3;
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetStreamName)
         HRESULT ( STDMETHODCALLTYPE *SetStreamName )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszStreamName);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetConnectionName)
         HRESULT ( STDMETHODCALLTYPE *GetConnectionName )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchInputName)  WCHAR *pwszInputName,
             /* [annotation][out][in] */ 
@@ -8763,49 +8759,49 @@ EXTERN_C const IID IID_IWMStreamConfig3;
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetConnectionName)
         HRESULT ( STDMETHODCALLTYPE *SetConnectionName )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszInputName);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetBitrate)
         HRESULT ( STDMETHODCALLTYPE *GetBitrate )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwBitrate);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetBitrate)
         HRESULT ( STDMETHODCALLTYPE *SetBitrate )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][in] */ 
             _In_  DWORD pdwBitrate);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, GetBufferWindow)
         HRESULT ( STDMETHODCALLTYPE *GetBufferWindow )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pmsBufferWindow);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig, SetBufferWindow)
         HRESULT ( STDMETHODCALLTYPE *SetBufferWindow )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][in] */ 
             _In_  DWORD msBufferWindow);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig2, GetTransportType)
         HRESULT ( STDMETHODCALLTYPE *GetTransportType )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][out] */ 
             _Out_  WMT_TRANSPORT_TYPE *pnTransportType);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig2, SetTransportType)
         HRESULT ( STDMETHODCALLTYPE *SetTransportType )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][in] */ 
             _In_  WMT_TRANSPORT_TYPE nTransportType);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig2, AddDataUnitExtension)
         HRESULT ( STDMETHODCALLTYPE *AddDataUnitExtension )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][in] */ 
             _In_  GUID guidExtensionSystemID,
             /* [annotation][in] */ 
@@ -8817,13 +8813,13 @@ EXTERN_C const IID IID_IWMStreamConfig3;
         
         DECLSPEC_XFGVIRT(IWMStreamConfig2, GetDataUnitExtensionCount)
         HRESULT ( STDMETHODCALLTYPE *GetDataUnitExtensionCount )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][out] */ 
             _Out_  WORD *pcDataUnitExtensions);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig2, GetDataUnitExtension)
         HRESULT ( STDMETHODCALLTYPE *GetDataUnitExtension )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][in] */ 
             _In_  WORD wDataUnitExtensionNumber,
             /* [annotation][out] */ 
@@ -8837,11 +8833,11 @@ EXTERN_C const IID IID_IWMStreamConfig3;
         
         DECLSPEC_XFGVIRT(IWMStreamConfig2, RemoveAllDataUnitExtensions)
         HRESULT ( STDMETHODCALLTYPE *RemoveAllDataUnitExtensions )( 
-            __RPC__in IWMStreamConfig3 * This);
+            IWMStreamConfig3 * This);
         
         DECLSPEC_XFGVIRT(IWMStreamConfig3, GetLanguage)
         HRESULT ( STDMETHODCALLTYPE *GetLanguage )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchLanguageStringLength)  WCHAR *pwszLanguageString,
             /* [annotation][out][in] */ 
@@ -8849,7 +8845,7 @@ EXTERN_C const IID IID_IWMStreamConfig3;
         
         DECLSPEC_XFGVIRT(IWMStreamConfig3, SetLanguage)
         HRESULT ( STDMETHODCALLTYPE *SetLanguage )( 
-            __RPC__in IWMStreamConfig3 * This,
+            IWMStreamConfig3 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszLanguageString);
         
@@ -8980,7 +8976,7 @@ EXTERN_C const IID IID_IWMPacketSize;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMPacketSize * This,
+            IWMPacketSize * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -8988,21 +8984,21 @@ EXTERN_C const IID IID_IWMPacketSize;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMPacketSize * This);
+            IWMPacketSize * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMPacketSize * This);
+            IWMPacketSize * This);
         
         DECLSPEC_XFGVIRT(IWMPacketSize, GetMaxPacketSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxPacketSize )( 
-            __RPC__in IWMPacketSize * This,
+            IWMPacketSize * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwMaxPacketSize);
         
         DECLSPEC_XFGVIRT(IWMPacketSize, SetMaxPacketSize)
         HRESULT ( STDMETHODCALLTYPE *SetMaxPacketSize )( 
-            __RPC__in IWMPacketSize * This,
+            IWMPacketSize * This,
             /* [annotation][in] */ 
             _In_  DWORD dwMaxPacketSize);
         
@@ -9080,7 +9076,7 @@ EXTERN_C const IID IID_IWMPacketSize2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMPacketSize2 * This,
+            IWMPacketSize2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -9088,33 +9084,33 @@ EXTERN_C const IID IID_IWMPacketSize2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMPacketSize2 * This);
+            IWMPacketSize2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMPacketSize2 * This);
+            IWMPacketSize2 * This);
         
         DECLSPEC_XFGVIRT(IWMPacketSize, GetMaxPacketSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxPacketSize )( 
-            __RPC__in IWMPacketSize2 * This,
+            IWMPacketSize2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwMaxPacketSize);
         
         DECLSPEC_XFGVIRT(IWMPacketSize, SetMaxPacketSize)
         HRESULT ( STDMETHODCALLTYPE *SetMaxPacketSize )( 
-            __RPC__in IWMPacketSize2 * This,
+            IWMPacketSize2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwMaxPacketSize);
         
         DECLSPEC_XFGVIRT(IWMPacketSize2, GetMinPacketSize)
         HRESULT ( STDMETHODCALLTYPE *GetMinPacketSize )( 
-            __RPC__in IWMPacketSize2 * This,
+            IWMPacketSize2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwMinPacketSize);
         
         DECLSPEC_XFGVIRT(IWMPacketSize2, SetMinPacketSize)
         HRESULT ( STDMETHODCALLTYPE *SetMinPacketSize )( 
-            __RPC__in IWMPacketSize2 * This,
+            IWMPacketSize2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwMinPacketSize);
         
@@ -9205,7 +9201,7 @@ EXTERN_C const IID IID_IWMStreamList;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMStreamList * This,
+            IWMStreamList * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -9213,15 +9209,15 @@ EXTERN_C const IID IID_IWMStreamList;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMStreamList * This);
+            IWMStreamList * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMStreamList * This);
+            IWMStreamList * This);
         
         DECLSPEC_XFGVIRT(IWMStreamList, GetStreams)
         HRESULT ( STDMETHODCALLTYPE *GetStreams )( 
-            __RPC__in IWMStreamList * This,
+            IWMStreamList * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcStreams)  WORD *pwStreamNumArray,
             /* [annotation][out][in] */ 
@@ -9229,13 +9225,13 @@ EXTERN_C const IID IID_IWMStreamList;
         
         DECLSPEC_XFGVIRT(IWMStreamList, AddStream)
         HRESULT ( STDMETHODCALLTYPE *AddStream )( 
-            __RPC__in IWMStreamList * This,
+            IWMStreamList * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
         DECLSPEC_XFGVIRT(IWMStreamList, RemoveStream)
         HRESULT ( STDMETHODCALLTYPE *RemoveStream )( 
-            __RPC__in IWMStreamList * This,
+            IWMStreamList * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
@@ -9316,7 +9312,7 @@ EXTERN_C const IID IID_IWMMutualExclusion;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMMutualExclusion * This,
+            IWMMutualExclusion * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -9324,15 +9320,15 @@ EXTERN_C const IID IID_IWMMutualExclusion;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMMutualExclusion * This);
+            IWMMutualExclusion * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMMutualExclusion * This);
+            IWMMutualExclusion * This);
         
         DECLSPEC_XFGVIRT(IWMStreamList, GetStreams)
         HRESULT ( STDMETHODCALLTYPE *GetStreams )( 
-            __RPC__in IWMMutualExclusion * This,
+            IWMMutualExclusion * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcStreams)  WORD *pwStreamNumArray,
             /* [annotation][out][in] */ 
@@ -9340,25 +9336,25 @@ EXTERN_C const IID IID_IWMMutualExclusion;
         
         DECLSPEC_XFGVIRT(IWMStreamList, AddStream)
         HRESULT ( STDMETHODCALLTYPE *AddStream )( 
-            __RPC__in IWMMutualExclusion * This,
+            IWMMutualExclusion * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
         DECLSPEC_XFGVIRT(IWMStreamList, RemoveStream)
         HRESULT ( STDMETHODCALLTYPE *RemoveStream )( 
-            __RPC__in IWMMutualExclusion * This,
+            IWMMutualExclusion * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
-            __RPC__in IWMMutualExclusion * This,
+            IWMMutualExclusion * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidType);
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion, SetType)
         HRESULT ( STDMETHODCALLTYPE *SetType )( 
-            __RPC__in IWMMutualExclusion * This,
+            IWMMutualExclusion * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType);
         
@@ -9492,7 +9488,7 @@ EXTERN_C const IID IID_IWMMutualExclusion2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -9500,15 +9496,15 @@ EXTERN_C const IID IID_IWMMutualExclusion2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMMutualExclusion2 * This);
+            IWMMutualExclusion2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMMutualExclusion2 * This);
+            IWMMutualExclusion2 * This);
         
         DECLSPEC_XFGVIRT(IWMStreamList, GetStreams)
         HRESULT ( STDMETHODCALLTYPE *GetStreams )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcStreams)  WORD *pwStreamNumArray,
             /* [annotation][out][in] */ 
@@ -9516,31 +9512,31 @@ EXTERN_C const IID IID_IWMMutualExclusion2;
         
         DECLSPEC_XFGVIRT(IWMStreamList, AddStream)
         HRESULT ( STDMETHODCALLTYPE *AddStream )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
         DECLSPEC_XFGVIRT(IWMStreamList, RemoveStream)
         HRESULT ( STDMETHODCALLTYPE *RemoveStream )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidType);
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion, SetType)
         HRESULT ( STDMETHODCALLTYPE *SetType )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType);
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion2, GetName)
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchName)  WCHAR *pwszName,
             /* [annotation][out][in] */ 
@@ -9548,29 +9544,29 @@ EXTERN_C const IID IID_IWMMutualExclusion2;
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion2, SetName)
         HRESULT ( STDMETHODCALLTYPE *SetName )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszName);
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion2, GetRecordCount)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCount )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwRecordCount);
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion2, AddRecord)
         HRESULT ( STDMETHODCALLTYPE *AddRecord )( 
-            __RPC__in IWMMutualExclusion2 * This);
+            IWMMutualExclusion2 * This);
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion2, RemoveRecord)
         HRESULT ( STDMETHODCALLTYPE *RemoveRecord )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][in] */ 
             _In_  WORD wRecordNumber);
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion2, GetRecordName)
         HRESULT ( STDMETHODCALLTYPE *GetRecordName )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][in] */ 
             _In_  WORD wRecordNumber,
             /* [annotation][size_is][out] */ 
@@ -9580,7 +9576,7 @@ EXTERN_C const IID IID_IWMMutualExclusion2;
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion2, SetRecordName)
         HRESULT ( STDMETHODCALLTYPE *SetRecordName )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][in] */ 
             _In_  WORD wRecordNumber,
             /* [annotation][in] */ 
@@ -9588,7 +9584,7 @@ EXTERN_C const IID IID_IWMMutualExclusion2;
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion2, GetStreamsForRecord)
         HRESULT ( STDMETHODCALLTYPE *GetStreamsForRecord )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][in] */ 
             _In_  WORD wRecordNumber,
             /* [annotation][size_is][out] */ 
@@ -9598,7 +9594,7 @@ EXTERN_C const IID IID_IWMMutualExclusion2;
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion2, AddStreamForRecord)
         HRESULT ( STDMETHODCALLTYPE *AddStreamForRecord )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][in] */ 
             _In_  WORD wRecordNumber,
             /* [annotation][in] */ 
@@ -9606,7 +9602,7 @@ EXTERN_C const IID IID_IWMMutualExclusion2;
         
         DECLSPEC_XFGVIRT(IWMMutualExclusion2, RemoveStreamForRecord)
         HRESULT ( STDMETHODCALLTYPE *RemoveStreamForRecord )( 
-            __RPC__in IWMMutualExclusion2 * This,
+            IWMMutualExclusion2 * This,
             /* [annotation][in] */ 
             _In_  WORD wRecordNumber,
             /* [annotation][in] */ 
@@ -9739,7 +9735,7 @@ EXTERN_C const IID IID_IWMBandwidthSharing;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMBandwidthSharing * This,
+            IWMBandwidthSharing * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -9747,15 +9743,15 @@ EXTERN_C const IID IID_IWMBandwidthSharing;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMBandwidthSharing * This);
+            IWMBandwidthSharing * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMBandwidthSharing * This);
+            IWMBandwidthSharing * This);
         
         DECLSPEC_XFGVIRT(IWMStreamList, GetStreams)
         HRESULT ( STDMETHODCALLTYPE *GetStreams )( 
-            __RPC__in IWMBandwidthSharing * This,
+            IWMBandwidthSharing * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcStreams)  WORD *pwStreamNumArray,
             /* [annotation][out][in] */ 
@@ -9763,31 +9759,31 @@ EXTERN_C const IID IID_IWMBandwidthSharing;
         
         DECLSPEC_XFGVIRT(IWMStreamList, AddStream)
         HRESULT ( STDMETHODCALLTYPE *AddStream )( 
-            __RPC__in IWMBandwidthSharing * This,
+            IWMBandwidthSharing * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
         DECLSPEC_XFGVIRT(IWMStreamList, RemoveStream)
         HRESULT ( STDMETHODCALLTYPE *RemoveStream )( 
-            __RPC__in IWMBandwidthSharing * This,
+            IWMBandwidthSharing * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum);
         
         DECLSPEC_XFGVIRT(IWMBandwidthSharing, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
-            __RPC__in IWMBandwidthSharing * This,
+            IWMBandwidthSharing * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguidType);
         
         DECLSPEC_XFGVIRT(IWMBandwidthSharing, SetType)
         HRESULT ( STDMETHODCALLTYPE *SetType )( 
-            __RPC__in IWMBandwidthSharing * This,
+            IWMBandwidthSharing * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType);
         
         DECLSPEC_XFGVIRT(IWMBandwidthSharing, GetBandwidth)
         HRESULT ( STDMETHODCALLTYPE *GetBandwidth )( 
-            __RPC__in IWMBandwidthSharing * This,
+            IWMBandwidthSharing * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwBitrate,
             /* [annotation][out] */ 
@@ -9795,7 +9791,7 @@ EXTERN_C const IID IID_IWMBandwidthSharing;
         
         DECLSPEC_XFGVIRT(IWMBandwidthSharing, SetBandwidth)
         HRESULT ( STDMETHODCALLTYPE *SetBandwidth )( 
-            __RPC__in IWMBandwidthSharing * This,
+            IWMBandwidthSharing * This,
             /* [annotation][in] */ 
             _In_  DWORD dwBitrate,
             /* [annotation][in] */ 
@@ -9895,7 +9891,7 @@ EXTERN_C const IID IID_IWMStreamPrioritization;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMStreamPrioritization * This,
+            IWMStreamPrioritization * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -9903,15 +9899,15 @@ EXTERN_C const IID IID_IWMStreamPrioritization;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMStreamPrioritization * This);
+            IWMStreamPrioritization * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMStreamPrioritization * This);
+            IWMStreamPrioritization * This);
         
         DECLSPEC_XFGVIRT(IWMStreamPrioritization, GetPriorityRecords)
         HRESULT ( STDMETHODCALLTYPE *GetPriorityRecords )( 
-            __RPC__in IWMStreamPrioritization * This,
+            IWMStreamPrioritization * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcRecords)  WM_STREAM_PRIORITY_RECORD *pRecordArray,
             /* [annotation][out][in] */ 
@@ -9919,7 +9915,7 @@ EXTERN_C const IID IID_IWMStreamPrioritization;
         
         DECLSPEC_XFGVIRT(IWMStreamPrioritization, SetPriorityRecords)
         HRESULT ( STDMETHODCALLTYPE *SetPriorityRecords )( 
-            __RPC__in IWMStreamPrioritization * This,
+            IWMStreamPrioritization * This,
             /* [annotation][in] */ 
             _In_  WM_STREAM_PRIORITY_RECORD *pRecordArray,
             /* [annotation][in] */ 
@@ -10048,7 +10044,7 @@ EXTERN_C const IID IID_IWMWriterAdvanced;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWriterAdvanced * This,
+            IWMWriterAdvanced * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10056,21 +10052,21 @@ EXTERN_C const IID IID_IWMWriterAdvanced;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWriterAdvanced * This);
+            IWMWriterAdvanced * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWriterAdvanced * This);
+            IWMWriterAdvanced * This);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetSinkCount)
         HRESULT ( STDMETHODCALLTYPE *GetSinkCount )( 
-            __RPC__in IWMWriterAdvanced * This,
+            IWMWriterAdvanced * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcSinks);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetSink)
         HRESULT ( STDMETHODCALLTYPE *GetSink )( 
-            __RPC__in IWMWriterAdvanced * This,
+            IWMWriterAdvanced * This,
             /* [annotation][in] */ 
             _In_  DWORD dwSinkNum,
             /* [annotation][out] */ 
@@ -10078,19 +10074,19 @@ EXTERN_C const IID IID_IWMWriterAdvanced;
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, AddSink)
         HRESULT ( STDMETHODCALLTYPE *AddSink )( 
-            __RPC__in IWMWriterAdvanced * This,
+            IWMWriterAdvanced * This,
             /* [annotation][in] */ 
             _In_  IWMWriterSink *pSink);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, RemoveSink)
         HRESULT ( STDMETHODCALLTYPE *RemoveSink )( 
-            __RPC__in IWMWriterAdvanced * This,
+            IWMWriterAdvanced * This,
             /* [annotation][in] */ 
             _In_  IWMWriterSink *pSink);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, WriteStreamSample)
         HRESULT ( STDMETHODCALLTYPE *WriteStreamSample )( 
-            __RPC__in IWMWriterAdvanced * This,
+            IWMWriterAdvanced * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -10106,24 +10102,24 @@ EXTERN_C const IID IID_IWMWriterAdvanced;
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, SetLiveSource)
         HRESULT ( STDMETHODCALLTYPE *SetLiveSource )( 
-            __RPC__in IWMWriterAdvanced * This,
+            IWMWriterAdvanced * This,
             BOOL fIsLiveSource);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, IsRealTime)
         HRESULT ( STDMETHODCALLTYPE *IsRealTime )( 
-            __RPC__in IWMWriterAdvanced * This,
+            IWMWriterAdvanced * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfRealTime);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetWriterTime)
         HRESULT ( STDMETHODCALLTYPE *GetWriterTime )( 
-            __RPC__in IWMWriterAdvanced * This,
+            IWMWriterAdvanced * This,
             /* [annotation][out] */ 
             _Out_  QWORD *pcnsCurrentTime);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetStatistics)
         HRESULT ( STDMETHODCALLTYPE *GetStatistics )( 
-            __RPC__in IWMWriterAdvanced * This,
+            IWMWriterAdvanced * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -10131,13 +10127,13 @@ EXTERN_C const IID IID_IWMWriterAdvanced;
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, SetSyncTolerance)
         HRESULT ( STDMETHODCALLTYPE *SetSyncTolerance )( 
-            __RPC__in IWMWriterAdvanced * This,
+            IWMWriterAdvanced * This,
             /* [annotation][in] */ 
             _In_  DWORD msWindow);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetSyncTolerance)
         HRESULT ( STDMETHODCALLTYPE *GetSyncTolerance )( 
-            __RPC__in IWMWriterAdvanced * This,
+            IWMWriterAdvanced * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pmsWindow);
         
@@ -10258,7 +10254,7 @@ EXTERN_C const IID IID_IWMWriterAdvanced2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10266,21 +10262,21 @@ EXTERN_C const IID IID_IWMWriterAdvanced2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWriterAdvanced2 * This);
+            IWMWriterAdvanced2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWriterAdvanced2 * This);
+            IWMWriterAdvanced2 * This);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetSinkCount)
         HRESULT ( STDMETHODCALLTYPE *GetSinkCount )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcSinks);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetSink)
         HRESULT ( STDMETHODCALLTYPE *GetSink )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwSinkNum,
             /* [annotation][out] */ 
@@ -10288,19 +10284,19 @@ EXTERN_C const IID IID_IWMWriterAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, AddSink)
         HRESULT ( STDMETHODCALLTYPE *AddSink )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  IWMWriterSink *pSink);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, RemoveSink)
         HRESULT ( STDMETHODCALLTYPE *RemoveSink )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  IWMWriterSink *pSink);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, WriteStreamSample)
         HRESULT ( STDMETHODCALLTYPE *WriteStreamSample )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -10316,24 +10312,24 @@ EXTERN_C const IID IID_IWMWriterAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, SetLiveSource)
         HRESULT ( STDMETHODCALLTYPE *SetLiveSource )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             BOOL fIsLiveSource);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, IsRealTime)
         HRESULT ( STDMETHODCALLTYPE *IsRealTime )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfRealTime);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetWriterTime)
         HRESULT ( STDMETHODCALLTYPE *GetWriterTime )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             /* [annotation][out] */ 
             _Out_  QWORD *pcnsCurrentTime);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetStatistics)
         HRESULT ( STDMETHODCALLTYPE *GetStatistics )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -10341,19 +10337,19 @@ EXTERN_C const IID IID_IWMWriterAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, SetSyncTolerance)
         HRESULT ( STDMETHODCALLTYPE *SetSyncTolerance )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  DWORD msWindow);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetSyncTolerance)
         HRESULT ( STDMETHODCALLTYPE *GetSyncTolerance )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pmsWindow);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced2, GetInputSetting)
         HRESULT ( STDMETHODCALLTYPE *GetInputSetting )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNum,
             /* [annotation][in] */ 
@@ -10367,7 +10363,7 @@ EXTERN_C const IID IID_IWMWriterAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced2, SetInputSetting)
         HRESULT ( STDMETHODCALLTYPE *SetInputSetting )( 
-            __RPC__in IWMWriterAdvanced2 * This,
+            IWMWriterAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNum,
             /* [annotation][in] */ 
@@ -10487,7 +10483,7 @@ EXTERN_C const IID IID_IWMWriterAdvanced3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10495,21 +10491,21 @@ EXTERN_C const IID IID_IWMWriterAdvanced3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWriterAdvanced3 * This);
+            IWMWriterAdvanced3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWriterAdvanced3 * This);
+            IWMWriterAdvanced3 * This);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetSinkCount)
         HRESULT ( STDMETHODCALLTYPE *GetSinkCount )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcSinks);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetSink)
         HRESULT ( STDMETHODCALLTYPE *GetSink )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwSinkNum,
             /* [annotation][out] */ 
@@ -10517,19 +10513,19 @@ EXTERN_C const IID IID_IWMWriterAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, AddSink)
         HRESULT ( STDMETHODCALLTYPE *AddSink )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  IWMWriterSink *pSink);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, RemoveSink)
         HRESULT ( STDMETHODCALLTYPE *RemoveSink )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  IWMWriterSink *pSink);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, WriteStreamSample)
         HRESULT ( STDMETHODCALLTYPE *WriteStreamSample )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -10545,24 +10541,24 @@ EXTERN_C const IID IID_IWMWriterAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, SetLiveSource)
         HRESULT ( STDMETHODCALLTYPE *SetLiveSource )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             BOOL fIsLiveSource);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, IsRealTime)
         HRESULT ( STDMETHODCALLTYPE *IsRealTime )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfRealTime);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetWriterTime)
         HRESULT ( STDMETHODCALLTYPE *GetWriterTime )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][out] */ 
             _Out_  QWORD *pcnsCurrentTime);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetStatistics)
         HRESULT ( STDMETHODCALLTYPE *GetStatistics )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -10570,19 +10566,19 @@ EXTERN_C const IID IID_IWMWriterAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, SetSyncTolerance)
         HRESULT ( STDMETHODCALLTYPE *SetSyncTolerance )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  DWORD msWindow);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced, GetSyncTolerance)
         HRESULT ( STDMETHODCALLTYPE *GetSyncTolerance )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pmsWindow);
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced2, GetInputSetting)
         HRESULT ( STDMETHODCALLTYPE *GetInputSetting )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNum,
             /* [annotation][in] */ 
@@ -10596,7 +10592,7 @@ EXTERN_C const IID IID_IWMWriterAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced2, SetInputSetting)
         HRESULT ( STDMETHODCALLTYPE *SetInputSetting )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNum,
             /* [annotation][in] */ 
@@ -10610,7 +10606,7 @@ EXTERN_C const IID IID_IWMWriterAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced3, GetStatisticsEx)
         HRESULT ( STDMETHODCALLTYPE *GetStatisticsEx )( 
-            __RPC__in IWMWriterAdvanced3 * This,
+            IWMWriterAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -10618,7 +10614,7 @@ EXTERN_C const IID IID_IWMWriterAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMWriterAdvanced3, SetNonBlocking)
         HRESULT ( STDMETHODCALLTYPE *SetNonBlocking )( 
-            __RPC__in IWMWriterAdvanced3 * This);
+            IWMWriterAdvanced3 * This);
         
         END_INTERFACE
     } IWMWriterAdvanced3Vtbl;
@@ -10765,7 +10761,7 @@ EXTERN_C const IID IID_IWMWriterPreprocess;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWriterPreprocess * This,
+            IWMWriterPreprocess * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10773,15 +10769,15 @@ EXTERN_C const IID IID_IWMWriterPreprocess;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWriterPreprocess * This);
+            IWMWriterPreprocess * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWriterPreprocess * This);
+            IWMWriterPreprocess * This);
         
         DECLSPEC_XFGVIRT(IWMWriterPreprocess, GetMaxPreprocessingPasses)
         HRESULT ( STDMETHODCALLTYPE *GetMaxPreprocessingPasses )( 
-            __RPC__in IWMWriterPreprocess * This,
+            IWMWriterPreprocess * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNum,
             /* [annotation][in] */ 
@@ -10791,7 +10787,7 @@ EXTERN_C const IID IID_IWMWriterPreprocess;
         
         DECLSPEC_XFGVIRT(IWMWriterPreprocess, SetNumPreprocessingPasses)
         HRESULT ( STDMETHODCALLTYPE *SetNumPreprocessingPasses )( 
-            __RPC__in IWMWriterPreprocess * This,
+            IWMWriterPreprocess * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNum,
             /* [annotation][in] */ 
@@ -10801,7 +10797,7 @@ EXTERN_C const IID IID_IWMWriterPreprocess;
         
         DECLSPEC_XFGVIRT(IWMWriterPreprocess, BeginPreprocessingPass)
         HRESULT ( STDMETHODCALLTYPE *BeginPreprocessingPass )( 
-            __RPC__in IWMWriterPreprocess * This,
+            IWMWriterPreprocess * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNum,
             /* [annotation][in] */ 
@@ -10809,7 +10805,7 @@ EXTERN_C const IID IID_IWMWriterPreprocess;
         
         DECLSPEC_XFGVIRT(IWMWriterPreprocess, PreprocessSample)
         HRESULT ( STDMETHODCALLTYPE *PreprocessSample )( 
-            __RPC__in IWMWriterPreprocess * This,
+            IWMWriterPreprocess * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNum,
             /* [annotation][in] */ 
@@ -10821,7 +10817,7 @@ EXTERN_C const IID IID_IWMWriterPreprocess;
         
         DECLSPEC_XFGVIRT(IWMWriterPreprocess, EndPreprocessingPass)
         HRESULT ( STDMETHODCALLTYPE *EndPreprocessingPass )( 
-            __RPC__in IWMWriterPreprocess * This,
+            IWMWriterPreprocess * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputNum,
             /* [annotation][in] */ 
@@ -10926,7 +10922,7 @@ EXTERN_C const IID IID_IWMWriterPostViewCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWriterPostViewCallback * This,
+            IWMWriterPostViewCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10934,15 +10930,15 @@ EXTERN_C const IID IID_IWMWriterPostViewCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWriterPostViewCallback * This);
+            IWMWriterPostViewCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWriterPostViewCallback * This);
+            IWMWriterPostViewCallback * This);
         
         DECLSPEC_XFGVIRT(IWMStatusCallback, OnStatus)
         HRESULT ( STDMETHODCALLTYPE *OnStatus )( 
-            __RPC__in IWMWriterPostViewCallback * This,
+            IWMWriterPostViewCallback * This,
             /* [annotation][in] */ 
             _In_  WMT_STATUS Status,
             /* [annotation][in] */ 
@@ -10956,7 +10952,7 @@ EXTERN_C const IID IID_IWMWriterPostViewCallback;
         
         DECLSPEC_XFGVIRT(IWMWriterPostViewCallback, OnPostViewSample)
         HRESULT ( STDMETHODCALLTYPE *OnPostViewSample )( 
-            __RPC__in IWMWriterPostViewCallback * This,
+            IWMWriterPostViewCallback * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNumber,
             /* [annotation][in] */ 
@@ -10972,7 +10968,7 @@ EXTERN_C const IID IID_IWMWriterPostViewCallback;
         
         DECLSPEC_XFGVIRT(IWMWriterPostViewCallback, AllocateForPostView)
         HRESULT ( STDMETHODCALLTYPE *AllocateForPostView )( 
-            __RPC__in IWMWriterPostViewCallback * This,
+            IWMWriterPostViewCallback * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -11042,8 +11038,8 @@ EXTERN_C const IID IID_IWMWriterPostView;
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE SetPostViewCallback( 
-            __RPC__in_opt IWMWriterPostViewCallback *pCallback,
-            __RPC__in void *pvContext) = 0;
+            IWMWriterPostViewCallback *pCallback,
+            void *pvContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetReceivePostViewSamples( 
             /* [annotation][in] */ 
@@ -11106,7 +11102,7 @@ EXTERN_C const IID IID_IWMWriterPostView;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWriterPostView * This,
+            IWMWriterPostView * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11114,21 +11110,21 @@ EXTERN_C const IID IID_IWMWriterPostView;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWriterPostView * This);
+            IWMWriterPostView * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWriterPostView * This);
+            IWMWriterPostView * This);
         
         DECLSPEC_XFGVIRT(IWMWriterPostView, SetPostViewCallback)
         HRESULT ( STDMETHODCALLTYPE *SetPostViewCallback )( 
-            __RPC__in IWMWriterPostView * This,
-            __RPC__in_opt IWMWriterPostViewCallback *pCallback,
-            __RPC__in void *pvContext);
+            IWMWriterPostView * This,
+            IWMWriterPostViewCallback *pCallback,
+            void *pvContext);
         
         DECLSPEC_XFGVIRT(IWMWriterPostView, SetReceivePostViewSamples)
         HRESULT ( STDMETHODCALLTYPE *SetReceivePostViewSamples )( 
-            __RPC__in IWMWriterPostView * This,
+            IWMWriterPostView * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -11136,7 +11132,7 @@ EXTERN_C const IID IID_IWMWriterPostView;
         
         DECLSPEC_XFGVIRT(IWMWriterPostView, GetReceivePostViewSamples)
         HRESULT ( STDMETHODCALLTYPE *GetReceivePostViewSamples )( 
-            __RPC__in IWMWriterPostView * This,
+            IWMWriterPostView * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -11144,7 +11140,7 @@ EXTERN_C const IID IID_IWMWriterPostView;
         
         DECLSPEC_XFGVIRT(IWMWriterPostView, GetPostViewProps)
         HRESULT ( STDMETHODCALLTYPE *GetPostViewProps )( 
-            __RPC__in IWMWriterPostView * This,
+            IWMWriterPostView * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNumber,
             /* [annotation][out] */ 
@@ -11152,7 +11148,7 @@ EXTERN_C const IID IID_IWMWriterPostView;
         
         DECLSPEC_XFGVIRT(IWMWriterPostView, SetPostViewProps)
         HRESULT ( STDMETHODCALLTYPE *SetPostViewProps )( 
-            __RPC__in IWMWriterPostView * This,
+            IWMWriterPostView * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNumber,
             /* [annotation][in] */ 
@@ -11160,7 +11156,7 @@ EXTERN_C const IID IID_IWMWriterPostView;
         
         DECLSPEC_XFGVIRT(IWMWriterPostView, GetPostViewFormatCount)
         HRESULT ( STDMETHODCALLTYPE *GetPostViewFormatCount )( 
-            __RPC__in IWMWriterPostView * This,
+            IWMWriterPostView * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNumber,
             /* [annotation][out] */ 
@@ -11168,7 +11164,7 @@ EXTERN_C const IID IID_IWMWriterPostView;
         
         DECLSPEC_XFGVIRT(IWMWriterPostView, GetPostViewFormat)
         HRESULT ( STDMETHODCALLTYPE *GetPostViewFormat )( 
-            __RPC__in IWMWriterPostView * This,
+            IWMWriterPostView * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNumber,
             /* [annotation][in] */ 
@@ -11178,7 +11174,7 @@ EXTERN_C const IID IID_IWMWriterPostView;
         
         DECLSPEC_XFGVIRT(IWMWriterPostView, SetAllocateForPostView)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForPostView )( 
-            __RPC__in IWMWriterPostView * This,
+            IWMWriterPostView * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNumber,
             /* [annotation][in] */ 
@@ -11186,7 +11182,7 @@ EXTERN_C const IID IID_IWMWriterPostView;
         
         DECLSPEC_XFGVIRT(IWMWriterPostView, GetAllocateForPostView)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForPostView )( 
-            __RPC__in IWMWriterPostView * This,
+            IWMWriterPostView * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNumber,
             /* [annotation][out] */ 
@@ -11299,7 +11295,7 @@ EXTERN_C const IID IID_IWMWriterSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWriterSink * This,
+            IWMWriterSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11307,27 +11303,27 @@ EXTERN_C const IID IID_IWMWriterSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWriterSink * This);
+            IWMWriterSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWriterSink * This);
+            IWMWriterSink * This);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnHeader)
         HRESULT ( STDMETHODCALLTYPE *OnHeader )( 
-            __RPC__in IWMWriterSink * This,
+            IWMWriterSink * This,
             /* [annotation][in] */ 
             _In_  INSSBuffer *pHeader);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, IsRealTime)
         HRESULT ( STDMETHODCALLTYPE *IsRealTime )( 
-            __RPC__in IWMWriterSink * This,
+            IWMWriterSink * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfRealTime);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, AllocateDataUnit)
         HRESULT ( STDMETHODCALLTYPE *AllocateDataUnit )( 
-            __RPC__in IWMWriterSink * This,
+            IWMWriterSink * This,
             /* [annotation][in] */ 
             _In_  DWORD cbDataUnit,
             /* [annotation][out] */ 
@@ -11335,13 +11331,13 @@ EXTERN_C const IID IID_IWMWriterSink;
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnDataUnit)
         HRESULT ( STDMETHODCALLTYPE *OnDataUnit )( 
-            __RPC__in IWMWriterSink * This,
+            IWMWriterSink * This,
             /* [annotation][in] */ 
             _In_  INSSBuffer *pDataUnit);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnEndWriting)
         HRESULT ( STDMETHODCALLTYPE *OnEndWriting )( 
-            __RPC__in IWMWriterSink * This);
+            IWMWriterSink * This);
         
         END_INTERFACE
     } IWMWriterSinkVtbl;
@@ -11430,7 +11426,7 @@ EXTERN_C const IID IID_IWMRegisterCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMRegisterCallback * This,
+            IWMRegisterCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11438,15 +11434,15 @@ EXTERN_C const IID IID_IWMRegisterCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMRegisterCallback * This);
+            IWMRegisterCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMRegisterCallback * This);
+            IWMRegisterCallback * This);
         
         DECLSPEC_XFGVIRT(IWMRegisterCallback, Advise)
         HRESULT ( STDMETHODCALLTYPE *Advise )( 
-            __RPC__in IWMRegisterCallback * This,
+            IWMRegisterCallback * This,
             /* [annotation][in] */ 
             _In_  IWMStatusCallback *pCallback,
             /* [annotation][in] */ 
@@ -11454,7 +11450,7 @@ EXTERN_C const IID IID_IWMRegisterCallback;
         
         DECLSPEC_XFGVIRT(IWMRegisterCallback, Unadvise)
         HRESULT ( STDMETHODCALLTYPE *Unadvise )( 
-            __RPC__in IWMRegisterCallback * This,
+            IWMRegisterCallback * This,
             /* [annotation][in] */ 
             _In_  IWMStatusCallback *pCallback,
             /* [annotation][in] */ 
@@ -11530,7 +11526,7 @@ EXTERN_C const IID IID_IWMWriterFileSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWriterFileSink * This,
+            IWMWriterFileSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11538,27 +11534,27 @@ EXTERN_C const IID IID_IWMWriterFileSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWriterFileSink * This);
+            IWMWriterFileSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWriterFileSink * This);
+            IWMWriterFileSink * This);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnHeader)
         HRESULT ( STDMETHODCALLTYPE *OnHeader )( 
-            __RPC__in IWMWriterFileSink * This,
+            IWMWriterFileSink * This,
             /* [annotation][in] */ 
             _In_  INSSBuffer *pHeader);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, IsRealTime)
         HRESULT ( STDMETHODCALLTYPE *IsRealTime )( 
-            __RPC__in IWMWriterFileSink * This,
+            IWMWriterFileSink * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfRealTime);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, AllocateDataUnit)
         HRESULT ( STDMETHODCALLTYPE *AllocateDataUnit )( 
-            __RPC__in IWMWriterFileSink * This,
+            IWMWriterFileSink * This,
             /* [annotation][in] */ 
             _In_  DWORD cbDataUnit,
             /* [annotation][out] */ 
@@ -11566,17 +11562,17 @@ EXTERN_C const IID IID_IWMWriterFileSink;
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnDataUnit)
         HRESULT ( STDMETHODCALLTYPE *OnDataUnit )( 
-            __RPC__in IWMWriterFileSink * This,
+            IWMWriterFileSink * This,
             /* [annotation][in] */ 
             _In_  INSSBuffer *pDataUnit);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnEndWriting)
         HRESULT ( STDMETHODCALLTYPE *OnEndWriting )( 
-            __RPC__in IWMWriterFileSink * This);
+            IWMWriterFileSink * This);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink, Open)
         HRESULT ( STDMETHODCALLTYPE *Open )( 
-            __RPC__in IWMWriterFileSink * This,
+            IWMWriterFileSink * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename);
         
@@ -11685,7 +11681,7 @@ EXTERN_C const IID IID_IWMWriterFileSink2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWriterFileSink2 * This,
+            IWMWriterFileSink2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11693,27 +11689,27 @@ EXTERN_C const IID IID_IWMWriterFileSink2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWriterFileSink2 * This);
+            IWMWriterFileSink2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWriterFileSink2 * This);
+            IWMWriterFileSink2 * This);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnHeader)
         HRESULT ( STDMETHODCALLTYPE *OnHeader )( 
-            __RPC__in IWMWriterFileSink2 * This,
+            IWMWriterFileSink2 * This,
             /* [annotation][in] */ 
             _In_  INSSBuffer *pHeader);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, IsRealTime)
         HRESULT ( STDMETHODCALLTYPE *IsRealTime )( 
-            __RPC__in IWMWriterFileSink2 * This,
+            IWMWriterFileSink2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfRealTime);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, AllocateDataUnit)
         HRESULT ( STDMETHODCALLTYPE *AllocateDataUnit )( 
-            __RPC__in IWMWriterFileSink2 * This,
+            IWMWriterFileSink2 * This,
             /* [annotation][in] */ 
             _In_  DWORD cbDataUnit,
             /* [annotation][out] */ 
@@ -11721,57 +11717,57 @@ EXTERN_C const IID IID_IWMWriterFileSink2;
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnDataUnit)
         HRESULT ( STDMETHODCALLTYPE *OnDataUnit )( 
-            __RPC__in IWMWriterFileSink2 * This,
+            IWMWriterFileSink2 * This,
             /* [annotation][in] */ 
             _In_  INSSBuffer *pDataUnit);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnEndWriting)
         HRESULT ( STDMETHODCALLTYPE *OnEndWriting )( 
-            __RPC__in IWMWriterFileSink2 * This);
+            IWMWriterFileSink2 * This);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink, Open)
         HRESULT ( STDMETHODCALLTYPE *Open )( 
-            __RPC__in IWMWriterFileSink2 * This,
+            IWMWriterFileSink2 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, Start)
         HRESULT ( STDMETHODCALLTYPE *Start )( 
-            __RPC__in IWMWriterFileSink2 * This,
+            IWMWriterFileSink2 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsStartTime);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, Stop)
         HRESULT ( STDMETHODCALLTYPE *Stop )( 
-            __RPC__in IWMWriterFileSink2 * This,
+            IWMWriterFileSink2 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsStopTime);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, IsStopped)
         HRESULT ( STDMETHODCALLTYPE *IsStopped )( 
-            __RPC__in IWMWriterFileSink2 * This,
+            IWMWriterFileSink2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfStopped);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, GetFileDuration)
         HRESULT ( STDMETHODCALLTYPE *GetFileDuration )( 
-            __RPC__in IWMWriterFileSink2 * This,
+            IWMWriterFileSink2 * This,
             /* [annotation][out] */ 
             _Out_  QWORD *pcnsDuration);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, GetFileSize)
         HRESULT ( STDMETHODCALLTYPE *GetFileSize )( 
-            __RPC__in IWMWriterFileSink2 * This,
+            IWMWriterFileSink2 * This,
             /* [annotation][out] */ 
             _Out_  QWORD *pcbFile);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            __RPC__in IWMWriterFileSink2 * This);
+            IWMWriterFileSink2 * This);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, IsClosed)
         HRESULT ( STDMETHODCALLTYPE *IsClosed )( 
-            __RPC__in IWMWriterFileSink2 * This,
+            IWMWriterFileSink2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfClosed);
         
@@ -11910,7 +11906,7 @@ EXTERN_C const IID IID_IWMWriterFileSink3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11918,27 +11914,27 @@ EXTERN_C const IID IID_IWMWriterFileSink3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWriterFileSink3 * This);
+            IWMWriterFileSink3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWriterFileSink3 * This);
+            IWMWriterFileSink3 * This);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnHeader)
         HRESULT ( STDMETHODCALLTYPE *OnHeader )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][in] */ 
             _In_  INSSBuffer *pHeader);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, IsRealTime)
         HRESULT ( STDMETHODCALLTYPE *IsRealTime )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfRealTime);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, AllocateDataUnit)
         HRESULT ( STDMETHODCALLTYPE *AllocateDataUnit )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][in] */ 
             _In_  DWORD cbDataUnit,
             /* [annotation][out] */ 
@@ -11946,75 +11942,75 @@ EXTERN_C const IID IID_IWMWriterFileSink3;
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnDataUnit)
         HRESULT ( STDMETHODCALLTYPE *OnDataUnit )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][in] */ 
             _In_  INSSBuffer *pDataUnit);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnEndWriting)
         HRESULT ( STDMETHODCALLTYPE *OnEndWriting )( 
-            __RPC__in IWMWriterFileSink3 * This);
+            IWMWriterFileSink3 * This);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink, Open)
         HRESULT ( STDMETHODCALLTYPE *Open )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, Start)
         HRESULT ( STDMETHODCALLTYPE *Start )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsStartTime);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, Stop)
         HRESULT ( STDMETHODCALLTYPE *Stop )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsStopTime);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, IsStopped)
         HRESULT ( STDMETHODCALLTYPE *IsStopped )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfStopped);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, GetFileDuration)
         HRESULT ( STDMETHODCALLTYPE *GetFileDuration )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][out] */ 
             _Out_  QWORD *pcnsDuration);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, GetFileSize)
         HRESULT ( STDMETHODCALLTYPE *GetFileSize )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][out] */ 
             _Out_  QWORD *pcbFile);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            __RPC__in IWMWriterFileSink3 * This);
+            IWMWriterFileSink3 * This);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink2, IsClosed)
         HRESULT ( STDMETHODCALLTYPE *IsClosed )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfClosed);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink3, SetAutoIndexing)
         HRESULT ( STDMETHODCALLTYPE *SetAutoIndexing )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][in] */ 
             _In_  BOOL fDoAutoIndexing);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink3, GetAutoIndexing)
         HRESULT ( STDMETHODCALLTYPE *GetAutoIndexing )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfAutoIndexing);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink3, SetControlStream)
         HRESULT ( STDMETHODCALLTYPE *SetControlStream )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNumber,
             /* [annotation][in] */ 
@@ -12022,19 +12018,19 @@ EXTERN_C const IID IID_IWMWriterFileSink3;
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink3, GetMode)
         HRESULT ( STDMETHODCALLTYPE *GetMode )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwFileSinkMode);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink3, OnDataUnitEx)
         HRESULT ( STDMETHODCALLTYPE *OnDataUnitEx )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][in] */ 
             _In_  WMT_FILESINK_DATA_UNIT *pFileSinkDataUnit);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink3, SetUnbufferedIO)
         HRESULT ( STDMETHODCALLTYPE *SetUnbufferedIO )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][in] */ 
             _In_  BOOL fUnbufferedIO,
             /* [annotation][in] */ 
@@ -12042,13 +12038,13 @@ EXTERN_C const IID IID_IWMWriterFileSink3;
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink3, GetUnbufferedIO)
         HRESULT ( STDMETHODCALLTYPE *GetUnbufferedIO )( 
-            __RPC__in IWMWriterFileSink3 * This,
+            IWMWriterFileSink3 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfUnbufferedIO);
         
         DECLSPEC_XFGVIRT(IWMWriterFileSink3, CompleteOperations)
         HRESULT ( STDMETHODCALLTYPE *CompleteOperations )( 
-            __RPC__in IWMWriterFileSink3 * This);
+            IWMWriterFileSink3 * This);
         
         END_INTERFACE
     } IWMWriterFileSink3Vtbl;
@@ -12206,7 +12202,7 @@ EXTERN_C const IID IID_IWMWriterNetworkSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWriterNetworkSink * This,
+            IWMWriterNetworkSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12214,27 +12210,27 @@ EXTERN_C const IID IID_IWMWriterNetworkSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWriterNetworkSink * This);
+            IWMWriterNetworkSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWriterNetworkSink * This);
+            IWMWriterNetworkSink * This);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnHeader)
         HRESULT ( STDMETHODCALLTYPE *OnHeader )( 
-            __RPC__in IWMWriterNetworkSink * This,
+            IWMWriterNetworkSink * This,
             /* [annotation][in] */ 
             _In_  INSSBuffer *pHeader);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, IsRealTime)
         HRESULT ( STDMETHODCALLTYPE *IsRealTime )( 
-            __RPC__in IWMWriterNetworkSink * This,
+            IWMWriterNetworkSink * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfRealTime);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, AllocateDataUnit)
         HRESULT ( STDMETHODCALLTYPE *AllocateDataUnit )( 
-            __RPC__in IWMWriterNetworkSink * This,
+            IWMWriterNetworkSink * This,
             /* [annotation][in] */ 
             _In_  DWORD cbDataUnit,
             /* [annotation][out] */ 
@@ -12242,41 +12238,41 @@ EXTERN_C const IID IID_IWMWriterNetworkSink;
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnDataUnit)
         HRESULT ( STDMETHODCALLTYPE *OnDataUnit )( 
-            __RPC__in IWMWriterNetworkSink * This,
+            IWMWriterNetworkSink * This,
             /* [annotation][in] */ 
             _In_  INSSBuffer *pDataUnit);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnEndWriting)
         HRESULT ( STDMETHODCALLTYPE *OnEndWriting )( 
-            __RPC__in IWMWriterNetworkSink * This);
+            IWMWriterNetworkSink * This);
         
         DECLSPEC_XFGVIRT(IWMWriterNetworkSink, SetMaximumClients)
         HRESULT ( STDMETHODCALLTYPE *SetMaximumClients )( 
-            __RPC__in IWMWriterNetworkSink * This,
+            IWMWriterNetworkSink * This,
             /* [annotation][in] */ 
             _In_  DWORD dwMaxClients);
         
         DECLSPEC_XFGVIRT(IWMWriterNetworkSink, GetMaximumClients)
         HRESULT ( STDMETHODCALLTYPE *GetMaximumClients )( 
-            __RPC__in IWMWriterNetworkSink * This,
+            IWMWriterNetworkSink * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwMaxClients);
         
         DECLSPEC_XFGVIRT(IWMWriterNetworkSink, SetNetworkProtocol)
         HRESULT ( STDMETHODCALLTYPE *SetNetworkProtocol )( 
-            __RPC__in IWMWriterNetworkSink * This,
+            IWMWriterNetworkSink * This,
             /* [annotation][in] */ 
             _In_  WMT_NET_PROTOCOL protocol);
         
         DECLSPEC_XFGVIRT(IWMWriterNetworkSink, GetNetworkProtocol)
         HRESULT ( STDMETHODCALLTYPE *GetNetworkProtocol )( 
-            __RPC__in IWMWriterNetworkSink * This,
+            IWMWriterNetworkSink * This,
             /* [annotation][out] */ 
             _Out_  WMT_NET_PROTOCOL *pProtocol);
         
         DECLSPEC_XFGVIRT(IWMWriterNetworkSink, GetHostURL)
         HRESULT ( STDMETHODCALLTYPE *GetHostURL )( 
-            __RPC__in IWMWriterNetworkSink * This,
+            IWMWriterNetworkSink * This,
             /* [annotation][out] */ 
             _Out_  WCHAR *pwszURL,
             /* [annotation][out][in] */ 
@@ -12284,17 +12280,17 @@ EXTERN_C const IID IID_IWMWriterNetworkSink;
         
         DECLSPEC_XFGVIRT(IWMWriterNetworkSink, Open)
         HRESULT ( STDMETHODCALLTYPE *Open )( 
-            __RPC__in IWMWriterNetworkSink * This,
+            IWMWriterNetworkSink * This,
             /* [annotation][out][in] */ 
             _Inout_  DWORD *pdwPortNum);
         
         DECLSPEC_XFGVIRT(IWMWriterNetworkSink, Disconnect)
         HRESULT ( STDMETHODCALLTYPE *Disconnect )( 
-            __RPC__in IWMWriterNetworkSink * This);
+            IWMWriterNetworkSink * This);
         
         DECLSPEC_XFGVIRT(IWMWriterNetworkSink, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            __RPC__in IWMWriterNetworkSink * This);
+            IWMWriterNetworkSink * This);
         
         END_INTERFACE
     } IWMWriterNetworkSinkVtbl;
@@ -12406,7 +12402,7 @@ EXTERN_C const IID IID_IWMClientConnections;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMClientConnections * This,
+            IWMClientConnections * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12414,21 +12410,21 @@ EXTERN_C const IID IID_IWMClientConnections;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMClientConnections * This);
+            IWMClientConnections * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMClientConnections * This);
+            IWMClientConnections * This);
         
         DECLSPEC_XFGVIRT(IWMClientConnections, GetClientCount)
         HRESULT ( STDMETHODCALLTYPE *GetClientCount )( 
-            __RPC__in IWMClientConnections * This,
+            IWMClientConnections * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcClients);
         
         DECLSPEC_XFGVIRT(IWMClientConnections, GetClientProperties)
         HRESULT ( STDMETHODCALLTYPE *GetClientProperties )( 
-            __RPC__in IWMClientConnections * This,
+            IWMClientConnections * This,
             /* [annotation][in] */ 
             _In_  DWORD dwClientNum,
             /* [annotation][out] */ 
@@ -12516,7 +12512,7 @@ EXTERN_C const IID IID_IWMClientConnections2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMClientConnections2 * This,
+            IWMClientConnections2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12524,21 +12520,21 @@ EXTERN_C const IID IID_IWMClientConnections2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMClientConnections2 * This);
+            IWMClientConnections2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMClientConnections2 * This);
+            IWMClientConnections2 * This);
         
         DECLSPEC_XFGVIRT(IWMClientConnections, GetClientCount)
         HRESULT ( STDMETHODCALLTYPE *GetClientCount )( 
-            __RPC__in IWMClientConnections2 * This,
+            IWMClientConnections2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcClients);
         
         DECLSPEC_XFGVIRT(IWMClientConnections, GetClientProperties)
         HRESULT ( STDMETHODCALLTYPE *GetClientProperties )( 
-            __RPC__in IWMClientConnections2 * This,
+            IWMClientConnections2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwClientNum,
             /* [annotation][out] */ 
@@ -12546,7 +12542,7 @@ EXTERN_C const IID IID_IWMClientConnections2;
         
         DECLSPEC_XFGVIRT(IWMClientConnections2, GetClientInfo)
         HRESULT ( STDMETHODCALLTYPE *GetClientInfo )( 
-            __RPC__in IWMClientConnections2 * This,
+            IWMClientConnections2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwClientNum,
             /* [annotation][size_is][out] */ 
@@ -12733,7 +12729,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12741,45 +12737,45 @@ EXTERN_C const IID IID_IWMReaderAdvanced;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderAdvanced * This);
+            IWMReaderAdvanced * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderAdvanced * This);
+            IWMReaderAdvanced * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetUserProvidedClock)
         HRESULT ( STDMETHODCALLTYPE *SetUserProvidedClock )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  BOOL fUserClock);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetUserProvidedClock)
         HRESULT ( STDMETHODCALLTYPE *GetUserProvidedClock )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfUserClock);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, DeliverTime)
         HRESULT ( STDMETHODCALLTYPE *DeliverTime )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsTime);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetManualStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *SetManualStreamSelection )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  BOOL fSelection);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetManualStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *GetManualStreamSelection )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfSelection);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetStreamsSelected)
         HRESULT ( STDMETHODCALLTYPE *SetStreamsSelected )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  WORD cStreamCount,
             /* [annotation][in] */ 
@@ -12789,7 +12785,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetStreamSelected)
         HRESULT ( STDMETHODCALLTYPE *GetStreamSelected )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -12797,19 +12793,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetReceiveSelectionCallbacks)
         HRESULT ( STDMETHODCALLTYPE *SetReceiveSelectionCallbacks )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  BOOL fGetCallbacks);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetReceiveSelectionCallbacks)
         HRESULT ( STDMETHODCALLTYPE *GetReceiveSelectionCallbacks )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfGetCallbacks);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetReceiveStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *SetReceiveStreamSamples )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -12817,7 +12813,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetReceiveStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *GetReceiveStreamSamples )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -12825,7 +12821,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForOutput )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -12833,7 +12829,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForOutput )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -12841,7 +12837,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForStream )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -12849,7 +12845,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForStream )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  WORD dwSreamNum,
             /* [annotation][out] */ 
@@ -12857,19 +12853,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetStatistics)
         HRESULT ( STDMETHODCALLTYPE *GetStatistics )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][out][in] */ 
             _Inout_  WM_READER_STATISTICS *pStatistics);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetClientInfo)
         HRESULT ( STDMETHODCALLTYPE *SetClientInfo )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  WM_READER_CLIENTINFO *pClientInfo);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetMaxOutputSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxOutputSampleSize )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutput,
             /* [annotation][out] */ 
@@ -12877,7 +12873,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetMaxStreamSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxStreamSampleSize )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             /* [annotation][in] */ 
             _In_  WORD wStream,
             /* [annotation][out] */ 
@@ -12885,7 +12881,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, NotifyLateDelivery)
         HRESULT ( STDMETHODCALLTYPE *NotifyLateDelivery )( 
-            __RPC__in IWMReaderAdvanced * This,
+            IWMReaderAdvanced * This,
             QWORD cnsLateness);
         
         END_INTERFACE
@@ -13104,7 +13100,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13112,45 +13108,45 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderAdvanced2 * This);
+            IWMReaderAdvanced2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderAdvanced2 * This);
+            IWMReaderAdvanced2 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetUserProvidedClock)
         HRESULT ( STDMETHODCALLTYPE *SetUserProvidedClock )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fUserClock);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetUserProvidedClock)
         HRESULT ( STDMETHODCALLTYPE *GetUserProvidedClock )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfUserClock);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, DeliverTime)
         HRESULT ( STDMETHODCALLTYPE *DeliverTime )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsTime);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetManualStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *SetManualStreamSelection )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fSelection);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetManualStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *GetManualStreamSelection )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfSelection);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetStreamsSelected)
         HRESULT ( STDMETHODCALLTYPE *SetStreamsSelected )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  WORD cStreamCount,
             /* [annotation][in] */ 
@@ -13160,7 +13156,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetStreamSelected)
         HRESULT ( STDMETHODCALLTYPE *GetStreamSelected )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -13168,19 +13164,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetReceiveSelectionCallbacks)
         HRESULT ( STDMETHODCALLTYPE *SetReceiveSelectionCallbacks )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fGetCallbacks);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetReceiveSelectionCallbacks)
         HRESULT ( STDMETHODCALLTYPE *GetReceiveSelectionCallbacks )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfGetCallbacks);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetReceiveStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *SetReceiveStreamSamples )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -13188,7 +13184,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetReceiveStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *GetReceiveStreamSamples )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -13196,7 +13192,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForOutput )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -13204,7 +13200,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForOutput )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -13212,7 +13208,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForStream )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -13220,7 +13216,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForStream )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  WORD dwSreamNum,
             /* [annotation][out] */ 
@@ -13228,19 +13224,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetStatistics)
         HRESULT ( STDMETHODCALLTYPE *GetStatistics )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][out][in] */ 
             _Inout_  WM_READER_STATISTICS *pStatistics);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetClientInfo)
         HRESULT ( STDMETHODCALLTYPE *SetClientInfo )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  WM_READER_CLIENTINFO *pClientInfo);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetMaxOutputSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxOutputSampleSize )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutput,
             /* [annotation][out] */ 
@@ -13248,7 +13244,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetMaxStreamSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxStreamSampleSize )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStream,
             /* [annotation][out] */ 
@@ -13256,24 +13252,24 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, NotifyLateDelivery)
         HRESULT ( STDMETHODCALLTYPE *NotifyLateDelivery )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             QWORD cnsLateness);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetPlayMode)
         HRESULT ( STDMETHODCALLTYPE *SetPlayMode )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  WMT_PLAY_MODE Mode);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetPlayMode)
         HRESULT ( STDMETHODCALLTYPE *GetPlayMode )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][out] */ 
             _Out_  WMT_PLAY_MODE *pMode);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetBufferProgress)
         HRESULT ( STDMETHODCALLTYPE *GetBufferProgress )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent,
             /* [annotation][out] */ 
@@ -13281,7 +13277,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetDownloadProgress)
         HRESULT ( STDMETHODCALLTYPE *GetDownloadProgress )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent,
             /* [annotation][out] */ 
@@ -13291,19 +13287,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetSaveAsProgress)
         HRESULT ( STDMETHODCALLTYPE *GetSaveAsProgress )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SaveFileAs)
         HRESULT ( STDMETHODCALLTYPE *SaveFileAs )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetProtocolName)
         HRESULT ( STDMETHODCALLTYPE *GetProtocolName )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchProtocol)  WCHAR *pwszProtocol,
             /* [annotation][out][in] */ 
@@ -13311,7 +13307,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, StartAtMarker)
         HRESULT ( STDMETHODCALLTYPE *StartAtMarker )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  WORD wMarkerIndex,
             /* [annotation][in] */ 
@@ -13323,7 +13319,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *GetOutputSetting )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -13337,7 +13333,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *SetOutputSetting )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -13351,7 +13347,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, Preroll)
         HRESULT ( STDMETHODCALLTYPE *Preroll )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsStart,
             /* [annotation][in] */ 
@@ -13361,23 +13357,23 @@ EXTERN_C const IID IID_IWMReaderAdvanced2;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetLogClientID)
         HRESULT ( STDMETHODCALLTYPE *SetLogClientID )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fLogClientID);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetLogClientID)
         HRESULT ( STDMETHODCALLTYPE *GetLogClientID )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfLogClientID);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, StopBuffering)
         HRESULT ( STDMETHODCALLTYPE *StopBuffering )( 
-            __RPC__in IWMReaderAdvanced2 * This);
+            IWMReaderAdvanced2 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, OpenStream)
         HRESULT ( STDMETHODCALLTYPE *OpenStream )( 
-            __RPC__in IWMReaderAdvanced2 * This,
+            IWMReaderAdvanced2 * This,
             /* [annotation][in] */ 
             _In_  IStream *pStream,
             /* [annotation][in] */ 
@@ -13567,7 +13563,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13575,45 +13571,45 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderAdvanced3 * This);
+            IWMReaderAdvanced3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderAdvanced3 * This);
+            IWMReaderAdvanced3 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetUserProvidedClock)
         HRESULT ( STDMETHODCALLTYPE *SetUserProvidedClock )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  BOOL fUserClock);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetUserProvidedClock)
         HRESULT ( STDMETHODCALLTYPE *GetUserProvidedClock )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfUserClock);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, DeliverTime)
         HRESULT ( STDMETHODCALLTYPE *DeliverTime )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsTime);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetManualStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *SetManualStreamSelection )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  BOOL fSelection);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetManualStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *GetManualStreamSelection )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfSelection);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetStreamsSelected)
         HRESULT ( STDMETHODCALLTYPE *SetStreamsSelected )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WORD cStreamCount,
             /* [annotation][in] */ 
@@ -13623,7 +13619,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetStreamSelected)
         HRESULT ( STDMETHODCALLTYPE *GetStreamSelected )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -13631,19 +13627,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetReceiveSelectionCallbacks)
         HRESULT ( STDMETHODCALLTYPE *SetReceiveSelectionCallbacks )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  BOOL fGetCallbacks);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetReceiveSelectionCallbacks)
         HRESULT ( STDMETHODCALLTYPE *GetReceiveSelectionCallbacks )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfGetCallbacks);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetReceiveStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *SetReceiveStreamSamples )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -13651,7 +13647,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetReceiveStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *GetReceiveStreamSamples )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -13659,7 +13655,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForOutput )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -13667,7 +13663,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForOutput )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -13675,7 +13671,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForStream )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -13683,7 +13679,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForStream )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WORD dwSreamNum,
             /* [annotation][out] */ 
@@ -13691,19 +13687,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetStatistics)
         HRESULT ( STDMETHODCALLTYPE *GetStatistics )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][out][in] */ 
             _Inout_  WM_READER_STATISTICS *pStatistics);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetClientInfo)
         HRESULT ( STDMETHODCALLTYPE *SetClientInfo )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WM_READER_CLIENTINFO *pClientInfo);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetMaxOutputSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxOutputSampleSize )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutput,
             /* [annotation][out] */ 
@@ -13711,7 +13707,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetMaxStreamSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxStreamSampleSize )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStream,
             /* [annotation][out] */ 
@@ -13719,24 +13715,24 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, NotifyLateDelivery)
         HRESULT ( STDMETHODCALLTYPE *NotifyLateDelivery )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             QWORD cnsLateness);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetPlayMode)
         HRESULT ( STDMETHODCALLTYPE *SetPlayMode )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WMT_PLAY_MODE Mode);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetPlayMode)
         HRESULT ( STDMETHODCALLTYPE *GetPlayMode )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][out] */ 
             _Out_  WMT_PLAY_MODE *pMode);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetBufferProgress)
         HRESULT ( STDMETHODCALLTYPE *GetBufferProgress )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent,
             /* [annotation][out] */ 
@@ -13744,7 +13740,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetDownloadProgress)
         HRESULT ( STDMETHODCALLTYPE *GetDownloadProgress )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent,
             /* [annotation][out] */ 
@@ -13754,19 +13750,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetSaveAsProgress)
         HRESULT ( STDMETHODCALLTYPE *GetSaveAsProgress )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SaveFileAs)
         HRESULT ( STDMETHODCALLTYPE *SaveFileAs )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetProtocolName)
         HRESULT ( STDMETHODCALLTYPE *GetProtocolName )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchProtocol)  WCHAR *pwszProtocol,
             /* [annotation][out][in] */ 
@@ -13774,7 +13770,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, StartAtMarker)
         HRESULT ( STDMETHODCALLTYPE *StartAtMarker )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WORD wMarkerIndex,
             /* [annotation][in] */ 
@@ -13786,7 +13782,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *GetOutputSetting )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -13800,7 +13796,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *SetOutputSetting )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -13814,7 +13810,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, Preroll)
         HRESULT ( STDMETHODCALLTYPE *Preroll )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsStart,
             /* [annotation][in] */ 
@@ -13824,23 +13820,23 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetLogClientID)
         HRESULT ( STDMETHODCALLTYPE *SetLogClientID )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  BOOL fLogClientID);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetLogClientID)
         HRESULT ( STDMETHODCALLTYPE *GetLogClientID )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfLogClientID);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, StopBuffering)
         HRESULT ( STDMETHODCALLTYPE *StopBuffering )( 
-            __RPC__in IWMReaderAdvanced3 * This);
+            IWMReaderAdvanced3 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, OpenStream)
         HRESULT ( STDMETHODCALLTYPE *OpenStream )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  IStream *pStream,
             /* [annotation][in] */ 
@@ -13850,11 +13846,11 @@ EXTERN_C const IID IID_IWMReaderAdvanced3;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced3, StopNetStreaming)
         HRESULT ( STDMETHODCALLTYPE *StopNetStreaming )( 
-            __RPC__in IWMReaderAdvanced3 * This);
+            IWMReaderAdvanced3 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced3, StartAtPosition)
         HRESULT ( STDMETHODCALLTYPE *StartAtPosition )( 
-            __RPC__in IWMReaderAdvanced3 * This,
+            IWMReaderAdvanced3 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -14087,7 +14083,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14095,45 +14091,45 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderAdvanced4 * This);
+            IWMReaderAdvanced4 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderAdvanced4 * This);
+            IWMReaderAdvanced4 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetUserProvidedClock)
         HRESULT ( STDMETHODCALLTYPE *SetUserProvidedClock )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  BOOL fUserClock);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetUserProvidedClock)
         HRESULT ( STDMETHODCALLTYPE *GetUserProvidedClock )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfUserClock);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, DeliverTime)
         HRESULT ( STDMETHODCALLTYPE *DeliverTime )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsTime);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetManualStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *SetManualStreamSelection )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  BOOL fSelection);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetManualStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *GetManualStreamSelection )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfSelection);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetStreamsSelected)
         HRESULT ( STDMETHODCALLTYPE *SetStreamsSelected )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  WORD cStreamCount,
             /* [annotation][in] */ 
@@ -14143,7 +14139,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetStreamSelected)
         HRESULT ( STDMETHODCALLTYPE *GetStreamSelected )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -14151,19 +14147,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetReceiveSelectionCallbacks)
         HRESULT ( STDMETHODCALLTYPE *SetReceiveSelectionCallbacks )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  BOOL fGetCallbacks);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetReceiveSelectionCallbacks)
         HRESULT ( STDMETHODCALLTYPE *GetReceiveSelectionCallbacks )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfGetCallbacks);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetReceiveStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *SetReceiveStreamSamples )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -14171,7 +14167,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetReceiveStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *GetReceiveStreamSamples )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -14179,7 +14175,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForOutput )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -14187,7 +14183,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForOutput )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -14195,7 +14191,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForStream )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -14203,7 +14199,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForStream )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  WORD dwSreamNum,
             /* [annotation][out] */ 
@@ -14211,19 +14207,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetStatistics)
         HRESULT ( STDMETHODCALLTYPE *GetStatistics )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][out][in] */ 
             _Inout_  WM_READER_STATISTICS *pStatistics);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetClientInfo)
         HRESULT ( STDMETHODCALLTYPE *SetClientInfo )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  WM_READER_CLIENTINFO *pClientInfo);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetMaxOutputSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxOutputSampleSize )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutput,
             /* [annotation][out] */ 
@@ -14231,7 +14227,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetMaxStreamSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxStreamSampleSize )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  WORD wStream,
             /* [annotation][out] */ 
@@ -14239,24 +14235,24 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, NotifyLateDelivery)
         HRESULT ( STDMETHODCALLTYPE *NotifyLateDelivery )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             QWORD cnsLateness);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetPlayMode)
         HRESULT ( STDMETHODCALLTYPE *SetPlayMode )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  WMT_PLAY_MODE Mode);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetPlayMode)
         HRESULT ( STDMETHODCALLTYPE *GetPlayMode )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][out] */ 
             _Out_  WMT_PLAY_MODE *pMode);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetBufferProgress)
         HRESULT ( STDMETHODCALLTYPE *GetBufferProgress )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent,
             /* [annotation][out] */ 
@@ -14264,7 +14260,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetDownloadProgress)
         HRESULT ( STDMETHODCALLTYPE *GetDownloadProgress )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent,
             /* [annotation][out] */ 
@@ -14274,19 +14270,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetSaveAsProgress)
         HRESULT ( STDMETHODCALLTYPE *GetSaveAsProgress )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SaveFileAs)
         HRESULT ( STDMETHODCALLTYPE *SaveFileAs )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetProtocolName)
         HRESULT ( STDMETHODCALLTYPE *GetProtocolName )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchProtocol)  WCHAR *pwszProtocol,
             /* [annotation][out][in] */ 
@@ -14294,7 +14290,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, StartAtMarker)
         HRESULT ( STDMETHODCALLTYPE *StartAtMarker )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  WORD wMarkerIndex,
             /* [annotation][in] */ 
@@ -14306,7 +14302,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *GetOutputSetting )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -14320,7 +14316,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *SetOutputSetting )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -14334,7 +14330,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, Preroll)
         HRESULT ( STDMETHODCALLTYPE *Preroll )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsStart,
             /* [annotation][in] */ 
@@ -14344,23 +14340,23 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetLogClientID)
         HRESULT ( STDMETHODCALLTYPE *SetLogClientID )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  BOOL fLogClientID);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetLogClientID)
         HRESULT ( STDMETHODCALLTYPE *GetLogClientID )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfLogClientID);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, StopBuffering)
         HRESULT ( STDMETHODCALLTYPE *StopBuffering )( 
-            __RPC__in IWMReaderAdvanced4 * This);
+            IWMReaderAdvanced4 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, OpenStream)
         HRESULT ( STDMETHODCALLTYPE *OpenStream )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  IStream *pStream,
             /* [annotation][in] */ 
@@ -14370,11 +14366,11 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced3, StopNetStreaming)
         HRESULT ( STDMETHODCALLTYPE *StopNetStreaming )( 
-            __RPC__in IWMReaderAdvanced4 * This);
+            IWMReaderAdvanced4 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced3, StartAtPosition)
         HRESULT ( STDMETHODCALLTYPE *StartAtPosition )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -14390,7 +14386,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, GetLanguageCount)
         HRESULT ( STDMETHODCALLTYPE *GetLanguageCount )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -14398,7 +14394,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, GetLanguage)
         HRESULT ( STDMETHODCALLTYPE *GetLanguage )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -14410,19 +14406,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, GetMaxSpeedFactor)
         HRESULT ( STDMETHODCALLTYPE *GetMaxSpeedFactor )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][out] */ 
             _Out_  double *pdblFactor);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, IsUsingFastCache)
         HRESULT ( STDMETHODCALLTYPE *IsUsingFastCache )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfUsingFastCache);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, AddLogParam)
         HRESULT ( STDMETHODCALLTYPE *AddLogParam )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR wszNameSpace,
             /* [annotation][in] */ 
@@ -14432,21 +14428,21 @@ EXTERN_C const IID IID_IWMReaderAdvanced4;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, SendLogParams)
         HRESULT ( STDMETHODCALLTYPE *SendLogParams )( 
-            __RPC__in IWMReaderAdvanced4 * This);
+            IWMReaderAdvanced4 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, CanSaveFileAs)
         HRESULT ( STDMETHODCALLTYPE *CanSaveFileAs )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfCanSave);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, CancelSaveFileAs)
         HRESULT ( STDMETHODCALLTYPE *CancelSaveFileAs )( 
-            __RPC__in IWMReaderAdvanced4 * This);
+            IWMReaderAdvanced4 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, GetURL)
         HRESULT ( STDMETHODCALLTYPE *GetURL )( 
-            __RPC__in IWMReaderAdvanced4 * This,
+            IWMReaderAdvanced4 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchURL)  WCHAR *pwszURL,
             /* [annotation][out][in] */ 
@@ -14659,7 +14655,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14667,45 +14663,45 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderAdvanced5 * This);
+            IWMReaderAdvanced5 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderAdvanced5 * This);
+            IWMReaderAdvanced5 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetUserProvidedClock)
         HRESULT ( STDMETHODCALLTYPE *SetUserProvidedClock )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  BOOL fUserClock);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetUserProvidedClock)
         HRESULT ( STDMETHODCALLTYPE *GetUserProvidedClock )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfUserClock);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, DeliverTime)
         HRESULT ( STDMETHODCALLTYPE *DeliverTime )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsTime);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetManualStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *SetManualStreamSelection )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  BOOL fSelection);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetManualStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *GetManualStreamSelection )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfSelection);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetStreamsSelected)
         HRESULT ( STDMETHODCALLTYPE *SetStreamsSelected )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  WORD cStreamCount,
             /* [annotation][in] */ 
@@ -14715,7 +14711,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetStreamSelected)
         HRESULT ( STDMETHODCALLTYPE *GetStreamSelected )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -14723,19 +14719,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetReceiveSelectionCallbacks)
         HRESULT ( STDMETHODCALLTYPE *SetReceiveSelectionCallbacks )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  BOOL fGetCallbacks);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetReceiveSelectionCallbacks)
         HRESULT ( STDMETHODCALLTYPE *GetReceiveSelectionCallbacks )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfGetCallbacks);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetReceiveStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *SetReceiveStreamSamples )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -14743,7 +14739,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetReceiveStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *GetReceiveStreamSamples )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -14751,7 +14747,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForOutput )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -14759,7 +14755,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForOutput )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -14767,7 +14763,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForStream )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -14775,7 +14771,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForStream )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  WORD dwSreamNum,
             /* [annotation][out] */ 
@@ -14783,19 +14779,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetStatistics)
         HRESULT ( STDMETHODCALLTYPE *GetStatistics )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][out][in] */ 
             _Inout_  WM_READER_STATISTICS *pStatistics);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetClientInfo)
         HRESULT ( STDMETHODCALLTYPE *SetClientInfo )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  WM_READER_CLIENTINFO *pClientInfo);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetMaxOutputSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxOutputSampleSize )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutput,
             /* [annotation][out] */ 
@@ -14803,7 +14799,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetMaxStreamSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxStreamSampleSize )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  WORD wStream,
             /* [annotation][out] */ 
@@ -14811,24 +14807,24 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, NotifyLateDelivery)
         HRESULT ( STDMETHODCALLTYPE *NotifyLateDelivery )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             QWORD cnsLateness);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetPlayMode)
         HRESULT ( STDMETHODCALLTYPE *SetPlayMode )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  WMT_PLAY_MODE Mode);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetPlayMode)
         HRESULT ( STDMETHODCALLTYPE *GetPlayMode )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][out] */ 
             _Out_  WMT_PLAY_MODE *pMode);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetBufferProgress)
         HRESULT ( STDMETHODCALLTYPE *GetBufferProgress )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent,
             /* [annotation][out] */ 
@@ -14836,7 +14832,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetDownloadProgress)
         HRESULT ( STDMETHODCALLTYPE *GetDownloadProgress )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent,
             /* [annotation][out] */ 
@@ -14846,19 +14842,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetSaveAsProgress)
         HRESULT ( STDMETHODCALLTYPE *GetSaveAsProgress )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SaveFileAs)
         HRESULT ( STDMETHODCALLTYPE *SaveFileAs )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetProtocolName)
         HRESULT ( STDMETHODCALLTYPE *GetProtocolName )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchProtocol)  WCHAR *pwszProtocol,
             /* [annotation][out][in] */ 
@@ -14866,7 +14862,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, StartAtMarker)
         HRESULT ( STDMETHODCALLTYPE *StartAtMarker )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  WORD wMarkerIndex,
             /* [annotation][in] */ 
@@ -14878,7 +14874,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *GetOutputSetting )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -14892,7 +14888,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *SetOutputSetting )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -14906,7 +14902,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, Preroll)
         HRESULT ( STDMETHODCALLTYPE *Preroll )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsStart,
             /* [annotation][in] */ 
@@ -14916,23 +14912,23 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetLogClientID)
         HRESULT ( STDMETHODCALLTYPE *SetLogClientID )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  BOOL fLogClientID);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetLogClientID)
         HRESULT ( STDMETHODCALLTYPE *GetLogClientID )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfLogClientID);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, StopBuffering)
         HRESULT ( STDMETHODCALLTYPE *StopBuffering )( 
-            __RPC__in IWMReaderAdvanced5 * This);
+            IWMReaderAdvanced5 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, OpenStream)
         HRESULT ( STDMETHODCALLTYPE *OpenStream )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  IStream *pStream,
             /* [annotation][in] */ 
@@ -14942,11 +14938,11 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced3, StopNetStreaming)
         HRESULT ( STDMETHODCALLTYPE *StopNetStreaming )( 
-            __RPC__in IWMReaderAdvanced5 * This);
+            IWMReaderAdvanced5 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced3, StartAtPosition)
         HRESULT ( STDMETHODCALLTYPE *StartAtPosition )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -14962,7 +14958,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, GetLanguageCount)
         HRESULT ( STDMETHODCALLTYPE *GetLanguageCount )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -14970,7 +14966,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, GetLanguage)
         HRESULT ( STDMETHODCALLTYPE *GetLanguage )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -14982,19 +14978,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, GetMaxSpeedFactor)
         HRESULT ( STDMETHODCALLTYPE *GetMaxSpeedFactor )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][out] */ 
             _Out_  double *pdblFactor);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, IsUsingFastCache)
         HRESULT ( STDMETHODCALLTYPE *IsUsingFastCache )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfUsingFastCache);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, AddLogParam)
         HRESULT ( STDMETHODCALLTYPE *AddLogParam )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR wszNameSpace,
             /* [annotation][in] */ 
@@ -15004,21 +15000,21 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, SendLogParams)
         HRESULT ( STDMETHODCALLTYPE *SendLogParams )( 
-            __RPC__in IWMReaderAdvanced5 * This);
+            IWMReaderAdvanced5 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, CanSaveFileAs)
         HRESULT ( STDMETHODCALLTYPE *CanSaveFileAs )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfCanSave);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, CancelSaveFileAs)
         HRESULT ( STDMETHODCALLTYPE *CancelSaveFileAs )( 
-            __RPC__in IWMReaderAdvanced5 * This);
+            IWMReaderAdvanced5 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, GetURL)
         HRESULT ( STDMETHODCALLTYPE *GetURL )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchURL)  WCHAR *pwszURL,
             /* [annotation][out][in] */ 
@@ -15026,7 +15022,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced5;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced5, SetPlayerHook)
         HRESULT ( STDMETHODCALLTYPE *SetPlayerHook )( 
-            __RPC__in IWMReaderAdvanced5 * This,
+            IWMReaderAdvanced5 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -15251,7 +15247,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -15259,45 +15255,45 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderAdvanced6 * This);
+            IWMReaderAdvanced6 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderAdvanced6 * This);
+            IWMReaderAdvanced6 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetUserProvidedClock)
         HRESULT ( STDMETHODCALLTYPE *SetUserProvidedClock )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  BOOL fUserClock);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetUserProvidedClock)
         HRESULT ( STDMETHODCALLTYPE *GetUserProvidedClock )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfUserClock);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, DeliverTime)
         HRESULT ( STDMETHODCALLTYPE *DeliverTime )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsTime);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetManualStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *SetManualStreamSelection )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  BOOL fSelection);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetManualStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *GetManualStreamSelection )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfSelection);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetStreamsSelected)
         HRESULT ( STDMETHODCALLTYPE *SetStreamsSelected )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  WORD cStreamCount,
             /* [annotation][in] */ 
@@ -15307,7 +15303,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetStreamSelected)
         HRESULT ( STDMETHODCALLTYPE *GetStreamSelected )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -15315,19 +15311,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetReceiveSelectionCallbacks)
         HRESULT ( STDMETHODCALLTYPE *SetReceiveSelectionCallbacks )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  BOOL fGetCallbacks);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetReceiveSelectionCallbacks)
         HRESULT ( STDMETHODCALLTYPE *GetReceiveSelectionCallbacks )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfGetCallbacks);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetReceiveStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *SetReceiveStreamSamples )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -15335,7 +15331,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetReceiveStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *GetReceiveStreamSamples )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -15343,7 +15339,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForOutput )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -15351,7 +15347,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetAllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForOutput )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -15359,7 +15355,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *SetAllocateForStream )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -15367,7 +15363,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetAllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *GetAllocateForStream )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  WORD dwSreamNum,
             /* [annotation][out] */ 
@@ -15375,19 +15371,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetStatistics)
         HRESULT ( STDMETHODCALLTYPE *GetStatistics )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][out][in] */ 
             _Inout_  WM_READER_STATISTICS *pStatistics);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, SetClientInfo)
         HRESULT ( STDMETHODCALLTYPE *SetClientInfo )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  WM_READER_CLIENTINFO *pClientInfo);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetMaxOutputSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxOutputSampleSize )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutput,
             /* [annotation][out] */ 
@@ -15395,7 +15391,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, GetMaxStreamSampleSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxStreamSampleSize )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  WORD wStream,
             /* [annotation][out] */ 
@@ -15403,24 +15399,24 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced, NotifyLateDelivery)
         HRESULT ( STDMETHODCALLTYPE *NotifyLateDelivery )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             QWORD cnsLateness);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetPlayMode)
         HRESULT ( STDMETHODCALLTYPE *SetPlayMode )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  WMT_PLAY_MODE Mode);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetPlayMode)
         HRESULT ( STDMETHODCALLTYPE *GetPlayMode )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][out] */ 
             _Out_  WMT_PLAY_MODE *pMode);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetBufferProgress)
         HRESULT ( STDMETHODCALLTYPE *GetBufferProgress )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent,
             /* [annotation][out] */ 
@@ -15428,7 +15424,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetDownloadProgress)
         HRESULT ( STDMETHODCALLTYPE *GetDownloadProgress )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent,
             /* [annotation][out] */ 
@@ -15438,19 +15434,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetSaveAsProgress)
         HRESULT ( STDMETHODCALLTYPE *GetSaveAsProgress )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwPercent);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SaveFileAs)
         HRESULT ( STDMETHODCALLTYPE *SaveFileAs )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszFilename);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetProtocolName)
         HRESULT ( STDMETHODCALLTYPE *GetProtocolName )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchProtocol)  WCHAR *pwszProtocol,
             /* [annotation][out][in] */ 
@@ -15458,7 +15454,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, StartAtMarker)
         HRESULT ( STDMETHODCALLTYPE *StartAtMarker )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  WORD wMarkerIndex,
             /* [annotation][in] */ 
@@ -15470,7 +15466,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *GetOutputSetting )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -15484,7 +15480,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetOutputSetting)
         HRESULT ( STDMETHODCALLTYPE *SetOutputSetting )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -15498,7 +15494,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, Preroll)
         HRESULT ( STDMETHODCALLTYPE *Preroll )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsStart,
             /* [annotation][in] */ 
@@ -15508,23 +15504,23 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, SetLogClientID)
         HRESULT ( STDMETHODCALLTYPE *SetLogClientID )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  BOOL fLogClientID);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, GetLogClientID)
         HRESULT ( STDMETHODCALLTYPE *GetLogClientID )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfLogClientID);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, StopBuffering)
         HRESULT ( STDMETHODCALLTYPE *StopBuffering )( 
-            __RPC__in IWMReaderAdvanced6 * This);
+            IWMReaderAdvanced6 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced2, OpenStream)
         HRESULT ( STDMETHODCALLTYPE *OpenStream )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  IStream *pStream,
             /* [annotation][in] */ 
@@ -15534,11 +15530,11 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced3, StopNetStreaming)
         HRESULT ( STDMETHODCALLTYPE *StopNetStreaming )( 
-            __RPC__in IWMReaderAdvanced6 * This);
+            IWMReaderAdvanced6 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced3, StartAtPosition)
         HRESULT ( STDMETHODCALLTYPE *StartAtPosition )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -15554,7 +15550,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, GetLanguageCount)
         HRESULT ( STDMETHODCALLTYPE *GetLanguageCount )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][out] */ 
@@ -15562,7 +15558,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, GetLanguage)
         HRESULT ( STDMETHODCALLTYPE *GetLanguage )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -15574,19 +15570,19 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, GetMaxSpeedFactor)
         HRESULT ( STDMETHODCALLTYPE *GetMaxSpeedFactor )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][out] */ 
             _Out_  double *pdblFactor);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, IsUsingFastCache)
         HRESULT ( STDMETHODCALLTYPE *IsUsingFastCache )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfUsingFastCache);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, AddLogParam)
         HRESULT ( STDMETHODCALLTYPE *AddLogParam )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR wszNameSpace,
             /* [annotation][in] */ 
@@ -15596,21 +15592,21 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, SendLogParams)
         HRESULT ( STDMETHODCALLTYPE *SendLogParams )( 
-            __RPC__in IWMReaderAdvanced6 * This);
+            IWMReaderAdvanced6 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, CanSaveFileAs)
         HRESULT ( STDMETHODCALLTYPE *CanSaveFileAs )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfCanSave);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, CancelSaveFileAs)
         HRESULT ( STDMETHODCALLTYPE *CancelSaveFileAs )( 
-            __RPC__in IWMReaderAdvanced6 * This);
+            IWMReaderAdvanced6 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced4, GetURL)
         HRESULT ( STDMETHODCALLTYPE *GetURL )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcchURL)  WCHAR *pwszURL,
             /* [annotation][out][in] */ 
@@ -15618,7 +15614,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced5, SetPlayerHook)
         HRESULT ( STDMETHODCALLTYPE *SetPlayerHook )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -15626,7 +15622,7 @@ EXTERN_C const IID IID_IWMReaderAdvanced6;
         
         DECLSPEC_XFGVIRT(IWMReaderAdvanced6, SetProtectStreamSamples)
         HRESULT ( STDMETHODCALLTYPE *SetProtectStreamSamples )( 
-            __RPC__in IWMReaderAdvanced6 * This,
+            IWMReaderAdvanced6 * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cbCertificate)  BYTE *pbCertificate,
             /* [annotation][in] */ 
@@ -15851,7 +15847,7 @@ EXTERN_C const IID IID_IWMPlayerHook;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMPlayerHook * This,
+            IWMPlayerHook * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -15859,15 +15855,15 @@ EXTERN_C const IID IID_IWMPlayerHook;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMPlayerHook * This);
+            IWMPlayerHook * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMPlayerHook * This);
+            IWMPlayerHook * This);
         
         DECLSPEC_XFGVIRT(IWMPlayerHook, PreDecode)
         HRESULT ( STDMETHODCALLTYPE *PreDecode )( 
-            __RPC__in IWMPlayerHook * This);
+            IWMPlayerHook * This);
         
         END_INTERFACE
     } IWMPlayerHookVtbl;
@@ -15964,7 +15960,7 @@ EXTERN_C const IID IID_IWMReaderAllocatorEx;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderAllocatorEx * This,
+            IWMReaderAllocatorEx * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -15972,15 +15968,15 @@ EXTERN_C const IID IID_IWMReaderAllocatorEx;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderAllocatorEx * This);
+            IWMReaderAllocatorEx * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderAllocatorEx * This);
+            IWMReaderAllocatorEx * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAllocatorEx, AllocateForStreamEx)
         HRESULT ( STDMETHODCALLTYPE *AllocateForStreamEx )( 
-            __RPC__in IWMReaderAllocatorEx * This,
+            IWMReaderAllocatorEx * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -15998,7 +15994,7 @@ EXTERN_C const IID IID_IWMReaderAllocatorEx;
         
         DECLSPEC_XFGVIRT(IWMReaderAllocatorEx, AllocateForOutputEx)
         HRESULT ( STDMETHODCALLTYPE *AllocateForOutputEx )( 
-            __RPC__in IWMReaderAllocatorEx * This,
+            IWMReaderAllocatorEx * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -16086,7 +16082,7 @@ EXTERN_C const IID IID_IWMReaderTypeNegotiation;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderTypeNegotiation * This,
+            IWMReaderTypeNegotiation * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -16094,15 +16090,15 @@ EXTERN_C const IID IID_IWMReaderTypeNegotiation;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderTypeNegotiation * This);
+            IWMReaderTypeNegotiation * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderTypeNegotiation * This);
+            IWMReaderTypeNegotiation * This);
         
         DECLSPEC_XFGVIRT(IWMReaderTypeNegotiation, TryOutputProps)
         HRESULT ( STDMETHODCALLTYPE *TryOutputProps )( 
-            __RPC__in IWMReaderTypeNegotiation * This,
+            IWMReaderTypeNegotiation * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -16229,7 +16225,7 @@ EXTERN_C const IID IID_IWMReaderCallbackAdvanced;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderCallbackAdvanced * This,
+            IWMReaderCallbackAdvanced * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -16237,15 +16233,15 @@ EXTERN_C const IID IID_IWMReaderCallbackAdvanced;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderCallbackAdvanced * This);
+            IWMReaderCallbackAdvanced * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderCallbackAdvanced * This);
+            IWMReaderCallbackAdvanced * This);
         
         DECLSPEC_XFGVIRT(IWMReaderCallbackAdvanced, OnStreamSample)
         HRESULT ( STDMETHODCALLTYPE *OnStreamSample )( 
-            __RPC__in IWMReaderCallbackAdvanced * This,
+            IWMReaderCallbackAdvanced * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -16261,7 +16257,7 @@ EXTERN_C const IID IID_IWMReaderCallbackAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderCallbackAdvanced, OnTime)
         HRESULT ( STDMETHODCALLTYPE *OnTime )( 
-            __RPC__in IWMReaderCallbackAdvanced * This,
+            IWMReaderCallbackAdvanced * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsCurrentTime,
             /* [annotation][in] */ 
@@ -16269,7 +16265,7 @@ EXTERN_C const IID IID_IWMReaderCallbackAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderCallbackAdvanced, OnStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *OnStreamSelection )( 
-            __RPC__in IWMReaderCallbackAdvanced * This,
+            IWMReaderCallbackAdvanced * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamCount,
             /* [annotation][in] */ 
@@ -16281,7 +16277,7 @@ EXTERN_C const IID IID_IWMReaderCallbackAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderCallbackAdvanced, OnOutputPropsChanged)
         HRESULT ( STDMETHODCALLTYPE *OnOutputPropsChanged )( 
-            __RPC__in IWMReaderCallbackAdvanced * This,
+            IWMReaderCallbackAdvanced * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -16291,7 +16287,7 @@ EXTERN_C const IID IID_IWMReaderCallbackAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderCallbackAdvanced, AllocateForStream)
         HRESULT ( STDMETHODCALLTYPE *AllocateForStream )( 
-            __RPC__in IWMReaderCallbackAdvanced * This,
+            IWMReaderCallbackAdvanced * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -16303,7 +16299,7 @@ EXTERN_C const IID IID_IWMReaderCallbackAdvanced;
         
         DECLSPEC_XFGVIRT(IWMReaderCallbackAdvanced, AllocateForOutput)
         HRESULT ( STDMETHODCALLTYPE *AllocateForOutput )( 
-            __RPC__in IWMReaderCallbackAdvanced * This,
+            IWMReaderCallbackAdvanced * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -16427,7 +16423,7 @@ EXTERN_C const IID IID_IWMDRMReader;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMDRMReader * This,
+            IWMDRMReader * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -16435,43 +16431,43 @@ EXTERN_C const IID IID_IWMDRMReader;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMDRMReader * This);
+            IWMDRMReader * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMDRMReader * This);
+            IWMDRMReader * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, AcquireLicense)
         HRESULT ( STDMETHODCALLTYPE *AcquireLicense )( 
-            __RPC__in IWMDRMReader * This,
+            IWMDRMReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, CancelLicenseAcquisition)
         HRESULT ( STDMETHODCALLTYPE *CancelLicenseAcquisition )( 
-            __RPC__in IWMDRMReader * This);
+            IWMDRMReader * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, Individualize)
         HRESULT ( STDMETHODCALLTYPE *Individualize )( 
-            __RPC__in IWMDRMReader * This,
+            IWMDRMReader * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, CancelIndividualization)
         HRESULT ( STDMETHODCALLTYPE *CancelIndividualization )( 
-            __RPC__in IWMDRMReader * This);
+            IWMDRMReader * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, MonitorLicenseAcquisition)
         HRESULT ( STDMETHODCALLTYPE *MonitorLicenseAcquisition )( 
-            __RPC__in IWMDRMReader * This);
+            IWMDRMReader * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, CancelMonitorLicenseAcquisition)
         HRESULT ( STDMETHODCALLTYPE *CancelMonitorLicenseAcquisition )( 
-            __RPC__in IWMDRMReader * This);
+            IWMDRMReader * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, SetDRMProperty)
         HRESULT ( STDMETHODCALLTYPE *SetDRMProperty )( 
-            __RPC__in IWMDRMReader * This,
+            IWMDRMReader * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwstrName,
             /* [annotation][in] */ 
@@ -16483,7 +16479,7 @@ EXTERN_C const IID IID_IWMDRMReader;
         
         DECLSPEC_XFGVIRT(IWMDRMReader, GetDRMProperty)
         HRESULT ( STDMETHODCALLTYPE *GetDRMProperty )( 
-            __RPC__in IWMDRMReader * This,
+            IWMDRMReader * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwstrName,
             /* [annotation][out] */ 
@@ -16653,7 +16649,7 @@ EXTERN_C const IID IID_IWMDRMReader2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMDRMReader2 * This,
+            IWMDRMReader2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -16661,43 +16657,43 @@ EXTERN_C const IID IID_IWMDRMReader2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMDRMReader2 * This);
+            IWMDRMReader2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMDRMReader2 * This);
+            IWMDRMReader2 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, AcquireLicense)
         HRESULT ( STDMETHODCALLTYPE *AcquireLicense )( 
-            __RPC__in IWMDRMReader2 * This,
+            IWMDRMReader2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, CancelLicenseAcquisition)
         HRESULT ( STDMETHODCALLTYPE *CancelLicenseAcquisition )( 
-            __RPC__in IWMDRMReader2 * This);
+            IWMDRMReader2 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, Individualize)
         HRESULT ( STDMETHODCALLTYPE *Individualize )( 
-            __RPC__in IWMDRMReader2 * This,
+            IWMDRMReader2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, CancelIndividualization)
         HRESULT ( STDMETHODCALLTYPE *CancelIndividualization )( 
-            __RPC__in IWMDRMReader2 * This);
+            IWMDRMReader2 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, MonitorLicenseAcquisition)
         HRESULT ( STDMETHODCALLTYPE *MonitorLicenseAcquisition )( 
-            __RPC__in IWMDRMReader2 * This);
+            IWMDRMReader2 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, CancelMonitorLicenseAcquisition)
         HRESULT ( STDMETHODCALLTYPE *CancelMonitorLicenseAcquisition )( 
-            __RPC__in IWMDRMReader2 * This);
+            IWMDRMReader2 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, SetDRMProperty)
         HRESULT ( STDMETHODCALLTYPE *SetDRMProperty )( 
-            __RPC__in IWMDRMReader2 * This,
+            IWMDRMReader2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwstrName,
             /* [annotation][in] */ 
@@ -16709,7 +16705,7 @@ EXTERN_C const IID IID_IWMDRMReader2;
         
         DECLSPEC_XFGVIRT(IWMDRMReader, GetDRMProperty)
         HRESULT ( STDMETHODCALLTYPE *GetDRMProperty )( 
-            __RPC__in IWMDRMReader2 * This,
+            IWMDRMReader2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwstrName,
             /* [annotation][out] */ 
@@ -16721,13 +16717,13 @@ EXTERN_C const IID IID_IWMDRMReader2;
         
         DECLSPEC_XFGVIRT(IWMDRMReader2, SetEvaluateOutputLevelLicenses)
         HRESULT ( STDMETHODCALLTYPE *SetEvaluateOutputLevelLicenses )( 
-            __RPC__in IWMDRMReader2 * This,
+            IWMDRMReader2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fEvaluate);
         
         DECLSPEC_XFGVIRT(IWMDRMReader2, GetPlayOutputLevels)
         HRESULT ( STDMETHODCALLTYPE *GetPlayOutputLevels )( 
-            __RPC__in IWMDRMReader2 * This,
+            IWMDRMReader2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcbLength)  DRM_PLAY_OPL *pPlayOPL,
             /* [annotation][out][in] */ 
@@ -16737,7 +16733,7 @@ EXTERN_C const IID IID_IWMDRMReader2;
         
         DECLSPEC_XFGVIRT(IWMDRMReader2, GetCopyOutputLevels)
         HRESULT ( STDMETHODCALLTYPE *GetCopyOutputLevels )( 
-            __RPC__in IWMDRMReader2 * This,
+            IWMDRMReader2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcbLength)  DRM_COPY_OPL *pCopyOPL,
             /* [annotation][out][in] */ 
@@ -16747,7 +16743,7 @@ EXTERN_C const IID IID_IWMDRMReader2;
         
         DECLSPEC_XFGVIRT(IWMDRMReader2, TryNextLicense)
         HRESULT ( STDMETHODCALLTYPE *TryNextLicense )( 
-            __RPC__in IWMDRMReader2 * This);
+            IWMDRMReader2 * This);
         
         END_INTERFACE
     } IWMDRMReader2Vtbl;
@@ -16852,7 +16848,7 @@ EXTERN_C const IID IID_IWMDRMReader3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMDRMReader3 * This,
+            IWMDRMReader3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -16860,43 +16856,43 @@ EXTERN_C const IID IID_IWMDRMReader3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMDRMReader3 * This);
+            IWMDRMReader3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMDRMReader3 * This);
+            IWMDRMReader3 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, AcquireLicense)
         HRESULT ( STDMETHODCALLTYPE *AcquireLicense )( 
-            __RPC__in IWMDRMReader3 * This,
+            IWMDRMReader3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, CancelLicenseAcquisition)
         HRESULT ( STDMETHODCALLTYPE *CancelLicenseAcquisition )( 
-            __RPC__in IWMDRMReader3 * This);
+            IWMDRMReader3 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, Individualize)
         HRESULT ( STDMETHODCALLTYPE *Individualize )( 
-            __RPC__in IWMDRMReader3 * This,
+            IWMDRMReader3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, CancelIndividualization)
         HRESULT ( STDMETHODCALLTYPE *CancelIndividualization )( 
-            __RPC__in IWMDRMReader3 * This);
+            IWMDRMReader3 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, MonitorLicenseAcquisition)
         HRESULT ( STDMETHODCALLTYPE *MonitorLicenseAcquisition )( 
-            __RPC__in IWMDRMReader3 * This);
+            IWMDRMReader3 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, CancelMonitorLicenseAcquisition)
         HRESULT ( STDMETHODCALLTYPE *CancelMonitorLicenseAcquisition )( 
-            __RPC__in IWMDRMReader3 * This);
+            IWMDRMReader3 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader, SetDRMProperty)
         HRESULT ( STDMETHODCALLTYPE *SetDRMProperty )( 
-            __RPC__in IWMDRMReader3 * This,
+            IWMDRMReader3 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwstrName,
             /* [annotation][in] */ 
@@ -16908,7 +16904,7 @@ EXTERN_C const IID IID_IWMDRMReader3;
         
         DECLSPEC_XFGVIRT(IWMDRMReader, GetDRMProperty)
         HRESULT ( STDMETHODCALLTYPE *GetDRMProperty )( 
-            __RPC__in IWMDRMReader3 * This,
+            IWMDRMReader3 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwstrName,
             /* [annotation][out] */ 
@@ -16920,13 +16916,13 @@ EXTERN_C const IID IID_IWMDRMReader3;
         
         DECLSPEC_XFGVIRT(IWMDRMReader2, SetEvaluateOutputLevelLicenses)
         HRESULT ( STDMETHODCALLTYPE *SetEvaluateOutputLevelLicenses )( 
-            __RPC__in IWMDRMReader3 * This,
+            IWMDRMReader3 * This,
             /* [annotation][in] */ 
             _In_  BOOL fEvaluate);
         
         DECLSPEC_XFGVIRT(IWMDRMReader2, GetPlayOutputLevels)
         HRESULT ( STDMETHODCALLTYPE *GetPlayOutputLevels )( 
-            __RPC__in IWMDRMReader3 * This,
+            IWMDRMReader3 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcbLength)  DRM_PLAY_OPL *pPlayOPL,
             /* [annotation][out][in] */ 
@@ -16936,7 +16932,7 @@ EXTERN_C const IID IID_IWMDRMReader3;
         
         DECLSPEC_XFGVIRT(IWMDRMReader2, GetCopyOutputLevels)
         HRESULT ( STDMETHODCALLTYPE *GetCopyOutputLevels )( 
-            __RPC__in IWMDRMReader3 * This,
+            IWMDRMReader3 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcbLength)  DRM_COPY_OPL *pCopyOPL,
             /* [annotation][out][in] */ 
@@ -16946,11 +16942,11 @@ EXTERN_C const IID IID_IWMDRMReader3;
         
         DECLSPEC_XFGVIRT(IWMDRMReader2, TryNextLicense)
         HRESULT ( STDMETHODCALLTYPE *TryNextLicense )( 
-            __RPC__in IWMDRMReader3 * This);
+            IWMDRMReader3 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMReader3, GetInclusionList)
         HRESULT ( STDMETHODCALLTYPE *GetInclusionList )( 
-            __RPC__in IWMDRMReader3 * This,
+            IWMDRMReader3 * This,
             /* [annotation][out] */ 
             _Out_  GUID **ppGuids,
             /* [annotation][out] */ 
@@ -17079,7 +17075,7 @@ EXTERN_C const IID IID_IWMReaderPlaylistBurn;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderPlaylistBurn * This,
+            IWMReaderPlaylistBurn * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -17087,15 +17083,15 @@ EXTERN_C const IID IID_IWMReaderPlaylistBurn;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderPlaylistBurn * This);
+            IWMReaderPlaylistBurn * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderPlaylistBurn * This);
+            IWMReaderPlaylistBurn * This);
         
         DECLSPEC_XFGVIRT(IWMReaderPlaylistBurn, InitPlaylistBurn)
         HRESULT ( STDMETHODCALLTYPE *InitPlaylistBurn )( 
-            __RPC__in IWMReaderPlaylistBurn * This,
+            IWMReaderPlaylistBurn * This,
             /* [annotation][in] */ 
             _In_  DWORD cFiles,
             /* [annotation][in] */ 
@@ -17107,7 +17103,7 @@ EXTERN_C const IID IID_IWMReaderPlaylistBurn;
         
         DECLSPEC_XFGVIRT(IWMReaderPlaylistBurn, GetInitResults)
         HRESULT ( STDMETHODCALLTYPE *GetInitResults )( 
-            __RPC__in IWMReaderPlaylistBurn * This,
+            IWMReaderPlaylistBurn * This,
             /* [annotation][in] */ 
             _In_  DWORD cFiles,
             /* [annotation][out] */ 
@@ -17115,11 +17111,11 @@ EXTERN_C const IID IID_IWMReaderPlaylistBurn;
         
         DECLSPEC_XFGVIRT(IWMReaderPlaylistBurn, Cancel)
         HRESULT ( STDMETHODCALLTYPE *Cancel )( 
-            __RPC__in IWMReaderPlaylistBurn * This);
+            IWMReaderPlaylistBurn * This);
         
         DECLSPEC_XFGVIRT(IWMReaderPlaylistBurn, EndPlaylistBurn)
         HRESULT ( STDMETHODCALLTYPE *EndPlaylistBurn )( 
-            __RPC__in IWMReaderPlaylistBurn * This,
+            IWMReaderPlaylistBurn * This,
             /* [annotation][in] */ 
             _In_  HRESULT hrBurnResult);
         
@@ -17359,7 +17355,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -17367,27 +17363,27 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderNetworkConfig * This);
+            IWMReaderNetworkConfig * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderNetworkConfig * This);
+            IWMReaderNetworkConfig * This);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetBufferingTime)
         HRESULT ( STDMETHODCALLTYPE *GetBufferingTime )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][out] */ 
             _Out_  QWORD *pcnsBufferingTime);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetBufferingTime)
         HRESULT ( STDMETHODCALLTYPE *SetBufferingTime )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsBufferingTime);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetUDPPortRanges)
         HRESULT ( STDMETHODCALLTYPE *GetUDPPortRanges )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcRanges)  WM_PORT_NUMBER_RANGE *pRangeArray,
             /* [annotation][out][in] */ 
@@ -17395,7 +17391,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetUDPPortRanges)
         HRESULT ( STDMETHODCALLTYPE *SetUDPPortRanges )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cRanges)  WM_PORT_NUMBER_RANGE *pRangeArray,
             /* [annotation][in] */ 
@@ -17403,7 +17399,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetProxySettings)
         HRESULT ( STDMETHODCALLTYPE *GetProxySettings )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][out] */ 
@@ -17411,7 +17407,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetProxySettings)
         HRESULT ( STDMETHODCALLTYPE *SetProxySettings )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][in] */ 
@@ -17419,7 +17415,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetProxyHostName)
         HRESULT ( STDMETHODCALLTYPE *GetProxyHostName )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][size_is][out] */ 
@@ -17429,7 +17425,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetProxyHostName)
         HRESULT ( STDMETHODCALLTYPE *SetProxyHostName )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][in] */ 
@@ -17437,7 +17433,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetProxyPort)
         HRESULT ( STDMETHODCALLTYPE *GetProxyPort )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][out] */ 
@@ -17445,7 +17441,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetProxyPort)
         HRESULT ( STDMETHODCALLTYPE *SetProxyPort )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][in] */ 
@@ -17453,7 +17449,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetProxyExceptionList)
         HRESULT ( STDMETHODCALLTYPE *GetProxyExceptionList )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][size_is][out] */ 
@@ -17463,7 +17459,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetProxyExceptionList)
         HRESULT ( STDMETHODCALLTYPE *SetProxyExceptionList )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][in] */ 
@@ -17471,7 +17467,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetProxyBypassForLocal)
         HRESULT ( STDMETHODCALLTYPE *GetProxyBypassForLocal )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][out] */ 
@@ -17479,7 +17475,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetProxyBypassForLocal)
         HRESULT ( STDMETHODCALLTYPE *SetProxyBypassForLocal )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][in] */ 
@@ -17487,89 +17483,89 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetForceRerunAutoProxyDetection)
         HRESULT ( STDMETHODCALLTYPE *GetForceRerunAutoProxyDetection )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfForceRerunDetection);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetForceRerunAutoProxyDetection)
         HRESULT ( STDMETHODCALLTYPE *SetForceRerunAutoProxyDetection )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  BOOL fForceRerunDetection);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetEnableMulticast)
         HRESULT ( STDMETHODCALLTYPE *GetEnableMulticast )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfEnableMulticast);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetEnableMulticast)
         HRESULT ( STDMETHODCALLTYPE *SetEnableMulticast )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnableMulticast);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetEnableHTTP)
         HRESULT ( STDMETHODCALLTYPE *GetEnableHTTP )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfEnableHTTP);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetEnableHTTP)
         HRESULT ( STDMETHODCALLTYPE *SetEnableHTTP )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnableHTTP);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetEnableUDP)
         HRESULT ( STDMETHODCALLTYPE *GetEnableUDP )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfEnableUDP);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetEnableUDP)
         HRESULT ( STDMETHODCALLTYPE *SetEnableUDP )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnableUDP);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetEnableTCP)
         HRESULT ( STDMETHODCALLTYPE *GetEnableTCP )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfEnableTCP);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetEnableTCP)
         HRESULT ( STDMETHODCALLTYPE *SetEnableTCP )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnableTCP);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, ResetProtocolRollover)
         HRESULT ( STDMETHODCALLTYPE *ResetProtocolRollover )( 
-            __RPC__in IWMReaderNetworkConfig * This);
+            IWMReaderNetworkConfig * This);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetConnectionBandwidth)
         HRESULT ( STDMETHODCALLTYPE *GetConnectionBandwidth )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwConnectionBandwidth);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetConnectionBandwidth)
         HRESULT ( STDMETHODCALLTYPE *SetConnectionBandwidth )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  DWORD dwConnectionBandwidth);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetNumProtocolsSupported)
         HRESULT ( STDMETHODCALLTYPE *GetNumProtocolsSupported )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcProtocols);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetSupportedProtocolName)
         HRESULT ( STDMETHODCALLTYPE *GetSupportedProtocolName )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  DWORD dwProtocolNum,
             /* [annotation][size_is][out] */ 
@@ -17579,13 +17575,13 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, AddLoggingUrl)
         HRESULT ( STDMETHODCALLTYPE *AddLoggingUrl )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszUrl);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetLoggingUrl)
         HRESULT ( STDMETHODCALLTYPE *GetLoggingUrl )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][size_is][out] */ 
@@ -17595,13 +17591,13 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetLoggingUrlCount)
         HRESULT ( STDMETHODCALLTYPE *GetLoggingUrlCount )( 
-            __RPC__in IWMReaderNetworkConfig * This,
+            IWMReaderNetworkConfig * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwUrlCount);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, ResetLoggingUrlList)
         HRESULT ( STDMETHODCALLTYPE *ResetLoggingUrlList )( 
-            __RPC__in IWMReaderNetworkConfig * This);
+            IWMReaderNetworkConfig * This);
         
         END_INTERFACE
     } IWMReaderNetworkConfigVtbl;
@@ -17814,7 +17810,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -17822,27 +17818,27 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderNetworkConfig2 * This);
+            IWMReaderNetworkConfig2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderNetworkConfig2 * This);
+            IWMReaderNetworkConfig2 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetBufferingTime)
         HRESULT ( STDMETHODCALLTYPE *GetBufferingTime )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  QWORD *pcnsBufferingTime);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetBufferingTime)
         HRESULT ( STDMETHODCALLTYPE *SetBufferingTime )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsBufferingTime);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetUDPPortRanges)
         HRESULT ( STDMETHODCALLTYPE *GetUDPPortRanges )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(*pcRanges)  WM_PORT_NUMBER_RANGE *pRangeArray,
             /* [annotation][out][in] */ 
@@ -17850,7 +17846,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetUDPPortRanges)
         HRESULT ( STDMETHODCALLTYPE *SetUDPPortRanges )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cRanges)  WM_PORT_NUMBER_RANGE *pRangeArray,
             /* [annotation][in] */ 
@@ -17858,7 +17854,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetProxySettings)
         HRESULT ( STDMETHODCALLTYPE *GetProxySettings )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][out] */ 
@@ -17866,7 +17862,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetProxySettings)
         HRESULT ( STDMETHODCALLTYPE *SetProxySettings )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][in] */ 
@@ -17874,7 +17870,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetProxyHostName)
         HRESULT ( STDMETHODCALLTYPE *GetProxyHostName )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][size_is][out] */ 
@@ -17884,7 +17880,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetProxyHostName)
         HRESULT ( STDMETHODCALLTYPE *SetProxyHostName )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][in] */ 
@@ -17892,7 +17888,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetProxyPort)
         HRESULT ( STDMETHODCALLTYPE *GetProxyPort )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][out] */ 
@@ -17900,7 +17896,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetProxyPort)
         HRESULT ( STDMETHODCALLTYPE *SetProxyPort )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][in] */ 
@@ -17908,7 +17904,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetProxyExceptionList)
         HRESULT ( STDMETHODCALLTYPE *GetProxyExceptionList )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][size_is][out] */ 
@@ -17918,7 +17914,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetProxyExceptionList)
         HRESULT ( STDMETHODCALLTYPE *SetProxyExceptionList )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][in] */ 
@@ -17926,7 +17922,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetProxyBypassForLocal)
         HRESULT ( STDMETHODCALLTYPE *GetProxyBypassForLocal )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][out] */ 
@@ -17934,7 +17930,7 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetProxyBypassForLocal)
         HRESULT ( STDMETHODCALLTYPE *SetProxyBypassForLocal )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszProtocol,
             /* [annotation][in] */ 
@@ -17942,89 +17938,89 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetForceRerunAutoProxyDetection)
         HRESULT ( STDMETHODCALLTYPE *GetForceRerunAutoProxyDetection )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfForceRerunDetection);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetForceRerunAutoProxyDetection)
         HRESULT ( STDMETHODCALLTYPE *SetForceRerunAutoProxyDetection )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fForceRerunDetection);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetEnableMulticast)
         HRESULT ( STDMETHODCALLTYPE *GetEnableMulticast )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfEnableMulticast);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetEnableMulticast)
         HRESULT ( STDMETHODCALLTYPE *SetEnableMulticast )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnableMulticast);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetEnableHTTP)
         HRESULT ( STDMETHODCALLTYPE *GetEnableHTTP )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfEnableHTTP);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetEnableHTTP)
         HRESULT ( STDMETHODCALLTYPE *SetEnableHTTP )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnableHTTP);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetEnableUDP)
         HRESULT ( STDMETHODCALLTYPE *GetEnableUDP )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfEnableUDP);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetEnableUDP)
         HRESULT ( STDMETHODCALLTYPE *SetEnableUDP )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnableUDP);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetEnableTCP)
         HRESULT ( STDMETHODCALLTYPE *GetEnableTCP )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfEnableTCP);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetEnableTCP)
         HRESULT ( STDMETHODCALLTYPE *SetEnableTCP )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnableTCP);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, ResetProtocolRollover)
         HRESULT ( STDMETHODCALLTYPE *ResetProtocolRollover )( 
-            __RPC__in IWMReaderNetworkConfig2 * This);
+            IWMReaderNetworkConfig2 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetConnectionBandwidth)
         HRESULT ( STDMETHODCALLTYPE *GetConnectionBandwidth )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwConnectionBandwidth);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, SetConnectionBandwidth)
         HRESULT ( STDMETHODCALLTYPE *SetConnectionBandwidth )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwConnectionBandwidth);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetNumProtocolsSupported)
         HRESULT ( STDMETHODCALLTYPE *GetNumProtocolsSupported )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcProtocols);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetSupportedProtocolName)
         HRESULT ( STDMETHODCALLTYPE *GetSupportedProtocolName )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwProtocolNum,
             /* [annotation][size_is][out] */ 
@@ -18034,13 +18030,13 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, AddLoggingUrl)
         HRESULT ( STDMETHODCALLTYPE *AddLoggingUrl )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszUrl);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetLoggingUrl)
         HRESULT ( STDMETHODCALLTYPE *GetLoggingUrl )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][size_is][out] */ 
@@ -18050,89 +18046,89 @@ EXTERN_C const IID IID_IWMReaderNetworkConfig2;
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, GetLoggingUrlCount)
         HRESULT ( STDMETHODCALLTYPE *GetLoggingUrlCount )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwUrlCount);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig, ResetLoggingUrlList)
         HRESULT ( STDMETHODCALLTYPE *ResetLoggingUrlList )( 
-            __RPC__in IWMReaderNetworkConfig2 * This);
+            IWMReaderNetworkConfig2 * This);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig2, GetEnableContentCaching)
         HRESULT ( STDMETHODCALLTYPE *GetEnableContentCaching )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfEnableContentCaching);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig2, SetEnableContentCaching)
         HRESULT ( STDMETHODCALLTYPE *SetEnableContentCaching )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnableContentCaching);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig2, GetEnableFastCache)
         HRESULT ( STDMETHODCALLTYPE *GetEnableFastCache )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfEnableFastCache);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig2, SetEnableFastCache)
         HRESULT ( STDMETHODCALLTYPE *SetEnableFastCache )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnableFastCache);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig2, GetAcceleratedStreamingDuration)
         HRESULT ( STDMETHODCALLTYPE *GetAcceleratedStreamingDuration )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  QWORD *pcnsAccelDuration);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig2, SetAcceleratedStreamingDuration)
         HRESULT ( STDMETHODCALLTYPE *SetAcceleratedStreamingDuration )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsAccelDuration);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig2, GetAutoReconnectLimit)
         HRESULT ( STDMETHODCALLTYPE *GetAutoReconnectLimit )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwAutoReconnectLimit);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig2, SetAutoReconnectLimit)
         HRESULT ( STDMETHODCALLTYPE *SetAutoReconnectLimit )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwAutoReconnectLimit);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig2, GetEnableResends)
         HRESULT ( STDMETHODCALLTYPE *GetEnableResends )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfEnableResends);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig2, SetEnableResends)
         HRESULT ( STDMETHODCALLTYPE *SetEnableResends )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnableResends);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig2, GetEnableThinning)
         HRESULT ( STDMETHODCALLTYPE *GetEnableThinning )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfEnableThinning);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig2, SetEnableThinning)
         HRESULT ( STDMETHODCALLTYPE *SetEnableThinning )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnableThinning);
         
         DECLSPEC_XFGVIRT(IWMReaderNetworkConfig2, GetMaxNetPacketSize)
         HRESULT ( STDMETHODCALLTYPE *GetMaxNetPacketSize )( 
-            __RPC__in IWMReaderNetworkConfig2 * This,
+            IWMReaderNetworkConfig2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwMaxNetPacketSize);
         
@@ -18351,7 +18347,7 @@ EXTERN_C const IID IID_IWMReaderStreamClock;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderStreamClock * This,
+            IWMReaderStreamClock * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -18359,21 +18355,21 @@ EXTERN_C const IID IID_IWMReaderStreamClock;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderStreamClock * This);
+            IWMReaderStreamClock * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderStreamClock * This);
+            IWMReaderStreamClock * This);
         
         DECLSPEC_XFGVIRT(IWMReaderStreamClock, GetTime)
         HRESULT ( STDMETHODCALLTYPE *GetTime )( 
-            __RPC__in IWMReaderStreamClock * This,
+            IWMReaderStreamClock * This,
             /* [annotation][in] */ 
             _In_  QWORD *pcnsNow);
         
         DECLSPEC_XFGVIRT(IWMReaderStreamClock, SetTimer)
         HRESULT ( STDMETHODCALLTYPE *SetTimer )( 
-            __RPC__in IWMReaderStreamClock * This,
+            IWMReaderStreamClock * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsWhen,
             /* [annotation][in] */ 
@@ -18383,7 +18379,7 @@ EXTERN_C const IID IID_IWMReaderStreamClock;
         
         DECLSPEC_XFGVIRT(IWMReaderStreamClock, KillTimer)
         HRESULT ( STDMETHODCALLTYPE *KillTimer )( 
-            __RPC__in IWMReaderStreamClock * This,
+            IWMReaderStreamClock * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimerId);
         
@@ -18466,7 +18462,7 @@ EXTERN_C const IID IID_IWMIndexer;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMIndexer * This,
+            IWMIndexer * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -18474,15 +18470,15 @@ EXTERN_C const IID IID_IWMIndexer;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMIndexer * This);
+            IWMIndexer * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMIndexer * This);
+            IWMIndexer * This);
         
         DECLSPEC_XFGVIRT(IWMIndexer, StartIndexing)
         HRESULT ( STDMETHODCALLTYPE *StartIndexing )( 
-            __RPC__in IWMIndexer * This,
+            IWMIndexer * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszURL,
             /* [annotation][in] */ 
@@ -18492,7 +18488,7 @@ EXTERN_C const IID IID_IWMIndexer;
         
         DECLSPEC_XFGVIRT(IWMIndexer, Cancel)
         HRESULT ( STDMETHODCALLTYPE *Cancel )( 
-            __RPC__in IWMIndexer * This);
+            IWMIndexer * This);
         
         END_INTERFACE
     } IWMIndexerVtbl;
@@ -18570,7 +18566,7 @@ EXTERN_C const IID IID_IWMIndexer2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMIndexer2 * This,
+            IWMIndexer2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -18578,15 +18574,15 @@ EXTERN_C const IID IID_IWMIndexer2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMIndexer2 * This);
+            IWMIndexer2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMIndexer2 * This);
+            IWMIndexer2 * This);
         
         DECLSPEC_XFGVIRT(IWMIndexer, StartIndexing)
         HRESULT ( STDMETHODCALLTYPE *StartIndexing )( 
-            __RPC__in IWMIndexer2 * This,
+            IWMIndexer2 * This,
             /* [annotation][in] */ 
             _In_  const WCHAR *pwszURL,
             /* [annotation][in] */ 
@@ -18596,11 +18592,11 @@ EXTERN_C const IID IID_IWMIndexer2;
         
         DECLSPEC_XFGVIRT(IWMIndexer, Cancel)
         HRESULT ( STDMETHODCALLTYPE *Cancel )( 
-            __RPC__in IWMIndexer2 * This);
+            IWMIndexer2 * This);
         
         DECLSPEC_XFGVIRT(IWMIndexer2, Configure)
         HRESULT ( STDMETHODCALLTYPE *Configure )( 
-            __RPC__in IWMIndexer2 * This,
+            IWMIndexer2 * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -18688,7 +18684,7 @@ EXTERN_C const IID IID_IWMLicenseBackup;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMLicenseBackup * This,
+            IWMLicenseBackup * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -18696,15 +18692,15 @@ EXTERN_C const IID IID_IWMLicenseBackup;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMLicenseBackup * This);
+            IWMLicenseBackup * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMLicenseBackup * This);
+            IWMLicenseBackup * This);
         
         DECLSPEC_XFGVIRT(IWMLicenseBackup, BackupLicenses)
         HRESULT ( STDMETHODCALLTYPE *BackupLicenses )( 
-            __RPC__in IWMLicenseBackup * This,
+            IWMLicenseBackup * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][in] */ 
@@ -18712,7 +18708,7 @@ EXTERN_C const IID IID_IWMLicenseBackup;
         
         DECLSPEC_XFGVIRT(IWMLicenseBackup, CancelLicenseBackup)
         HRESULT ( STDMETHODCALLTYPE *CancelLicenseBackup )( 
-            __RPC__in IWMLicenseBackup * This);
+            IWMLicenseBackup * This);
         
         END_INTERFACE
     } IWMLicenseBackupVtbl;
@@ -18788,7 +18784,7 @@ EXTERN_C const IID IID_IWMLicenseRestore;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMLicenseRestore * This,
+            IWMLicenseRestore * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -18796,15 +18792,15 @@ EXTERN_C const IID IID_IWMLicenseRestore;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMLicenseRestore * This);
+            IWMLicenseRestore * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMLicenseRestore * This);
+            IWMLicenseRestore * This);
         
         DECLSPEC_XFGVIRT(IWMLicenseRestore, RestoreLicenses)
         HRESULT ( STDMETHODCALLTYPE *RestoreLicenses )( 
-            __RPC__in IWMLicenseRestore * This,
+            IWMLicenseRestore * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][in] */ 
@@ -18812,7 +18808,7 @@ EXTERN_C const IID IID_IWMLicenseRestore;
         
         DECLSPEC_XFGVIRT(IWMLicenseRestore, CancelLicenseRestore)
         HRESULT ( STDMETHODCALLTYPE *CancelLicenseRestore )( 
-            __RPC__in IWMLicenseRestore * This);
+            IWMLicenseRestore * This);
         
         END_INTERFACE
     } IWMLicenseRestoreVtbl;
@@ -18924,7 +18920,7 @@ EXTERN_C const IID IID_IWMBackupRestoreProps;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMBackupRestoreProps * This,
+            IWMBackupRestoreProps * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -18932,21 +18928,21 @@ EXTERN_C const IID IID_IWMBackupRestoreProps;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMBackupRestoreProps * This);
+            IWMBackupRestoreProps * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMBackupRestoreProps * This);
+            IWMBackupRestoreProps * This);
         
         DECLSPEC_XFGVIRT(IWMBackupRestoreProps, GetPropCount)
         HRESULT ( STDMETHODCALLTYPE *GetPropCount )( 
-            __RPC__in IWMBackupRestoreProps * This,
+            IWMBackupRestoreProps * This,
             /* [annotation][out] */ 
             _Out_  WORD *pcProps);
         
         DECLSPEC_XFGVIRT(IWMBackupRestoreProps, GetPropByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetPropByIndex )( 
-            __RPC__in IWMBackupRestoreProps * This,
+            IWMBackupRestoreProps * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex,
             /* [annotation][size_is][out] */ 
@@ -18962,7 +18958,7 @@ EXTERN_C const IID IID_IWMBackupRestoreProps;
         
         DECLSPEC_XFGVIRT(IWMBackupRestoreProps, GetPropByName)
         HRESULT ( STDMETHODCALLTYPE *GetPropByName )( 
-            __RPC__in IWMBackupRestoreProps * This,
+            IWMBackupRestoreProps * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][out] */ 
@@ -18974,7 +18970,7 @@ EXTERN_C const IID IID_IWMBackupRestoreProps;
         
         DECLSPEC_XFGVIRT(IWMBackupRestoreProps, SetProp)
         HRESULT ( STDMETHODCALLTYPE *SetProp )( 
-            __RPC__in IWMBackupRestoreProps * This,
+            IWMBackupRestoreProps * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][in] */ 
@@ -18986,13 +18982,13 @@ EXTERN_C const IID IID_IWMBackupRestoreProps;
         
         DECLSPEC_XFGVIRT(IWMBackupRestoreProps, RemoveProp)
         HRESULT ( STDMETHODCALLTYPE *RemoveProp )( 
-            __RPC__in IWMBackupRestoreProps * This,
+            IWMBackupRestoreProps * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pcwszName);
         
         DECLSPEC_XFGVIRT(IWMBackupRestoreProps, RemoveAllProps)
         HRESULT ( STDMETHODCALLTYPE *RemoveAllProps )( 
-            __RPC__in IWMBackupRestoreProps * This);
+            IWMBackupRestoreProps * This);
         
         END_INTERFACE
     } IWMBackupRestorePropsVtbl;
@@ -19096,7 +19092,7 @@ EXTERN_C const IID IID_IWMCodecInfo;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMCodecInfo * This,
+            IWMCodecInfo * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -19104,15 +19100,15 @@ EXTERN_C const IID IID_IWMCodecInfo;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMCodecInfo * This);
+            IWMCodecInfo * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMCodecInfo * This);
+            IWMCodecInfo * This);
         
         DECLSPEC_XFGVIRT(IWMCodecInfo, GetCodecInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetCodecInfoCount )( 
-            __RPC__in IWMCodecInfo * This,
+            IWMCodecInfo * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][out] */ 
@@ -19120,7 +19116,7 @@ EXTERN_C const IID IID_IWMCodecInfo;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo, GetCodecFormatCount)
         HRESULT ( STDMETHODCALLTYPE *GetCodecFormatCount )( 
-            __RPC__in IWMCodecInfo * This,
+            IWMCodecInfo * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19130,7 +19126,7 @@ EXTERN_C const IID IID_IWMCodecInfo;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo, GetCodecFormat)
         HRESULT ( STDMETHODCALLTYPE *GetCodecFormat )( 
-            __RPC__in IWMCodecInfo * This,
+            IWMCodecInfo * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19233,7 +19229,7 @@ EXTERN_C const IID IID_IWMCodecInfo2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMCodecInfo2 * This,
+            IWMCodecInfo2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -19241,15 +19237,15 @@ EXTERN_C const IID IID_IWMCodecInfo2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMCodecInfo2 * This);
+            IWMCodecInfo2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMCodecInfo2 * This);
+            IWMCodecInfo2 * This);
         
         DECLSPEC_XFGVIRT(IWMCodecInfo, GetCodecInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetCodecInfoCount )( 
-            __RPC__in IWMCodecInfo2 * This,
+            IWMCodecInfo2 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][out] */ 
@@ -19257,7 +19253,7 @@ EXTERN_C const IID IID_IWMCodecInfo2;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo, GetCodecFormatCount)
         HRESULT ( STDMETHODCALLTYPE *GetCodecFormatCount )( 
-            __RPC__in IWMCodecInfo2 * This,
+            IWMCodecInfo2 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19267,7 +19263,7 @@ EXTERN_C const IID IID_IWMCodecInfo2;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo, GetCodecFormat)
         HRESULT ( STDMETHODCALLTYPE *GetCodecFormat )( 
-            __RPC__in IWMCodecInfo2 * This,
+            IWMCodecInfo2 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19279,7 +19275,7 @@ EXTERN_C const IID IID_IWMCodecInfo2;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo2, GetCodecName)
         HRESULT ( STDMETHODCALLTYPE *GetCodecName )( 
-            __RPC__in IWMCodecInfo2 * This,
+            IWMCodecInfo2 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19291,7 +19287,7 @@ EXTERN_C const IID IID_IWMCodecInfo2;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo2, GetCodecFormatDesc)
         HRESULT ( STDMETHODCALLTYPE *GetCodecFormatDesc )( 
-            __RPC__in IWMCodecInfo2 * This,
+            IWMCodecInfo2 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19439,7 +19435,7 @@ EXTERN_C const IID IID_IWMCodecInfo3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMCodecInfo3 * This,
+            IWMCodecInfo3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -19447,15 +19443,15 @@ EXTERN_C const IID IID_IWMCodecInfo3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMCodecInfo3 * This);
+            IWMCodecInfo3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMCodecInfo3 * This);
+            IWMCodecInfo3 * This);
         
         DECLSPEC_XFGVIRT(IWMCodecInfo, GetCodecInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetCodecInfoCount )( 
-            __RPC__in IWMCodecInfo3 * This,
+            IWMCodecInfo3 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][out] */ 
@@ -19463,7 +19459,7 @@ EXTERN_C const IID IID_IWMCodecInfo3;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo, GetCodecFormatCount)
         HRESULT ( STDMETHODCALLTYPE *GetCodecFormatCount )( 
-            __RPC__in IWMCodecInfo3 * This,
+            IWMCodecInfo3 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19473,7 +19469,7 @@ EXTERN_C const IID IID_IWMCodecInfo3;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo, GetCodecFormat)
         HRESULT ( STDMETHODCALLTYPE *GetCodecFormat )( 
-            __RPC__in IWMCodecInfo3 * This,
+            IWMCodecInfo3 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19485,7 +19481,7 @@ EXTERN_C const IID IID_IWMCodecInfo3;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo2, GetCodecName)
         HRESULT ( STDMETHODCALLTYPE *GetCodecName )( 
-            __RPC__in IWMCodecInfo3 * This,
+            IWMCodecInfo3 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19497,7 +19493,7 @@ EXTERN_C const IID IID_IWMCodecInfo3;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo2, GetCodecFormatDesc)
         HRESULT ( STDMETHODCALLTYPE *GetCodecFormatDesc )( 
-            __RPC__in IWMCodecInfo3 * This,
+            IWMCodecInfo3 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19513,7 +19509,7 @@ EXTERN_C const IID IID_IWMCodecInfo3;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo3, GetCodecFormatProp)
         HRESULT ( STDMETHODCALLTYPE *GetCodecFormatProp )( 
-            __RPC__in IWMCodecInfo3 * This,
+            IWMCodecInfo3 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19531,7 +19527,7 @@ EXTERN_C const IID IID_IWMCodecInfo3;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo3, GetCodecProp)
         HRESULT ( STDMETHODCALLTYPE *GetCodecProp )( 
-            __RPC__in IWMCodecInfo3 * This,
+            IWMCodecInfo3 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19547,7 +19543,7 @@ EXTERN_C const IID IID_IWMCodecInfo3;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo3, SetCodecEnumerationSetting)
         HRESULT ( STDMETHODCALLTYPE *SetCodecEnumerationSetting )( 
-            __RPC__in IWMCodecInfo3 * This,
+            IWMCodecInfo3 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19563,7 +19559,7 @@ EXTERN_C const IID IID_IWMCodecInfo3;
         
         DECLSPEC_XFGVIRT(IWMCodecInfo3, GetCodecEnumerationSetting)
         HRESULT ( STDMETHODCALLTYPE *GetCodecEnumerationSetting )( 
-            __RPC__in IWMCodecInfo3 * This,
+            IWMCodecInfo3 * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidType,
             /* [annotation][in] */ 
@@ -19684,7 +19680,7 @@ EXTERN_C const IID IID_IWMLanguageList;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMLanguageList * This,
+            IWMLanguageList * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -19692,21 +19688,21 @@ EXTERN_C const IID IID_IWMLanguageList;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMLanguageList * This);
+            IWMLanguageList * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMLanguageList * This);
+            IWMLanguageList * This);
         
         DECLSPEC_XFGVIRT(IWMLanguageList, GetLanguageCount)
         HRESULT ( STDMETHODCALLTYPE *GetLanguageCount )( 
-            __RPC__in IWMLanguageList * This,
+            IWMLanguageList * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwCount);
         
         DECLSPEC_XFGVIRT(IWMLanguageList, GetLanguageDetails)
         HRESULT ( STDMETHODCALLTYPE *GetLanguageDetails )( 
-            __RPC__in IWMLanguageList * This,
+            IWMLanguageList * This,
             /* [annotation][in] */ 
             _In_  WORD wIndex,
             /* [annotation][size_is][out] */ 
@@ -19716,7 +19712,7 @@ EXTERN_C const IID IID_IWMLanguageList;
         
         DECLSPEC_XFGVIRT(IWMLanguageList, AddLanguageByRFC1766String)
         HRESULT ( STDMETHODCALLTYPE *AddLanguageByRFC1766String )( 
-            __RPC__in IWMLanguageList * This,
+            IWMLanguageList * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR_WMSDK_TYPE_SAFE pwszLanguageString,
             /* [annotation][out] */ 
@@ -19803,7 +19799,7 @@ EXTERN_C const IID IID_IWMWriterPushSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWriterPushSink * This,
+            IWMWriterPushSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -19811,27 +19807,27 @@ EXTERN_C const IID IID_IWMWriterPushSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWriterPushSink * This);
+            IWMWriterPushSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWriterPushSink * This);
+            IWMWriterPushSink * This);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnHeader)
         HRESULT ( STDMETHODCALLTYPE *OnHeader )( 
-            __RPC__in IWMWriterPushSink * This,
+            IWMWriterPushSink * This,
             /* [annotation][in] */ 
             _In_  INSSBuffer *pHeader);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, IsRealTime)
         HRESULT ( STDMETHODCALLTYPE *IsRealTime )( 
-            __RPC__in IWMWriterPushSink * This,
+            IWMWriterPushSink * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfRealTime);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, AllocateDataUnit)
         HRESULT ( STDMETHODCALLTYPE *AllocateDataUnit )( 
-            __RPC__in IWMWriterPushSink * This,
+            IWMWriterPushSink * This,
             /* [annotation][in] */ 
             _In_  DWORD cbDataUnit,
             /* [annotation][out] */ 
@@ -19839,17 +19835,17 @@ EXTERN_C const IID IID_IWMWriterPushSink;
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnDataUnit)
         HRESULT ( STDMETHODCALLTYPE *OnDataUnit )( 
-            __RPC__in IWMWriterPushSink * This,
+            IWMWriterPushSink * This,
             /* [annotation][in] */ 
             _In_  INSSBuffer *pDataUnit);
         
         DECLSPEC_XFGVIRT(IWMWriterSink, OnEndWriting)
         HRESULT ( STDMETHODCALLTYPE *OnEndWriting )( 
-            __RPC__in IWMWriterPushSink * This);
+            IWMWriterPushSink * This);
         
         DECLSPEC_XFGVIRT(IWMWriterPushSink, Connect)
         HRESULT ( STDMETHODCALLTYPE *Connect )( 
-            __RPC__in IWMWriterPushSink * This,
+            IWMWriterPushSink * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszURL,
             /* [annotation][in] */ 
@@ -19859,11 +19855,11 @@ EXTERN_C const IID IID_IWMWriterPushSink;
         
         DECLSPEC_XFGVIRT(IWMWriterPushSink, Disconnect)
         HRESULT ( STDMETHODCALLTYPE *Disconnect )( 
-            __RPC__in IWMWriterPushSink * This);
+            IWMWriterPushSink * This);
         
         DECLSPEC_XFGVIRT(IWMWriterPushSink, EndSession)
         HRESULT ( STDMETHODCALLTYPE *EndSession )( 
-            __RPC__in IWMWriterPushSink * This);
+            IWMWriterPushSink * This);
         
         END_INTERFACE
     } IWMWriterPushSinkVtbl;
@@ -20000,7 +19996,7 @@ EXTERN_C const IID IID_IWMDeviceRegistration;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMDeviceRegistration * This,
+            IWMDeviceRegistration * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20008,15 +20004,15 @@ EXTERN_C const IID IID_IWMDeviceRegistration;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMDeviceRegistration * This);
+            IWMDeviceRegistration * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMDeviceRegistration * This);
+            IWMDeviceRegistration * This);
         
         DECLSPEC_XFGVIRT(IWMDeviceRegistration, RegisterDevice)
         HRESULT ( STDMETHODCALLTYPE *RegisterDevice )( 
-            __RPC__in IWMDeviceRegistration * This,
+            IWMDeviceRegistration * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRegisterType,
             /* [annotation][size_is][in] */ 
@@ -20030,7 +20026,7 @@ EXTERN_C const IID IID_IWMDeviceRegistration;
         
         DECLSPEC_XFGVIRT(IWMDeviceRegistration, UnregisterDevice)
         HRESULT ( STDMETHODCALLTYPE *UnregisterDevice )( 
-            __RPC__in IWMDeviceRegistration * This,
+            IWMDeviceRegistration * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRegisterType,
             /* [annotation][size_is][in] */ 
@@ -20042,7 +20038,7 @@ EXTERN_C const IID IID_IWMDeviceRegistration;
         
         DECLSPEC_XFGVIRT(IWMDeviceRegistration, GetRegistrationStats)
         HRESULT ( STDMETHODCALLTYPE *GetRegistrationStats )( 
-            __RPC__in IWMDeviceRegistration * This,
+            IWMDeviceRegistration * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRegisterType,
             /* [annotation][out] */ 
@@ -20050,7 +20046,7 @@ EXTERN_C const IID IID_IWMDeviceRegistration;
         
         DECLSPEC_XFGVIRT(IWMDeviceRegistration, GetFirstRegisteredDevice)
         HRESULT ( STDMETHODCALLTYPE *GetFirstRegisteredDevice )( 
-            __RPC__in IWMDeviceRegistration * This,
+            IWMDeviceRegistration * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRegisterType,
             /* [annotation][out] */ 
@@ -20058,13 +20054,13 @@ EXTERN_C const IID IID_IWMDeviceRegistration;
         
         DECLSPEC_XFGVIRT(IWMDeviceRegistration, GetNextRegisteredDevice)
         HRESULT ( STDMETHODCALLTYPE *GetNextRegisteredDevice )( 
-            __RPC__in IWMDeviceRegistration * This,
+            IWMDeviceRegistration * This,
             /* [annotation][out] */ 
             _Out_  IWMRegisteredDevice **ppDevice);
         
         DECLSPEC_XFGVIRT(IWMDeviceRegistration, GetRegisteredDeviceByID)
         HRESULT ( STDMETHODCALLTYPE *GetRegisteredDeviceByID )( 
-            __RPC__in IWMDeviceRegistration * This,
+            IWMDeviceRegistration * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRegisterType,
             /* [annotation][size_is][in] */ 
@@ -20214,7 +20210,7 @@ EXTERN_C const IID IID_IWMRegisteredDevice;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMRegisteredDevice * This,
+            IWMRegisteredDevice * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20222,39 +20218,39 @@ EXTERN_C const IID IID_IWMRegisteredDevice;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMRegisteredDevice * This);
+            IWMRegisteredDevice * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMRegisteredDevice * This);
+            IWMRegisteredDevice * This);
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, GetDeviceSerialNumber)
         HRESULT ( STDMETHODCALLTYPE *GetDeviceSerialNumber )( 
-            __RPC__in IWMRegisteredDevice * This,
+            IWMRegisteredDevice * This,
             /* [annotation][out] */ 
             _Out_  DRM_VAL16 *pSerialNumber);
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, GetDeviceCertificate)
         HRESULT ( STDMETHODCALLTYPE *GetDeviceCertificate )( 
-            __RPC__in IWMRegisteredDevice * This,
+            IWMRegisteredDevice * This,
             /* [annotation][out] */ 
             _Out_  INSSBuffer **ppCertificate);
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, GetDeviceType)
         HRESULT ( STDMETHODCALLTYPE *GetDeviceType )( 
-            __RPC__in IWMRegisteredDevice * This,
+            IWMRegisteredDevice * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwType);
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, GetAttributeCount)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeCount )( 
-            __RPC__in IWMRegisteredDevice * This,
+            IWMRegisteredDevice * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcAttributes);
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, GetAttributeByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeByIndex )( 
-            __RPC__in IWMRegisteredDevice * This,
+            IWMRegisteredDevice * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -20264,7 +20260,7 @@ EXTERN_C const IID IID_IWMRegisteredDevice;
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, GetAttributeByName)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeByName )( 
-            __RPC__in IWMRegisteredDevice * This,
+            IWMRegisteredDevice * This,
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][out] */ 
@@ -20272,7 +20268,7 @@ EXTERN_C const IID IID_IWMRegisteredDevice;
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, SetAttributeByName)
         HRESULT ( STDMETHODCALLTYPE *SetAttributeByName )( 
-            __RPC__in IWMRegisteredDevice * This,
+            IWMRegisteredDevice * This,
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][in] */ 
@@ -20280,41 +20276,41 @@ EXTERN_C const IID IID_IWMRegisteredDevice;
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, Approve)
         HRESULT ( STDMETHODCALLTYPE *Approve )( 
-            __RPC__in IWMRegisteredDevice * This,
+            IWMRegisteredDevice * This,
             /* [annotation][in] */ 
             _In_  BOOL fApprove);
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, IsValid)
         HRESULT ( STDMETHODCALLTYPE *IsValid )( 
-            __RPC__in IWMRegisteredDevice * This,
+            IWMRegisteredDevice * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfValid);
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, IsApproved)
         HRESULT ( STDMETHODCALLTYPE *IsApproved )( 
-            __RPC__in IWMRegisteredDevice * This,
+            IWMRegisteredDevice * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfApproved);
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, IsWmdrmCompliant)
         HRESULT ( STDMETHODCALLTYPE *IsWmdrmCompliant )( 
-            __RPC__in IWMRegisteredDevice * This,
+            IWMRegisteredDevice * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfCompliant);
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, IsOpened)
         HRESULT ( STDMETHODCALLTYPE *IsOpened )( 
-            __RPC__in IWMRegisteredDevice * This,
+            IWMRegisteredDevice * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfOpened);
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, Open)
         HRESULT ( STDMETHODCALLTYPE *Open )( 
-            __RPC__in IWMRegisteredDevice * This);
+            IWMRegisteredDevice * This);
         
         DECLSPEC_XFGVIRT(IWMRegisteredDevice, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            __RPC__in IWMRegisteredDevice * This);
+            IWMRegisteredDevice * This);
         
         END_INTERFACE
     } IWMRegisteredDeviceVtbl;
@@ -20436,7 +20432,7 @@ EXTERN_C const IID IID_IWMProximityDetection;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMProximityDetection * This,
+            IWMProximityDetection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20444,15 +20440,15 @@ EXTERN_C const IID IID_IWMProximityDetection;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMProximityDetection * This);
+            IWMProximityDetection * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMProximityDetection * This);
+            IWMProximityDetection * This);
         
         DECLSPEC_XFGVIRT(IWMProximityDetection, StartDetection)
         HRESULT ( STDMETHODCALLTYPE *StartDetection )( 
-            __RPC__in IWMProximityDetection * This,
+            IWMProximityDetection * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cbRegistrationMsg)  BYTE *pbRegistrationMsg,
             /* [annotation][in] */ 
@@ -20555,7 +20551,7 @@ EXTERN_C const IID IID_IWMDRMMessageParser;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMDRMMessageParser * This,
+            IWMDRMMessageParser * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20563,15 +20559,15 @@ EXTERN_C const IID IID_IWMDRMMessageParser;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMDRMMessageParser * This);
+            IWMDRMMessageParser * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMDRMMessageParser * This);
+            IWMDRMMessageParser * This);
         
         DECLSPEC_XFGVIRT(IWMDRMMessageParser, ParseRegistrationReqMsg)
         HRESULT ( STDMETHODCALLTYPE *ParseRegistrationReqMsg )( 
-            __RPC__in IWMDRMMessageParser * This,
+            IWMDRMMessageParser * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cbRegistrationReqMsg)  BYTE *pbRegistrationReqMsg,
             /* [annotation][in] */ 
@@ -20583,7 +20579,7 @@ EXTERN_C const IID IID_IWMDRMMessageParser;
         
         DECLSPEC_XFGVIRT(IWMDRMMessageParser, ParseLicenseRequestMsg)
         HRESULT ( STDMETHODCALLTYPE *ParseLicenseRequestMsg )( 
-            __RPC__in IWMDRMMessageParser * This,
+            IWMDRMMessageParser * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(pbLicenseRequestMsg)  BYTE *pbLicenseRequestMsg,
             /* [annotation][in] */ 
@@ -20653,7 +20649,7 @@ EXTERN_C const IID IID_IWMDRMTranscryptor;
         virtual HRESULT STDMETHODCALLTYPE Initialize( 
             /* [annotation][in] */ 
             _In_  BSTR bstrFileName,
-            /* [size_is][in] */ __RPC__in_ecount_full(cbLicenseRequestMsg) BYTE *pbLicenseRequestMsg,
+            /* [size_is][in] */ BYTE *pbLicenseRequestMsg,
             /* [annotation][in] */ 
             _In_  DWORD cbLicenseRequestMsg,
             /* [annotation][out] */ 
@@ -20686,7 +20682,7 @@ EXTERN_C const IID IID_IWMDRMTranscryptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMDRMTranscryptor * This,
+            IWMDRMTranscryptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20694,18 +20690,18 @@ EXTERN_C const IID IID_IWMDRMTranscryptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMDRMTranscryptor * This);
+            IWMDRMTranscryptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMDRMTranscryptor * This);
+            IWMDRMTranscryptor * This);
         
         DECLSPEC_XFGVIRT(IWMDRMTranscryptor, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            __RPC__in IWMDRMTranscryptor * This,
+            IWMDRMTranscryptor * This,
             /* [annotation][in] */ 
             _In_  BSTR bstrFileName,
-            /* [size_is][in] */ __RPC__in_ecount_full(cbLicenseRequestMsg) BYTE *pbLicenseRequestMsg,
+            /* [size_is][in] */ BYTE *pbLicenseRequestMsg,
             /* [annotation][in] */ 
             _In_  DWORD cbLicenseRequestMsg,
             /* [annotation][out] */ 
@@ -20717,13 +20713,13 @@ EXTERN_C const IID IID_IWMDRMTranscryptor;
         
         DECLSPEC_XFGVIRT(IWMDRMTranscryptor, Seek)
         HRESULT ( STDMETHODCALLTYPE *Seek )( 
-            __RPC__in IWMDRMTranscryptor * This,
+            IWMDRMTranscryptor * This,
             /* [annotation][in] */ 
             _In_  QWORD hnsTime);
         
         DECLSPEC_XFGVIRT(IWMDRMTranscryptor, Read)
         HRESULT ( STDMETHODCALLTYPE *Read )( 
-            __RPC__in IWMDRMTranscryptor * This,
+            IWMDRMTranscryptor * This,
             /* [annotation][in] */ 
             _In_  BYTE *pbData,
             /* [annotation][in] */ 
@@ -20731,7 +20727,7 @@ EXTERN_C const IID IID_IWMDRMTranscryptor;
         
         DECLSPEC_XFGVIRT(IWMDRMTranscryptor, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            __RPC__in IWMDRMTranscryptor * This);
+            IWMDRMTranscryptor * This);
         
         END_INTERFACE
     } IWMDRMTranscryptorVtbl;
@@ -20827,7 +20823,7 @@ EXTERN_C const IID IID_IWMDRMTranscryptor2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMDRMTranscryptor2 * This,
+            IWMDRMTranscryptor2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20835,18 +20831,18 @@ EXTERN_C const IID IID_IWMDRMTranscryptor2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMDRMTranscryptor2 * This);
+            IWMDRMTranscryptor2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMDRMTranscryptor2 * This);
+            IWMDRMTranscryptor2 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMTranscryptor, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            __RPC__in IWMDRMTranscryptor2 * This,
+            IWMDRMTranscryptor2 * This,
             /* [annotation][in] */ 
             _In_  BSTR bstrFileName,
-            /* [size_is][in] */ __RPC__in_ecount_full(cbLicenseRequestMsg) BYTE *pbLicenseRequestMsg,
+            /* [size_is][in] */ BYTE *pbLicenseRequestMsg,
             /* [annotation][in] */ 
             _In_  DWORD cbLicenseRequestMsg,
             /* [annotation][out] */ 
@@ -20858,13 +20854,13 @@ EXTERN_C const IID IID_IWMDRMTranscryptor2;
         
         DECLSPEC_XFGVIRT(IWMDRMTranscryptor, Seek)
         HRESULT ( STDMETHODCALLTYPE *Seek )( 
-            __RPC__in IWMDRMTranscryptor2 * This,
+            IWMDRMTranscryptor2 * This,
             /* [annotation][in] */ 
             _In_  QWORD hnsTime);
         
         DECLSPEC_XFGVIRT(IWMDRMTranscryptor, Read)
         HRESULT ( STDMETHODCALLTYPE *Read )( 
-            __RPC__in IWMDRMTranscryptor2 * This,
+            IWMDRMTranscryptor2 * This,
             /* [annotation][in] */ 
             _In_  BYTE *pbData,
             /* [annotation][in] */ 
@@ -20872,11 +20868,11 @@ EXTERN_C const IID IID_IWMDRMTranscryptor2;
         
         DECLSPEC_XFGVIRT(IWMDRMTranscryptor, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            __RPC__in IWMDRMTranscryptor2 * This);
+            IWMDRMTranscryptor2 * This);
         
         DECLSPEC_XFGVIRT(IWMDRMTranscryptor2, SeekEx)
         HRESULT ( STDMETHODCALLTYPE *SeekEx )( 
-            __RPC__in IWMDRMTranscryptor2 * This,
+            IWMDRMTranscryptor2 * This,
             /* [annotation][in] */ 
             _In_  QWORD cnsStartTime,
             /* [annotation][in] */ 
@@ -20888,19 +20884,19 @@ EXTERN_C const IID IID_IWMDRMTranscryptor2;
         
         DECLSPEC_XFGVIRT(IWMDRMTranscryptor2, ZeroAdjustTimestamps)
         HRESULT ( STDMETHODCALLTYPE *ZeroAdjustTimestamps )( 
-            __RPC__in IWMDRMTranscryptor2 * This,
+            IWMDRMTranscryptor2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fEnable);
         
         DECLSPEC_XFGVIRT(IWMDRMTranscryptor2, GetSeekStartTime)
         HRESULT ( STDMETHODCALLTYPE *GetSeekStartTime )( 
-            __RPC__in IWMDRMTranscryptor2 * This,
+            IWMDRMTranscryptor2 * This,
             /* [annotation][out] */ 
             _Out_  QWORD *pcnsTime);
         
         DECLSPEC_XFGVIRT(IWMDRMTranscryptor2, GetDuration)
         HRESULT ( STDMETHODCALLTYPE *GetDuration )( 
-            __RPC__in IWMDRMTranscryptor2 * This,
+            IWMDRMTranscryptor2 * This,
             /* [annotation][out] */ 
             _Out_  QWORD *pcnsDuration);
         
@@ -20993,7 +20989,7 @@ EXTERN_C const IID IID_IWMDRMTranscryptionManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMDRMTranscryptionManager * This,
+            IWMDRMTranscryptionManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -21001,15 +20997,15 @@ EXTERN_C const IID IID_IWMDRMTranscryptionManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMDRMTranscryptionManager * This);
+            IWMDRMTranscryptionManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMDRMTranscryptionManager * This);
+            IWMDRMTranscryptionManager * This);
         
         DECLSPEC_XFGVIRT(IWMDRMTranscryptionManager, CreateTranscryptor)
         HRESULT ( STDMETHODCALLTYPE *CreateTranscryptor )( 
-            __RPC__in IWMDRMTranscryptionManager * This,
+            IWMDRMTranscryptionManager * This,
             /* [annotation][out] */ 
             _Out_  IWMDRMTranscryptor **ppTranscryptor);
         
@@ -21090,7 +21086,7 @@ EXTERN_C const IID IID_IWMWatermarkInfo;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMWatermarkInfo * This,
+            IWMWatermarkInfo * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -21098,15 +21094,15 @@ EXTERN_C const IID IID_IWMWatermarkInfo;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMWatermarkInfo * This);
+            IWMWatermarkInfo * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMWatermarkInfo * This);
+            IWMWatermarkInfo * This);
         
         DECLSPEC_XFGVIRT(IWMWatermarkInfo, GetWatermarkEntryCount)
         HRESULT ( STDMETHODCALLTYPE *GetWatermarkEntryCount )( 
-            __RPC__in IWMWatermarkInfo * This,
+            IWMWatermarkInfo * This,
             /* [annotation][in] */ 
             _In_  WMT_WATERMARK_ENTRY_TYPE wmetType,
             /* [annotation][out] */ 
@@ -21114,7 +21110,7 @@ EXTERN_C const IID IID_IWMWatermarkInfo;
         
         DECLSPEC_XFGVIRT(IWMWatermarkInfo, GetWatermarkEntry)
         HRESULT ( STDMETHODCALLTYPE *GetWatermarkEntry )( 
-            __RPC__in IWMWatermarkInfo * This,
+            IWMWatermarkInfo * This,
             /* [annotation][in] */ 
             _In_  WMT_WATERMARK_ENTRY_TYPE wmetType,
             /* [annotation][in] */ 
@@ -21183,7 +21179,7 @@ EXTERN_C const IID IID_IWMReaderAccelerator;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _COM_Outptr_  void **ppvCodecInterface) = 0;
+            _Out_  void **ppvCodecInterface) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Notify( 
             /* [annotation][in] */ 
@@ -21202,7 +21198,7 @@ EXTERN_C const IID IID_IWMReaderAccelerator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderAccelerator * This,
+            IWMReaderAccelerator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -21210,25 +21206,25 @@ EXTERN_C const IID IID_IWMReaderAccelerator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderAccelerator * This);
+            IWMReaderAccelerator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderAccelerator * This);
+            IWMReaderAccelerator * This);
         
         DECLSPEC_XFGVIRT(IWMReaderAccelerator, GetCodecInterface)
         HRESULT ( STDMETHODCALLTYPE *GetCodecInterface )( 
-            __RPC__in IWMReaderAccelerator * This,
+            IWMReaderAccelerator * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _COM_Outptr_  void **ppvCodecInterface);
+            _Out_  void **ppvCodecInterface);
         
         DECLSPEC_XFGVIRT(IWMReaderAccelerator, Notify)
         HRESULT ( STDMETHODCALLTYPE *Notify )( 
-            __RPC__in IWMReaderAccelerator * This,
+            IWMReaderAccelerator * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputNum,
             /* [annotation][in] */ 
@@ -21316,7 +21312,7 @@ EXTERN_C const IID IID_IWMReaderTimecode;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMReaderTimecode * This,
+            IWMReaderTimecode * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -21324,15 +21320,15 @@ EXTERN_C const IID IID_IWMReaderTimecode;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMReaderTimecode * This);
+            IWMReaderTimecode * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMReaderTimecode * This);
+            IWMReaderTimecode * This);
         
         DECLSPEC_XFGVIRT(IWMReaderTimecode, GetTimecodeRangeCount)
         HRESULT ( STDMETHODCALLTYPE *GetTimecodeRangeCount )( 
-            __RPC__in IWMReaderTimecode * This,
+            IWMReaderTimecode * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][out] */ 
@@ -21340,7 +21336,7 @@ EXTERN_C const IID IID_IWMReaderTimecode;
         
         DECLSPEC_XFGVIRT(IWMReaderTimecode, GetTimecodeRangeBounds)
         HRESULT ( STDMETHODCALLTYPE *GetTimecodeRangeBounds )( 
-            __RPC__in IWMReaderTimecode * This,
+            IWMReaderTimecode * This,
             /* [annotation][in] */ 
             _In_  WORD wStreamNum,
             /* [annotation][in] */ 
@@ -21442,7 +21438,7 @@ EXTERN_C const IID IID_IWMAddressAccess;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMAddressAccess * This,
+            IWMAddressAccess * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -21450,15 +21446,15 @@ EXTERN_C const IID IID_IWMAddressAccess;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMAddressAccess * This);
+            IWMAddressAccess * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMAddressAccess * This);
+            IWMAddressAccess * This);
         
         DECLSPEC_XFGVIRT(IWMAddressAccess, GetAccessEntryCount)
         HRESULT ( STDMETHODCALLTYPE *GetAccessEntryCount )( 
-            __RPC__in IWMAddressAccess * This,
+            IWMAddressAccess * This,
             /* [annotation][in] */ 
             _In_  WM_AETYPE aeType,
             /* [annotation][out] */ 
@@ -21466,7 +21462,7 @@ EXTERN_C const IID IID_IWMAddressAccess;
         
         DECLSPEC_XFGVIRT(IWMAddressAccess, GetAccessEntry)
         HRESULT ( STDMETHODCALLTYPE *GetAccessEntry )( 
-            __RPC__in IWMAddressAccess * This,
+            IWMAddressAccess * This,
             /* [annotation][in] */ 
             _In_  WM_AETYPE aeType,
             /* [annotation][in] */ 
@@ -21476,7 +21472,7 @@ EXTERN_C const IID IID_IWMAddressAccess;
         
         DECLSPEC_XFGVIRT(IWMAddressAccess, AddAccessEntry)
         HRESULT ( STDMETHODCALLTYPE *AddAccessEntry )( 
-            __RPC__in IWMAddressAccess * This,
+            IWMAddressAccess * This,
             /* [annotation][in] */ 
             _In_  WM_AETYPE aeType,
             /* [annotation][in] */ 
@@ -21484,7 +21480,7 @@ EXTERN_C const IID IID_IWMAddressAccess;
         
         DECLSPEC_XFGVIRT(IWMAddressAccess, RemoveAccessEntry)
         HRESULT ( STDMETHODCALLTYPE *RemoveAccessEntry )( 
-            __RPC__in IWMAddressAccess * This,
+            IWMAddressAccess * This,
             /* [annotation][in] */ 
             _In_  WM_AETYPE aeType,
             /* [annotation][in] */ 
@@ -21580,7 +21576,7 @@ EXTERN_C const IID IID_IWMAddressAccess2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMAddressAccess2 * This,
+            IWMAddressAccess2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -21588,15 +21584,15 @@ EXTERN_C const IID IID_IWMAddressAccess2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMAddressAccess2 * This);
+            IWMAddressAccess2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMAddressAccess2 * This);
+            IWMAddressAccess2 * This);
         
         DECLSPEC_XFGVIRT(IWMAddressAccess, GetAccessEntryCount)
         HRESULT ( STDMETHODCALLTYPE *GetAccessEntryCount )( 
-            __RPC__in IWMAddressAccess2 * This,
+            IWMAddressAccess2 * This,
             /* [annotation][in] */ 
             _In_  WM_AETYPE aeType,
             /* [annotation][out] */ 
@@ -21604,7 +21600,7 @@ EXTERN_C const IID IID_IWMAddressAccess2;
         
         DECLSPEC_XFGVIRT(IWMAddressAccess, GetAccessEntry)
         HRESULT ( STDMETHODCALLTYPE *GetAccessEntry )( 
-            __RPC__in IWMAddressAccess2 * This,
+            IWMAddressAccess2 * This,
             /* [annotation][in] */ 
             _In_  WM_AETYPE aeType,
             /* [annotation][in] */ 
@@ -21614,7 +21610,7 @@ EXTERN_C const IID IID_IWMAddressAccess2;
         
         DECLSPEC_XFGVIRT(IWMAddressAccess, AddAccessEntry)
         HRESULT ( STDMETHODCALLTYPE *AddAccessEntry )( 
-            __RPC__in IWMAddressAccess2 * This,
+            IWMAddressAccess2 * This,
             /* [annotation][in] */ 
             _In_  WM_AETYPE aeType,
             /* [annotation][in] */ 
@@ -21622,7 +21618,7 @@ EXTERN_C const IID IID_IWMAddressAccess2;
         
         DECLSPEC_XFGVIRT(IWMAddressAccess, RemoveAccessEntry)
         HRESULT ( STDMETHODCALLTYPE *RemoveAccessEntry )( 
-            __RPC__in IWMAddressAccess2 * This,
+            IWMAddressAccess2 * This,
             /* [annotation][in] */ 
             _In_  WM_AETYPE aeType,
             /* [annotation][in] */ 
@@ -21630,7 +21626,7 @@ EXTERN_C const IID IID_IWMAddressAccess2;
         
         DECLSPEC_XFGVIRT(IWMAddressAccess2, GetAccessEntryEx)
         HRESULT ( STDMETHODCALLTYPE *GetAccessEntryEx )( 
-            __RPC__in IWMAddressAccess2 * This,
+            IWMAddressAccess2 * This,
             /* [annotation][in] */ 
             _In_  WM_AETYPE aeType,
             /* [annotation][in] */ 
@@ -21642,7 +21638,7 @@ EXTERN_C const IID IID_IWMAddressAccess2;
         
         DECLSPEC_XFGVIRT(IWMAddressAccess2, AddAccessEntryEx)
         HRESULT ( STDMETHODCALLTYPE *AddAccessEntryEx )( 
-            __RPC__in IWMAddressAccess2 * This,
+            IWMAddressAccess2 * This,
             /* [annotation][in] */ 
             _In_  WM_AETYPE aeType,
             /* [annotation][in] */ 
@@ -21751,7 +21747,7 @@ EXTERN_C const IID IID_IWMImageInfo;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMImageInfo * This,
+            IWMImageInfo * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -21759,21 +21755,21 @@ EXTERN_C const IID IID_IWMImageInfo;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMImageInfo * This);
+            IWMImageInfo * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMImageInfo * This);
+            IWMImageInfo * This);
         
         DECLSPEC_XFGVIRT(IWMImageInfo, GetImageCount)
         HRESULT ( STDMETHODCALLTYPE *GetImageCount )( 
-            __RPC__in IWMImageInfo * This,
+            IWMImageInfo * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcImages);
         
         DECLSPEC_XFGVIRT(IWMImageInfo, GetImage)
         HRESULT ( STDMETHODCALLTYPE *GetImage )( 
-            __RPC__in IWMImageInfo * This,
+            IWMImageInfo * This,
             /* [annotation][in] */ 
             _In_  DWORD wIndex,
             /* [annotation][out][in] */ 
@@ -21881,7 +21877,7 @@ EXTERN_C const IID IID_IWMLicenseRevocationAgent;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IWMLicenseRevocationAgent * This,
+            IWMLicenseRevocationAgent * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -21889,15 +21885,15 @@ EXTERN_C const IID IID_IWMLicenseRevocationAgent;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IWMLicenseRevocationAgent * This);
+            IWMLicenseRevocationAgent * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IWMLicenseRevocationAgent * This);
+            IWMLicenseRevocationAgent * This);
         
         DECLSPEC_XFGVIRT(IWMLicenseRevocationAgent, GetLRBChallenge)
         HRESULT ( STDMETHODCALLTYPE *GetLRBChallenge )( 
-            __RPC__in IWMLicenseRevocationAgent * This,
+            IWMLicenseRevocationAgent * This,
             /* [annotation][in] */ 
             _In_  BYTE *pMachineID,
             /* [annotation][in] */ 
@@ -21913,7 +21909,7 @@ EXTERN_C const IID IID_IWMLicenseRevocationAgent;
         
         DECLSPEC_XFGVIRT(IWMLicenseRevocationAgent, ProcessLRB)
         HRESULT ( STDMETHODCALLTYPE *ProcessLRB )( 
-            __RPC__in IWMLicenseRevocationAgent * This,
+            IWMLicenseRevocationAgent * This,
             /* [annotation][in] */ 
             _In_  BYTE *pSignedLRB,
             /* [annotation][in] */ 

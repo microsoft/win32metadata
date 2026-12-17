@@ -160,7 +160,6 @@ extern "C"{
 /* [local] */ 
 
 #include <winapifamily.h>
-#include <win32metadata_annotations.h>
 #define DXGI_CPU_ACCESS_NONE    ( 0 )
 #define DXGI_CPU_ACCESS_DYNAMIC    ( 1 )
 #define DXGI_CPU_ACCESS_READ_WRITE    ( 2 )
@@ -363,7 +362,7 @@ EXTERN_C const IID IID_IDXGIObject;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGIObject * This,
+            IDXGIObject * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -371,15 +370,15 @@ EXTERN_C const IID IID_IDXGIObject;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGIObject * This);
+            IDXGIObject * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGIObject * This);
+            IDXGIObject * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGIObject * This,
+            IDXGIObject * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -389,7 +388,7 @@ EXTERN_C const IID IID_IDXGIObject;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGIObject * This,
+            IDXGIObject * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -397,7 +396,7 @@ EXTERN_C const IID IID_IDXGIObject;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGIObject * This,
+            IDXGIObject * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -407,7 +406,7 @@ EXTERN_C const IID IID_IDXGIObject;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGIObject * This,
+            IDXGIObject * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -491,7 +490,7 @@ EXTERN_C const IID IID_IDXGIDeviceSubObject;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGIDeviceSubObject * This,
+            IDXGIDeviceSubObject * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -499,15 +498,15 @@ EXTERN_C const IID IID_IDXGIDeviceSubObject;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGIDeviceSubObject * This);
+            IDXGIDeviceSubObject * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGIDeviceSubObject * This);
+            IDXGIDeviceSubObject * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGIDeviceSubObject * This,
+            IDXGIDeviceSubObject * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -517,7 +516,7 @@ EXTERN_C const IID IID_IDXGIDeviceSubObject;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGIDeviceSubObject * This,
+            IDXGIDeviceSubObject * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -525,7 +524,7 @@ EXTERN_C const IID IID_IDXGIDeviceSubObject;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGIDeviceSubObject * This,
+            IDXGIDeviceSubObject * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -535,7 +534,7 @@ EXTERN_C const IID IID_IDXGIDeviceSubObject;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGIDeviceSubObject * This,
+            IDXGIDeviceSubObject * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -543,7 +542,7 @@ EXTERN_C const IID IID_IDXGIDeviceSubObject;
         
         DECLSPEC_XFGVIRT(IDXGIDeviceSubObject, GetDevice)
         HRESULT ( STDMETHODCALLTYPE *GetDevice )( 
-            __RPC__in IDXGIDeviceSubObject * This,
+            IDXGIDeviceSubObject * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -641,7 +640,7 @@ EXTERN_C const IID IID_IDXGIResource;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGIResource * This,
+            IDXGIResource * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -649,15 +648,15 @@ EXTERN_C const IID IID_IDXGIResource;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGIResource * This);
+            IDXGIResource * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGIResource * This);
+            IDXGIResource * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGIResource * This,
+            IDXGIResource * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -667,7 +666,7 @@ EXTERN_C const IID IID_IDXGIResource;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGIResource * This,
+            IDXGIResource * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -675,7 +674,7 @@ EXTERN_C const IID IID_IDXGIResource;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGIResource * This,
+            IDXGIResource * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -685,7 +684,7 @@ EXTERN_C const IID IID_IDXGIResource;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGIResource * This,
+            IDXGIResource * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -693,7 +692,7 @@ EXTERN_C const IID IID_IDXGIResource;
         
         DECLSPEC_XFGVIRT(IDXGIDeviceSubObject, GetDevice)
         HRESULT ( STDMETHODCALLTYPE *GetDevice )( 
-            __RPC__in IDXGIResource * This,
+            IDXGIResource * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -701,25 +700,25 @@ EXTERN_C const IID IID_IDXGIResource;
         
         DECLSPEC_XFGVIRT(IDXGIResource, GetSharedHandle)
         HRESULT ( STDMETHODCALLTYPE *GetSharedHandle )( 
-            __RPC__in IDXGIResource * This,
+            IDXGIResource * This,
             /* [annotation][out] */ 
             _Out_  HANDLE *pSharedHandle);
         
         DECLSPEC_XFGVIRT(IDXGIResource, GetUsage)
         HRESULT ( STDMETHODCALLTYPE *GetUsage )( 
-            __RPC__in IDXGIResource * This,
+            IDXGIResource * This,
             /* [annotation][out] */ 
             _Out_  DXGI_USAGE *pUsage);
         
         DECLSPEC_XFGVIRT(IDXGIResource, SetEvictionPriority)
         HRESULT ( STDMETHODCALLTYPE *SetEvictionPriority )( 
-            __RPC__in IDXGIResource * This,
+            IDXGIResource * This,
             /* [annotation][in] */ 
             _In_  UINT EvictionPriority);
         
         DECLSPEC_XFGVIRT(IDXGIResource, GetEvictionPriority)
         HRESULT ( STDMETHODCALLTYPE *GetEvictionPriority )( 
-            __RPC__in IDXGIResource * This,
+            IDXGIResource * This,
             /* [annotation][retval][out] */ 
             _Out_  UINT *pEvictionPriority);
         
@@ -822,7 +821,7 @@ EXTERN_C const IID IID_IDXGIKeyedMutex;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGIKeyedMutex * This,
+            IDXGIKeyedMutex * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -830,15 +829,15 @@ EXTERN_C const IID IID_IDXGIKeyedMutex;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGIKeyedMutex * This);
+            IDXGIKeyedMutex * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGIKeyedMutex * This);
+            IDXGIKeyedMutex * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGIKeyedMutex * This,
+            IDXGIKeyedMutex * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -848,7 +847,7 @@ EXTERN_C const IID IID_IDXGIKeyedMutex;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGIKeyedMutex * This,
+            IDXGIKeyedMutex * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -856,7 +855,7 @@ EXTERN_C const IID IID_IDXGIKeyedMutex;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGIKeyedMutex * This,
+            IDXGIKeyedMutex * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -866,7 +865,7 @@ EXTERN_C const IID IID_IDXGIKeyedMutex;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGIKeyedMutex * This,
+            IDXGIKeyedMutex * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -874,7 +873,7 @@ EXTERN_C const IID IID_IDXGIKeyedMutex;
         
         DECLSPEC_XFGVIRT(IDXGIDeviceSubObject, GetDevice)
         HRESULT ( STDMETHODCALLTYPE *GetDevice )( 
-            __RPC__in IDXGIKeyedMutex * This,
+            IDXGIKeyedMutex * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -882,7 +881,7 @@ EXTERN_C const IID IID_IDXGIKeyedMutex;
         
         DECLSPEC_XFGVIRT(IDXGIKeyedMutex, AcquireSync)
         HRESULT ( STDMETHODCALLTYPE *AcquireSync )( 
-            __RPC__in IDXGIKeyedMutex * This,
+            IDXGIKeyedMutex * This,
             /* [annotation][in] */ 
             _In_  UINT64 Key,
             /* [annotation][in] */ 
@@ -890,7 +889,7 @@ EXTERN_C const IID IID_IDXGIKeyedMutex;
         
         DECLSPEC_XFGVIRT(IDXGIKeyedMutex, ReleaseSync)
         HRESULT ( STDMETHODCALLTYPE *ReleaseSync )( 
-            __RPC__in IDXGIKeyedMutex * This,
+            IDXGIKeyedMutex * This,
             /* [annotation][in] */ 
             _In_  UINT64 Key);
         
@@ -1003,7 +1002,7 @@ EXTERN_C const IID IID_IDXGISurface;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGISurface * This,
+            IDXGISurface * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1011,15 +1010,15 @@ EXTERN_C const IID IID_IDXGISurface;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGISurface * This);
+            IDXGISurface * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGISurface * This);
+            IDXGISurface * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGISurface * This,
+            IDXGISurface * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -1029,7 +1028,7 @@ EXTERN_C const IID IID_IDXGISurface;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGISurface * This,
+            IDXGISurface * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -1037,7 +1036,7 @@ EXTERN_C const IID IID_IDXGISurface;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGISurface * This,
+            IDXGISurface * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -1047,7 +1046,7 @@ EXTERN_C const IID IID_IDXGISurface;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGISurface * This,
+            IDXGISurface * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -1055,7 +1054,7 @@ EXTERN_C const IID IID_IDXGISurface;
         
         DECLSPEC_XFGVIRT(IDXGIDeviceSubObject, GetDevice)
         HRESULT ( STDMETHODCALLTYPE *GetDevice )( 
-            __RPC__in IDXGISurface * This,
+            IDXGISurface * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -1063,13 +1062,13 @@ EXTERN_C const IID IID_IDXGISurface;
         
         DECLSPEC_XFGVIRT(IDXGISurface, GetDesc)
         HRESULT ( STDMETHODCALLTYPE *GetDesc )( 
-            __RPC__in IDXGISurface * This,
+            IDXGISurface * This,
             /* [annotation][out] */ 
             _Out_  DXGI_SURFACE_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(IDXGISurface, Map)
         HRESULT ( STDMETHODCALLTYPE *Map )( 
-            __RPC__in IDXGISurface * This,
+            IDXGISurface * This,
             /* [annotation][out] */ 
             _Out_  DXGI_MAPPED_RECT *pLockedRect,
             /* [annotation][in] */ 
@@ -1077,7 +1076,7 @@ EXTERN_C const IID IID_IDXGISurface;
         
         DECLSPEC_XFGVIRT(IDXGISurface, Unmap)
         HRESULT ( STDMETHODCALLTYPE *Unmap )( 
-            __RPC__in IDXGISurface * This);
+            IDXGISurface * This);
         
         END_INTERFACE
     } IDXGISurfaceVtbl;
@@ -1175,7 +1174,7 @@ EXTERN_C const IID IID_IDXGISurface1;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGISurface1 * This,
+            IDXGISurface1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1183,15 +1182,15 @@ EXTERN_C const IID IID_IDXGISurface1;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGISurface1 * This);
+            IDXGISurface1 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGISurface1 * This);
+            IDXGISurface1 * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGISurface1 * This,
+            IDXGISurface1 * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -1201,7 +1200,7 @@ EXTERN_C const IID IID_IDXGISurface1;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGISurface1 * This,
+            IDXGISurface1 * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -1209,7 +1208,7 @@ EXTERN_C const IID IID_IDXGISurface1;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGISurface1 * This,
+            IDXGISurface1 * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -1219,7 +1218,7 @@ EXTERN_C const IID IID_IDXGISurface1;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGISurface1 * This,
+            IDXGISurface1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -1227,7 +1226,7 @@ EXTERN_C const IID IID_IDXGISurface1;
         
         DECLSPEC_XFGVIRT(IDXGIDeviceSubObject, GetDevice)
         HRESULT ( STDMETHODCALLTYPE *GetDevice )( 
-            __RPC__in IDXGISurface1 * This,
+            IDXGISurface1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -1235,13 +1234,13 @@ EXTERN_C const IID IID_IDXGISurface1;
         
         DECLSPEC_XFGVIRT(IDXGISurface, GetDesc)
         HRESULT ( STDMETHODCALLTYPE *GetDesc )( 
-            __RPC__in IDXGISurface1 * This,
+            IDXGISurface1 * This,
             /* [annotation][out] */ 
             _Out_  DXGI_SURFACE_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(IDXGISurface, Map)
         HRESULT ( STDMETHODCALLTYPE *Map )( 
-            __RPC__in IDXGISurface1 * This,
+            IDXGISurface1 * This,
             /* [annotation][out] */ 
             _Out_  DXGI_MAPPED_RECT *pLockedRect,
             /* [annotation][in] */ 
@@ -1249,11 +1248,11 @@ EXTERN_C const IID IID_IDXGISurface1;
         
         DECLSPEC_XFGVIRT(IDXGISurface, Unmap)
         HRESULT ( STDMETHODCALLTYPE *Unmap )( 
-            __RPC__in IDXGISurface1 * This);
+            IDXGISurface1 * This);
         
         DECLSPEC_XFGVIRT(IDXGISurface1, GetDC)
         HRESULT ( STDMETHODCALLTYPE *GetDC )( 
-            __RPC__in IDXGISurface1 * This,
+            IDXGISurface1 * This,
             /* [annotation][in] */ 
             _In_  BOOL Discard,
             /* [annotation][out] */ 
@@ -1261,7 +1260,7 @@ EXTERN_C const IID IID_IDXGISurface1;
         
         DECLSPEC_XFGVIRT(IDXGISurface1, ReleaseDC)
         HRESULT ( STDMETHODCALLTYPE *ReleaseDC )( 
-            __RPC__in IDXGISurface1 * This,
+            IDXGISurface1 * This,
             /* [annotation][in] */ 
             _In_opt_  RECT *pDirtyRect);
         
@@ -1363,7 +1362,7 @@ EXTERN_C const IID IID_IDXGIAdapter;
             _COM_Outptr_  IDXGIOutput **ppOutput) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDesc( 
-            /* [annotation][retval][out] */ 
+            /* [annotation][out] */ 
             _Out_  DXGI_ADAPTER_DESC *pDesc) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CheckInterfaceSupport( 
@@ -1383,7 +1382,7 @@ EXTERN_C const IID IID_IDXGIAdapter;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGIAdapter * This,
+            IDXGIAdapter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1391,15 +1390,15 @@ EXTERN_C const IID IID_IDXGIAdapter;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGIAdapter * This);
+            IDXGIAdapter * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGIAdapter * This);
+            IDXGIAdapter * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGIAdapter * This,
+            IDXGIAdapter * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -1409,7 +1408,7 @@ EXTERN_C const IID IID_IDXGIAdapter;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGIAdapter * This,
+            IDXGIAdapter * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -1417,7 +1416,7 @@ EXTERN_C const IID IID_IDXGIAdapter;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGIAdapter * This,
+            IDXGIAdapter * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -1427,7 +1426,7 @@ EXTERN_C const IID IID_IDXGIAdapter;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGIAdapter * This,
+            IDXGIAdapter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -1435,7 +1434,7 @@ EXTERN_C const IID IID_IDXGIAdapter;
         
         DECLSPEC_XFGVIRT(IDXGIAdapter, EnumOutputs)
         HRESULT ( STDMETHODCALLTYPE *EnumOutputs )( 
-            __RPC__in IDXGIAdapter * This,
+            IDXGIAdapter * This,
             /* [annotation][in] */ 
             _In_  UINT Output,
             /* [annotation][out][in] */ 
@@ -1443,13 +1442,13 @@ EXTERN_C const IID IID_IDXGIAdapter;
         
         DECLSPEC_XFGVIRT(IDXGIAdapter, GetDesc)
         HRESULT ( STDMETHODCALLTYPE *GetDesc )( 
-            __RPC__in IDXGIAdapter * This,
-            /* [annotation][retval][out] */ 
+            IDXGIAdapter * This,
+            /* [annotation][out] */ 
             _Out_  DXGI_ADAPTER_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(IDXGIAdapter, CheckInterfaceSupport)
         HRESULT ( STDMETHODCALLTYPE *CheckInterfaceSupport )( 
-            __RPC__in IDXGIAdapter * This,
+            IDXGIAdapter * This,
             /* [annotation][in] */ 
             _In_  REFGUID InterfaceName,
             /* [annotation][out] */ 
@@ -1604,7 +1603,7 @@ EXTERN_C const IID IID_IDXGIOutput;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1612,15 +1611,15 @@ EXTERN_C const IID IID_IDXGIOutput;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGIOutput * This);
+            IDXGIOutput * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGIOutput * This);
+            IDXGIOutput * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -1630,7 +1629,7 @@ EXTERN_C const IID IID_IDXGIOutput;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -1638,7 +1637,7 @@ EXTERN_C const IID IID_IDXGIOutput;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -1648,7 +1647,7 @@ EXTERN_C const IID IID_IDXGIOutput;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -1656,13 +1655,13 @@ EXTERN_C const IID IID_IDXGIOutput;
         
         DECLSPEC_XFGVIRT(IDXGIOutput, GetDesc)
         HRESULT ( STDMETHODCALLTYPE *GetDesc )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][out] */ 
             _Out_  DXGI_OUTPUT_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(IDXGIOutput, GetDisplayModeList)
         HRESULT ( STDMETHODCALLTYPE *GetDisplayModeList )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][in] */ 
             _In_  DXGI_FORMAT EnumFormat,
             /* [annotation][in] */ 
@@ -1674,7 +1673,7 @@ EXTERN_C const IID IID_IDXGIOutput;
         
         DECLSPEC_XFGVIRT(IDXGIOutput, FindClosestMatchingMode)
         HRESULT ( STDMETHODCALLTYPE *FindClosestMatchingMode )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][in] */ 
             _In_  const DXGI_MODE_DESC *pModeToMatch,
             /* [annotation][out] */ 
@@ -1684,52 +1683,52 @@ EXTERN_C const IID IID_IDXGIOutput;
         
         DECLSPEC_XFGVIRT(IDXGIOutput, WaitForVBlank)
         HRESULT ( STDMETHODCALLTYPE *WaitForVBlank )( 
-            __RPC__in IDXGIOutput * This);
+            IDXGIOutput * This);
         
         DECLSPEC_XFGVIRT(IDXGIOutput, TakeOwnership)
         HRESULT ( STDMETHODCALLTYPE *TakeOwnership )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pDevice,
             BOOL Exclusive);
         
         DECLSPEC_XFGVIRT(IDXGIOutput, ReleaseOwnership)
         void ( STDMETHODCALLTYPE *ReleaseOwnership )( 
-            __RPC__in IDXGIOutput * This);
+            IDXGIOutput * This);
         
         DECLSPEC_XFGVIRT(IDXGIOutput, GetGammaControlCapabilities)
         HRESULT ( STDMETHODCALLTYPE *GetGammaControlCapabilities )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][out] */ 
             _Out_  DXGI_GAMMA_CONTROL_CAPABILITIES *pGammaCaps);
         
         DECLSPEC_XFGVIRT(IDXGIOutput, SetGammaControl)
         HRESULT ( STDMETHODCALLTYPE *SetGammaControl )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][in] */ 
             _In_  const DXGI_GAMMA_CONTROL *pArray);
         
         DECLSPEC_XFGVIRT(IDXGIOutput, GetGammaControl)
         HRESULT ( STDMETHODCALLTYPE *GetGammaControl )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][out] */ 
             _Out_  DXGI_GAMMA_CONTROL *pArray);
         
         DECLSPEC_XFGVIRT(IDXGIOutput, SetDisplaySurface)
         HRESULT ( STDMETHODCALLTYPE *SetDisplaySurface )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][in] */ 
             _In_  IDXGISurface *pScanoutSurface);
         
         DECLSPEC_XFGVIRT(IDXGIOutput, GetDisplaySurfaceData)
         HRESULT ( STDMETHODCALLTYPE *GetDisplaySurfaceData )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][in] */ 
             _In_  IDXGISurface *pDestination);
         
         DECLSPEC_XFGVIRT(IDXGIOutput, GetFrameStatistics)
         HRESULT ( STDMETHODCALLTYPE *GetFrameStatistics )( 
-            __RPC__in IDXGIOutput * This,
+            IDXGIOutput * This,
             /* [annotation][out] */ 
             _Out_  DXGI_FRAME_STATISTICS *pStats);
         
@@ -1918,7 +1917,7 @@ EXTERN_C const IID IID_IDXGISwapChain;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1926,15 +1925,15 @@ EXTERN_C const IID IID_IDXGISwapChain;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGISwapChain * This);
+            IDXGISwapChain * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGISwapChain * This);
+            IDXGISwapChain * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -1944,7 +1943,7 @@ EXTERN_C const IID IID_IDXGISwapChain;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -1952,7 +1951,7 @@ EXTERN_C const IID IID_IDXGISwapChain;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -1962,7 +1961,7 @@ EXTERN_C const IID IID_IDXGISwapChain;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -1970,7 +1969,7 @@ EXTERN_C const IID IID_IDXGISwapChain;
         
         DECLSPEC_XFGVIRT(IDXGIDeviceSubObject, GetDevice)
         HRESULT ( STDMETHODCALLTYPE *GetDevice )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -1978,7 +1977,7 @@ EXTERN_C const IID IID_IDXGISwapChain;
         
         DECLSPEC_XFGVIRT(IDXGISwapChain, Present)
         HRESULT ( STDMETHODCALLTYPE *Present )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][in] */ 
             _In_  UINT SyncInterval,
             /* [annotation][in] */ 
@@ -1986,7 +1985,7 @@ EXTERN_C const IID IID_IDXGISwapChain;
         
         DECLSPEC_XFGVIRT(IDXGISwapChain, GetBuffer)
         HRESULT ( STDMETHODCALLTYPE *GetBuffer )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][in] */ 
             _In_  UINT Buffer,
             /* [annotation][in] */ 
@@ -1996,7 +1995,7 @@ EXTERN_C const IID IID_IDXGISwapChain;
         
         DECLSPEC_XFGVIRT(IDXGISwapChain, SetFullscreenState)
         HRESULT ( STDMETHODCALLTYPE *SetFullscreenState )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][in] */ 
             _In_  BOOL Fullscreen,
             /* [annotation][in] */ 
@@ -2004,7 +2003,7 @@ EXTERN_C const IID IID_IDXGISwapChain;
         
         DECLSPEC_XFGVIRT(IDXGISwapChain, GetFullscreenState)
         HRESULT ( STDMETHODCALLTYPE *GetFullscreenState )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][out] */ 
             _Out_opt_  BOOL *pFullscreen,
             /* [annotation][out] */ 
@@ -2012,13 +2011,13 @@ EXTERN_C const IID IID_IDXGISwapChain;
         
         DECLSPEC_XFGVIRT(IDXGISwapChain, GetDesc)
         HRESULT ( STDMETHODCALLTYPE *GetDesc )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][out] */ 
             _Out_  DXGI_SWAP_CHAIN_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(IDXGISwapChain, ResizeBuffers)
         HRESULT ( STDMETHODCALLTYPE *ResizeBuffers )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][in] */ 
             _In_  UINT BufferCount,
             /* [annotation][in] */ 
@@ -2032,25 +2031,25 @@ EXTERN_C const IID IID_IDXGISwapChain;
         
         DECLSPEC_XFGVIRT(IDXGISwapChain, ResizeTarget)
         HRESULT ( STDMETHODCALLTYPE *ResizeTarget )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][in] */ 
             _In_  const DXGI_MODE_DESC *pNewTargetParameters);
         
         DECLSPEC_XFGVIRT(IDXGISwapChain, GetContainingOutput)
         HRESULT ( STDMETHODCALLTYPE *GetContainingOutput )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][out] */ 
             _COM_Outptr_  IDXGIOutput **ppOutput);
         
         DECLSPEC_XFGVIRT(IDXGISwapChain, GetFrameStatistics)
         HRESULT ( STDMETHODCALLTYPE *GetFrameStatistics )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][out] */ 
             _Out_  DXGI_FRAME_STATISTICS *pStats);
         
         DECLSPEC_XFGVIRT(IDXGISwapChain, GetLastPresentCount)
         HRESULT ( STDMETHODCALLTYPE *GetLastPresentCount )( 
-            __RPC__in IDXGISwapChain * This,
+            IDXGISwapChain * This,
             /* [annotation][out] */ 
             _Out_  UINT *pLastPresentCount);
         
@@ -2169,7 +2168,7 @@ EXTERN_C const IID IID_IDXGIFactory;
             _COM_Outptr_  IDXGIAdapter **ppAdapter) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MakeWindowAssociation( 
-            __RPC__in HWND WindowHandle,
+            HWND WindowHandle,
             UINT Flags) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetWindowAssociation( 
@@ -2201,7 +2200,7 @@ EXTERN_C const IID IID_IDXGIFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGIFactory * This,
+            IDXGIFactory * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2209,15 +2208,15 @@ EXTERN_C const IID IID_IDXGIFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGIFactory * This);
+            IDXGIFactory * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGIFactory * This);
+            IDXGIFactory * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGIFactory * This,
+            IDXGIFactory * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -2227,7 +2226,7 @@ EXTERN_C const IID IID_IDXGIFactory;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGIFactory * This,
+            IDXGIFactory * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -2235,7 +2234,7 @@ EXTERN_C const IID IID_IDXGIFactory;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGIFactory * This,
+            IDXGIFactory * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -2245,7 +2244,7 @@ EXTERN_C const IID IID_IDXGIFactory;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGIFactory * This,
+            IDXGIFactory * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -2253,7 +2252,7 @@ EXTERN_C const IID IID_IDXGIFactory;
         
         DECLSPEC_XFGVIRT(IDXGIFactory, EnumAdapters)
         HRESULT ( STDMETHODCALLTYPE *EnumAdapters )( 
-            __RPC__in IDXGIFactory * This,
+            IDXGIFactory * This,
             /* [annotation][in] */ 
             _In_  UINT Adapter,
             /* [annotation][out] */ 
@@ -2261,19 +2260,19 @@ EXTERN_C const IID IID_IDXGIFactory;
         
         DECLSPEC_XFGVIRT(IDXGIFactory, MakeWindowAssociation)
         HRESULT ( STDMETHODCALLTYPE *MakeWindowAssociation )( 
-            __RPC__in IDXGIFactory * This,
-            __RPC__in HWND WindowHandle,
+            IDXGIFactory * This,
+            HWND WindowHandle,
             UINT Flags);
         
         DECLSPEC_XFGVIRT(IDXGIFactory, GetWindowAssociation)
         HRESULT ( STDMETHODCALLTYPE *GetWindowAssociation )( 
-            __RPC__in IDXGIFactory * This,
+            IDXGIFactory * This,
             /* [annotation][out] */ 
             _Out_  HWND *pWindowHandle);
         
         DECLSPEC_XFGVIRT(IDXGIFactory, CreateSwapChain)
         HRESULT ( STDMETHODCALLTYPE *CreateSwapChain )( 
-            __RPC__in IDXGIFactory * This,
+            IDXGIFactory * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pDevice,
             /* [annotation][in] */ 
@@ -2283,7 +2282,7 @@ EXTERN_C const IID IID_IDXGIFactory;
         
         DECLSPEC_XFGVIRT(IDXGIFactory, CreateSoftwareAdapter)
         HRESULT ( STDMETHODCALLTYPE *CreateSoftwareAdapter )( 
-            __RPC__in IDXGIFactory * This,
+            IDXGIFactory * This,
             /* [annotation][in] */ 
             _In_  HMODULE Module,
             /* [annotation][out] */ 
@@ -2423,7 +2422,7 @@ EXTERN_C const IID IID_IDXGIDevice;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGIDevice * This,
+            IDXGIDevice * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2431,15 +2430,15 @@ EXTERN_C const IID IID_IDXGIDevice;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGIDevice * This);
+            IDXGIDevice * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGIDevice * This);
+            IDXGIDevice * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGIDevice * This,
+            IDXGIDevice * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -2449,7 +2448,7 @@ EXTERN_C const IID IID_IDXGIDevice;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGIDevice * This,
+            IDXGIDevice * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -2457,7 +2456,7 @@ EXTERN_C const IID IID_IDXGIDevice;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGIDevice * This,
+            IDXGIDevice * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -2467,7 +2466,7 @@ EXTERN_C const IID IID_IDXGIDevice;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGIDevice * This,
+            IDXGIDevice * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -2475,13 +2474,13 @@ EXTERN_C const IID IID_IDXGIDevice;
         
         DECLSPEC_XFGVIRT(IDXGIDevice, GetAdapter)
         HRESULT ( STDMETHODCALLTYPE *GetAdapter )( 
-            __RPC__in IDXGIDevice * This,
+            IDXGIDevice * This,
             /* [annotation][out] */ 
             _COM_Outptr_  IDXGIAdapter **pAdapter);
         
         DECLSPEC_XFGVIRT(IDXGIDevice, CreateSurface)
         HRESULT ( STDMETHODCALLTYPE *CreateSurface )( 
-            __RPC__in IDXGIDevice * This,
+            IDXGIDevice * This,
             /* [annotation][in] */ 
             _In_  const DXGI_SURFACE_DESC *pDesc,
             /* [annotation][in] */ 
@@ -2495,7 +2494,7 @@ EXTERN_C const IID IID_IDXGIDevice;
         
         DECLSPEC_XFGVIRT(IDXGIDevice, QueryResourceResidency)
         HRESULT ( STDMETHODCALLTYPE *QueryResourceResidency )( 
-            __RPC__in IDXGIDevice * This,
+            IDXGIDevice * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(NumResources)  IUnknown *const *ppResources,
             /* [annotation][size_is][out] */ 
@@ -2505,13 +2504,13 @@ EXTERN_C const IID IID_IDXGIDevice;
         
         DECLSPEC_XFGVIRT(IDXGIDevice, SetGPUThreadPriority)
         HRESULT ( STDMETHODCALLTYPE *SetGPUThreadPriority )( 
-            __RPC__in IDXGIDevice * This,
+            IDXGIDevice * This,
             /* [annotation][in] */ 
             _In_  INT Priority);
         
         DECLSPEC_XFGVIRT(IDXGIDevice, GetGPUThreadPriority)
         HRESULT ( STDMETHODCALLTYPE *GetGPUThreadPriority )( 
-            __RPC__in IDXGIDevice * This,
+            IDXGIDevice * This,
             /* [annotation][retval][out] */ 
             _Out_  INT *pPriority);
         
@@ -2649,7 +2648,7 @@ EXTERN_C const IID IID_IDXGIFactory1;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGIFactory1 * This,
+            IDXGIFactory1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2657,15 +2656,15 @@ EXTERN_C const IID IID_IDXGIFactory1;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGIFactory1 * This);
+            IDXGIFactory1 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGIFactory1 * This);
+            IDXGIFactory1 * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGIFactory1 * This,
+            IDXGIFactory1 * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -2675,7 +2674,7 @@ EXTERN_C const IID IID_IDXGIFactory1;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGIFactory1 * This,
+            IDXGIFactory1 * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -2683,7 +2682,7 @@ EXTERN_C const IID IID_IDXGIFactory1;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGIFactory1 * This,
+            IDXGIFactory1 * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -2693,7 +2692,7 @@ EXTERN_C const IID IID_IDXGIFactory1;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGIFactory1 * This,
+            IDXGIFactory1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -2701,7 +2700,7 @@ EXTERN_C const IID IID_IDXGIFactory1;
         
         DECLSPEC_XFGVIRT(IDXGIFactory, EnumAdapters)
         HRESULT ( STDMETHODCALLTYPE *EnumAdapters )( 
-            __RPC__in IDXGIFactory1 * This,
+            IDXGIFactory1 * This,
             /* [annotation][in] */ 
             _In_  UINT Adapter,
             /* [annotation][out] */ 
@@ -2709,19 +2708,19 @@ EXTERN_C const IID IID_IDXGIFactory1;
         
         DECLSPEC_XFGVIRT(IDXGIFactory, MakeWindowAssociation)
         HRESULT ( STDMETHODCALLTYPE *MakeWindowAssociation )( 
-            __RPC__in IDXGIFactory1 * This,
-            __RPC__in HWND WindowHandle,
+            IDXGIFactory1 * This,
+            HWND WindowHandle,
             UINT Flags);
         
         DECLSPEC_XFGVIRT(IDXGIFactory, GetWindowAssociation)
         HRESULT ( STDMETHODCALLTYPE *GetWindowAssociation )( 
-            __RPC__in IDXGIFactory1 * This,
+            IDXGIFactory1 * This,
             /* [annotation][out] */ 
             _Out_  HWND *pWindowHandle);
         
         DECLSPEC_XFGVIRT(IDXGIFactory, CreateSwapChain)
         HRESULT ( STDMETHODCALLTYPE *CreateSwapChain )( 
-            __RPC__in IDXGIFactory1 * This,
+            IDXGIFactory1 * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pDevice,
             /* [annotation][in] */ 
@@ -2731,7 +2730,7 @@ EXTERN_C const IID IID_IDXGIFactory1;
         
         DECLSPEC_XFGVIRT(IDXGIFactory, CreateSoftwareAdapter)
         HRESULT ( STDMETHODCALLTYPE *CreateSoftwareAdapter )( 
-            __RPC__in IDXGIFactory1 * This,
+            IDXGIFactory1 * This,
             /* [annotation][in] */ 
             _In_  HMODULE Module,
             /* [annotation][out] */ 
@@ -2739,7 +2738,7 @@ EXTERN_C const IID IID_IDXGIFactory1;
         
         DECLSPEC_XFGVIRT(IDXGIFactory1, EnumAdapters1)
         HRESULT ( STDMETHODCALLTYPE *EnumAdapters1 )( 
-            __RPC__in IDXGIFactory1 * This,
+            IDXGIFactory1 * This,
             /* [annotation][in] */ 
             _In_  UINT Adapter,
             /* [annotation][out] */ 
@@ -2747,7 +2746,7 @@ EXTERN_C const IID IID_IDXGIFactory1;
         
         DECLSPEC_XFGVIRT(IDXGIFactory1, IsCurrent)
         BOOL ( STDMETHODCALLTYPE *IsCurrent )( 
-            __RPC__in IDXGIFactory1 * This);
+            IDXGIFactory1 * This);
         
         END_INTERFACE
     } IDXGIFactory1Vtbl;
@@ -2848,7 +2847,7 @@ EXTERN_C const IID IID_IDXGIAdapter1;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGIAdapter1 * This,
+            IDXGIAdapter1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2856,15 +2855,15 @@ EXTERN_C const IID IID_IDXGIAdapter1;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGIAdapter1 * This);
+            IDXGIAdapter1 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGIAdapter1 * This);
+            IDXGIAdapter1 * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGIAdapter1 * This,
+            IDXGIAdapter1 * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -2874,7 +2873,7 @@ EXTERN_C const IID IID_IDXGIAdapter1;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGIAdapter1 * This,
+            IDXGIAdapter1 * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -2882,7 +2881,7 @@ EXTERN_C const IID IID_IDXGIAdapter1;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGIAdapter1 * This,
+            IDXGIAdapter1 * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -2892,7 +2891,7 @@ EXTERN_C const IID IID_IDXGIAdapter1;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGIAdapter1 * This,
+            IDXGIAdapter1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -2900,7 +2899,7 @@ EXTERN_C const IID IID_IDXGIAdapter1;
         
         DECLSPEC_XFGVIRT(IDXGIAdapter, EnumOutputs)
         HRESULT ( STDMETHODCALLTYPE *EnumOutputs )( 
-            __RPC__in IDXGIAdapter1 * This,
+            IDXGIAdapter1 * This,
             /* [annotation][in] */ 
             _In_  UINT Output,
             /* [annotation][out][in] */ 
@@ -2908,13 +2907,13 @@ EXTERN_C const IID IID_IDXGIAdapter1;
         
         DECLSPEC_XFGVIRT(IDXGIAdapter, GetDesc)
         HRESULT ( STDMETHODCALLTYPE *GetDesc )( 
-            __RPC__in IDXGIAdapter1 * This,
-            /* [annotation][retval][out] */ 
+            IDXGIAdapter1 * This,
+            /* [annotation][out] */ 
             _Out_  DXGI_ADAPTER_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(IDXGIAdapter, CheckInterfaceSupport)
         HRESULT ( STDMETHODCALLTYPE *CheckInterfaceSupport )( 
-            __RPC__in IDXGIAdapter1 * This,
+            IDXGIAdapter1 * This,
             /* [annotation][in] */ 
             _In_  REFGUID InterfaceName,
             /* [annotation][out] */ 
@@ -2922,7 +2921,7 @@ EXTERN_C const IID IID_IDXGIAdapter1;
         
         DECLSPEC_XFGVIRT(IDXGIAdapter1, GetDesc1)
         HRESULT ( STDMETHODCALLTYPE *GetDesc1 )( 
-            __RPC__in IDXGIAdapter1 * This,
+            IDXGIAdapter1 * This,
             /* [annotation][out] */ 
             _Out_  DXGI_ADAPTER_DESC1 *pDesc);
         
@@ -3020,7 +3019,7 @@ EXTERN_C const IID IID_IDXGIDevice1;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            __RPC__in IDXGIDevice1 * This,
+            IDXGIDevice1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3028,15 +3027,15 @@ EXTERN_C const IID IID_IDXGIDevice1;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            __RPC__in IDXGIDevice1 * This);
+            IDXGIDevice1 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            __RPC__in IDXGIDevice1 * This);
+            IDXGIDevice1 * This);
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateData )( 
-            __RPC__in IDXGIDevice1 * This,
+            IDXGIDevice1 * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -3046,7 +3045,7 @@ EXTERN_C const IID IID_IDXGIDevice1;
         
         DECLSPEC_XFGVIRT(IDXGIObject, SetPrivateDataInterface)
         HRESULT ( STDMETHODCALLTYPE *SetPrivateDataInterface )( 
-            __RPC__in IDXGIDevice1 * This,
+            IDXGIDevice1 * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][in] */ 
@@ -3054,7 +3053,7 @@ EXTERN_C const IID IID_IDXGIDevice1;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            __RPC__in IDXGIDevice1 * This,
+            IDXGIDevice1 * This,
             /* [annotation][in] */ 
             _In_  REFGUID Name,
             /* [annotation][out][in] */ 
@@ -3064,7 +3063,7 @@ EXTERN_C const IID IID_IDXGIDevice1;
         
         DECLSPEC_XFGVIRT(IDXGIObject, GetParent)
         HRESULT ( STDMETHODCALLTYPE *GetParent )( 
-            __RPC__in IDXGIDevice1 * This,
+            IDXGIDevice1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
@@ -3072,13 +3071,13 @@ EXTERN_C const IID IID_IDXGIDevice1;
         
         DECLSPEC_XFGVIRT(IDXGIDevice, GetAdapter)
         HRESULT ( STDMETHODCALLTYPE *GetAdapter )( 
-            __RPC__in IDXGIDevice1 * This,
+            IDXGIDevice1 * This,
             /* [annotation][out] */ 
             _COM_Outptr_  IDXGIAdapter **pAdapter);
         
         DECLSPEC_XFGVIRT(IDXGIDevice, CreateSurface)
         HRESULT ( STDMETHODCALLTYPE *CreateSurface )( 
-            __RPC__in IDXGIDevice1 * This,
+            IDXGIDevice1 * This,
             /* [annotation][in] */ 
             _In_  const DXGI_SURFACE_DESC *pDesc,
             /* [annotation][in] */ 
@@ -3092,7 +3091,7 @@ EXTERN_C const IID IID_IDXGIDevice1;
         
         DECLSPEC_XFGVIRT(IDXGIDevice, QueryResourceResidency)
         HRESULT ( STDMETHODCALLTYPE *QueryResourceResidency )( 
-            __RPC__in IDXGIDevice1 * This,
+            IDXGIDevice1 * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(NumResources)  IUnknown *const *ppResources,
             /* [annotation][size_is][out] */ 
@@ -3102,25 +3101,25 @@ EXTERN_C const IID IID_IDXGIDevice1;
         
         DECLSPEC_XFGVIRT(IDXGIDevice, SetGPUThreadPriority)
         HRESULT ( STDMETHODCALLTYPE *SetGPUThreadPriority )( 
-            __RPC__in IDXGIDevice1 * This,
+            IDXGIDevice1 * This,
             /* [annotation][in] */ 
             _In_  INT Priority);
         
         DECLSPEC_XFGVIRT(IDXGIDevice, GetGPUThreadPriority)
         HRESULT ( STDMETHODCALLTYPE *GetGPUThreadPriority )( 
-            __RPC__in IDXGIDevice1 * This,
+            IDXGIDevice1 * This,
             /* [annotation][retval][out] */ 
             _Out_  INT *pPriority);
         
         DECLSPEC_XFGVIRT(IDXGIDevice1, SetMaximumFrameLatency)
         HRESULT ( STDMETHODCALLTYPE *SetMaximumFrameLatency )( 
-            __RPC__in IDXGIDevice1 * This,
+            IDXGIDevice1 * This,
             /* [annotation][in] */ 
             _In_  UINT MaxLatency);
         
         DECLSPEC_XFGVIRT(IDXGIDevice1, GetMaximumFrameLatency)
         HRESULT ( STDMETHODCALLTYPE *GetMaximumFrameLatency )( 
-            __RPC__in IDXGIDevice1 * This,
+            IDXGIDevice1 * This,
             /* [annotation][out] */ 
             _Out_  UINT *pMaxLatency);
         

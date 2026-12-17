@@ -7,7 +7,6 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Runtime.InteropServices;
-using System.Text;
 using ClangSharpSourceToWinmd;
 using Microsoft.CodeAnalysis;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -31,7 +30,7 @@ namespace ClangSharpSourceToWinmdTests
                 (Header: true, Legacy: true), (Header: false, Legacy: false) })
             {
                 string header = (mode.Header ? "_Win32_SetLastError_\n" : "") + Declaration;
-                var scrape = fixture.Scrape(header, target, mode.Legacy);
+                var scrape = fixture.Scrape(header, target, mode.Legacy, nativeHeaderInference: false);
                 Assert.AreEqual(0, scrape.ExitCode, scrape.Output);
                 string winmd = fixture.Emit();
                 using var pe = new PEReader(File.OpenRead(winmd));
@@ -159,34 +158,6 @@ namespace ClangSharpSourceToWinmdTests
             CollectionAssert.AreEqual(baselineOutput, File.ReadAllBytes(winmd));
         }
 
-        [TestMethod]
-        public void WinHttpOwningPatch_ReplaysOnlyTheReviewedHeaderEdits()
-        {
-            string root = RepositoryRoot();
-            string current = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "winhttp.h"));
-            string directory = Path.Combine(Path.GetTempPath(), "winhttp-patch-" + Guid.NewGuid().ToString("N"));
-            Directory.CreateDirectory(Path.Combine(directory, "um"));
-            try
-            {
-                string header = Path.Combine(directory, "um", "winhttp.h");
-                File.WriteAllBytes(header, SdkBaseline.ReadOriginalBytes("RecompiledIdlHeaders/um/winhttp.h"));
-                var apply = Run("pwsh", "-NoProfile", "-NonInteractive", "-File",
-                    Path.Combine(root, "scripts", "ApplySDKPatches.ps1"),
-                    "-Phase", "post-midl", "-HeaderRoot", directory, "-SdkVersion", "10.0.28000.2705",
-                    "-MidlInputRoot", Path.Combine(SdkPackagePath(), "c", "include", "10.0.28000.0"),
-                    "-SelectedPatches", "post-midl/winhttp.h.patch");
-                Assert.AreEqual(0, apply.ExitCode, apply.Output);
-                Assert.AreEqual(current.Replace("\r\n", "\n"), File.ReadAllText(header).Replace("\r\n", "\n"));
-                Assert.AreEqual(3, current.Split("_Win32_SetLastError_").Length - 1);
-                string legacy = SdkBaseline.ReadOriginal("WithSetLastError.rsp");
-                var removed = new[] { "WinHttpReadData", "WinHttpReceiveResponse", "WinHttpSendRequest" };
-                string expected = string.Join("\n", legacy.Split('\n')
-                    .Where(line => !removed.Contains(line)));
-                Assert.AreEqual(expected, File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "WithSetLastError.rsp")).Replace("\r\n", "\n"));
-            }
-            finally { Directory.Delete(directory, true); }
-        }
-
         [DataTestMethod]
         [DataRow("x86", 4, "/TC")]
         [DataRow("x64", 8, "/TC")]
@@ -238,7 +209,7 @@ namespace ClangSharpSourceToWinmdTests
                 bool legacy = false, string? remap = null, bool repeatInclude = false, bool metadata = true, string language = "c++",
                 bool sal = false, bool transitive = false, string extraSettings = "", string? includedHeader = null,
                 string? scraperPath = null, string libraryPath = "test.dll", string namespaceName = "Test",
-                IReadOnlyDictionary<string, string>? headers = null)
+                IReadOnlyDictionary<string, string>? headers = null, bool nativeHeaderInference = true)
             {
                 if (File.Exists(this.GeneratedSource)) File.Delete(this.GeneratedSource);
                 if (headers != null)
@@ -285,6 +256,7 @@ Apis
 --config
 compatible-codegen
 generate-cpp-attributes
+{(nativeHeaderInference ? "native-header-inference" : "")}
 --additional
 -target
 {target}

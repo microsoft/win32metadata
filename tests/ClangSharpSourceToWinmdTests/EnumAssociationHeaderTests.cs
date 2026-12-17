@@ -338,6 +338,26 @@ _Win32_AssociatedEnum_(NativeGroup) NativeGroup** __stdcall GroupExample(_Win32_
             StringAssert.Contains(result.Output, "redundant");
         }
 
+        [TestMethod]
+        public void LegacyEnumMarkers_CanBeRemovedWhenNotOwnedByTheHeader()
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape("enum LegacyFlags { A = 1 }; enum LegacyScoped { B = 1 };", sal: true,
+                extraSettings: "--with-attribute\nLegacyFlags=Flags\nLegacyScoped=ScopedEnum");
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string generated = File.ReadAllText(fixture.GeneratedSource);
+            StringAssert.Contains(generated, "[Flags]");
+            StringAssert.Contains(generated, "[ScopedEnum]");
+            using var pe = new PEReader(File.OpenRead(fixture.Emit(new Dictionary<string, string>
+            {
+                ["LegacyFlags"] = "[-Flags]",
+                ["LegacyScoped"] = "[-ScopedEnum]",
+            })));
+            var reader = pe.GetMetadataReader();
+            foreach (string name in new[] { "LegacyFlags", "LegacyScoped" })
+                Assert.AreEqual(0, NativeTypedefHeaderTests.Type(reader, name).GetCustomAttributes().Count, name);
+        }
+
         [DataTestMethod]
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]
