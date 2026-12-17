@@ -44,6 +44,8 @@
     <WinSDKScraperHeaderFile>$(WinSDKAssets)\scraper.header.txt</WinSDKScraperHeaderFile>
 
     <WithLibsRsp>$(GeneratedDir)\withLibs.generated.rsp</WithLibsRsp>
+    <PreserveOrdinalImports Condition="'$(PreserveOrdinalImports)' == ''">true</PreserveOrdinalImports>
+    <ImportEntryPointsRsp>$(GeneratedDir)\emitter.importEntryPoints.generated.rsp</ImportEntryPointsRsp>
 
     <FilteredRspForHeaders>$(GeneratedDir)\filtered.headers.generated.rsp</FilteredRspForHeaders>
     <FilteredRspForConstants>$(GeneratedDir)\filtered.constants.generated.rsp</FilteredRspForConstants>
@@ -59,6 +61,7 @@
     <FunctionPointerFixup Include="$(WinSDKAssets)\functionPointerFixups.json"/>
     <AutoTypesForSettingsOnly Include="$(WinSDKAssets)\autotypes.json"/>
     <ScraperRsp Include="$(WinSDKAssets)\scraper.settings.rsp"/>
+    <WinSDKImportEntryPointsRsp Condition="'$(PreserveOrdinalImports)' == 'true'" Include="$(WinSDKAssets)\importEntryPoints.rsp"/>
   </ItemGroup>
 
   <PropertyGroup Condition="'$(UseWinSDKAssets)' == 'true'">
@@ -146,6 +149,11 @@
       Libs="@(ImportLibs)"
       LibToolsBinDir="$(LibToolsBinDir)"
       WithLibsRsp="$(WithLibsRsp)"
+      ImportEntryPointsRsp="$(ImportEntryPointsRsp)"
+      PreserveOrdinalImports="$(PreserveOrdinalImports)"
+      TrustImportLibOrdinals="$(TrustImportLibOrdinals)"
+      DllSearchPaths="@(DllSearchPath)"
+      ProbeSystemDlls="$(ProbeSystemDlls)"
       MSBuildProjectDirectory="$(MSBuildProjectDirectory)">
     </ScanLibs>
 
@@ -263,7 +271,25 @@
 
   </Target>
 
-  <Target Name="PrepareWinmdOutputs" DependsOnTargets="ScrapeConstants">
+  <Target Name="PrepareEmitterResponseFiles"
+    DependsOnTargets="ScrapeConstants">
+    <ItemGroup>
+      <ProjectEmitterRsp Include="@(EmitterRsp)"/>
+      <EmitterRsp Remove="@(EmitterRsp)"/>
+      <!-- SDK defaults precede project/UDK mappings; live scan mappings are last. -->
+      <EmitterRsp Include="@(WinSDKImportEntryPointsRsp);@(ProjectEmitterRsp)"/>
+      <EmitterRsp Include="$(FilteredRspForEmitter);$(EmitterFunctionPointerFixupsRsp)"/>
+      <!-- When scraping ran in this build, include only the current arch's auto-rsp -->
+      <EmitterRsp Condition="'$(SkipScraping)' != 'true' and Exists('$(EmitterAutoFnPtrRsp)')" Include="$(EmitterAutoFnPtrRsp)"/>
+      <!-- When assets were scraped in separate CI jobs, include all arch-specific auto-rsps -->
+      <EmitterRsp Condition="'$(SkipScraping)' == 'true'" Include="$(GeneratedDir)\emitter.autoFnPtr.*.generated.rsp"/>
+      <EmitterRsp Include="$(GeneratedDir)\enumsMakeFlags.generated.rsp"/>
+      <EmitterRsp Include="$(GeneratedDir)\enumsRemap.rsp"/>
+      <EmitterRsp Include="$(ImportEntryPointsRsp)"/>
+    </ItemGroup>
+  </Target>
+
+  <Target Name="PrepareWinmdOutputs" DependsOnTargets="PrepareEmitterResponseFiles">
     <Error Condition="'@(NamespaceOutput)' != '' and '%(NamespaceOutput.OutputWinmd)' == ''"
            Text="NamespaceOutput '%(NamespaceOutput.Identity)' requires OutputWinmd metadata." />
     <PropertyGroup>
@@ -299,17 +325,6 @@
     Inputs="@(_EmitSource);$(ScrapedConstantsMarker);@(AutoType);@(EmitterRsp);@(EmitterReference);@(_EmitBaselineReference);@(_EmitGeneratedRsp);$(ObjDir)\winmd-emission.inputs;$(ToolsBinDir)\ClangSharpSourceToWinmd.dll;$(TaskBinDir)\MetadataTasks.dll;$(MSBuildThisFileFullPath)"
     Outputs="@(_EmitOutputs)"
     DependsOnTargets="PrepareWinmdOutputs">
-
-    <ItemGroup>
-      <EmitterRsp Include="$(FilteredRspForEmitter);$(EmitterFunctionPointerFixupsRsp)"/>
-      <!-- When scraping ran in this build, include only the current arch's auto-rsp -->
-      <EmitterRsp Condition="'$(SkipScraping)' != 'true' and Exists('$(EmitterAutoFnPtrRsp)')" Include="$(EmitterAutoFnPtrRsp)"/>
-      <!-- When assets were scraped in separate CI jobs, include all arch-specific auto-rsps -->
-      <EmitterRsp Condition="'$(SkipScraping)' == 'true'" Include="$(GeneratedDir)\emitter.autoFnPtr.*.generated.rsp"/>
-      <EmitterRsp Include="$(GeneratedDir)\enumsMakeFlags.generated.rsp"/>
-      <EmitterRsp Include="$(GeneratedDir)\enumsRemap.rsp"/>
-    </ItemGroup>
-
     <Message Text="Writing winmd..." Importance="high"/>
 
     <EmitWinmd
