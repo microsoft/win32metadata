@@ -218,8 +218,7 @@ namespace ClangSharpSourceToWinmd
                         payload != ParameterAnnotation.Owner + "PreserveResult" &&
                         !IsEnumGroupAnnotation(payload) &&
                         !payload.StartsWith(ParameterAnnotation.Owner + "AlsoUsableFor(", StringComparison.Ordinal) &&
-                        !payload.StartsWith(ParameterAnnotation.Owner + "ImportLibrary(", StringComparison.Ordinal) &&
-                        !payload.StartsWith(SupportedOSAnnotation.Prefix, StringComparison.Ordinal))
+                        !payload.StartsWith(ParameterAnnotation.Owner + "ImportLibrary(", StringComparison.Ordinal))
                     .SelectMany(payload => payload == ProducerAnnotation.Marker ? Array.Empty<string>() :
                         payload.StartsWith(ProducerAnnotation.Marker + "(", StringComparison.Ordinal) ?
                         new[] { "RAIIFree", "InvalidHandleValue" } : OwnedParameterNames(payload))
@@ -604,32 +603,6 @@ namespace ClangSharpSourceToWinmd
                 var attrName = firstAttr.Name.ToString();
                 var payload = attrName == "NativeAnnotation" ?
                     (firstAttr.ArgumentList?.Arguments.FirstOrDefault()?.Expression as LiteralExpressionSyntax)?.Token.ValueText : null;
-                if (attrName == "SupportedOSPlatform" || payload?.StartsWith(SupportedOSAnnotation.Prefix, StringComparison.Ordinal) == true)
-                {
-                    var headerOS = node.Parent.ChildNodes().OfType<AttributeListSyntax>()
-                        .SelectMany(list => list.Attributes)
-                        .Where(attribute => attribute.Name.ToString() == "NativeAnnotation")
-                        .Select(attribute => (Attribute: attribute,
-                            Payload: (attribute.ArgumentList?.Arguments.FirstOrDefault()?.Expression as LiteralExpressionSyntax)?.Token.ValueText))
-                        .Where(pair => pair.Payload != null && pair.Payload.StartsWith(SupportedOSAnnotation.Prefix, StringComparison.Ordinal))
-                        .ToArray();
-                    if (headerOS.Length != 0)
-                    {
-                        string version = SupportedOSAnnotation.Parse(headerOS[0].Payload);
-                        if (headerOS.Any(pair => SupportedOSAnnotation.Parse(pair.Payload) != version))
-                            throw new FormatException("Conflicting native SupportedOSPlatform annotations.");
-                        if (attrName == "SupportedOSPlatform")
-                        {
-                            if (firstAttr.ArgumentList?.Arguments.Count != 1 ||
-                                firstAttr.ArgumentList.Arguments[0].Expression is not LiteralExpressionSyntax legacy ||
-                                legacy.Token.ValueText != version)
-                                throw new FormatException("Legacy SupportedOSPlatform conflicts with native availability.");
-                            return null;
-                        }
-                        if (headerOS.Skip(1).Any(pair => pair.Attribute == firstAttr))
-                            return null;
-                    }
-                }
 
                 switch (attrName)
                 {
@@ -729,15 +702,6 @@ namespace ClangSharpSourceToWinmd
                                         SyntaxFactory.Attribute(SyntaxFactory.ParseName("CppAttributeList"),
                                             SyntaxFactory.ParseAttributeArgumentList("(\"Win32Metadata.PreserveResult\")")) :
                                         SyntaxFactory.Attribute(SyntaxFactory.ParseName("PreserveSig"))));
-                            }
-                            if (payload.StartsWith(SupportedOSAnnotation.Prefix, StringComparison.Ordinal))
-                            {
-                                string version = SupportedOSAnnotation.Parse(payload);
-                                return SyntaxFactory.AttributeList(SyntaxFactory.SingletonSeparatedList(
-                                    SyntaxFactory.Attribute(SyntaxFactory.ParseName("SupportedOSPlatform"),
-                                        SyntaxFactory.AttributeArgumentList(SyntaxFactory.SingletonSeparatedList(
-                                            SyntaxFactory.AttributeArgument(SyntaxFactory.LiteralExpression(
-                                                SyntaxKind.StringLiteralExpression, SyntaxFactory.Literal(version))))))));
                             }
                             if (payload.StartsWith(ProducerAnnotation.Marker, StringComparison.Ordinal))
                             {

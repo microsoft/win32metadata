@@ -39,9 +39,8 @@ Cleanup validation normally requires an exact canonical type match. An explicit
 declared typedef relationship, not just equal pointer widths. See the
 [producer rules](copilot/plans/shift-left-annotation-spec.md#transport-and-vocabulary).
 
-The reader preserves existing explicit `SupportedOSPlatform` facts for compatibility.
-Do not add availability annotations or scoped defaults. [Native version-guard
-inference](copilot/plans/shift-left-annotation-spec.md#supported-windows-versions-from-native-guards)
+`supportedOS.rsp` supplies `SupportedOSPlatform` attributes. The scraper does not
+accept custom availability annotations. [Native version-guard inference](copilot/plans/shift-left-annotation-spec.md#supported-windows-versions-from-native-guards)
 is planned, not implemented.
 
 ### ConstantsScraper

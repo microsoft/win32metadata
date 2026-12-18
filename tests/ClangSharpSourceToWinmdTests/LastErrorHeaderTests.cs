@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Runtime.InteropServices;
+using ClangSharp.Interop;
 using ClangSharpSourceToWinmd;
 using Microsoft.CodeAnalysis;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -66,10 +67,11 @@ namespace ClangSharpSourceToWinmdTests
         [DataRow("Win32Metadata.SetLastError=false")]
         [DataRow("Win32Metadata.SetLastError(")]
         [DataRow("Win32Metadata.Unknown")]
+        [DataRow("Win32Metadata.SupportedOSPlatform(\"windows5.1.2600\")")]
         public void OwnedPayloads_RejectMalformedValuedAndUnknown(string payload)
         {
             using var fixture = new Fixture();
-            var result = fixture.Scrape($"__attribute__((annotate(\"{payload}\")))\n{Declaration}");
+            var result = fixture.Scrape("__attribute__((annotate(\"" + payload.Replace("\"", "\\\"") + "\")))\n" + Declaration);
             Assert.AreNotEqual(0, result.ExitCode, result.Output);
             StringAssert.Contains(result.Output, "input.h:2:");
             StringAssert.Contains(result.Output, payload);
@@ -182,6 +184,110 @@ namespace ClangSharpSourceToWinmdTests
             using var pe = new PEReader(File.OpenRead(fixture.Emit()));
             Assert.IsTrue(ImportedMethods(pe.GetMetadataReader()).Single()
                 .GetImport().Attributes.HasFlag(MethodImportAttributes.SetLastError));
+        }
+
+        [TestMethod]
+        public void RequestedMacroBindings_RetainTheirPreprocessingRecords()
+        {
+            using var fixture = new Fixture();
+            var result = fixture.Scrape("#define AVAILABLE_VALUE 42\nint Example(void);",
+                extraSettings: "--config\ngenerate-macro-bindings");
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            StringAssert.Contains(File.ReadAllText(fixture.GeneratedSource), "AVAILABLE_VALUE = 42");
+        }
+
+        [TestMethod]
+        public void NativeAssertions_DoNotBecomeAnnotationsOrSuppressDiagnostics()
+        {
+            using var fixture = new Fixture();
+            var result = fixture.Scrape(@"
+static_assert(sizeof(int) == 4, ""native assertion"");
+static_assert(1, ""Win32Metadata unrelated assertion"");
+struct Record { static_assert(sizeof(int) == 4, ""native member assertion""); int field; };
+_Win32_SetLastError_ int Inside(void);
+int After(void);
+");
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            using (var pe = new PEReader(File.OpenRead(fixture.Emit())))
+            {
+                var reader = pe.GetMetadataReader();
+                var methods = ImportedMethods(reader).ToDictionary(method => reader.GetString(method.Name));
+                Assert.IsTrue(methods["Inside"].GetImport().Attributes.HasFlag(MethodImportAttributes.SetLastError));
+                Assert.IsFalse(methods["After"].GetImport().Attributes.HasFlag(MethodImportAttributes.SetLastError));
+            }
+            var failing = fixture.Scrape("static_assert(0, \"native failure must survive\");");
+            Assert.AreNotEqual(0, failing.ExitCode, failing.Output);
+            StringAssert.Contains(failing.Output, "native failure must survive");
+            StringAssert.Contains(failing.Output, "input.h:");
+            Assert.IsFalse(File.Exists(fixture.GeneratedSource));
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc", false)]
+        [DataRow("x86_64-pc-windows-msvc", false)]
+        [DataRow("aarch64-pc-windows-msvc", false)]
+        [DataRow("i686-pc-windows-msvc", true)]
+        [DataRow("x86_64-pc-windows-msvc", true)]
+        [DataRow("aarch64-pc-windows-msvc", true)]
+        public void PchReuse_PreservesLastErrorWithOrWithoutPreprocessingRecords(string target, bool detailed)
+        {
+            using var fixture = new Fixture();
+            var headers = new Dictionary<string, string>
+            {
+                ["cached.h"] = "#include \"win32metadata_annotations.h\"\n#include \"sal.h\"\n" +
+                    "#if !defined(ROOT_SEEN)\n#define ROOT_SEEN\nextern \"C\" {\n" +
+                    "_Win32_SetLastError_ int Cached(void);\n" +
+                    "#define FIRST 1\n#include \"repeat.h\"\n#undef FIRST\n}\n" +
+                    "#else\nextern \"C\" int RootSecondUnannotated(void);\n#endif\n",
+                ["repeat.h"] = "#if FIRST\n_Win32_SetLastError_ int First(void);\n" +
+                    "#else\nint SecondUnannotated(void);\n#endif\n",
+            };
+            const string input = "#include \"cached.h\"\n#define FIRST 0\n#include \"repeat.h\"\nint After(void);";
+            string settings = "--traverse\n" + Path.Combine(fixture.DirectoryPath, "cached.h") +
+                "\n" + Path.Combine(fixture.DirectoryPath, "repeat.h");
+            var result = fixture.Scrape("#include \"cached.h\"\n" + input, target, sal: true, headers: headers, extraSettings: settings);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit());
+            string pch = CreatePch(fixture, target, detailed);
+            result = fixture.Scrape(input, target, sal: true, extraSettings: settings + "\n--additional\n-include-pch\n" + pch);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            var methods = ImportedMethods(reader).ToDictionary(method => reader.GetString(method.Name));
+            foreach (string name in new[] { "Cached", "First" })
+                Assert.IsTrue(methods[name].GetImport().Attributes.HasFlag(MethodImportAttributes.SetLastError), name);
+            foreach (string name in new[] { "RootSecondUnannotated", "SecondUnannotated", "After" })
+                Assert.IsFalse(methods[name].GetImport().Attributes.HasFlag(MethodImportAttributes.SetLastError), name);
+        }
+
+        private static string CreatePch(Fixture fixture, string target, bool detailed)
+        {
+            NativeLibrary.Load(Path.Combine(AppContext.BaseDirectory, RuntimeInformation.RuntimeIdentifier, "libclang.dll"));
+            string path = Path.Combine(fixture.DirectoryPath, "cached.pch");
+            var args = new[] { "-x", "c++-header", "-std=c++17", "-target", target,
+                "-DWIN32METADATA", "-D_USE_DECLSPECS_FOR_SAL=1", "-D_PREFAST_=1", "-Wno-ignored-attributes",
+                "-I" + fixture.DirectoryPath };
+            using var index = CXIndex.Create(excludeDeclarationsFromPch: false, displayDiagnostics: false);
+            var error = CXTranslationUnit.TryParse(index, Path.Combine(fixture.DirectoryPath, "cached.h"),
+                args, ReadOnlySpan<CXUnsavedFile>.Empty,
+                CXTranslationUnit_Flags.CXTranslationUnit_ForSerialization |
+                (detailed ? CXTranslationUnit_Flags.CXTranslationUnit_DetailedPreprocessingRecord : 0) |
+                CXTranslationUnit_Flags.CXTranslationUnit_IncludeAttributedTypes |
+                CXTranslationUnit_Flags.CXTranslationUnit_VisitImplicitAttributes, out var unit);
+            Assert.AreEqual(CXErrorCode.CXError_Success, error);
+            using (unit)
+            {
+                for (uint i = 0; i < unit.NumDiagnostics; i++)
+                {
+                    using var diagnostic = unit.GetDiagnostic(i);
+                    Assert.IsTrue(diagnostic.Severity < CXDiagnosticSeverity.CXDiagnostic_Error,
+                        diagnostic.Format(CXDiagnostic.DefaultDisplayOptions).ToString());
+                }
+                Assert.AreEqual(CXSaveError.CXSaveError_None, unit.Save(path, CXSaveTranslationUnit_Flags.CXSaveTranslationUnit_None));
+            }
+            return path;
         }
 
         internal sealed class Fixture : IDisposable
@@ -318,15 +424,12 @@ extern ""C"" {{
 _Win32_SetLastError_
 _Win32_PreserveResult_
 _Win32_ImportLibrary_(""hhctrl.ocx"")
-_Win32_SupportedOS_WindowsXP_
 {Declaration}
 #define Low 1
 #define High 0x80000000UL
 _Win32_Enum_(Access, unsigned long, Low);
 _Win32_FlagsEnum_(Options, unsigned long, Low, High);
-enum _Win32_SupportedOS_Windows7_ Option {{ One = 1 }};
-struct _Win32_SupportedOS_WindowsVista_ Record {{ int value; }};
-typedef _Win32_SupportedOS_Windows8_ int (__stdcall *AvailabilityCallback)(int);
+enum Option {{ One = 1 }};
 _Win32_AssociatedEnum_(Option) int __stdcall ParameterAbi(
     _Win32_Retained_ void* buffer, _Win32_Retval_ int* result,
     _Win32_ContainsInteriorPointers_ void* interior, _Win32_AssociatedEnum_(Option) unsigned long option);

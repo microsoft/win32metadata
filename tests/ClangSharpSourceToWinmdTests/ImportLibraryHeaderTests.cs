@@ -91,7 +91,7 @@ namespace ClangSharpSourceToWinmdTests
         public void EqualAnnotationsAndUnrelatedAttributes_PreserveAllExistingFacts()
         {
             using var fixture = new LastErrorHeaderTests.Fixture();
-            const string neighbors = "_Win32_SetLastError_ _Win32_SupportedOS_WindowsXP_\n";
+            const string neighbors = "_Win32_SetLastError_ _Win32_PreserveResult_\n";
             var baseline = fixture.Scrape(neighbors + Declaration, sal: true,
                 extraSettings: "--with-librarypath\nExample=hhctrl.ocx");
             Assert.AreEqual(0, baseline.ExitCode, baseline.Output);

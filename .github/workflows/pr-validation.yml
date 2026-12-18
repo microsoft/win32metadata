@@ -158,7 +158,6 @@ jobs:
             const sdkPatchPrefixes = [
               'generation/WinSDK/patches/',
               'generation/WinSDK/RecompiledIdlHeaders/',
-              'tests/ClangSharpSourceToWinmdTests/SdkPatchFixtures/',
               '.github/actions/upload-artifact-with-retry/'
             ];
             const sdkPatchesNeeded = fileListIncomplete || changedPaths.some(file =>

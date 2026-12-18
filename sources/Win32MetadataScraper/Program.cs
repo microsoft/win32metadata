@@ -271,9 +271,9 @@ class Program
             foreach (string name in annotations.FunctionNames)
                 lastErrorNames.Add(mergedRemaps.GetValueOrDefault(name) ?? name);
             settings["--with-setlasterror"] = lastErrorNames.ToList();
-            var supportedAttributes = settings.GetValueOrDefault("--with-attribute") ?? new List<string>();
-            annotations.MergeProducers(supportedAttributes, mergedRemaps, allExcludes, nativeTypedefs);
-            settings["--with-attribute"] = supportedAttributes;
+            var attributes = settings.GetValueOrDefault("--with-attribute") ?? new List<string>();
+            annotations.MergeProducers(attributes, mergedRemaps, allExcludes, nativeTypedefs);
+            settings["--with-attribute"] = attributes;
             var libraries = ParseKeyValuePairs(settings.GetValueOrDefault("--with-librarypath"));
             annotations.MergeImportLibraries(libraries, mergedRemaps);
             settings["--with-librarypath"] = libraries.Select(pair => $"{pair.Key}={pair.Value}").ToList();
@@ -286,9 +286,7 @@ class Program
             }
             nativeTypedefs.Configure(settings.GetValueOrDefault("--native-typedef") ?? new List<string>(),
                 ns, traversalNames, mergedRemaps, callbackTypes, allExcludes);
-            annotations.ResolveSupportedOS(nativeTypedefs);
-            annotations.MergeSupportedFunctions(supportedAttributes, mergedRemaps);
-            annotations.MergeNativeFacts(supportedAttributes, allExcludes);
+            annotations.MergeNativeFacts(attributes, allExcludes);
             settings["--with-type"] = callbackTypes.Select(pair => $"{pair.Key}={pair.Value}").ToList();
             var config = CreateConfig(settings, ns, outputFile, headerFile, configOptions, mergedRemaps, allExcludes);
 
@@ -320,7 +318,7 @@ class Program
                     File.WriteAllText(kvp.Key, NormalizeGeneratedSource(generatedSource, kvp.Key), new UTF8Encoding(false));
                 }
 
-                nativeTypedefs.Write(Path.ChangeExtension(outputFile, ".headerTypedefs.cs"), ns, annotations.SupportedTypes);
+                nativeTypedefs.Write(Path.ChangeExtension(outputFile, ".headerTypedefs.cs"), ns);
                 string companionHeader = string.IsNullOrEmpty(headerFile) ? "using System;" : File.ReadAllText(headerFile);
                 string enumOutput = Path.ChangeExtension(outputFile, ".headerEnums.cs");
                 if (File.Exists(enumOutput)) File.Delete(enumOutput);

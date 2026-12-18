@@ -132,8 +132,6 @@ namespace Win32MetadataScraper
             }
         }
 
-        public bool IsNominal(TypedefNameDecl alias) => this.storage.ContainsKey(Name(alias));
-
         public bool CanUseAs(ClangSharp.Type source, ClangSharp.Type target)
         {
             if (source.CanonicalType.Equals(target.CanonicalType)) return true;
@@ -165,7 +163,7 @@ namespace Win32MetadataScraper
             to.PointeeType.CanonicalType.Kind == CXTypeKind.CXType_Void &&
             !to.PointeeType.Handle.IsConstQualified && !to.PointeeType.Handle.IsVolatileQualified;
 
-        public void Write(string output, string ns, IReadOnlyDictionary<string, string> supportedOS)
+        public void Write(string output, string ns)
         {
             if (File.Exists(output)) File.Delete(output);
             if (this.emitted.Count == 0) return;
@@ -179,8 +177,6 @@ namespace Win32MetadataScraper
                 string path = file.ToString().Replace("\\", "\\\\").Replace("\"", "\\\"");
                 writer.WriteLine($"#line {line} \"{path}\"");
                 writer.WriteLine("    [NativeTypedef]");
-                if (supportedOS.TryGetValue(name, out string version))
-                    writer.WriteLine($"    [NativeAnnotation(\"{MetadataUtils.SupportedOSAnnotation.Prefix}(\\\"{version}\\\")\")]");
                 if (this.associations.TryGetValue(name, out var association))
                     writer.WriteLine($"    [AlsoUsableFor(\"{ProjectedName(Name(association))}\")]");
                 writer.WriteLine($"    public unsafe partial struct {ProjectedName(name)}\n    {{");

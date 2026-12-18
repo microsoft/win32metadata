@@ -934,9 +934,8 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                     "[uuid(431fcd36-4281-4fa2-b194-895046acde58)]\ninterface " + owner + " { void Method([in] Imported value); }\n"));
                 fixture.Header(owner + ".h", Encoding.ASCII.GetBytes("/* File created by MIDL compiler */\n"));
             }
-            string patch = fixture.Patch("pre-midl/child.idl.patch", "um/child.idl");
-            File.WriteAllText(patch, File.ReadAllText(patch)
-                .Replace("-before\n+after\n suffix\n", "-cpp_quote(\"// before\")\n+cpp_quote(\"// after\")\n cpp_quote(\"// suffix\")\n"));
+            fixture.Patch("pre-midl/child.idl.patch", "um/child.idl",
+                "cpp_quote(\"// before\")", "cpp_quote(\"// after\")", "cpp_quote(\"// suffix\")");
             fixture.Apply("pre-midl", "pre-midl/child.idl.patch", success: true);
             string converted = Path.Combine(fixture.Path, "converted");
             Directory.CreateDirectory(converted);
@@ -980,33 +979,30 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
         }
 
         [TestMethod]
-        public void ShippedProofs_OnlyAddCommentsAndPreMidlSurvivesConversion()
+        public void SelectedPatches_ApplyInTheirOwnPhaseAndSurviveConversion()
         {
             using var fixture = new Fixture();
-            string sdk = Path.Combine(Root(), "generation", "WinSDK");
-            foreach (string owner in new[] { "amstream.idl", "Uxtheme.h" })
-            {
-                fixture.Header(owner, File.ReadAllBytes(Path.Combine(sdk, "RecompiledIdlHeaders", "um", owner)));
-            }
-            string proofs = Path.Combine(Root(), "tests", "ClangSharpSourceToWinmdTests", "SdkPatchFixtures");
-            string selection = "pre-midl/amstream.idl.patch','post-midl/Uxtheme.h.patch";
-            fixture.Apply("pre-midl", selection, true, patchRoot: proofs);
-            string idl = Path.Combine(fixture.Headers, "um", "amstream.idl");
+            const string method = "HRESULT GetValue([out] int* value);";
+            const string input = "// prefix\ncpp_quote(\"// before\")\n" + method + "\n";
+            const string direct = "// prefix\n// before\nint Value(void);\n";
+            string idl = fixture.Header("probe.idl", Encoding.ASCII.GetBytes(input));
+            string header = fixture.Header("direct.h", Encoding.ASCII.GetBytes(direct));
+            fixture.Patch("pre-midl/probe.idl.patch", "um/probe.idl", "cpp_quote(\"// before\")", "cpp_quote(\"// after\")", method);
+            fixture.Patch("post-midl/direct.h.patch", "um/direct.h", "// before", "// after", "int Value(void);");
+            const string selection = "pre-midl/probe.idl.patch','post-midl/direct.h.patch";
+            fixture.Apply("pre-midl", selection, success: true);
+            Assert.AreEqual(input.Replace("// before", "// after"), File.ReadAllText(idl));
+            Assert.AreEqual(direct, File.ReadAllText(header));
             string converted = Path.Combine(fixture.Path, "converted.idl");
             var result = fixture.Run($"& {Quote(Script("ConvertMidlAttributesToSalAnnotations.ps1"))} {Quote(idl)} {Quote(converted)}");
             Assert.AreEqual(0, result.ExitCode, result.Output);
-            StringAssert.Contains(File.ReadAllText(converted), "cpp_quote(\"// [win32metadata sdk patch] Metadata marker for OUTPUT_STATE enum\")");
-            fixture.Apply("post-midl", selection, true, patchRoot: proofs);
-            foreach (string owner in new[] { "amstream.idl", "Uxtheme.h" })
+            CollectionAssert.AreEqual(new[]
             {
-                string original = File.ReadAllText(Path.Combine(sdk, "RecompiledIdlHeaders", "um", owner)).Replace("\r\n", "\n");
-                string[] lines = File.ReadAllLines(Path.Combine(fixture.Headers, "um", owner));
-                string[] added = lines.Where(line => line.Contains("[win32metadata sdk patch]", StringComparison.Ordinal)).ToArray();
-                Assert.AreEqual(1, added.Length);
-                Assert.IsTrue(added[0].StartsWith("//", StringComparison.Ordinal) ||
-                    added[0].StartsWith("cpp_quote(\"//", StringComparison.Ordinal));
-                Assert.AreEqual(original, string.Join("\n", lines.Where(line => !line.Contains("[win32metadata sdk patch]", StringComparison.Ordinal))) + "\n");
-            }
+                "// prefix", "cpp_quote(\"// after\")", "HRESULT GetValue([out][annotation(\"_Out_\")] int* value);"
+            }, File.ReadAllLines(converted));
+            fixture.Apply("post-midl", selection, success: true);
+            Assert.AreEqual(input.Replace("// before", "// after"), File.ReadAllText(idl));
+            Assert.AreEqual(direct.Replace("// before", "// after"), File.ReadAllText(header));
         }
 
         [TestMethod]
@@ -1025,31 +1021,20 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
         }
 
         [DataTestMethod]
-        [DataRow("ObjIdl", false)]
-        [DataRow("ObjIdlbase", false)]
-        [DataRow("ObjIdlbase", true)]
-        public void ExplicitAnnotations_SurviveRealSdkMidlConversion(string owner, bool authoredResult)
+        [DataRow("ObjIdl")]
+        [DataRow("ObjIdlbase")]
+        public void ExplicitAnnotations_SurviveRealSdkMidlConversion(string owner)
         {
             using var fixture = new Fixture();
             string sdk = LastErrorHeaderTests.SdkPackagePath();
             string include = System.IO.Path.Combine(sdk, "c", "include", "10.0.28000.0");
-            string original = File.ReadAllText(Path.Combine(include, "um", owner + ".Idl"));
-            string[] forwards = { "struct _Win32_SupportedOS_Windows2000_ IMalloc;",
-                "struct _Win32_SupportedOS_Windows2000_ ISequentialStream;", "struct _Win32_SupportedOS_Windows2000_ IStream;" };
-            string annotated;
+            string original = File.ReadAllText(Path.Combine(include, "um", "ObjIdlbase.Idl"));
+            string annotated = original.Replace("[local]\r\n    HRESULT Read(",
+                "[local, annotation(\"_Win32_PreserveResult_\")]\r\n    HRESULT Read(");
+            Assert.AreNotEqual(original, annotated, "Author only the real ISequentialStream::Read fixture.");
+            fixture.Header("ObjIdlbase.Idl", Encoding.UTF8.GetBytes(annotated));
             if (owner == "ObjIdl")
-                fixture.Header("ObjIdlbase.Idl", File.ReadAllBytes(Path.Combine(include, "um", "ObjIdlbase.Idl")));
-            if (authoredResult)
-            {
-                annotated = original.Replace("[local]\r\n    HRESULT Read(",
-                    "[local, annotation(\"_Win32_PreserveResult_\")]\r\n    HRESULT Read(");
-                Assert.AreNotEqual(original, annotated, "Author only the real ISequentialStream::Read fixture.");
-            }
-            else
-            {
-                annotated = string.Join("\n", forwards.Select(line => $"cpp_quote(\"{line}\")")) + "\n" + original;
-            }
-            fixture.Header(owner + ".Idl", Encoding.UTF8.GetBytes(annotated));
+                fixture.Header("ObjIdl.Idl", File.ReadAllBytes(Path.Combine(include, "um", "ObjIdl.Idl")));
             string converted = System.IO.Path.Combine(fixture.Path, "converted");
             Directory.CreateDirectory(converted);
             string idl = System.IO.Path.Combine(converted, owner.ToLowerInvariant() + ".idl");
@@ -1082,27 +1067,21 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 " /I " + Quote(System.IO.Path.Combine(include, "winrt")) +
                 " /I " + Quote(System.IO.Path.Combine(Root(), "scripts", "inc")) + "; exit $LASTEXITCODE");
             Assert.AreEqual(0, result.ExitCode, result.Output);
-            if (authoredResult)
+            string generated = File.ReadAllText(header);
+            int marker = generated.IndexOf("_Win32_PreserveResult_", StringComparison.Ordinal);
+            Assert.IsTrue(marker >= 0, "MIDL must preserve the authored result marker.");
+            string method = generated.Substring(generated.LastIndexOf("virtual", marker, StringComparison.Ordinal));
+            method = method.Substring(0, method.IndexOf(" = 0;", StringComparison.Ordinal) + " = 0;".Length);
+            foreach (string target in new[] { "i686-pc-windows-msvc", "x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc" })
             {
-                string generated = File.ReadAllText(header);
-                int marker = generated.IndexOf("_Win32_PreserveResult_", StringComparison.Ordinal);
-                Assert.IsTrue(marker >= 0, "MIDL must preserve the authored result marker.");
-                string method = generated.Substring(generated.LastIndexOf("virtual", marker, StringComparison.Ordinal));
-                method = method.Substring(0, method.IndexOf(" = 0;", StringComparison.Ordinal) + " = 0;".Length);
                 using var resultFixture = new LastErrorHeaderTests.Fixture();
                 var scraped = resultFixture.Scrape("typedef long HRESULT; typedef unsigned long ULONG;\n" +
                     "#define STDMETHODCALLTYPE __stdcall\n" +
                     "struct __declspec(uuid(\"0c733a30-2a1c-11ce-ade5-00aa0044773d\")) ISequentialStream {\n" +
-                    method + "\n};", sal: true);
+                    method + "\n};", target, sal: true);
                 Assert.AreEqual(0, scraped.ExitCode, method + "\n" + scraped.Output);
                 ResultHeaderTests.AssertResult(resultFixture.Emit(), "Read", true);
-                return;
             }
-            string generatedHeader = File.ReadAllText(header);
-            string stockHeader = string.Join("\n", forwards) + "\n" + File.ReadAllText(
-                Path.Combine(Root(), "generation", "WinSDK", "RecompiledIdlHeaders", "um", owner + ".h"));
-            foreach (string target in new[] { "i686-pc-windows-msvc", "x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc" })
-                SupportedOSHeaderTests.AssertMidlAvailability(generatedHeader, stockHeader, target);
         }
 
         [TestMethod]
@@ -1143,8 +1122,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             StringAssert.Contains(workflow, "const sdkPatchesNeeded = fileListIncomplete || changedPaths.some");
             StringAssert.Contains(workflow, "file.previous_filename, file.filename");
             foreach (string path in new[] { "scripts/ApplySDKPatches.ps1", "scripts/UpdateSDK.ps1",
-                "scripts/RecompileIdlFilesForScraping.ps1", "scripts/Get-SDKMidlOutputs.ps1", "generation/WinSDK/patches/",
-                "tests/ClangSharpSourceToWinmdTests/SdkPatchFixtures/" })
+                "scripts/RecompileIdlFilesForScraping.ps1", "scripts/Get-SDKMidlOutputs.ps1", "generation/WinSDK/patches/" })
                 StringAssert.Contains(workflow, $"'{path}'");
         }
 
@@ -1168,19 +1146,19 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 return file;
             }
 
-            public string Patch(string selection, string target)
+            public string Patch(string selection, string target, string before = "before", string after = "after", string suffix = "suffix")
             {
                 string file = System.IO.Path.Combine(Patches, selection.Replace('/', System.IO.Path.DirectorySeparatorChar));
                 Directory.CreateDirectory(System.IO.Path.GetDirectoryName(file)!);
                 string path = "generation/WinSDK/RecompiledIdlHeaders/" + target;
-                File.WriteAllText(file, $"# SDK-Version: {Version}\ndiff --git a/{path} b/{path}\n--- a/{path}\n+++ b/{path}\n@@ -2,2 +2,2 @@\n-before\n+after\n suffix\n");
+                File.WriteAllText(file, $"# SDK-Version: {Version}\ndiff --git a/{path} b/{path}\n--- a/{path}\n+++ b/{path}\n@@ -2,2 +2,2 @@\n-{before}\n+{after}\n {suffix}\n");
                 return file;
             }
 
-            public void Apply(string phase, string selection, bool success, string version = Version, string? patchRoot = null)
+            public void Apply(string phase, string selection, bool success, string version = Version)
             {
                 var result = Run($"& {Quote(Script("ApplySDKPatches.ps1"))} -Phase {Quote(phase)} -HeaderRoot {Quote(Headers)} " +
-                    $"-SdkVersion {Quote(version)} -PatchRoot {Quote(patchRoot ?? Patches)} -SelectedPatches @('{selection}')");
+                    $"-SdkVersion {Quote(version)} -PatchRoot {Quote(Patches)} -SelectedPatches @('{selection}')");
                 Assert.AreEqual(success, result.ExitCode == 0, result.Output);
             }
 

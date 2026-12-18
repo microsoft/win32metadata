@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
-using Newtonsoft.Json;
+using System.Text.Json;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -15,6 +15,7 @@ namespace MetadataUtils
     public static class ScraperUtils
     {
         public const string HeaderConstantOriginMarker = "// Win32Metadata.HeaderConstantOrigins=v1";
+        private static readonly JsonSerializerOptions OriginJsonOptions = new() { WriteIndented = true };
 
         public sealed class HeaderConstantOrigin
         {
@@ -39,7 +40,7 @@ namespace MetadataUtils
         public static void WriteHeaderConstantOrigins(string bindings, string enums, IEnumerable<HeaderConstantOrigin> origins)
         {
             File.WriteAllText(bindings.Replace(".headerConstants.cs", ".headerConstantOrigins.json", StringComparison.Ordinal),
-                JsonConvert.SerializeObject(new HeaderConstantOriginFile
+                JsonSerializer.Serialize(new HeaderConstantOriginFile
                 {
                     Version = 1, BindingHash = OriginHash(bindings), EnumHash = OriginHash(enums),
                     Origins = origins.Select(origin => new HeaderConstantOrigin
@@ -48,7 +49,7 @@ namespace MetadataUtils
                         Header = Path.GetRelativePath(Path.GetDirectoryName(bindings), origin.Header),
                         HeaderHash = origin.HeaderHash,
                     }).ToArray(),
-                }, Formatting.Indented));
+                }, OriginJsonOptions));
         }
 
         internal static HeaderConstantOrigin[] GetHeaderConstantOrigins(string directory)
@@ -66,7 +67,7 @@ namespace MetadataUtils
                 string enums = bindings.Replace(".headerConstants.cs", ".headerEnums.cs", StringComparison.Ordinal);
                 if (!marked || !File.Exists(origins) || !File.Exists(enums))
                     throw new InvalidOperationException($"Missing or stale native constant origins for '{bindings}'; regenerate the header companions.");
-                var facts = JsonConvert.DeserializeObject<HeaderConstantOriginFile>(File.ReadAllText(origins));
+                var facts = JsonSerializer.Deserialize<HeaderConstantOriginFile>(File.ReadAllText(origins), OriginJsonOptions);
                 if (facts == null || facts.Version != 1 || facts.Origins == null ||
                     facts.BindingHash != OriginHash(bindings) || facts.EnumHash != OriginHash(enums))
                     throw new InvalidOperationException($"Stale native constant origins for '{bindings}'; regenerate the header companions.");

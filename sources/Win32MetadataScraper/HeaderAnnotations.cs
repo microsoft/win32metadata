@@ -31,9 +31,6 @@ namespace Win32MetadataScraper
         private readonly HashSet<string> unprovenConstantOrigins = new(StringComparer.Ordinal);
         public Dictionary<string, List<string>> AssociatedConstants { get; } = new(StringComparer.Ordinal);
         private readonly List<(Decl Declaration, Attr Attribute, string Name)> constantAssociations = new();
-        private readonly Dictionary<string, (string Version, Cursor Source)> supportedFunctions = new(StringComparer.Ordinal);
-        private readonly Dictionary<Decl, (string Version, Cursor Source)> explicitSupportedOS = new();
-        public Dictionary<string, string> SupportedTypes { get; } = new(StringComparer.Ordinal);
         private readonly Dictionary<string, (string Module, Attr Attribute)> importLibraries = new(StringComparer.Ordinal);
         private readonly Dictionary<string, (ProducerAnnotation Annotation, FunctionDecl Function, Attr Attribute,
             ClangSharp.Type Resource, ClangSharp.Type Cleanup)> producers = new(StringComparer.Ordinal);
@@ -99,11 +96,6 @@ namespace Win32MetadataScraper
                     if (fact.Spelling.StartsWith(Owner + "AssociatedEnum(", StringComparison.Ordinal) &&
                         target.Attrs.Any(a => a.Spelling.StartsWith(Owner + "AssociatedEnum(", StringComparison.Ordinal)))
                         throw Error(fact, "Named MIDL carrier conflicts with the native target's enum association.");
-                    if (fact.Spelling.StartsWith(SupportedOSAnnotation.Prefix, StringComparison.Ordinal))
-                    {
-                        this.VisitSupportedOS(target, fact);
-                        continue;
-                    }
                     if (fact.Spelling == Owner + "PreserveResult")
                     {
                         if (target is not CXXMethodDecl || fact.CursorChildren.Any())
@@ -174,20 +166,6 @@ namespace Win32MetadataScraper
                 libraries[remaps.GetValueOrDefault(fact.Key) ?? fact.Key] = fact.Value.Module;
         }
 
-        public void MergeSupportedFunctions(List<string> attributes, IReadOnlyDictionary<string, string> remaps)
-        {
-            foreach (var fact in this.supportedFunctions)
-            {
-                string name = remaps.GetValueOrDefault(fact.Key) ?? fact.Key;
-                string value = $"SupportedOSPlatform(\"{fact.Value.Version}\")";
-                foreach (string configured in attributes.Where(a => a.StartsWith(name + "=SupportedOSPlatform", StringComparison.Ordinal)))
-                    if (configured != name + "=" + value)
-                        throw SupportedError(fact.Value.Source, $"Legacy SupportedOSPlatform conflicts with native availability for '{name}'.");
-                if (!attributes.Contains(name + "=" + value))
-                    attributes.Add(name + "=" + value);
-            }
-        }
-
         public void Visit(Decl declaration)
         {
             var markers = declaration.Attrs.Where(a => a.Kind == CX_AttrKind.CX_AttrKind_Annotate &&
@@ -251,11 +229,6 @@ namespace Win32MetadataScraper
                 if (payload.StartsWith(Owner + "ImportLibrary", StringComparison.Ordinal))
                 {
                     this.VisitImportLibrary(declaration, attribute);
-                    continue;
-                }
-                if (payload.StartsWith(SupportedOSAnnotation.Prefix, StringComparison.Ordinal))
-                {
-                    this.VisitSupportedOS(declaration, attribute);
                     continue;
                 }
                 if (payload.StartsWith(Owner + "Enum(", StringComparison.Ordinal) ||
@@ -651,71 +624,6 @@ namespace Win32MetadataScraper
             if (this.importLibraries.TryGetValue(function.Name, out var existing) && existing.Module != module)
                 throw Error(attribute, $"Conflicting ImportLibrary annotations on redeclarations of '{function.Name}'.");
             this.importLibraries[function.Name] = (module, attribute);
-        }
-
-        private void VisitSupportedOS(Decl declaration, Attr attribute)
-        {
-            string version;
-            try { version = SupportedOSAnnotation.Parse(attribute.Spelling); }
-            catch (FormatException error) { throw Error(attribute, error.Message); }
-            if (attribute.CursorChildren.Any())
-                throw Error(attribute, "SupportedOSPlatform accepts no Clang expression arguments.");
-            if ((declaration is not FunctionDecl && declaration is not RecordDecl &&
-                declaration is not EnumDecl && declaration is not TypedefDecl &&
-                declaration is not EnumConstantDecl &&
-                (declaration is not VarDecl constant || !constant.Type.Handle.IsConstQualified ||
-                    constant.IsLocalVarDeclOrParm || !constant.HasInit && constant.Definition?.HasInit != true)) ||
-                declaration is FunctionDecl function && function.HasBody)
-                throw Error(attribute, "SupportedOSPlatform requires a function, method, record, enum, projected typedef or constant declaration.");
-            if (this.explicitSupportedOS.TryGetValue(declaration.CanonicalDecl, out var existing) && existing.Version != version)
-                throw Error(attribute, "Conflicting SupportedOSPlatform annotations on native redeclarations.");
-            this.explicitSupportedOS[declaration.CanonicalDecl] = (version, attribute);
-            foreach (var other in declaration.Attrs.Where(a => a.Kind == CX_AttrKind.CX_AttrKind_Annotate &&
-                a.Spelling.StartsWith(SupportedOSAnnotation.Prefix, StringComparison.Ordinal)))
-            {
-                string otherVersion;
-                try { otherVersion = SupportedOSAnnotation.Parse(other.Spelling); }
-                catch (FormatException error) { throw Error(other, error.Message); }
-                if (version != otherVersion)
-                    throw Error(other, "Conflicting SupportedOSPlatform annotations.");
-            }
-        }
-
-        public void ResolveSupportedOS(NativeTypedefs typedefs)
-        {
-            foreach (var annotation in this.explicitSupportedOS)
-            {
-                var target = (NamedDecl)annotation.Key;
-                var fact = annotation.Value;
-                if (target is TypedefDecl alias && !typedefs.IsNominal(alias) && !IsDefiningCallback(alias))
-                    throw SupportedError(fact.Source, "SupportedOSPlatform typedefs require a projected callback or selected native typedef; flattened aliases have no independent emitted use site.");
-                if (target is FunctionDecl &&
-                    this.functionDeclarations[QualifiedName(target)].Count != 1)
-                    throw SupportedError(fact.Source, "SupportedOSPlatform on overloaded native names cannot be projected independently without annotating neighboring overloads.");
-                if (target is TypedefDecl nominal && typedefs.IsNominal(nominal))
-                    this.SupportedTypes[QualifiedName(nominal)] = fact.Version;
-                else if (target is FunctionDecl && target is not CXXMethodDecl)
-                {
-                    if (this.supportedFunctions.TryGetValue(target.Name, out var previous) && previous.Version != fact.Version)
-                        throw SupportedError(fact.Source, "Conflicting SupportedOSPlatform on overloaded native names.");
-                    this.supportedFunctions[target.Name] = (fact.Version, fact.Source);
-                }
-                else
-                    this.AddNativeFact(target,
-                        NativePayload(SupportedOSAnnotation.Prefix + "(\"" + fact.Version + "\")"));
-            }
-        }
-
-        private static bool IsDefiningCallback(TypedefDecl alias) =>
-            alias.UnderlyingType is not TypedefType &&
-            (RemapDiscovery.UnwrapType(alias.UnderlyingType) is FunctionProtoType ||
-            RemapDiscovery.UnwrapType(alias.UnderlyingType) is PointerType pointer &&
-            RemapDiscovery.UnwrapType(pointer.PointeeType) is FunctionProtoType);
-
-        private static FormatException SupportedError(Cursor source, string message)
-        {
-            source.Location.GetExpansionLocation(out var file, out uint line, out uint column, out _);
-            return new FormatException($"{file}:{line}:{column}: {message}");
         }
 
         private void VisitEnumGroup(Decl declaration, Attr attribute)
