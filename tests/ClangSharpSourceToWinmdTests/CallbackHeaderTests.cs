@@ -224,9 +224,8 @@ RTM_EVENT_CALLBACK* Address(RTM_EVENT_CALLBACK* callback);
         [DataRow("aarch64-pc-windows-msvc")]
         public void NativeRpcDispatchTable_PreservesTheAddressOfItsFunctionPointers(string target)
         {
-            string root = LastErrorHeaderTests.RepositoryRoot();
-            string header = File.ReadAllText(Path.Combine(root,
-                "generation", "WinSDK", "RecompiledIdlHeaders", "shared", "rpcdcep.h"));
+            string sdk = Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK");
+            string header = File.ReadAllText(Path.Combine(sdk, "RecompiledIdlHeaders", "shared", "rpcdcep.h"));
             string callback = Regex.Match(header,
                 @"typedef\s+void\s+\(__RPC_STUB __RPC_FAR \* RPC_DISPATCH_FUNCTION\)\s*\([^;]+;").Value;
             string table = Regex.Match(header,
@@ -240,13 +239,10 @@ RTM_EVENT_CALLBACK* Address(RTM_EVENT_CALLBACK* callback);
 #define IN _In_
 #define OUT _Out_
 typedef __INTPTR_TYPE__ LONG_PTR;
-typedef struct RPC_MESSAGE* PRPC_MESSAGE;
-" + callback + "\n" + table, target, sal: true);
+typedef struct RPC_MESSAGE { void* Handle; } *PRPC_MESSAGE;
+" + callback + "\n" + table, target, sal: true, nativeHeaderInference: false, extraSettings: WinSdkConfig(sdk));
             Assert.AreEqual(0, result.ExitCode, result.Output);
-            var reductions = fixture.DiscoveredRemaps.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
-                .Where(line => line.StartsWith("REDUCE_PTR_LEVEL:", StringComparison.Ordinal))
-                .Select(line => line.Substring("REDUCE_PTR_LEVEL:".Length)).ToHashSet(StringComparer.Ordinal);
-            using var pe = new PEReader(File.OpenRead(fixture.Emit(reducePointerLevels: reductions)));
+            using var pe = EmitWithWinSdkReductions(fixture, sdk);
             var reader = pe.GetMetadataReader();
             var field = NativeTypedefHeaderTests.Type(reader, "RPC_DISPATCH_TABLE").GetFields()
                 .Select(reader.GetFieldDefinition).Single(f => reader.GetString(f.Name) == "DispatchTable");
@@ -255,6 +251,39 @@ typedef struct RPC_MESSAGE* PRPC_MESSAGE;
             Assert.AreEqual(SignatureTypeCode.Pointer, signature.ReadSignatureTypeCode());
             NativeTypedefHeaderTests.AssertReference(reader, ref signature, "RPC_DISPATCH_FUNCTION");
             Assert.AreEqual(0, signature.RemainingBytes);
+        }
+
+        [TestMethod]
+        public void WinSdk_MsiSetExternalUIRecord_DistinguishesHandlerFromPreviousHandlerAddress()
+        {
+            string sdk = Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK");
+            string header = File.ReadAllText(Path.Combine(sdk, "RecompiledIdlHeaders", "um", "Msi.h"));
+            string callbacks = Slice(header, @"typedef int \(WINAPI \*INSTALLUI_HANDLER_RECORD\)[^;]+;\s*" +
+                @"typedef INSTALLUI_HANDLER_RECORD\* PINSTALLUI_HANDLER_RECORD;");
+            string setter = Slice(header, @"UINT WINAPI MsiSetExternalUIRecord\([^;]+;");
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(@"
+#define WINAPI __stdcall
+typedef void* LPVOID;
+typedef unsigned int UINT;
+typedef unsigned long DWORD, MSIHANDLE;
+" + callbacks + "\n" + setter, sal: true, nativeHeaderInference: false, extraSettings: WinSdkConfig(sdk));
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            using var pe = EmitWithWinSdkReductions(fixture, sdk);
+            var reader = pe.GetMetadataReader();
+            var method = Method(reader, "MsiSetExternalUIRecord");
+            var signature = reader.GetBlobReader(method.Signature);
+            signature.ReadSignatureHeader();
+            Assert.AreEqual(4, signature.ReadCompressedInteger());
+            Assert.AreEqual(SignatureTypeCode.UInt32, signature.ReadSignatureTypeCode());
+            NativeTypedefHeaderTests.AssertReference(reader, ref signature, "INSTALLUI_HANDLER_RECORD");
+            Assert.AreEqual(SignatureTypeCode.UInt32, signature.ReadSignatureTypeCode());
+            AssertVoidPointer(ref signature);
+            Assert.AreEqual(SignatureTypeCode.Pointer, signature.ReadSignatureTypeCode());
+            NativeTypedefHeaderTests.AssertReference(reader, ref signature, "INSTALLUI_HANDLER_RECORD");
+            Assert.AreEqual(0, signature.RemainingBytes);
+            Assert.AreEqual(ParameterAttributes.Out | ParameterAttributes.Optional,
+                method.GetParameters().Select(reader.GetParameter).Single(p => p.SequenceNumber == 4).Attributes);
         }
 
         [DataTestMethod]
@@ -283,8 +312,8 @@ typedef struct RPC_MESSAGE* PRPC_MESSAGE;
         [DataRow("aarch64-pc-windows-msvc")]
         public void BareIcuFunctionTypedef_AddressesKeepExactlyTheirNativePointerDepth(string target)
         {
-            string header = File.ReadAllText(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
-                "generation", "WinSDK", "RecompiledIdlHeaders", "um", "icu.h"));
+            string sdk = Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK");
+            string header = File.ReadAllText(Path.Combine(sdk, "RecompiledIdlHeaders", "um", "icu.h"));
             string declaration = Regex.Match(header,
                 @"typedef UChar32 U_CALLCONV\s+UCharIteratorCurrent\(UCharIterator \*iter\);").Value;
             Assert.IsFalse(string.IsNullOrEmpty(declaration));
@@ -292,7 +321,7 @@ typedef struct RPC_MESSAGE* PRPC_MESSAGE;
             var result = fixture.Scrape(@"
 #define U_CALLCONV __cdecl
 typedef int UChar32;
-typedef struct UCharIterator UCharIterator;
+typedef struct UCharIterator { const void* context; } UCharIterator;
 " + declaration + @"
 typedef int (__cdecl *PointerCallback)(UCharIterator* iter);
 struct Slots {
@@ -304,12 +333,9 @@ struct Slots {
 void Use(UCharIteratorCurrent* current, UCharIteratorCurrent** address, PointerCallback* pointerAddress);
 UCharIteratorCurrent* GetCurrent(void);
 UCharIteratorCurrent** GetAddress(void);
-", target, sal: true);
+", target, sal: true, nativeHeaderInference: false, extraSettings: WinSdkConfig(sdk));
             Assert.AreEqual(0, result.ExitCode, result.Output);
-            var reductions = fixture.DiscoveredRemaps.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
-                .Where(line => line.StartsWith("REDUCE_PTR_LEVEL:", StringComparison.Ordinal))
-                .Select(line => line.Substring("REDUCE_PTR_LEVEL:".Length)).ToHashSet(StringComparer.Ordinal);
-            using var pe = new PEReader(File.OpenRead(fixture.Emit(reducePointerLevels: reductions)));
+            using var pe = EmitWithWinSdkReductions(fixture, sdk);
             var reader = pe.GetMetadataReader();
             var slots = NativeTypedefHeaderTests.Type(reader, "Slots");
             foreach (var field in slots.GetFields().Select(reader.GetFieldDefinition))
@@ -953,6 +979,19 @@ typedef unsigned long long DWORD_PTR;
 typedef unsigned long DWORD_PTR;
 #endif
 " + callback + "\n" + setter;
+        }
+
+        private static string WinSdkConfig(string sdk) => "--config\n" + string.Join("\n",
+            MetadataTasks.RspReader.GetSettingsValues(Path.Combine(sdk, "scraper.settings.rsp"), "--config"));
+
+        private static PEReader EmitWithWinSdkReductions(LastErrorHeaderTests.Fixture fixture, string sdk)
+        {
+            var reductions = fixture.DiscoveredRemaps.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+                .Where(line => line.StartsWith("REDUCE_PTR_LEVEL:", StringComparison.Ordinal))
+                .Select(line => line.Substring("REDUCE_PTR_LEVEL:".Length)).ToHashSet(StringComparer.Ordinal);
+            reductions.UnionWith(MetadataTasks.RspReader.GetSettingsValues(
+                Path.Combine(sdk, "emitter.settings.rsp"), "--reducePointerLevel"));
+            return new PEReader(File.OpenRead(fixture.Emit(reducePointerLevels: reductions)));
         }
 
         private static string Slice(string source, string pattern)

@@ -2,6 +2,7 @@
 exclude-empty-records
 native-string-inference
 native-enum-inference
+native-callback-inference
 --additional
 -DWIN32METADATA
 --with-librarypath

@@ -22,7 +22,7 @@ under `--config`. The WinSDK build selects the following rules in `scraper.setti
 | --- | --- | --- |
 | `native-string-inference` | `_NullNull_terminated_` SAL, including typedef chains used by fields, parameters and returns on functions and callbacks | Enabled |
 | `native-enum-inference` | `enum class` and Clang `flag_enum` attributes | Enabled |
-| `native-callback-inference` | Callback aliases and pointer depth | Disabled |
+| `native-callback-inference` | Callback aliases and pointer depth | Enabled |
 | `native-midl-retval-inference` | MIDL `[retval]` comments | Disabled |
 
 A partition can add rules in its `settings.rsp`. `native-header-inference` remains
@@ -294,7 +294,10 @@ calling convention and parameter SAL for global pointer-to-function aliases,
 including alias chains. Each same-level
 alias keeps its public name unless explicitly remapped. Parameters, fields, returns
 and fixed arrays retain the selected name, array bounds and extra indirection.
-For example, `RPC_DISPATCH_FUNCTION*` is the address of a callback, not a callback.
+For example, `RPC_DISPATCH_FUNCTION` already denotes a function pointer, so
+`RPC_DISPATCH_TABLE.DispatchTable` retains its `RPC_DISPATCH_FUNCTION*` type.
+An emitter `--reducePointerLevel` entry for that typedef would drop the pointer
+to the first table entry.
 An emitted alias can recover its signature from the native prototype even when
 the defining delegate is not emitted locally.
 
