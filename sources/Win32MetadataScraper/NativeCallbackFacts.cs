@@ -23,6 +23,7 @@ namespace Win32MetadataScraper
                 this.Prototype = prototype?.Prototype ?? owner.CanonicalDecl;
                 this.Retvals = prototype?.Retvals ?? new HashSet<int>();
                 this.DoubleNulls = prototype?.DoubleNulls ?? new HashSet<int>();
+                this.DoubleNullReturn = prototype?.DoubleNullReturn ?? false;
             }
 
             public NamedDecl Owner { get; }
@@ -30,6 +31,7 @@ namespace Win32MetadataScraper
             public Decl Prototype { get; }
             public HashSet<int> Retvals { get; }
             public HashSet<int> DoubleNulls { get; }
+            public bool DoubleNullReturn { get; set; }
         }
 
         private readonly Dictionary<Decl, Callback> callbacks = new();
@@ -47,6 +49,11 @@ namespace Win32MetadataScraper
         public void AddDoubleNull(NamedDecl owner, IReadOnlyList<ParmVarDecl> parameters, int index)
         {
             this.GetCallback(owner, parameters).DoubleNulls.Add(index);
+        }
+
+        public void AddDoubleNullReturn(NamedDecl owner, IReadOnlyList<ParmVarDecl> parameters)
+        {
+            this.GetCallback(owner, parameters).DoubleNullReturn = true;
         }
 
         public void RegisterAlias(TypedefDecl declaration)
@@ -131,7 +138,7 @@ namespace Win32MetadataScraper
         public override SyntaxNode VisitDelegateDeclaration(DelegateDeclarationSyntax node)
         {
             var matches = this.callbacks.Values.Where(c => c.Owner is TypedefDecl &&
-                (c.Owner.CanonicalDecl != c.Prototype || c.Retvals.Count != 0 || c.DoubleNulls.Count != 0) &&
+                (c.Owner.CanonicalDecl != c.Prototype || c.Retvals.Count != 0 || c.DoubleNulls.Count != 0 || c.DoubleNullReturn) &&
                 Projected(Name(c.Owner)) == node.Identifier.ValueText).GroupBy(c => c.Prototype)
                 .Select(g => g.First()).ToArray();
             if (matches.Length > 1) throw Error(matches[0].Owner, "Ambiguous projected callback name.");
@@ -166,8 +173,12 @@ namespace Win32MetadataScraper
                 node = node.WithParameterList(node.ParameterList.WithParameters(
                     node.ParameterList.Parameters.Replace(parameter, parameter.AddAttributeLists(attributes.ToArray()))));
             }
-            return base.VisitDelegateDeclaration(node);
+            return base.VisitDelegateDeclaration(AddReturnAttributes(node, callback));
         }
+
+        private static DelegateDeclarationSyntax AddReturnAttributes(DelegateDeclarationSyntax node, Callback callback) =>
+            callback.DoubleNullReturn ? node.AddAttributeLists(DoubleNull().WithTarget(
+                SyntaxFactory.AttributeTargetSpecifier(SyntaxFactory.Token(SyntaxKind.ReturnKeyword)))) : node;
 
         public override SyntaxNode Visit(SyntaxNode node)
         {
@@ -303,7 +314,7 @@ namespace Win32MetadataScraper
                 return parameter.WithAttributeLists(SyntaxFactory.List(attributes));
             });
             this.emittedNativeDelegate = true;
-            return SyntaxFactory.DelegateDeclaration(
+            var declaration = SyntaxFactory.DelegateDeclaration(
                 SyntaxFactory.ParseTypeName(this.TypeName(prototype.ReturnType, callback.Owner)), name)
                 .WithModifiers(SyntaxFactory.TokenList(SyntaxFactory.Token(SyntaxKind.PublicKeyword),
                     SyntaxFactory.Token(SyntaxKind.UnsafeKeyword)))
@@ -319,6 +330,7 @@ namespace Win32MetadataScraper
                 .WithSemicolonToken(SyntaxFactory.Token(SyntaxKind.SemicolonToken))
                 .NormalizeWhitespace().WithLeadingTrivia(SyntaxFactory.CarriageReturnLineFeed)
                 .WithTrailingTrivia(SyntaxFactory.CarriageReturnLineFeed);
+            return AddReturnAttributes(declaration, callback);
         }
 
         private string TypeName(ClangSharp.Type type, Decl site)

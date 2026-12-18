@@ -14,13 +14,19 @@ deprecated or experimental surfaces removed from the SDK, are omitted from the
 generated metadata. Consumers that require those surfaces must continue using metadata
 generated from an older SDK.
 
-The C# generator reads explicit `Win32Metadata.*` annotations alongside legacy
-settings. Existing SDK declarations keep their current projection by default.
-To opt into inference, add `native-header-inference` under `--config` in a
-partition's `settings.rsp` and review the resulting API diff. This enables MIDL `[retval]`
-comments, typedef string termination, native enum flags and scoping, and callback
-alias and pointer-depth inference for the whole partition. Explicit annotations
-and `--native-typedef` do not require that option.
+The C# generator reads explicit `Win32Metadata.*` annotations and `--native-typedef`
+independently of native inference. The scraper enables inference only when requested
+under `--config`. The WinSDK build selects the following rules in `scraper.settings.rsp`:
+
+| Setting | Native input | WinSDK |
+| --- | --- | --- |
+| `native-string-inference` | `_NullNull_terminated_` SAL, including typedef chains used by fields, parameters and returns on functions and callbacks | Enabled |
+| `native-enum-inference` | `enum class` and Clang `flag_enum` attributes | Enabled |
+| `native-callback-inference` | Callback aliases and pointer depth | Disabled |
+| `native-midl-retval-inference` | MIDL `[retval]` comments | Disabled |
+
+A partition can add rules in its `settings.rsp`. `native-header-inference` remains
+shorthand for all four. Review the resulting API diff even when headers are unchanged.
 
 ## SDK ingestion patches
 
@@ -36,7 +42,7 @@ selects both wildcards by default:
 
 SDK refresh uses the existing SAL conversion and `/sal` for unpatched IDLs.
 Selecting a pre-MIDL IDL patch uses stock SAL and `/sal /sal_local` for that
-owner. Review all consumers of included IDLs and enable native inference for
+owner. Review all consumers of included IDLs and enable `native-midl-retval-inference` for
 partitions that need to read `[retval]` from the generated comments.
 
 `.\scripts\UpdateSDK.ps1 -Version <version>` uses that default. Adding

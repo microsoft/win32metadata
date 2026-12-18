@@ -658,6 +658,22 @@ namespace ClangSharpSourceToWinmd
                         break;
                     }
 
+                    case "NullNullTerminated" when node.Attributes.Count == 1 &&
+                        (firstAttr.ArgumentList == null || firstAttr.ArgumentList.Arguments.Count == 0):
+                    {
+                        // Keep known string types' marker next to their other native type attributes.
+                        foreach (var list in node.Parent.ChildNodes().OfType<AttributeListSyntax>())
+                        {
+                            if (list.Target?.Identifier.ValueText != node.Target?.Identifier.ValueText ||
+                                list.Attributes[0].Name.ToString() != "NativeTypeName" ||
+                                list.Attributes[0].ArgumentList?.Arguments.FirstOrDefault()?.Expression is not LiteralExpressionSyntax literal)
+                                continue;
+                            this.GetInfoForNativeType(literal.Token.ValueText, out _, out _, out bool doubleNull);
+                            if (doubleNull) return null;
+                        }
+                        break;
+                    }
+
                     case "NativeTypeName":
                     {
                         bool alreadyConst = 
@@ -1204,7 +1220,7 @@ namespace ClangSharpSourceToWinmd
                     .Any(list => list.Attributes.Any(attribute =>
                     {
                         bool sameTarget = list.Target?.Identifier.ValueText == targetName;
-                        if (attribute.Name.ToString() == "NullNullTerminated")
+                        if (list.Attributes.Count > 1 && attribute.Name.ToString() == "NullNullTerminated")
                             return sameTarget && (attribute.ArgumentList == null || attribute.ArgumentList.Arguments.Count == 0);
                         if (attribute.Name.ToString() != "CppAttributeList" ||
                             attribute.ArgumentList?.Arguments.FirstOrDefault()?.Expression is not LiteralExpressionSyntax literal)

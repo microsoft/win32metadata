@@ -186,8 +186,7 @@ class Program
 
             // ── Walk AST to discover all typedef-tag and function pointer relationships ──
             using var declarationPrefixes = new DeclarationPrefixTokens(translationUnit);
-            bool inferNative = settings.GetValueOrDefault("--config")?.Contains("native-header-inference") == true;
-            var annotations = new HeaderAnnotations(declarationPrefixes, inferNative);
+            var annotations = new HeaderAnnotations(declarationPrefixes, settings.GetValueOrDefault("--config"));
             var nativeTypedefs = new NativeTypedefs(declarationPrefixes);
             var emittedEnumNames = new HashSet<string>(StringComparer.Ordinal);
             var emittedNativeEnums = new HashSet<string>(StringComparer.Ordinal);
@@ -217,7 +216,7 @@ class Program
                         traversalNames.Contains(Path.GetFullPath(fileName.ToString())))
                         emittedEnumNames.Add(group.Name);
                 }
-                if (inferNative && declaration is TypedefDecl typedef && traversalNames.Count != 0)
+                if (annotations.InferCallbacks && declaration is TypedefDecl typedef && traversalNames.Count != 0)
                 {
                     var callbackType = RemapDiscovery.UnwrapType(typedef.UnderlyingType);
                     if (callbackType is FunctionProtoType || callbackType is PointerType pointer &&
@@ -243,7 +242,7 @@ class Program
 
             // Resolve function pointer fixups
             var fnPtrResult = RemapDiscovery.ResolveFunctionPointerFixups(
-                discovery, configuredExcludes, configuredRemaps, callbacksOutsideTraversal, inferNative);
+                discovery, configuredExcludes, configuredRemaps, callbacksOutsideTraversal, annotations.InferCallbacks);
             var preservedFnPtrLevels = settings.GetValueOrDefault("--preserve-auto-fnptr-level") ?? new List<string>();
             foreach (string name in preservedFnPtrLevels)
             {

@@ -13,12 +13,20 @@ namespace Win32MetadataScraper
     {
         private readonly DeclarationPrefixTokens declarationPrefixes;
 
-        private readonly bool inferNative;
+        private readonly bool inferStrings;
+        private readonly bool inferEnums;
+        private readonly bool inferMidlRetval;
+        public bool InferCallbacks { get; }
 
-        public HeaderAnnotations(DeclarationPrefixTokens declarationPrefixes, bool inferNative)
+        public HeaderAnnotations(DeclarationPrefixTokens declarationPrefixes, IReadOnlyCollection<string> config)
         {
             this.declarationPrefixes = declarationPrefixes;
-            this.inferNative = inferNative;
+            config ??= Array.Empty<string>();
+            bool all = config.Contains("native-header-inference");
+            this.inferStrings = all || config.Contains("native-string-inference");
+            this.inferEnums = all || config.Contains("native-enum-inference");
+            this.inferMidlRetval = all || config.Contains("native-midl-retval-inference");
+            this.InferCallbacks = all || config.Contains("native-callback-inference");
         }
 
         private const string Owner = "Win32Metadata.";
@@ -189,11 +197,13 @@ namespace Win32MetadataScraper
             if (declaration is EnumDecl nativeEnum)
             {
                 this.nativeEnums.Add(nativeEnum.Name);
-                if (this.inferNative && nativeEnum.Name.Length != 0 && nativeEnum.IsScoped)
-                    this.AddNativeFact(nativeEnum.CanonicalDecl, "ScopedEnum", selector: QualifiedName(nativeEnum));
-                if (this.inferNative && nativeEnum.Name.Length != 0 &&
-                    nativeEnum.Attrs.Any(attribute => attribute.Kind == CX_AttrKind.CX_AttrKind_FlagEnum))
-                    this.AddNativeFact(nativeEnum.CanonicalDecl, "Flags", selector: QualifiedName(nativeEnum));
+                if (this.inferEnums && nativeEnum.Name.Length != 0)
+                {
+                    if (nativeEnum.IsScoped)
+                        this.AddNativeFact(nativeEnum.CanonicalDecl, "ScopedEnum", selector: QualifiedName(nativeEnum));
+                    if (nativeEnum.Attrs.Any(attribute => attribute.Kind == CX_AttrKind.CX_AttrKind_FlagEnum))
+                        this.AddNativeFact(nativeEnum.CanonicalDecl, "Flags", selector: QualifiedName(nativeEnum));
+                }
             }
             if (declaration is TypedefDecl alias && alias.UnderlyingType.CanonicalType is EnumType)
                 this.nativeEnums.Add(alias.Name);
@@ -283,35 +293,42 @@ namespace Win32MetadataScraper
 
             if (declaration is FunctionDecl containingFunction)
             {
-                if (this.inferNative) this.VisitNativeParameters(containingFunction, containingFunction.Parameters);
+                if (this.inferMidlRetval) this.VisitMidlRetvals(containingFunction, containingFunction.Parameters);
                 foreach (var parameter in containingFunction.Parameters)
                 {
                     this.Visit(parameter);
-                    if (this.inferNative) this.VisitTypedefSal(parameter, parameter.Type);
+                    if (this.inferStrings) this.VisitTypedefSal(parameter, parameter.Type);
                 }
-                if (this.inferNative) this.VisitTypedefSal(containingFunction, containingFunction.ReturnType, returnValue: true);
+                if (this.inferStrings) this.VisitTypedefSal(containingFunction, containingFunction.ReturnType, returnValue: true);
             }
             if (declaration is TypedefDecl containingCallback)
             {
-                if (this.inferNative) this.CallbackFacts.RegisterAlias(containingCallback);
+                if (this.InferCallbacks) this.CallbackFacts.RegisterAlias(containingCallback);
                 var parameters = containingCallback.CursorChildren.OfType<ParmVarDecl>().ToArray();
-                this.VisitCallbackParameters(containingCallback, parameters);
+                this.VisitCallback(containingCallback, containingCallback.UnderlyingType, parameters);
             }
             if (declaration is FieldDecl field)
             {
                 var parameters = field.CursorChildren.OfType<ParmVarDecl>().ToArray();
-                this.VisitCallbackParameters(field, parameters);
-                if (this.inferNative) this.VisitTypedefSal(field, field.Type);
+                this.VisitCallback(field, field.Type, parameters);
+                if (this.inferStrings) this.VisitTypedefSal(field, field.Type);
             }
         }
 
-        private void VisitCallbackParameters(NamedDecl owner, IReadOnlyList<ParmVarDecl> parameters)
+        private void VisitCallback(NamedDecl owner, ClangSharp.Type type, IReadOnlyList<ParmVarDecl> parameters)
         {
-            if (this.inferNative) this.VisitNativeParameters(owner, parameters);
+            if (this.inferMidlRetval) this.VisitMidlRetvals(owner, parameters);
+            if (this.inferStrings)
+            {
+                type = RemapDiscovery.UnwrapType(type);
+                if (type is PointerType pointer) type = RemapDiscovery.UnwrapType(pointer.PointeeType);
+                if (type is FunctionProtoType prototype && HasDoubleNullTypedef(prototype.ReturnType))
+                    this.CallbackFacts.AddDoubleNullReturn(owner, parameters);
+            }
             for (int i = 0; i < parameters.Count; i++)
             {
                 this.Visit(parameters[i]);
-                if (!this.inferNative) continue;
+                if (!this.inferStrings) continue;
                 this.VisitTypedefSal(parameters[i], parameters[i].Type,
                     callbackFact: () => this.CallbackFacts.AddDoubleNull(owner, parameters, i));
             }
@@ -325,24 +342,27 @@ namespace Win32MetadataScraper
                 if (returnValue) this.AddNativeFact(declaration, "return: NullNullTerminated");
                 return;
             }
+            if (!HasDoubleNullTypedef(type)) return;
+            if (callbackFact != null) callbackFact();
+            else this.AddNativeFact(declaration, (returnValue ? "return: " : "") + "NullNullTerminated");
+        }
+
+        private static bool HasDoubleNullTypedef(ClangSharp.Type type)
+        {
             var visited = new HashSet<TypedefNameDecl>();
             while (RemapDiscovery.UnwrapType(type) is TypedefType alias && visited.Add(alias.Decl))
             {
-                if (HasDoubleNull(alias.Decl.Attrs))
-                {
-                    if (callbackFact != null) callbackFact();
-                    else this.AddNativeFact(declaration, (returnValue ? "return: " : "") + "NullNullTerminated");
-                    return;
-                }
+                if (HasDoubleNull(alias.Decl.Attrs)) return true;
                 type = alias.Decl.UnderlyingType;
             }
+            return false;
         }
 
         private static bool HasDoubleNull(IEnumerable<Attr> attributes) =>
             attributes.Any(a => a.Spelling.Contains("SAL_name", StringComparison.Ordinal) &&
                 a.Spelling.Contains("_NullNull_terminated_", StringComparison.Ordinal));
 
-        private void VisitNativeParameters(NamedDecl owner, IReadOnlyList<ParmVarDecl> parameters)
+        private void VisitMidlRetvals(NamedDecl owner, IReadOnlyList<ParmVarDecl> parameters)
         {
             for (int i = 0; i < parameters.Count; i++)
             {
