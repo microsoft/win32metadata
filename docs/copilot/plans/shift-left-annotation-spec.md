@@ -40,10 +40,12 @@ selects both wildcards by default:
   never its regenerated `.h`.
 * `post-midl/*.patch` runs after MIDL for headers consumed directly.
 
-SDK refresh uses the existing SAL conversion and `/sal` for unpatched IDLs.
-Selecting a pre-MIDL IDL patch uses stock SAL and `/sal /sal_local` for that
-owner. Review all consumers of included IDLs for changes to SAL and generated
-`[retval]` comments.
+SDK refresh uses the same standard SAL conversion for every IDL, including
+files included by other IDLs. Retiring a patch after the SDK ships the same
+IDL bytes leaves the generated header unchanged. MIDL runs with `/sal`,
+which preserves explicit `annotation(...)` on local methods. Adding
+`/sal_local` would also infer input direction for unannotated COM outputs
+such as `IDirectDrawMediaSampleAllocator::GetDirectDraw`'s `ppDirectDraw`.
 
 `.\scripts\UpdateSDK.ps1 -Version <version>` uses that default. Adding
 `-SelectedPatches 'post-midl/combaseapi.h.patch'` replaces it with just the

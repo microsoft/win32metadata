@@ -6,9 +6,7 @@ param
 
     [Parameter(Mandatory = $true)]
     [string]
-    $outputFileName,
-
-    [switch]$Legacy
+    $outputFileName
 )
 
 $ErrorActionPreference = "Stop"
@@ -58,7 +56,6 @@ function Get-SalAnnotation([string]$attributeList) {
         $in = $false
         $out = $false
         $isComPtr = $false
-        $retval = $false
         $optional = $false
         $size_is = $null
         $length_is = $null
@@ -75,9 +72,7 @@ function Get-SalAnnotation([string]$attributeList) {
                 $out = $true
             } elseif ($attribute.StartsWith("iid_is")) {
                 $isComPtr = $true
-            } elseif ($attribute -eq "retval") {
-                $retval = $true
-            } elseif (!$Legacy -and $attribute -eq "unique") {
+            } elseif ($attribute -eq "unique") {
                 $optional = $true
             } elseif ($attribute.StartsWith("size_is")) {
                 $size_is = SALParseSize $attribute "size_is"
@@ -122,10 +117,7 @@ function Get-SalAnnotation([string]$attributeList) {
             $annotation += $parameters
         }
 
-        # Unmigrated IDLs still use the private SAL forms recognized by the existing emitter.
-        if ($Legacy -and $out -and $retval) {
-            $annotation = if ($isComPtr) { "_COM_Outptr_retval_" } else { "_Out_retval_" }
-        } elseif ($out -and $isComPtr) {
+        if ($out -and $isComPtr) {
             $annotation = if ($optional) { "_COM_Outptr_opt_" } else { "_COM_Outptr_" }
         }
 
@@ -133,30 +125,6 @@ function Get-SalAnnotation([string]$attributeList) {
 }
 
 $lines = @(Get-Content $inputFileName)
-if ($Legacy) {
-    $stream = [System.IO.StreamWriter]::new($outputFileName)
-    try {
-        foreach ($line in $lines) {
-            if (!$line.Contains("annotation (") -and !$line.Contains("annotation(") -and
-                !$line.Contains("cpp_quote(") -and !$line.StartsWith("#pragma")) {
-                if ($attributeListPattern.Matches($line).Count -gt 1) {
-                    $line = $line -replace "\]\s*\[", ", "
-                }
-                $line = $attributeListPattern.Replace($line, {
-                    param($match)
-                    $annotation = Get-SalAnnotation $match.Groups[1].Value
-                    if ($annotation) { return $match.Value + "[annotation(""$annotation"")]" }
-                    return $match.Value
-                })
-            }
-            $stream.WriteLine($line)
-        }
-    } finally {
-        $stream.Dispose()
-    }
-    return
-}
-
 $text = $lines -join "`n"
 # Keep source offsets while excluding literals and comments, including block comments spanning lines.
 $nonCodePattern = '(?s:/\*.*?\*/)|//[^\r\n]*|(?s:"(?:\\.|[^"\\])*"|''(?:\\.|[^''\\])*'')'
