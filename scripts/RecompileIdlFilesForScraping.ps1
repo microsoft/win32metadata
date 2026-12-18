@@ -40,67 +40,9 @@ Copy-Item "$sdkIncludeDir\ucrt" "$recompiledIdlHeadersDir" -Recurse
 Write-Host "Copying additional headers from $windowsWin32ProjectRoot\AdditionalHeaders to $recompiledIdlHeadersDir\um..."
 Copy-Item "$windowsWin32ProjectRoot\AdditionalHeaders\*" "$recompiledIdlHeadersDir\um" -Recurse
 
-$midlInputs = @(& "$PSScriptRoot\Get-SDKMidlOutputs.ps1" -HeaderRoot $recompiledIdlHeadersDir -IncludeUnqueued)
-$midlOutputs = @($midlInputs | Where-Object { $_.Header })
-& "$PSScriptRoot\ApplySDKPatches.ps1" -Phase pre-midl -HeaderRoot $recompiledIdlHeadersDir `
-    -SdkVersion ([IO.Path]::GetFileName($cppPkgPath)) -SelectedPatches $SelectedPatches -MidlOutputs $midlOutputs
-
-Write-Host "Converting MIDL attributes to SAL annotations..."
-$midlInputs | ForEach-Object {
-    $idl = Get-Item -LiteralPath (Join-Path $recompiledIdlHeadersDir $_.Idl)
-    $useNativeSal = $SelectedPatches -contains "pre-midl/$($idl.Name).patch"
-    # Convert MIDL attributes to SAL annotations in all IDL files. Some IDL files are included in others like strmif.idl.
-    & $PSScriptRoot\ConvertMidlAttributesToSalAnnotations.ps1 $idl.FullName (Join-Path $recompiledIdlHeadersScratchDir $idl.Name) -Legacy:(!$useNativeSal)
-}
-
-$ErrorActionPreference = "Continue"
-
-Write-Host "Recompiling MIDL headers with SAL annotations into $recompiledIdlHeadersDir..."
-Write-Host "Midl path: $midl"
-$errorsEncountered = [System.Collections.Concurrent.ConcurrentBag[string]]::new()
-$midlOutputs | ForEach-Object -ThrottleLimit ([System.Math]::Max([System.Environment]::ProcessorCount / 2, 2)) -Parallel {
-    $destination = Join-Path $using:recompiledIdlHeadersDir $_.Header
-    $idl = Get-Item -LiteralPath (Join-Path $using:recompiledIdlHeadersDir $_.Idl)
-    $inputFileName = (Join-Path $using:recompiledIdlHeadersScratchDir $idl.Name).ToLowerInvariant()
-    $outputHeader = [System.IO.Path]::ChangeExtension($inputFileName, "h")
-    $outputLog = [System.IO.Path]::ChangeExtension($inputFileName, "txt")
-    $midlRsp = [System.IO.Path]::ChangeExtension($inputFileName, "rsp")
-
-    Write-Verbose "MidlRsp: $midlRsp"
-
-    # Write the params as an rsp so we can run later
-    $sal = if ($using:SelectedPatches -contains "pre-midl/$($idl.Name).patch") { '/sal /sal_local' } else { '/sal' }
-    Set-Content -Path $midlRsp "$inputFileName /out $($using:recompiledIdlHeadersScratchDir) /header $outputHeader /no_warn /DUNICODE /D_UNICODE /DWINVER=0x0A00 -D_APISET_MINWIN_VERSION=0x010F /DNTDDI_VERSION=0x0A00000C /DBUILD_UMS_ENABLED=0 /DBUILD_WOW64_ENABLED=0 /DBUILD_ARM64X_ENABLED=0 /DEXECUTABLE_WRITES_SUPPORT=0 -D_USE_DECLSPECS_FOR_SAL=1 -D_CONTROL_FLOW_GUARD_SVCTAB=1 -DMIDL_PASS=1 /D_AMD64_ /D_WIN64 /D_WCHAR_T_DEFINED /no_stamp /nologo /no_settings_comment /lcid 1033 $sal /amd64 /target NT100 /Zp8 /I$($using:recompiledIdlHeadersScratchDir) /I$($using:recompiledIdlHeadersDir)\um /I$($using:recompiledIdlHeadersDir)\shared /I$($using:recompiledIdlHeadersDir)\winrt /I""$($using:PSScriptRoot)\inc"""
-
-    & $using:midl `@$midlRsp 3>&1 2>&1 > $outputLog
-
-    # Grab the midl output because when midl compile fails, it doesn't return 0.
-    $midlOutput = Get-Content $outputLog -Raw
-    
-    if (($LASTEXITCODE -ne 0) -or $midlOutput.Contains("midl : error")) {
-        $midlErrors = $midlOutput -match "midl : error"
-        Write-Error "Failed for $($idl.FullName)`n$midlErrors"
-        Write-Error "Compile manually with '$($using:midl) @$midlRsp'"
-        ($using:errorsEncountered).Add($idl.FullName)
-    } else {
-        Write-Host "Compiled $($idl.Name)"
-
-        # This line gets pulled out in the Windows build of the header otherwise it won't compile.
-        if ($idl.BaseName -eq "d3d10_1") {
-            (Get-Content $outputHeader -Raw).Replace("#include ""d3d10.h""`r`n", "") | Set-Content $outputHeader
-        }
-
-        Copy-Item $outputHeader $destination
-    }
-}
-
-if ($errorsEncountered.Count -gt 0)
-{
-    Write-Error "MIDL compile errors encountered. Scroll up to see which IDL files failed to compile."
-    Exit 1
-}
-
-$ErrorActionPreference = "Stop"
+$midlOutputs = @(& "$PSScriptRoot\Invoke-SDKMidl.ps1" -HeaderRoot $recompiledIdlHeadersDir `
+    -ScratchDir $recompiledIdlHeadersScratchDir -Midl $midl `
+    -SdkVersion ([IO.Path]::GetFileName($cppPkgPath)) -SelectedPatches $SelectedPatches)
 
 # Restore headers which have been removed from the SDK but that we still include for compatibility.
 $deprecatedHeaders = @(

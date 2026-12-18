@@ -18,24 +18,32 @@ namespace ClangSharpSourceToWinmdTests
         private const string Version = "10.0.28000.2705";
 
         [TestMethod]
-        public void LegacyMidl_PreservesRetvalSpellingsAndLineBasedConversion()
+        public void RetiringMidlPatch_PreservesOptionalAndLocalSalInSdkHeader()
         {
             using var fixture = new Fixture();
-            const string mixed = "HRESULT Mixed([in] int a, [out, annotation(\"_COM_Outptr_\")] void** b);";
-            string input = fixture.Header("legacy.idl", Encoding.UTF8.GetBytes(
-                "HRESULT Value([out, retval] int* p);\n" +
-                "HRESULT Object([out, iid_is(iid), retval] void** p);\n" +
-                "HRESULT Unique([in, unique] int* p);\n" + mixed + "\n"));
-            string output = Path.Combine(fixture.Path, "legacy.converted.idl");
-            var result = fixture.Run($"& {Quote(Script("ConvertMidlAttributesToSalAnnotations.ps1"))} {Quote(input)} {Quote(output)} -Legacy");
-            Assert.AreEqual(0, result.ExitCode, result.Output);
-            CollectionAssert.AreEqual(new[]
-            {
-                "HRESULT Value([out, retval][annotation(\"_Out_retval_\")] int* p);",
-                "HRESULT Object([out, iid_is(iid), retval][annotation(\"_COM_Outptr_retval_\")] void** p);",
-                "HRESULT Unique([in, unique][annotation(\"_In_\")] int* p);",
-                mixed,
-            }, File.ReadAllLines(output));
+            string um = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0", "um");
+            const string patch = "pre-midl/HLink.Idl.patch";
+            const string before = "                [out] IHlinkSite ** ppihlSite,";
+            const string after = "                [out, annotation(\"_COM_Outptr_\")] IHlinkSite ** ppihlSite,";
+            string idl = fixture.Header("HLink.Idl", File.ReadAllBytes(Path.Combine(um, "HLink.Idl")));
+            string source = File.ReadAllText(idl);
+            byte[] originalHeader = File.ReadAllBytes(Path.Combine(um, "HLink.h"));
+            string header = fixture.Header("HLink.h", originalHeader);
+            fixture.Patch(patch, "um/HLink.Idl", before, after, "                [out] DWORD * pdwSiteData);");
+
+            fixture.CompileMidl("staged", patch);
+            Assert.AreEqual(source.Replace(before, after), File.ReadAllText(idl));
+            byte[] staged = File.ReadAllBytes(header);
+            File.WriteAllBytes(header, originalHeader);
+            fixture.CompileMidl("shipped");
+
+            CollectionAssert.AreEqual(File.ReadAllBytes(Path.Combine(fixture.Path, "staged", "HLink.Idl")),
+                File.ReadAllBytes(Path.Combine(fixture.Path, "shipped", "HLink.Idl")));
+            CollectionAssert.AreEqual(staged, File.ReadAllBytes(header));
+            string generated = File.ReadAllText(header);
+            StringAssert.Matches(generated, new Regex(@"_COM_Outptr_\s+IHlinkSite \*\*ppihlSite,"));
+            StringAssert.Matches(generated, new Regex(@"SetHlinkSite\(\s*/\*[^*]+\*/\s*_In_opt_\s+IHlinkSite \*pihlSite,"));
+            StringAssert.Matches(generated, new Regex(@"\*GetMonikerReference \)\(\s*__RPC__in IHlink \* This,"));
         }
 
         [TestMethod]
@@ -936,24 +944,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             }
             fixture.Patch("pre-midl/child.idl.patch", "um/child.idl",
                 "cpp_quote(\"// before\")", "cpp_quote(\"// after\")", "cpp_quote(\"// suffix\")");
-            fixture.Apply("pre-midl", "pre-midl/child.idl.patch", success: true);
-            string converted = Path.Combine(fixture.Path, "converted");
-            Directory.CreateDirectory(converted);
-            var result = fixture.Run(
-                ". " + Quote(Script("CommonUtils.ps1")) + "; " +
-                "$sdk = Get-NugetPropsProperty -name PkgMicrosoft_Windows_SDK_CPP -projectName ClangSharpSourceToWinmdTests.csproj; " +
-                "$midl = Join-Path $sdk 'c\\bin\\10.0.28000.0\\x86\\midl.exe'; " +
-                "if (!(Test-Path -LiteralPath $midl)) { throw \"Required SDK MIDL missing: $midl\" }; " +
-                "$env:Path += ';' + (Get-VcDirPath -Arch x86 -HostArch x86); " +
-                "$inputs = @(& " + Quote(Script("Get-SDKMidlOutputs.ps1")) + " -HeaderRoot " + Quote(fixture.Headers) + " -IncludeUnqueued); " +
-                "foreach ($input in $inputs) { & " + Quote(Script("ConvertMidlAttributesToSalAnnotations.ps1")) +
-                " (Join-Path " + Quote(fixture.Headers) + " $input.Idl) (Join-Path " + Quote(converted) + " ([IO.Path]::GetFileName($input.Idl))) }; " +
-                "$outputs = @($inputs | Where-Object { $_.Header }); if ($outputs.Count -ne 2) { throw 'Incorrect owner queue' }; " +
-                "foreach ($output in $outputs) { & $midl (Join-Path " + Quote(converted) + " ([IO.Path]::GetFileName($output.Idl))) " +
-                "/out " + Quote(converted) + " /header (Join-Path " + Quote(fixture.Headers) + " $output.Header) " +
-                "/no_warn /no_stamp /nologo /no_settings_comment /lcid 1033 /sal /amd64 /target NT100 /Zp8 /I " + Quote(converted) +
-                "; if ($LASTEXITCODE -ne 0) { throw \"MIDL failed: $LASTEXITCODE\" } }");
-            Assert.AreEqual(0, result.ExitCode, result.Output);
+            fixture.CompileMidl("converted", "pre-midl/child.idl.patch");
             foreach (string owner in new[] { "parent", "second" })
                 StringAssert.Contains(File.ReadAllText(Path.Combine(fixture.Headers, "um", owner + ".h")), "// after");
         }
@@ -1089,15 +1080,11 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
         {
             string script = File.ReadAllText(Script("RecompileIdlFilesForScraping.ps1"));
             StringAssert.Contains(script, "$SelectedPatches = Get-SdkHeaderPatchSelections");
-            int pre = script.IndexOf("-Phase pre-midl -HeaderRoot $recompiledIdlHeadersDir", StringComparison.Ordinal);
+            int compile = script.IndexOf("$midlOutputs = @(& \"$PSScriptRoot\\Invoke-SDKMidl.ps1\" -HeaderRoot $recompiledIdlHeadersDir", StringComparison.Ordinal);
             int post = script.IndexOf("-Phase post-midl -HeaderRoot $recompiledIdlHeadersDir", StringComparison.Ordinal);
-            Assert.IsTrue(pre > script.IndexOf("Copy-Item \"$windowsWin32ProjectRoot\\AdditionalHeaders", StringComparison.Ordinal));
-            Assert.IsTrue(pre < script.IndexOf("& $PSScriptRoot\\ConvertMidlAttributesToSalAnnotations.ps1", StringComparison.Ordinal));
-            Assert.IsTrue(script.IndexOf("$midlOutputs = @($midlInputs", StringComparison.Ordinal) < pre);
-            StringAssert.Contains(script, "$midlOutputs | ForEach-Object -ThrottleLimit");
-            StringAssert.Contains(script, "Copy-Item $outputHeader $destination");
-            Assert.AreEqual(2, script.Split("-MidlOutputs $midlOutputs").Length - 1);
-            Assert.IsTrue(post > script.LastIndexOf("Copy-Item $outputHeader", StringComparison.Ordinal));
+            Assert.IsTrue(compile > script.IndexOf("Copy-Item \"$windowsWin32ProjectRoot\\AdditionalHeaders", StringComparison.Ordinal));
+            Assert.IsTrue(post > compile);
+            StringAssert.Contains(script, "-MidlOutputs $midlOutputs");
             Assert.IsTrue(post > script.LastIndexOf("git restore", StringComparison.Ordinal));
             Assert.AreEqual(2, script.Split("-SdkVersion ([IO.Path]::GetFileName($cppPkgPath)) -SelectedPatches $SelectedPatches").Length - 1);
             StringAssert.Contains(File.ReadAllText(Script("UpdateSDK.ps1")),
@@ -1122,7 +1109,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             StringAssert.Contains(workflow, "const sdkPatchesNeeded = fileListIncomplete || changedPaths.some");
             StringAssert.Contains(workflow, "file.previous_filename, file.filename");
             foreach (string path in new[] { "scripts/ApplySDKPatches.ps1", "scripts/UpdateSDK.ps1",
-                "scripts/RecompileIdlFilesForScraping.ps1", "scripts/Get-SDKMidlOutputs.ps1", "generation/WinSDK/patches/" })
+                "scripts/RecompileIdlFilesForScraping.ps1", "scripts/Invoke-SDKMidl.ps1", "scripts/Get-SDKMidlOutputs.ps1", "generation/WinSDK/patches/" })
                 StringAssert.Contains(workflow, $"'{path}'");
         }
 
@@ -1160,6 +1147,21 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 var result = Run($"& {Quote(Script("ApplySDKPatches.ps1"))} -Phase {Quote(phase)} -HeaderRoot {Quote(Headers)} " +
                     $"-SdkVersion {Quote(version)} -PatchRoot {Quote(Patches)} -SelectedPatches @('{selection}')");
                 Assert.AreEqual(success, result.ExitCode == 0, result.Output);
+            }
+
+            public void CompileMidl(string directory, string? patch = null)
+            {
+                string sdk = LastErrorHeaderTests.SdkPackagePath();
+                string include = System.IO.Path.Combine(sdk, "c", "include", "10.0.28000.0");
+                string midl = System.IO.Path.Combine(sdk, "c", "bin", "10.0.28000.0", "x86", "midl.exe");
+                string scratch = Directory.CreateDirectory(System.IO.Path.Combine(Path, directory)).FullName;
+                var result = Run($". {Quote(Script("CommonUtils.ps1"))}; " +
+                    "$env:Path += ';' + (Get-VcDirPath -Arch x86 -HostArch x86); " +
+                    $"$env:INCLUDE = {Quote($@"{include}\um;{include}\shared;{include}\winrt")}; " +
+                    $"& {Quote(Script("Invoke-SDKMidl.ps1"))} -HeaderRoot {Quote(Headers)} -ScratchDir {Quote(scratch)} " +
+                    $"-Midl {Quote(midl)} -SdkVersion {Quote(Version)} -PatchRoot {Quote(Patches)} " +
+                    (patch == null ? "-SelectedPatches @()" : "-SelectedPatches " + Quote(patch)));
+                Assert.AreEqual(0, result.ExitCode, result.Output);
             }
 
             public (int ExitCode, string Output) Run(string command)

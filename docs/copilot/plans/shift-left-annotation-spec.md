@@ -40,10 +40,10 @@ selects both wildcards by default:
   never its regenerated `.h`.
 * `post-midl/*.patch` runs after MIDL for headers consumed directly.
 
-SDK refresh uses the existing SAL conversion and `/sal` for unpatched IDLs.
-Selecting a pre-MIDL IDL patch uses stock SAL and `/sal /sal_local` for that
-owner. Review all consumers of included IDLs for changes to SAL and generated
-`[retval]` comments.
+SDK refresh converts all IDLs, including files included by other IDLs, to
+standard SAL and runs MIDL with `/sal /sal_local`. Patch selection changes
+only the inputs. When an SDK ships the same IDL bytes, retiring the patch
+preserves optional parameters, SAL on local methods and `[retval]` comments.
 
 `.\scripts\UpdateSDK.ps1 -Version <version>` uses that default. Adding
 `-SelectedPatches 'post-midl/combaseapi.h.patch'` replaces it with just the
