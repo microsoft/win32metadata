@@ -23,7 +23,7 @@ under `--config`. The WinSDK build selects the following rules in `scraper.setti
 | `native-string-inference` | `_NullNull_terminated_` SAL, including typedef chains used by fields, parameters and returns on functions and callbacks | Enabled |
 | `native-enum-inference` | `enum class` and Clang `flag_enum` attributes | Enabled |
 | `native-callback-inference` | Callback aliases and pointer depth | Enabled |
-| `native-midl-retval-inference` | MIDL `[retval]` comments | Disabled |
+| `native-midl-retval-inference` | MIDL `[retval]` comments | Enabled |
 
 A partition can add rules in its `settings.rsp`. `native-header-inference` remains
 shorthand for all four. Review the resulting API diff even when headers are unchanged.
@@ -42,8 +42,8 @@ selects both wildcards by default:
 
 SDK refresh uses the existing SAL conversion and `/sal` for unpatched IDLs.
 Selecting a pre-MIDL IDL patch uses stock SAL and `/sal /sal_local` for that
-owner. Review all consumers of included IDLs and enable `native-midl-retval-inference` for
-partitions that need to read `[retval]` from the generated comments.
+owner. Review all consumers of included IDLs for changes to SAL and generated
+`[retval]` comments.
 
 `.\scripts\UpdateSDK.ps1 -Version <version>` uses that default. Adding
 `-SelectedPatches 'post-midl/combaseapi.h.patch'` replaces it with just the
@@ -164,7 +164,11 @@ Use the `cpp_quote` helpers below for additional facts without replacing SAL.
 
 With native inference enabled, the C# reader recognizes `[retval]` on the
 corresponding parameter of a method, callback or
-C-vtable slot. Where a separate annotation is needed, `_Win32_AnnotateMethod_`,
+C-vtable slot. When `[out]` accompanies `[retval]` without `[in]`, the reader
+supplies output direction if SAL and existing settings leave it unspecified.
+`[RetVal]` alone does not change direction. Matching legacy annotations emit once.
+
+Where a separate annotation is needed, `_Win32_AnnotateMethod_`,
 `_Win32_AnnotateParameter_` and `_Win32_AnnotateField_` pass it through `cpp_quote`.
 Clang resolves the qualified C++ member and, where applicable, the exact parameter
 name. These helpers add no projected members; method and parameter helpers are

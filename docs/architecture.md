@@ -28,10 +28,10 @@ It releases native token buffers after copying. Only PCH consumption and explici
 macro binding requests enable detailed preprocessing records.
 
 The WinSDK build defines `WIN32METADATA` to read explicit annotations alongside
-existing settings. It enables `native-string-inference`, `native-enum-inference`
-and `native-callback-inference` under `--config` to read double-null termination,
-enum scoping, Clang flags, callback aliases and pointer depth. WinSDK leaves
-inference from MIDL `[retval]` comments disabled.
+existing settings. It enables `native-string-inference`, `native-enum-inference`,
+`native-callback-inference` and `native-midl-retval-inference` under `--config`
+to read double-null termination, enum scoping, Clang flags, callback aliases,
+pointer depth and MIDL `[retval]` comments.
 The scraper enables none of these rules by default; `native-header-inference`
 enables all four. Explicit annotations and `--native-typedef` are independent.
 
@@ -107,6 +107,11 @@ This class moves APIs to namespaces based on [requiredNamespacesForNames.rsp](..
 #### MetadataSyntaxTreeCleaner
 
 This class visits each node in the C# abstract syntax trees (AST) and applies modifications such as remaps and custom attributes.
+
+The scraper marks MIDL `[retval][out]` parameters without `[in]` with a temporary
+`MidlOut` attribute. The cleaner consumes it after SAL and remaps, adding `[Out]`
+only if no direction is present. This prevents the emitter from defaulting a
+mutable output pointer to `[In, Out]`.
 
 #### CrossArchTreeMerger
 

@@ -66,7 +66,9 @@ DISCLAIMER: This list is a work in progress and is not yet comprehensive.
 * Output parameters that must be closed with a specific function are decorated with the `[FreeWith]` attribute
 * Handle parameters or return values that are unowned and should not be closed are decorated with the `[DoNotRelease]` attribute ([#1622](https://github.com/microsoft/win32metadata/issues/1622))
 * Handle parameters decorated with `[IgnoreIfReturn]` are undefined in failure scenarios and should be ignored if the value specified by the attribute is returned. Multiple return values are represented by multiple attributes. ([#1312](https://github.com/microsoft/win32metadata/issues/1312))
-* Return value parameters marked with the `_retval_` SAL annotation are decorated with the `[RetVal]` attribute
+* `[RetVal]` identifies the parameter a projection can expose as the return value. WinSDK reads MIDL `[retval]` comments as well as `_retval_` SAL and `_Win32_Retval_` annotations.
+  * Regenerating CsWin32 bindings can require source changes. For `IFaxIncomingArchive.GetMessages`, the default signature changes from `void GetMessages(int, out IFaxIncomingMessageIterator)` to `IFaxIncomingMessageIterator GetMessages(int)`. Assign the return value instead of passing an `out` argument.
+  * With `PreserveSig`, CsWin32 exposes `HRESULT GetMessages(int, out IFaxIncomingMessageIterator)`. The native ABI is unchanged.
 * Functions that return multiple success values or return errors as success are decorated with `[CanReturnMultipleSuccessValues]` and `[CanReturnErrorsAsSuccess]` ([#1315](https://github.com/microsoft/win32metadata/issues/1315))
 * Variadic functions contain `__arglist` as the final parameter
 * Agile interfaces are decorated with the `[Agile]` attribute

@@ -162,7 +162,7 @@ typedef NamesAlias (__stdcall *Callback)(NamesAlias names);
 struct Slots { NamesAlias (__stdcall *GetNames)(void); };
 NamesAlias __stdcall Read(NamesAlias names, _Out_ _Win32_Retval_ long* explicitResult);
 struct __declspec(uuid(""64abea93-aac7-4f3b-a257-976deba89f04"")) IExample {
-    virtual long __stdcall Value(/* [retval][out] */ _Out_ long* result) = 0;
+    virtual long __stdcall Value(/* [retval][out] */ long* result) = 0;
 };", sal: true, nativeHeaderInference: false, extraSettings: "--config\n" + config + "\n--native-typedef\nResult");
             Assert.AreEqual(0, result.ExitCode, result.Output);
             Assert.AreEqual(callbacks, fixture.DiscoveredRemaps.Contains("REDUCE_PTR_LEVEL:Bare"));
@@ -187,6 +187,8 @@ struct __declspec(uuid(""64abea93-aac7-4f3b-a257-976deba89f04"")) IExample {
             Check(reader.GetFieldDefinition(Type("Record").GetFields().Single()).GetCustomAttributes(),
                 "NullNullTerminatedAttribute", strings);
             Check(Attributes(Method("Value"), 1), "RetValAttribute", retval);
+            Assert.AreEqual(retval ? ParameterAttributes.Out : ParameterAttributes.In | ParameterAttributes.Out,
+                Method("Value").GetParameters().Select(reader.GetParameter).Single(p => p.SequenceNumber == 1).Attributes);
             Check(Attributes(Method("Read"), 2), "RetValAttribute", true);
             if (strings) Check(Attributes(Invoke("Slots_GetNames"), 0), "NullNullTerminatedAttribute", true);
             foreach (var method in new[] { Method("Read"), Invoke("Callback") })
@@ -209,10 +211,10 @@ struct __declspec(uuid(""64abea93-aac7-4f3b-a257-976deba89f04"")) IExample {
             const string common = @"
 typedef long (__stdcall *Callback)(
     /* [in] */ _In_ const long* input,
-    /* [retval][out] */ _Out_ long** result);
+    /* [retval][out] */ long** result);
 struct Vtable {
     long (__stdcall *Value)(void* self, /* [out] */ _Out_ long* event,
-        /* [retval][out] */ _Out_ long* result);
+        /* [retval][out] */ long* result);
 };
 ";
             string method = language == "c++" ? @"
@@ -279,6 +281,50 @@ struct __declspec(uuid(""64abea93-aac7-4f3b-a257-976deba89f04"")) IExample {
                 SignatureTypeCode.Pointer, SignatureTypeCode.Pointer, SignatureTypeCode.Int32 })
                 Assert.AreEqual(code, signature.ReadSignatureTypeCode());
             Assert.AreEqual(0, signature.RemainingBytes);
+        }
+
+        [TestMethod]
+        public void NativeRetval_OnlyExplicitMidlOutputsOverridePointerDefaults()
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            string settings = Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK", "scraper.settings.rsp");
+            var result = fixture.Scrape(@"
+typedef unsigned short* BSTR;
+struct __declspec(uuid(""64abea93-aac7-4f3b-a257-976deba89f04"")) IExample {
+    virtual long __stdcall Select(/* [in] */ long flags, /* [retval][out] */ BSTR* value) = 0;
+    virtual long __stdcall Length(/* [annotation][retval][out] */ _Out_opt_ long* value) = 0;
+    virtual long __stdcall Object(/* [retval][out] */ _COM_Outptr_ void** value) = 0;
+    virtual long __stdcall Names(/* [out][retval] */ _NullNull_terminated_ wchar_t* value) = 0;
+    virtual long __stdcall Both(/* [retval][out][in] */ long* value) = 0;
+    virtual long __stdcall Explicit(/* [retval][out] */ _Inout_ long* value) = 0;
+    virtual long __stdcall Unspecified(/* [retval] */ long* value) = 0;
+    virtual long __stdcall Legacy(long* value) = 0;
+};", sal: true, nativeHeaderInference: false,
+                extraSettings: "--config\n" + string.Join("\n", MetadataTasks.RspReader.GetSettingsValues(settings, "--config")));
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            using var pe = new PEReader(File.OpenRead(fixture.Emit(new Dictionary<string, string>
+            {
+                ["IExample::Select::value"] = "[RetVal]",
+                ["IExample::Legacy::value"] = "[RetVal]",
+            })));
+            var reader = pe.GetMetadataReader();
+            Parameter Check(string name, ParameterAttributes expected)
+            {
+                var method = reader.MethodDefinitions.Select(reader.GetMethodDefinition).Single(m => reader.GetString(m.Name) == name);
+                var value = method.GetParameters().Select(reader.GetParameter).Single(p => reader.GetString(p.Name) == "value");
+                Assert.AreEqual(expected, value.Attributes, name);
+                ParameterHeaderTests.AssertAttribute(reader, value, "RetValAttribute");
+                return value;
+            }
+
+            Check("Select", ParameterAttributes.Out);
+            Check("Length", ParameterAttributes.Out | ParameterAttributes.Optional);
+            ParameterHeaderTests.AssertAttribute(reader, Check("Object", ParameterAttributes.Out), "ComOutPtrAttribute");
+            ParameterHeaderTests.AssertAttribute(reader, Check("Names", ParameterAttributes.Out), "NullNullTerminatedAttribute");
+            Check("Both", ParameterAttributes.In | ParameterAttributes.Out);
+            Check("Explicit", ParameterAttributes.In | ParameterAttributes.Out);
+            Check("Unspecified", ParameterAttributes.In | ParameterAttributes.Out);
+            Check("Legacy", ParameterAttributes.In | ParameterAttributes.Out);
         }
 
         internal static void AssertCallingConvention(MetadataReader reader, TypeDefinition type, int expected)
