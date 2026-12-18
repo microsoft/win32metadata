@@ -450,7 +450,7 @@ complete, this is a source-policy decision, not a claim of sidecar-removal readi
 | custom SupportedOS annotations, including scoped defaults | Not included. Infer supported Windows-version scopes from native preprocessing guards and correct inaccurate guards in the SDK. Generated `SupportedOSPlatform` output remains a separate concern. |
 | `IgnoreIfReturn` | Not included. Neither CsWin32 nor windows-rs consumes it, including the `CreatePipe` sidecars. |
 | `FreeWith` | Not included. Allocated producer outputs use `RAIIFree`; cleanup is not attached to pointer typedefs. |
-| `DoNotRelease` | Not included. Plain handles are borrowed unless a producer site carries ownership metadata. |
+| `DoNotRelease` | Not included. Missing producer-site `RAIIFree` does not authorize automatic cleanup or establish that a handle is borrowed or has no documented caller cleanup obligation. |
 | `Agile` | Intentionally jettisoned. Existing annotations asserted that selected non-WinRT COM interfaces were always thread-safe, but that guarantee was repeatedly violated. COM does not have WinRT's exclusive/agile interface contract, so no `_Win32_Agile_` replacement is defined. |
 | custom COM out-pointer annotation | Not included. Use `_COM_Outptr_`, its standard variants, IID/PPV conventions, or explicit existing SAL. |
 | `NotNullTerminated` | Not included. Declarations that use a string typedef for non-string data require an appropriately typed pointer plus ordinary SAL count/byte-count annotations. |
@@ -523,8 +523,10 @@ BOOL WINAPI OpenPrinterW(
 ```
 
 Do not create `PRINTER_HANDLE`, `HEAP_HANDLE`, or similar metadata-only pseudo types.
-Absence of `RAIIFree` means borrowed. `GetProcessHeap`, for example, requires no custom
-annotation because its returned `HANDLE` is not automatically closed.
+Absence of `RAIIFree` does not authorize automatic cleanup. It also does not establish
+that a handle is borrowed or that the caller has no documented cleanup obligation.
+Follow the API's documented ownership contract. `GetProcessHeap`, for example, requires
+no custom annotation because its returned `HANDLE` must not be closed.
 
 Invalid values are API-specific. Use the SDK spelling that expresses the API
 contract, such as `0` and `INVALID_HANDLE_VALUE`. Clang expands these expressions
@@ -545,6 +547,21 @@ Use an override when the scan cannot supply the correct module, for example
 for an intentional omission. Spell the module as a lower-case basename with
 its actual extension, such as `webauthn.dll` or `hhctrl.ocx`. The C# helper
 accepts only the module name. It does not encode an export name or ordinal.
+
+## Source ownership
+
+API-specific metadata belongs in the owning SDK header or authoritative IDL.
+API-specific sidecars may remain only as temporary migration bridges. Retire a bridge
+only after its replacement reaches the final WinMD with the required semantics.
+Global generation settings and genuine parser/tooling fixups remain separate from
+API-specific semantic data; they must not hide permanent per-API contract overrides.
+
+For MIDL-generated declarations, change the authoritative pre-MIDL IDL and preserve
+the semantics through header regeneration. Patch a directly consumed header at its
+owning declaration. If the authoritative IDL is unavailable in the selected SDK,
+explicitly defer that source migration and retain any existing sidecar only as a
+temporary bridge. Do not patch generated output or add a permanent semantic sidecar
+to work around the missing source.
 
 ## Sidecar migration matrix
 
@@ -812,14 +829,14 @@ the native declaration or API contract.
 
 ## Consumer requirements
 
-The windows-rs consumer must:
+Both the C# and windows-rs consumers must:
 
 - parse annotations on functions, methods, returns, parameters, records, enums, fields,
   constants, and typedefs;
 - preserve repeated attributes;
 - validate annotation names, values, and targets;
-- preserve calling conventions and pointer depths unless an explicit metadata annotation
-  changes the emitted type;
+- preserve native ABI types, calling conventions, and pointer depths; enum associations
+  describe values without changing native storage;
 - resolve canonical callback aliases consistently at declarations and references;
 - use annotations only while `WIN32METADATA` is enabled;
 - emit the standard `Windows.Win32.Foundation.Metadata` attribute types into the generated winmd;
@@ -836,6 +853,19 @@ For large validation runs, windows-rs supports `WIN32METADATA_SEQUENTIAL=1` to p
 architectures serially. This does not change metadata semantics; it avoids a worker-pool
 deadlock observed with the expanded header set and makes architecture failures
 deterministic.
+
+### Conformance
+
+For each supported semantic, both consumers must verify the final x86, x64, and
+arm64 WinMD, including native ABI types, layouts, calling conventions, and pointer
+depths. Preserve existing SAL direction, optionality, count/size relationships, and
+MIDL/RPC semantics through the actual IDL-to-header-to-metadata path. Ordinary native
+compilation must retain the declaration's signature, layout, and existing annotations.
+
+AST recognition, an annotation carrier, or a passing transport-only fixture does not
+establish end-to-end support. Identify missing reader behavior explicitly and keep it
+distinct from source-transport support. A gap in either consumer neither narrows the
+shared SDK annotation contract nor establishes that the other consumer implements it.
 
 ## Equivalence definition
 
