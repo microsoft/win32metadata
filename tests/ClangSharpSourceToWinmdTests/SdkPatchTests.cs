@@ -43,7 +43,20 @@ namespace ClangSharpSourceToWinmdTests
             string generated = File.ReadAllText(header);
             StringAssert.Matches(generated, new Regex(@"_COM_Outptr_\s+IHlinkSite \*\*ppihlSite,"));
             StringAssert.Matches(generated, new Regex(@"SetHlinkSite\(\s*/\*[^*]+\*/\s*_In_opt_\s+IHlinkSite \*pihlSite,"));
-            StringAssert.Matches(generated, new Regex(@"\*GetMonikerReference \)\(\s*__RPC__in IHlink \* This,"));
+            StringAssert.Matches(generated, new Regex(@"GetMonikerReference\([^;]*_Outptr_opt_result_maybenull_\s+IMoniker \*\*ppimkTarget,"));
+        }
+
+        [TestMethod]
+        public void LocalMidl_DoesNotInventInputSalForUnannotatedComOutput()
+        {
+            using var fixture = new Fixture();
+            string um = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0", "um");
+            fixture.Header("amstream.idl", File.ReadAllBytes(Path.Combine(um, "amstream.idl")));
+            string header = fixture.Header("amstream.h", Encoding.ASCII.GetBytes("/* File created by MIDL compiler */\n"));
+            fixture.CompileMidl("converted");
+
+            // Leave the COM double pointer unannotated so the emitter can apply its Out default.
+            StringAssert.Matches(File.ReadAllText(header), new Regex(@"virtual HRESULT STDMETHODCALLTYPE GetDirectDraw\(\s*IDirectDraw \*\*ppDirectDraw\)"));
         }
 
         [TestMethod]
