@@ -48,6 +48,8 @@ public class DiscoveryResult
     /// <summary>Names of typedefs whose underlying type is PointerType → FunctionProtoType (already a pointer).</summary>
     public HashSet<string> FnPointerFunctionTypedefs { get; } = new();
 
+    internal HashSet<string> NonGlobalTypedefs { get; } = new(StringComparer.Ordinal);
+
     /// <summary>All fn proto typedef names (bare + pointer). Convenience accessor.</summary>
     public IEnumerable<string> FnProtoTypedefNames => FnBareFunctionTypedefs.Concat(FnPointerFunctionTypedefs);
 }
@@ -68,6 +70,9 @@ public class ResolvedRemaps
 
     /// <summary>Function pointer typedef names that need pointer level reduction in the emitter.</summary>
     public HashSet<string> ReducePointerLevel { get; set; } = new();
+
+    /// <summary>Native callback alias storage expressed through the defining delegate.</summary>
+    public Dictionary<string, string> FnPtrTypes { get; } = new(StringComparer.Ordinal);
 }
 
 public static class RemapDiscovery
@@ -76,10 +81,10 @@ public static class RemapDiscovery
     /// Walks the AST starting from the given declaration to collect all typedef-tag
     /// relationships and function pointer typedef pairs.
     /// </summary>
-    public static DiscoveryResult WalkTranslationUnit(Decl rootDecl)
+    public static DiscoveryResult WalkTranslationUnit(Decl rootDecl, Action<Decl> visitDeclaration = null)
     {
         var result = new DiscoveryResult();
-        WalkDecl(rootDecl, result);
+        WalkDecl(rootDecl, result, visitDeclaration);
         return result;
     }
 
@@ -239,32 +244,47 @@ public static class RemapDiscovery
     /// reducePointerLevel entries. Uses AST structure (bare vs pointer-to-function)
     /// to determine direction, replacing the old name-prefix heuristic.
     ///
-    /// Only the "bare function + pointer alias" pattern generates fixups:
+    /// By default a unique pointer-adding alias selects the delegate name and
+    /// reduces one pointer level, even if the original typedef was a pointer.
+    /// With native inference enabled, an unaliased bare function reduces one native
+    /// address level, since the generated delegate already represents that pointer.
+    /// A unique pointer alias additionally selects the generated callback name:
     ///   typedef void CALLBACK(int x);      // bare function proto
     ///   typedef CALLBACK *LPCALLBACK;      // pointer alias (adds *)
     /// → remap proto→alias, exclude alias, reducePointerLevel alias
     ///
-    /// Already-pointer typedefs with a pointer-adding alias also generate fixups:
+    /// Already-pointer typedefs keep their defining name and native indirection:
     ///   typedef DWORD (*ACMDRIVERPROC)(...);  // already a pointer
     ///   typedef ACMDRIVERPROC *LPACMDRIVERPROC; // adds another *
-    /// → remap proto→alias, exclude alias, reducePointerLevel alias
+    /// → preserve proto, exclude alias, use proto* for alias references
     ///
-    /// Already-pointer typedefs with same-level aliases (typedef PFOO LPFOO) are
-    /// left to manual configuration — the AST alone cannot determine which name
-    /// should be canonical.
+    /// Explicit same-level alias remaps refer to the defining callback without adding a pointer.
+    /// Explicit legacy renaming of the defining callback retains the old fixup path.
     /// </summary>
     public static ResolvedRemaps ResolveFunctionPointerFixups(
         DiscoveryResult discovery,
-        ISet<string> configuredExcludes = null)
+        ISet<string> configuredExcludes = null,
+        IReadOnlyDictionary<string, string> configuredRemaps = null,
+        ISet<string> callbacksOutsideTraversal = null,
+        bool inferNative = false)
     {
         configuredExcludes ??= new HashSet<string>(StringComparer.Ordinal);
         var result = new ResolvedRemaps();
 
-        // Pass 1: bare function typedefs with pointer aliases
+        // Pass 1: bare function typedefs
         foreach (var protoName in discovery.FnBareFunctionTypedefs)
         {
-            if (!discovery.FnProtoToPointerTypedefs.TryGetValue(protoName, out var aliasNames))
+            if (inferNative && callbacksOutsideTraversal?.Contains(protoName) == true)
                 continue;
+            if (!discovery.FnProtoToPointerTypedefs.TryGetValue(protoName, out var aliasNames))
+            {
+                if (inferNative && !discovery.FnSameLevelAliases.ContainsKey(protoName) &&
+                    !discovery.NonGlobalTypedefs.Contains(protoName) &&
+                    !configuredExcludes.Contains(protoName) &&
+                    (configuredRemaps == null || !configuredRemaps.TryGetValue(protoName, out var remap) || remap == protoName))
+                    result.ReducePointerLevel.Add(protoName);
+                continue;
+            }
 
             // Filter out aliases that are already manually excluded
             var candidates = aliasNames.Where(a => !configuredExcludes.Contains(a)).ToList();
@@ -280,11 +300,22 @@ public static class RemapDiscovery
             result.ReducePointerLevel.Add(aliasName);
         }
 
-        // Pass 2: already-pointer typedefs with pointer-adding aliases
-        // e.g., typedef LRESULT (*ACMDRIVERPROC)(...); typedef ACMDRIVERPROC *LPACMDRIVERPROC;
-        // The alias adds another *, so reducePointerLevel is needed.
+        // A delegate already represents one native function pointer. Do not rename
+        // it to a pointer-to-pointer alias or reduce that alias's extra indirection.
         foreach (var protoName in discovery.FnPointerFunctionTypedefs)
         {
+            // A transitive header may supply a callback owned by another partition.
+            // Do not redirect its uses to a declaration this partition cannot emit.
+            if (inferNative && callbacksOutsideTraversal?.Contains(protoName) == true)
+                continue;
+            if (inferNative && !configuredExcludes.Contains(protoName) && !discovery.NonGlobalTypedefs.Contains(protoName) &&
+                (configuredRemaps == null || !configuredRemaps.TryGetValue(protoName, out var remap) || remap == protoName))
+            {
+                PreserveAliases(discovery.FnProtoToPointerTypedefs, "*");
+                PreserveAliases(discovery.FnSameLevelAliases, "");
+                continue;
+            }
+
             if (!discovery.FnProtoToPointerTypedefs.TryGetValue(protoName, out var ptrAliasNames))
                 continue;
 
@@ -298,12 +329,48 @@ public static class RemapDiscovery
             result.FnPtrRemaps[protoName] = aliasName;
             result.FnPtrExcludes.Add(aliasName);
             result.ReducePointerLevel.Add(aliasName);
+
+            void PreserveAliases(Dictionary<string, List<string>> aliases, string indirection)
+            {
+                if (!aliases.TryGetValue(protoName, out var names)) return;
+                foreach (string name in names)
+                {
+                    if (discovery.NonGlobalTypedefs.Contains(name)) continue;
+                    // Same-level aliases have no ABI defect to correct. Keep their
+                    // public names unless configuration explicitly selects the owner.
+                    if (indirection.Length == 0 &&
+                        (configuredRemaps == null || !configuredRemaps.TryGetValue(name, out var selectedName) ||
+                         selectedName != protoName))
+                    {
+                        if (result.FnPtrRemaps.ContainsKey(protoName))
+                            result.FnPtrTypes[name] = name;
+                        continue;
+                    }
+                    string selectedType = protoName + indirection;
+                    if (configuredRemaps != null && configuredRemaps.TryGetValue(name, out var aliasRemap) &&
+                        aliasRemap != name && aliasRemap != protoName)
+                    {
+                        if (indirection == "*" && aliasRemap.EndsWith("*", StringComparison.Ordinal) &&
+                            IsSameLevelAlias(protoName, aliasRemap.Substring(0, aliasRemap.Length - 1), new HashSet<string>()))
+                            selectedType = aliasRemap;
+                        else
+                            throw new FormatException($"Configured remap for callback alias '{name}' conflicts with native callback '{protoName}'.");
+                    }
+                    result.FnPtrRemaps[protoName] = protoName;
+                    result.FnPtrExcludes.Add(name);
+                    result.FnPtrTypes[name] = selectedType;
+                }
+            }
         }
 
-        // Already-pointer typedefs with same-level aliases (typedef PFOO LPFOO)
-        // are NOT auto-discovered — left to manual configuration.
-
         return result;
+
+        bool IsSameLevelAlias(string source, string target, HashSet<string> visited)
+        {
+            if (source == target) return true;
+            return visited.Add(source) && discovery.FnSameLevelAliases.TryGetValue(source, out var aliases) &&
+                aliases.Any(alias => !discovery.NonGlobalTypedefs.Contains(alias) && IsSameLevelAlias(alias, target, visited));
+        }
     }
 
     /// <summary>
@@ -325,10 +392,14 @@ public static class RemapDiscovery
         }
     }
 
-    private static void WalkDecl(Decl decl, DiscoveryResult result)
+    private static void WalkDecl(Decl decl, DiscoveryResult result, Action<Decl> visitDeclaration)
     {
+        visitDeclaration?.Invoke(decl);
         if (decl is TypedefDecl typedefDecl)
         {
+            var nativeContext = typedefDecl.DeclContext;
+            while (nativeContext is LinkageSpecDecl linkage) nativeContext = linkage.DeclContext;
+            if (nativeContext is not TranslationUnitDecl) result.NonGlobalTypedefs.Add(typedefDecl.Name);
             var underlyingType = UnwrapType(typedefDecl.UnderlyingType);
 
             if (underlyingType is TagType tagType)
@@ -418,7 +489,7 @@ public static class RemapDiscovery
             // Walk Decls first (direct declarations)
             foreach (var child in context.Decls)
             {
-                WalkDecl(child, result);
+                WalkDecl(child, result, visitDeclaration);
             }
 
             // Also walk CursorChildren to find typedefs from transitively included
@@ -427,12 +498,10 @@ public static class RemapDiscovery
             {
                 if (cursor is TypedefDecl && !context.Decls.Contains((Decl)cursor))
                 {
-                    WalkDecl((Decl)cursor, result);
+                    WalkDecl((Decl)cursor, result, visitDeclaration);
                 }
             }
         }
     }
 }
 }
-
-

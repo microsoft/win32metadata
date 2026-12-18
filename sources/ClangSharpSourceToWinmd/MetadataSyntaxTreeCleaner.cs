@@ -15,9 +15,9 @@ namespace ClangSharpSourceToWinmd
     {
         public const string ArgListVarName = "__arglist__";
 
-        public static SyntaxTree CleanSyntaxTree(SyntaxTree tree, Dictionary<string, string> remaps, Dictionary<string, Dictionary<string, string>> enumAdditions, HashSet<string> enumsMakeFlags, Dictionary<string, string> requiredNamespaces, Dictionary<string, string> staticLibs, Dictionary<string, string> apiNamesToNamespaces, HashSet<string> nonEmptyStructs, HashSet<string> enumMemberNames, string filePath)
+        public static SyntaxTree CleanSyntaxTree(SyntaxTree tree, Dictionary<string, string> remaps, Dictionary<string, Dictionary<string, string>> enumAdditions, HashSet<string> enumsMakeFlags, Dictionary<string, string> requiredNamespaces, Dictionary<string, string> staticLibs, Dictionary<string, string> apiNamesToNamespaces, HashSet<string> nonEmptyStructs, HashSet<string> enumMemberNames, string filePath, HashSet<string> headerEnumNames = null, IReadOnlyDictionary<string, string> nativeTypedefs = null)
         {
-            TreeRewriter treeRewriter = new TreeRewriter(remaps, enumAdditions, enumsMakeFlags, requiredNamespaces, staticLibs, apiNamesToNamespaces, nonEmptyStructs, enumMemberNames);
+            TreeRewriter treeRewriter = new TreeRewriter(remaps, enumAdditions, enumsMakeFlags, requiredNamespaces, staticLibs, apiNamesToNamespaces, nonEmptyStructs, enumMemberNames, headerEnumNames, nativeTypedefs);
             var newRoot = (CSharpSyntaxNode)treeRewriter.Visit(tree.GetRoot());
             var ret = CSharpSyntaxTree.Create(newRoot, null, filePath);
             return ret;
@@ -40,10 +40,12 @@ namespace ClangSharpSourceToWinmd
             private HashSet<string> visitedStaticMethodNames = new HashSet<string>();
             private HashSet<string> nonEmptyStructs;
             private HashSet<string> enumMemberNames;
+            private readonly HashSet<string> headerEnumNames;
+            private readonly IReadOnlyDictionary<string, string> nativeTypedefs;
             private HashSet<string> enumsToMakeFlags;
             private HashSet<string> usingNamespaces = new HashSet<string>();
 
-            public TreeRewriter(Dictionary<string, string> remaps, Dictionary<string, Dictionary<string, string>> enumAdditions, HashSet<string> enumsToMakeFlags, Dictionary<string, string> requiredNamespaces, Dictionary<string, string> staticLibs, Dictionary<string, string> apiNamesToNamespaces, HashSet<string> nonEmptyStructs, HashSet<string> enumMemberNames)
+            public TreeRewriter(Dictionary<string, string> remaps, Dictionary<string, Dictionary<string, string>> enumAdditions, HashSet<string> enumsToMakeFlags, Dictionary<string, string> requiredNamespaces, Dictionary<string, string> staticLibs, Dictionary<string, string> apiNamesToNamespaces, HashSet<string> nonEmptyStructs, HashSet<string> enumMemberNames, HashSet<string> headerEnumNames, IReadOnlyDictionary<string, string> nativeTypedefs)
             {
                 this.remaps = remaps;
                 this.InitRegexRemaps();
@@ -54,6 +56,8 @@ namespace ClangSharpSourceToWinmd
                 this.apiNamesToNamespaces = apiNamesToNamespaces;
                 this.nonEmptyStructs = nonEmptyStructs;
                 this.enumMemberNames = enumMemberNames;
+                this.headerEnumNames = headerEnumNames ?? new HashSet<string>(StringComparer.Ordinal);
+                this.nativeTypedefs = nativeTypedefs ?? new Dictionary<string, string>();
                 this.enumsToMakeFlags = enumsToMakeFlags;
             }
 
@@ -113,6 +117,7 @@ namespace ClangSharpSourceToWinmd
                     return existingAttrList;
                 }
 
+                var replacedNames = new HashSet<string>(StringComparer.Ordinal);
                 foreach (var attrNode in remappedListAttributes)
                 {
                     var attrName = attrNode.Name.ToString();
@@ -125,7 +130,10 @@ namespace ClangSharpSourceToWinmd
                     else
                     {
                         // Remove any existing attribute with the same name
-                        existingAttrList = SyntaxUtils.RemoveAttribute(existingAttrList, attrName);
+                        if (attrName is not "InvalidHandleValue" and not "InvalidHandleValueAttribute" and
+                            not "AssociatedConstant" and not "AssociatedConstantAttribute" ||
+                            replacedNames.Add(attrName))
+                            existingAttrList = SyntaxUtils.RemoveAttribute(existingAttrList, attrName);
 
                         var attrListNode =
                             SyntaxFactory.AttributeList(
@@ -156,11 +164,16 @@ namespace ClangSharpSourceToWinmd
                 }
 
                 string fullName = GetFullNameWithoutArchSuffix(node);
+                bool headerRetval = GetOwnedAnnotationNames(node.AttributeLists).Contains("RetVal");
+                string headerType = this.GetHeaderEnumType(node.AttributeLists, node.Type.ToString(), fullName);
 
                 if (this.GetRemapInfo(fullName, node.AttributeLists, out var listAttributes, node.Type.ToString(), out string newType, out string newName))
                 {
-
+                    var ownedNames = GetOwnedAnnotationNames(node.AttributeLists);
+                    VerifyAssociatedStorage(fullName, ownedNames, node.Type.ToString(), newType);
                     node = (ParameterSyntax)base.VisitParameter(node);
+                    VerifyOwnedRemaps(fullName, ownedNames, node.AttributeLists, listAttributes);
+                    if (headerType != null) RemoveHeaderAssociation(listAttributes);
                     node = node.WithAttributeLists(FixRemappedAttributes(node.AttributeLists, listAttributes));
 
                     if (newName != null)
@@ -179,18 +192,139 @@ namespace ClangSharpSourceToWinmd
                 }
 
                 // Get rid of default parameter values
+                if (headerType != null)
+                    node = node.WithType(SyntaxFactory.ParseTypeName(headerType).WithTrailingTrivia(SyntaxFactory.Space));
                 if (node.Default != null)
                 {
                     node = node.WithDefault(null);
                 }
 
+                var retval = SyntaxUtils.GetAttribute(node.AttributeLists, "RetVal");
+                if (headerRetval && retval != null)
+                {
+                    while (SyntaxUtils.GetAttribute(node.AttributeLists, "RetVal") != null)
+                        node = node.WithAttributeLists(SyntaxUtils.RemoveAttribute(node.AttributeLists, "RetVal"));
+                    node = node.AddAttributeLists(SyntaxFactory.AttributeList(SyntaxFactory.SingletonSeparatedList(retval)));
+                }
                 return node;
+            }
+
+            private string[] GetOwnedAnnotationNames(SyntaxList<AttributeListSyntax> attributes) =>
+                attributes.SelectMany(list => list.Attributes)
+                    .Where(attribute => attribute.Name.ToString() == "NativeAnnotation")
+                    .Select(attribute => (attribute.ArgumentList?.Arguments.FirstOrDefault()?.Expression as LiteralExpressionSyntax)?.Token.ValueText)
+                    .Where(payload => payload != null && payload.StartsWith(ParameterAnnotation.Owner, StringComparison.Ordinal) &&
+                        payload != ParameterAnnotation.Owner + "SetLastError" &&
+                        payload != ParameterAnnotation.Owner + "PreserveResult" &&
+                        !IsEnumGroupAnnotation(payload) &&
+                        !payload.StartsWith(ParameterAnnotation.Owner + "AlsoUsableFor(", StringComparison.Ordinal) &&
+                        !payload.StartsWith(ParameterAnnotation.Owner + "ImportLibrary(", StringComparison.Ordinal))
+                    .SelectMany(payload => payload == ProducerAnnotation.Marker ? Array.Empty<string>() :
+                        payload.StartsWith(ProducerAnnotation.Marker + "(", StringComparison.Ordinal) ?
+                        new[] { "RAIIFree", "InvalidHandleValue" } : OwnedParameterNames(payload))
+                    .Distinct(StringComparer.Ordinal).ToArray();
+
+            private IEnumerable<string> OwnedParameterNames(string payload) =>
+                new[] { ParameterAnnotation.Parse(payload) }
+                    .Select(annotation => annotation.AttributeName);
+
+            private static bool IsEnumGroupAnnotation(string payload) =>
+                payload.StartsWith(ParameterAnnotation.Owner + "Enum(", StringComparison.Ordinal) ||
+                payload.StartsWith(ParameterAnnotation.Owner + "FlagsEnum(", StringComparison.Ordinal);
+
+            private string GetHeaderEnumType(SyntaxList<AttributeListSyntax> attributes, string type, string fullName)
+            {
+                var annotation = attributes.SelectMany(list => list.Attributes)
+                    .Where(a => a.Name.ToString() == "NativeAnnotation")
+                    .Select(a => (a.ArgumentList?.Arguments.FirstOrDefault()?.Expression as LiteralExpressionSyntax)?.Token.ValueText)
+                    .Where(p => p != null && p.StartsWith(ParameterAnnotation.Owner + "AssociatedEnum(", StringComparison.Ordinal))
+                    .Select(ParameterAnnotation.Parse).SingleOrDefault();
+                // Associations describe a projection choice, not a native use of the group typedef.
+                if (annotation.EnumName != null) return null;
+                string enumName = SyntaxUtils.GetNativeTypeNameFromAttributesLists(attributes)?.TrimEnd('*', ' ');
+                if (enumName == null || !this.headerEnumNames.Contains(enumName)) return null;
+                string result = enumName + new string('*', type.Length - type.TrimEnd('*').Length);
+                this.GetRemapInfo(fullName, attributes, out var remappedAttributes, type, out var remappedType, out _);
+                if (remappedType != null && remappedType != result)
+                    throw new FormatException($"Configured type for '{fullName}' conflicts with header enum group '{enumName}'.");
+                foreach (var association in (remappedAttributes ?? new List<AttributeSyntax>())
+                    .Where(attribute => attribute.Name.ToString() is "AssociatedEnum" or "AssociatedEnumAttribute"))
+                    if (association.ArgumentList?.Arguments.Count != 1 ||
+                        association.ArgumentList.Arguments[0].Expression is not LiteralExpressionSyntax literal ||
+                        literal.Token.ValueText != enumName)
+                        throw new FormatException($"Configured association for '{fullName}' conflicts with header enum group '{enumName}'.");
+                return result;
+            }
+
+            private static void RemoveHeaderAssociation(List<AttributeSyntax> attributes) =>
+                attributes?.RemoveAll(attribute => attribute.Name.ToString() is "AssociatedEnum" or "AssociatedEnumAttribute");
+
+            private static bool MatchesAttributeName(AttributeSyntax attribute, string name, string suffix = "")
+            {
+                string attributeName = attribute.Name.ToString();
+                return attributeName == name + suffix || attributeName == name + "Attribute" + suffix;
+            }
+
+            private static long? InvalidHandleValue(AttributeSyntax attribute)
+            {
+                var args = attribute.ArgumentList;
+                if (args?.Arguments.Count != 1 || args.ContainsDiagnostics ||
+                    args.Arguments[0] is not { NameEquals: null, NameColon: null } argument)
+                    return null;
+
+                var expression = argument.Expression;
+                bool negative = expression.IsKind(SyntaxKind.UnaryMinusExpression);
+                if (negative || expression.IsKind(SyntaxKind.UnaryPlusExpression))
+                    expression = ((PrefixUnaryExpressionSyntax)expression).Operand;
+                if (expression is not LiteralExpressionSyntax literal || !literal.IsKind(SyntaxKind.NumericLiteralExpression))
+                    return null;
+                // The magnitude of the decimal long.MinValue literal is itself unsigned.
+                if (negative && literal.Token.Value is 9223372036854775808UL)
+                    return long.MinValue;
+                if (literal.Token.Value is not (int or uint or long))
+                    return null;
+                long value = Convert.ToInt64(literal.Token.Value);
+                return negative ? -value : value;
+            }
+
+            private static void VerifyOwnedRemaps(string fullName, string[] ownedNames,
+                SyntaxList<AttributeListSyntax> attributes, List<AttributeSyntax> remaps)
+            {
+                foreach (var ownedName in ownedNames)
+                {
+                    var existing = attributes.SelectMany(list => list.Attributes)
+                        .Where(attribute => attribute.Name.ToString() == ownedName).ToArray();
+                    var matching = (remaps ?? Enumerable.Empty<AttributeSyntax>())
+                        .Where(remap => MatchesAttributeName(remap, ownedName)).ToArray();
+                    foreach (var remap in remaps ?? Enumerable.Empty<AttributeSyntax>())
+                        if (MatchesAttributeName(remap, ownedName, EncodeHelpers.AttributeToRemoveSuffix))
+                            throw new FormatException($"{fullName}: legacy remap conflicts with native {ownedName}.");
+                    // Parameterless enum markers are idempotent, unlike ordered repeated value facts.
+                    bool matchingEnumMarker = (ownedName is "Flags" or "ScopedEnum") && existing.Length == 1 &&
+                        (existing[0].ArgumentList == null || existing[0].ArgumentList.Arguments.Count == 0) &&
+                        matching.All(remap => remap.ArgumentList == null || remap.ArgumentList.Arguments.Count == 0);
+                    if (matching.Length != 0 && !matchingEnumMarker && (matching.Length != existing.Length ||
+                        matching.Where((remap, index) => ownedName == "InvalidHandleValue"
+                            ? InvalidHandleValue(existing[index]) is not long value || InvalidHandleValue(remap) != value
+                            : !SyntaxFactory.AreEquivalent(existing[index].ArgumentList, remap.ArgumentList)).Any()))
+                        throw new FormatException($"{fullName}: legacy remap conflicts with native {ownedName}.");
+                    // Keep the entire native ordered group, including repeated invalid values.
+                    remaps?.RemoveAll(remap => matching.Contains(remap));
+                }
+            }
+
+            private static void VerifyAssociatedStorage(string fullName, string[] ownedNames, string nativeType, string remappedType)
+            {
+                if (ownedNames.Contains("AssociatedEnum", StringComparer.Ordinal) &&
+                    remappedType != null && remappedType != nativeType)
+                    throw new FormatException($"{fullName}: legacy type remap conflicts with native AssociatedEnum storage '{nativeType}'.");
             }
 
             public override SyntaxNode VisitStructDeclaration(StructDeclarationSyntax node)
             {
                 // If the struct is empty and we found a non-empty struct in all the source files, delete it
-                if (SyntaxUtils.IsEmptyStruct(node) && this.nonEmptyStructs.Contains(node.Identifier.ValueText))
+                if (SyntaxUtils.IsEmptyStruct(node) && this.nonEmptyStructs.Contains(node.Identifier.ValueText) &&
+                    !node.Modifiers.Any(token => token.IsKind(SyntaxKind.PartialKeyword)))
                 {
                     return null;
                 }
@@ -241,6 +375,19 @@ namespace ClangSharpSourceToWinmd
 
                 if (this.GetRemapInfo(fullName, node.AttributeLists, out var listAttributes, null, out _, out string newName))
                 {
+                    // Definition-wide documentation belongs to the compiler declaration, not its legacy facts partial.
+                    if (System.IO.Path.GetFileName(node.SyntaxTree.FilePath) == "autotypes.modified.cs" && node.Members.Count == 0 &&
+                        this.nativeTypedefs.ContainsKey(SyntaxUtils.GetEnclosingNamespace(node) + "." + name))
+                        listAttributes?.RemoveAll(attribute => attribute.Name.ToString() is "Documentation" or "DocumentationAttribute");
+                    if (node.SyntaxTree.FilePath.EndsWith(".headerTypedefs.modified.cs", StringComparison.Ordinal))
+                    {
+                        var ownedNames = node.AttributeLists.SelectMany(list => list.Attributes)
+                            .Select(attribute => attribute.Name.ToString())
+                            .Where(name => name is "NativeTypedef" or "AlsoUsableFor").ToArray();
+                        var location = node.GetLocation().GetMappedLineSpan();
+                        VerifyOwnedRemaps($"{location.Path}:{location.StartLinePosition.Line + 1}:{location.StartLinePosition.Character + 1}: {fullName}",
+                            ownedNames, node.AttributeLists, listAttributes);
+                    }
                     node = (StructDeclarationSyntax)base.VisitStructDeclaration(node);
                     node = node.WithAttributeLists(FixRemappedAttributes(node.AttributeLists, listAttributes));
 
@@ -263,18 +410,33 @@ namespace ClangSharpSourceToWinmd
 
                 string localName = node.Declaration.Variables.First().Identifier.ValueText;
 
-                // If it's a constant, ignore it if it's already part of an enum
                 if (node.Modifiers.ToString() == "public const")
                 {
+                    // Only generated header backing constants must survive until expression binding.
+                    if (node.SyntaxTree.FilePath.EndsWith(".headerConstants.modified.cs", StringComparison.Ordinal))
+                        return node;
                     if (this.enumMemberNames.Contains(localName))
-                    {
                         return null;
-                    }
                 }
 
                 string fullName = GetFullNameWithoutArchSuffix(node);
 
+                string nativeStorage = null;
+                if (node.Modifiers.Any(SyntaxKind.ConstKeyword))
+                {
+                    this.TryGetNativeScalarStorage(node.Declaration.Type, out nativeStorage);
+                    node = node.WithDeclaration(this.RewriteNativeScalarConstantCasts(node.Declaration));
+                }
+
                 this.GetRemapInfo(fullName, node.AttributeLists, out var listAttributes, node.Declaration.Type.ToString(), out string newType, out string newName);
+                newType ??= nativeStorage;
+                string headerType = this.GetHeaderEnumType(node.AttributeLists, node.Declaration.Type.ToString(), fullName);
+                VerifyAssociatedStorage(fullName, GetOwnedAnnotationNames(node.AttributeLists), node.Declaration.Type.ToString(), newType);
+                if (headerType != null)
+                {
+                    newType = headerType;
+                    RemoveHeaderAssociation(listAttributes);
+                }
 
                 // ClangSharp mistakenly emits string[] for WCHAR[] Foo = "Bar".
                 // Change it to string
@@ -378,7 +540,9 @@ namespace ClangSharpSourceToWinmd
                     }
                 }
 
+                var ownedNames = GetOwnedAnnotationNames(node.AttributeLists);
                 node = (FieldDeclarationSyntax)base.VisitFieldDeclaration(node);
+                VerifyOwnedRemaps(fullName, ownedNames, node.AttributeLists, listAttributes);
                 node = node.WithAttributeLists(FixRemappedAttributes(node.AttributeLists, listAttributes));
 
                 var firstVar = node.Declaration.Variables.First();
@@ -397,10 +561,48 @@ namespace ClangSharpSourceToWinmd
                 return node;
             }
 
+            private T RewriteNativeScalarConstantCasts<T>(T node) where T : SyntaxNode
+            {
+                // Native integral casts truncate even without an enclosing C# unchecked expression.
+                return node.ReplaceNodes(node.DescendantNodes().OfType<CastExpressionSyntax>(),
+                    (original, rewritten) => this.TryGetNativeScalarStorage(original.Type, out string storage)
+                        ? SyntaxFactory.CheckedExpression(SyntaxKind.UncheckedExpression,
+                            rewritten.WithType(SyntaxFactory.ParseTypeName(storage)))
+                        : rewritten);
+            }
+
+            private bool TryGetNativeScalarStorage(TypeSyntax type, out string storage)
+            {
+                if (type is PredefinedTypeSyntax || this.nativeTypedefs.Count == 0)
+                {
+                    storage = null;
+                    return false;
+                }
+                string name = type.ToString().Replace("global::", "", StringComparison.Ordinal);
+                bool found = this.nativeTypedefs.TryGetValue(name, out storage) ||
+                    this.nativeTypedefs.TryGetValue(SyntaxUtils.GetEnclosingNamespace(type) + "." + name, out storage) ||
+                    this.requiredNamespaces.TryGetValue(name, out string owner) &&
+                        this.nativeTypedefs.TryGetValue(owner + "." + name, out storage);
+                if (!found)
+                {
+                    var matches = this.usingNamespaces.Select(ns => this.nativeTypedefs.GetValueOrDefault(ns + "." + name))
+                        .Where(value => value != null).ToArray();
+                    if (matches.Length > 1)
+                        throw new FormatException($"{type.GetLocation().GetMappedLineSpan()}: Ambiguous native typedef constant type '{name}'.");
+                    if (matches.Length == 1) storage = matches[0];
+                }
+                if (storage is "sbyte" or "byte" or "short" or "ushort" or "int" or "uint" or "long" or "ulong")
+                    return true;
+                storage = null;
+                return false;
+            }
+
             public override SyntaxNode VisitAttributeList(AttributeListSyntax node)
             {
                 var firstAttr = node.Attributes[0];
                 var attrName = firstAttr.Name.ToString();
+                var payload = attrName == "NativeAnnotation" ?
+                    (firstAttr.ArgumentList?.Arguments.FirstOrDefault()?.Expression as LiteralExpressionSyntax)?.Token.ValueText : null;
 
                 switch (attrName)
                 {
@@ -469,6 +671,87 @@ namespace ClangSharpSourceToWinmd
 
                     case "NativeAnnotation":
                     {
+                        if (payload != null && payload.StartsWith(ParameterAnnotation.Owner, StringComparison.Ordinal))
+                        {
+                            if (node.Parent is EnumDeclarationSyntax &&
+                                payload is ParameterAnnotation.Owner + "Flags" or ParameterAnnotation.Owner + "ScopedEnum")
+                                return null;
+                            if (payload == ParameterAnnotation.Owner + "SetLastError") return null;
+                            if (payload.StartsWith(ParameterAnnotation.Owner + "ImportLibrary(", StringComparison.Ordinal)) return null;
+                            // Typedef facts are resolved on the compiler-owned nominal declaration, not propagated uses.
+                            if (payload.StartsWith(ParameterAnnotation.Owner + "AlsoUsableFor(", StringComparison.Ordinal)) return null;
+                            if (IsEnumGroupAnnotation(payload)) return null;
+                            if (payload.StartsWith(AssociatedConstantAnnotation.Prefix, StringComparison.Ordinal))
+                            {
+                                if (node.Parent is not EnumDeclarationSyntax)
+                                    throw new FormatException($"AssociatedConstant requires a generated enum: {payload}");
+                                string name = AssociatedConstantAnnotation.Parse(payload);
+                                return SyntaxFactory.AttributeList(SyntaxFactory.SingletonSeparatedList(
+                                    SyntaxFactory.Attribute(SyntaxFactory.ParseName("AssociatedConstant"),
+                                        SyntaxFactory.ParseAttributeArgumentList("(\"" + name + "\")"))));
+                            }
+                            if (payload == ParameterAnnotation.Owner + "PreserveResult")
+                            {
+                                if (node.Parent is not MethodDeclarationSyntax &&
+                                    node.Parent is not DelegateDeclarationSyntax)
+                                    throw new FormatException($"PreserveResult requires a generated method: {payload}");
+                                // C# delegates have no method attribute target. Keep the existing compiler
+                                // carrier until the emitter writes Invoke, rather than annotating the typedef.
+                                return SyntaxFactory.AttributeList(SyntaxFactory.SingletonSeparatedList(
+                                    node.Parent is DelegateDeclarationSyntax ?
+                                        SyntaxFactory.Attribute(SyntaxFactory.ParseName("CppAttributeList"),
+                                            SyntaxFactory.ParseAttributeArgumentList("(\"Win32Metadata.PreserveResult\")")) :
+                                        SyntaxFactory.Attribute(SyntaxFactory.ParseName("PreserveSig"))));
+                            }
+                            if (payload.StartsWith(ProducerAnnotation.Marker, StringComparison.Ordinal))
+                            {
+                                if (node.Parent is not ParameterSyntax && node.Parent is not MethodDeclarationSyntax &&
+                                    node.Parent is not DelegateDeclarationSyntax)
+                                    throw new FormatException($"Owned producer annotation on an invalid generated target: {payload}");
+                                if (payload == ProducerAnnotation.Marker)
+                                {
+                                    bool resolved = node.Parent.ChildNodes().OfType<AttributeListSyntax>()
+                                        .SelectMany(list => list.Attributes).Any(attribute =>
+                                            attribute.Name.ToString() == "NativeAnnotation" &&
+                                            (attribute.ArgumentList?.Arguments.FirstOrDefault()?.Expression as LiteralExpressionSyntax)?
+                                                .Token.ValueText.StartsWith(ProducerAnnotation.Marker + "(", StringComparison.Ordinal) == true);
+                                    if (!resolved)
+                                        throw new FormatException("RAIIFree reached the emitter without compiler-resolved producer facts.");
+                                    return null;
+                                }
+                                var producer = ProducerAnnotation.Parse(payload);
+                                var facts = new List<AttributeSyntax>
+                                {
+                                    SyntaxFactory.Attribute(SyntaxFactory.ParseName("RAIIFree"),
+                                        SyntaxFactory.ParseAttributeArgumentList("(\"" + producer.Cleanup + "\")")),
+                                };
+                                facts.AddRange(producer.InvalidValues.Select(value =>
+                                    SyntaxFactory.Attribute(SyntaxFactory.ParseName("InvalidHandleValue"),
+                                        SyntaxFactory.ParseAttributeArgumentList("(" +
+                                            value.ToString(System.Globalization.CultureInfo.InvariantCulture) + "L)"))));
+                                var producerAttributes = SyntaxFactory.AttributeList(SyntaxFactory.SeparatedList(facts));
+                                return node.Parent is ParameterSyntax ? producerAttributes :
+                                    producerAttributes.WithTarget(SyntaxFactory.AttributeTargetSpecifier(SyntaxFactory.Token(SyntaxKind.ReturnKeyword)));
+                            }
+                            var annotation = ParameterAnnotation.Parse(payload);
+                            // Promoted ref properties mirror anonymous-record fields; the
+                            // association is emitted only on the defining storage field.
+                            if (annotation.Kind == ParameterAnnotationKind.AssociatedEnum &&
+                                node.Parent is PropertyDeclarationSyntax { Type: RefTypeSyntax })
+                                return null;
+                            if (node.Parent is not ParameterSyntax &&
+                                !(annotation.Kind == ParameterAnnotationKind.AssociatedEnum &&
+                                (node.Parent is MethodDeclarationSyntax || node.Parent is FieldDeclarationSyntax)))
+                                throw new FormatException($"Owned parameter annotation on an invalid generated target: {payload}");
+                            var args = annotation.EnumName == null ? null :
+                                SyntaxFactory.AttributeArgumentList(SyntaxFactory.SingletonSeparatedList(
+                                    SyntaxFactory.AttributeArgument(SyntaxFactory.LiteralExpression(
+                                        SyntaxKind.StringLiteralExpression, SyntaxFactory.Literal(annotation.EnumName)))));
+                            var result = SyntaxFactory.AttributeList(SyntaxFactory.SingletonSeparatedList(
+                                SyntaxFactory.Attribute(SyntaxFactory.ParseName(annotation.AttributeName), args)));
+                            return node.Parent is MethodDeclarationSyntax ?
+                                result.WithTarget(SyntaxFactory.AttributeTargetSpecifier(SyntaxFactory.Token(SyntaxKind.ReturnKeyword))) : result;
+                        }
                         return null;
                     }
 
@@ -483,11 +766,39 @@ namespace ClangSharpSourceToWinmd
 
             public override SyntaxNode VisitEnumDeclaration(EnumDeclarationSyntax node)
             {
+                var nativePayloads = node.AttributeLists.SelectMany(list => list.Attributes)
+                    .Where(attribute => attribute.Name.ToString() == "NativeAnnotation")
+                    .Select(attribute => (attribute.ArgumentList?.Arguments.FirstOrDefault()?.Expression as LiteralExpressionSyntax)?.Token.ValueText)
+                    .ToArray();
+                var associatedConstants = nativePayloads
+                    .Where(payload => payload != null && payload.StartsWith(AssociatedConstantAnnotation.Prefix, StringComparison.Ordinal))
+                    .Select(AssociatedConstantAnnotation.Parse).ToArray();
+                bool headerGroup = node.SyntaxTree.FilePath.EndsWith(".headerEnums.modified.cs", StringComparison.Ordinal);
                 node = (EnumDeclarationSyntax)base.VisitEnumDeclaration(node);
 
                 var enumName = node.Identifier.ValueText;
                 if (this.GetRemapInfo(enumName, node.AttributeLists, out var listAttributes, null, out _, out _))
                 {
+                    var nativeEnumFacts = node.AttributeLists.SelectMany(list => list.Attributes)
+                        .Select(attribute => attribute.Name.ToString())
+                        .Where(name => (name is "Flags" or "ScopedEnum") &&
+                            (headerGroup || nativePayloads.Contains(ParameterAnnotation.Owner + name)))
+                        .Distinct(StringComparer.Ordinal).ToArray();
+                    VerifyOwnedRemaps(enumName, nativeEnumFacts, node.AttributeLists, listAttributes);
+                    if (associatedConstants.Length != 0 && listAttributes != null)
+                    {
+                        var legacy = listAttributes.Where(attribute => MatchesAttributeName(attribute, "AssociatedConstant")).ToArray();
+                        if (listAttributes.Any(attribute => MatchesAttributeName(attribute,
+                            "AssociatedConstant", EncodeHelpers.AttributeToRemoveSuffix)) ||
+                            legacy.Length != 0 && (legacy.Length != associatedConstants.Length ||
+                            legacy.Select(attribute => (attribute.ArgumentList?.Arguments.FirstOrDefault()?.Expression as LiteralExpressionSyntax)?
+                                .Token.ValueText).Distinct(StringComparer.Ordinal).Count() != legacy.Length ||
+                            legacy.Any(attribute => attribute.ArgumentList?.Arguments.Count != 1 ||
+                                attribute.ArgumentList.Arguments[0].Expression is not LiteralExpressionSyntax literal ||
+                                !associatedConstants.Contains(literal.Token.ValueText, StringComparer.Ordinal))))
+                            throw new FormatException($"{enumName}: legacy remap conflicts with native AssociatedConstant.");
+                        listAttributes.RemoveAll(attribute => legacy.Contains(attribute));
+                    }
                     node = node.WithAttributeLists(FixRemappedAttributes(node.AttributeLists, listAttributes));
                 }
 
@@ -528,6 +839,9 @@ namespace ClangSharpSourceToWinmd
                 string fullName = GetFullNameWithoutArchSuffix(node);
 
                 this.GetRemapInfo(fullName, node.AttributeLists, out var listAttributes, string.Empty, out string newType, out string newName);
+
+                if (node.EqualsValue != null)
+                    node = node.WithEqualsValue(this.RewriteNativeScalarConstantCasts(node.EqualsValue));
 
                 node = (EnumMemberDeclarationSyntax)base.VisitEnumMemberDeclaration(node);
                 node = node.WithAttributeLists(FixRemappedAttributes(node.AttributeLists, listAttributes));
@@ -638,7 +952,8 @@ namespace ClangSharpSourceToWinmd
                 }
 
                 var isInterface = node.Parent is StructDeclarationSyntax;
-
+                var ownedReturnNames = GetOwnedAnnotationNames(node.AttributeLists);
+                string headerReturnType = this.GetHeaderEnumType(node.AttributeLists, node.ReturnType.ToString(), fixedFullName + "::return");
                 node = (MethodDeclarationSyntax)base.VisitMethodDeclaration(node);
 
                 // Add Ansi or Unicode attributes to -A/-W APIs.
@@ -685,6 +1000,9 @@ namespace ClangSharpSourceToWinmd
                 // Find remap info for the return parameter for this method and apply any that we find
                 if (this.GetRemapInfo(returnFullName, node.AttributeLists, out var listAttributes, nodeReturnType, out var newType, out _))
                 {
+                    VerifyAssociatedStorage(returnFullName, ownedReturnNames, nodeReturnType, newType);
+                    VerifyOwnedRemaps(returnFullName, ownedReturnNames, node.AttributeLists, listAttributes);
+                    if (headerReturnType != null) RemoveHeaderAssociation(listAttributes);
                     var target = SyntaxFactory.AttributeTargetSpecifier(SyntaxFactory.Token(SyntaxKind.ReturnKeyword));
                     node = node.WithAttributeLists(FixRemappedAttributes(node.AttributeLists, listAttributes, target));
 
@@ -694,6 +1012,8 @@ namespace ClangSharpSourceToWinmd
                     }
                 }
 
+                if (headerReturnType != null)
+                    node = node.WithReturnType(SyntaxFactory.ParseTypeName(headerReturnType).WithTrailingTrivia(SyntaxFactory.Space));
                 return node;
             }
 
@@ -833,7 +1153,7 @@ namespace ClangSharpSourceToWinmd
                 return metadataType;
             }
 
-            private void AddNativeArrayInfoAttribute(bool alreadyConst, string nativeTypeName, List<AttributeSyntax> attrsList)
+            private void AddNativeArrayInfoAttribute(bool alreadyConst, bool alreadyDoubleNull, string nativeTypeName, List<AttributeSyntax> attrsList)
             {
                 if (string.IsNullOrWhiteSpace(nativeTypeName))
                 {
@@ -854,7 +1174,7 @@ namespace ClangSharpSourceToWinmd
                         attrsList.Add(SyntaxFactory.Attribute(SyntaxFactory.ParseName("NotNullTerminated")));
                     }
 
-                    if (isNullNullTerminated)
+                    if (isNullNullTerminated && !alreadyDoubleNull)
                     {
                         attrsList.Add(SyntaxFactory.Attribute(SyntaxFactory.ParseName("NullNullTerminated")));
                     }
@@ -878,7 +1198,25 @@ namespace ClangSharpSourceToWinmd
 
                 List<AttributeSyntax> attributeNodes = new List<AttributeSyntax>();
 
-                this.AddNativeArrayInfoAttribute(alreadyConst, nativeType, attributeNodes);
+                var sourceList = (AttributeListSyntax)nativeTypeNameAttr.Parent;
+                string targetName = sourceList.Target?.Identifier.ValueText;
+                bool alreadyDoubleNull = sourceList.Parent.ChildNodes().OfType<AttributeListSyntax>()
+                    .Any(list => list.Attributes.Any(attribute =>
+                    {
+                        bool sameTarget = list.Target?.Identifier.ValueText == targetName;
+                        if (attribute.Name.ToString() == "NullNullTerminated")
+                            return sameTarget && (attribute.ArgumentList == null || attribute.ArgumentList.Arguments.Count == 0);
+                        if (attribute.Name.ToString() != "CppAttributeList" ||
+                            attribute.ArgumentList?.Arguments.FirstOrDefault()?.Expression is not LiteralExpressionSyntax literal)
+                            return false;
+                        bool salTarget = sameTarget || targetName == "return" && list.Target == null &&
+                            sourceList.Parent is MethodDeclarationSyntax or DelegateDeclarationSyntax;
+                        return salTarget && literal.Token.Text[1..^1].Split('^')
+                            .Where(text => text.StartsWith("Name=SAL_name;", StringComparison.Ordinal))
+                            .Select(SalAttribute.CreateFromCppAttribute)
+                            .Any(annotation => annotation.P1 == "_NullNull_terminated_");
+                    }));
+                this.AddNativeArrayInfoAttribute(alreadyConst, alreadyDoubleNull, nativeType, attributeNodes);
                 attributeNodes.Insert(0, nativeTypeNameAttr);
 
                 var ret = SyntaxFactory.AttributeList(SyntaxFactory.SeparatedList(attributeNodes));
@@ -898,6 +1236,15 @@ namespace ClangSharpSourceToWinmd
             {
                 if (cppAttrList.Parent is not ParameterSyntax paramNode)
                 {
+                    string text = (cppAttrList.Attributes[0].ArgumentList?.Arguments[0].Expression as LiteralExpressionSyntax)?.Token.ValueText;
+                    if (text != null && text.Contains("_NullNull_terminated_", StringComparison.Ordinal) &&
+                        cppAttrList.Parent is MethodDeclarationSyntax or DelegateDeclarationSyntax or FieldDeclarationSyntax)
+                    {
+                        var result = SyntaxFactory.AttributeList(SyntaxFactory.SingletonSeparatedList(
+                            SyntaxFactory.Attribute(SyntaxFactory.ParseName("NullNullTerminated"))));
+                        return cppAttrList.Parent is FieldDeclarationSyntax ? result :
+                            result.WithTarget(SyntaxFactory.AttributeTargetSpecifier(SyntaxFactory.Token(SyntaxKind.ReturnKeyword)));
+                    }
                     return null;
                 }
 
@@ -922,6 +1269,7 @@ namespace ClangSharpSourceToWinmd
                 bool? post = null;
 
                 var salAttrs = GetSalAttributes(salText);
+                var rpc = salAttrs.FirstOrDefault(a => a.Name == "SAL_name" && a.P1.StartsWith("__RPC__", StringComparison.Ordinal));
                 isNullNullTerminated = salAttrs.Any(a => a.Name == "SAL_name" && a.P1 == "_NullNull_terminated_");
 
                 foreach (var salAttr in salAttrs)
@@ -930,43 +1278,9 @@ namespace ClangSharpSourceToWinmd
                     {
                         if (salAttr.P1.StartsWith("__RPC__"))
                         {
-                            // TODO: Handle ecount, xcount and others that deal with counts
-                            bool deref = false;
-
-                            string[] parts = salAttr.P1.Split('_');
-                            foreach (var part in parts)
-                            {
-                                switch (part)
-                                {
-                                    case "deref":
-                                        deref = true;
-                                        break;
-
-                                    case "in":
-                                        isIn = true;
-                                        break;
-
-                                    case "out":
-                                        isOut = true;
-                                        break;
-
-                                    case "inout":
-                                        isIn = isOut = true;
-                                        break;
-
-                                    case "opt":
-                                        // As per rpcsal.h, deref_opt means input optional but deref_***_opt doesn't
-                                        if (deref && (isIn || isOut))
-                                        {
-                                            continue;
-                                        }
-
-                                        isOpt = true;
-                                        break;
-                                }
-                            }
-
-                            break;
+                            // Keep reading the compiler-expanded SAL count expressions.
+                            // RPC direction and storage optionality are resolved independently below.
+                            continue;
                         }
                         else if (salAttr.P1 == "_Maybenull_" || salAttr.P1 == "_Pre_maybenull_" || salAttr.P1 == "_Pre_null_")
                         {
@@ -976,7 +1290,7 @@ namespace ClangSharpSourceToWinmd
                             continue;
                         }
 
-                        if (salAttr.P1.Contains("_opt"))
+                        if (rpc == null && salAttr.P1.Contains("_opt"))
                         {
                             isOpt = true;
                         }
@@ -1051,6 +1365,17 @@ namespace ClangSharpSourceToWinmd
 
                         continue;
                     }
+                }
+
+                if (rpc != null)
+                {
+                    string name = rpc.P1.Substring("__RPC__".Length);
+                    var parts = name.Split('_');
+                    isIn = parts.Contains("in") || parts.Contains("inout");
+                    isOut = parts.Contains("out") || parts.Contains("inout");
+                    // A nullable dereferenced value is not optional caller storage.
+                    isOpt = name.StartsWith("deref_opt_", StringComparison.Ordinal) ||
+                        !name.StartsWith("deref_", StringComparison.Ordinal) && parts.Contains("opt");
                 }
 
                 // If we didn't add marshal as yet, try again without using pre
@@ -1200,6 +1525,8 @@ namespace ClangSharpSourceToWinmd
                 {
                     foreach (var attr in salArgsText.Split('^'))
                     {
+                        // Owned annotations are also transported individually as NativeAnnotation.
+                        if (!attr.StartsWith("Name=SAL_", StringComparison.Ordinal)) continue;
                         var salAttr = SalAttribute.CreateFromCppAttribute(attr);
                         if (salAttr != null)
                         {

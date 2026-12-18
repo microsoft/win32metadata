@@ -6,6 +6,8 @@ using System.IO.Abstractions;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 
 namespace MetadataUtils
 {
@@ -90,8 +92,14 @@ namespace MetadataUtils
             private WildcardDictionary requiredNamespaces;
             private Dictionary<string, string> scannedNamesToNamespaces;
             private Dictionary<string, string> writtenConstants;
+            private HashSet<string> deferredHeaderGlobals = new(StringComparer.Ordinal);
+            private HashSet<string> compilerOnlyConstants = new(StringComparer.Ordinal);
+            private Dictionary<string, string> compilerConstantTypes = new(StringComparer.Ordinal);
+            private ScraperUtils.HeaderConstantOrigin[] headerConstantOrigins = Array.Empty<ScraperUtils.HeaderConstantOrigin>();
 
             private List<EnumObject> enumObjectsFromJsons = new();
+            private HashSet<string> headerEnumMemberNames = new(StringComparer.Ordinal);
+            private HashSet<string> headerEnumMemberIdentities = new(StringComparer.Ordinal);
             private Dictionary<string, string> withTypes;
             private Dictionary<string, string> withAttributes;
 
@@ -146,9 +154,12 @@ namespace MetadataUtils
 
                 this.regexConstHelper = new RegexConstHelper(regexConstMakers, this);
 
+                ScraperUtils.InitializeHeaderGlobalBindings(scraperOutputDir);
                 this.scannedNamesToNamespaces = ScraperUtils.GetNameToNamespaceMap(scraperOutputDir);
 
-                this.writtenConstants = ScraperUtils.GetConstants(scraperOutputDir);
+                this.writtenConstants = ScraperUtils.GetConstants(scraperOutputDir, out this.deferredHeaderGlobals,
+                    out this.compilerOnlyConstants, out this.compilerConstantTypes);
+                this.headerConstantOrigins = ScraperUtils.GetHeaderConstantOrigins(scraperOutputDir);
 
                 this.CleanExistingFiles();
 
@@ -157,6 +168,10 @@ namespace MetadataUtils
                 this.ScrapeConstantsFromTraversedFiles(traversedHeaderToNamespaceMap);
 
                 this.WriteEnumsAndRemaps(remaps);
+
+                this.Dispose();
+                ScraperUtils.ProjectHeaderGlobalBindings(scraperOutputDir);
+                ScraperUtils.PreserveOrdinaryConstantOwnership(scraperOutputDir);
 
                 return new ScraperResults(this.output);
             }
@@ -332,7 +347,7 @@ namespace MetadataUtils
 
             private void AddCtlCodeConstant(string originalNamespace, string name, string deviceType, string function, string method, string access)
             {
-                if (this.writtenConstants.ContainsKey(name))
+                if (this.ConstantAlreadyWritten(name))
                 {
                     return;
                 }
@@ -350,7 +365,7 @@ namespace MetadataUtils
 
             private void AddConstantValue(string originalNamespace, string type, string name, string valueText, string context = "")
             {
-                if (this.writtenConstants.ContainsKey(name))
+                if (this.ConstantAlreadyWritten(name))
                 {
                     return;
                 }
@@ -361,11 +376,22 @@ namespace MetadataUtils
                 this.writtenConstants.Add(name, type);
             }
 
+            private bool ConstantAlreadyWritten(string name)
+            {
+                // Header globals seed alias types, but remain fallbacks until an ordinary declaration is emitted.
+                if (this.deferredHeaderGlobals.Remove(name))
+                {
+                    this.writtenConstants.Remove(name);
+                }
+
+                return this.writtenConstants.ContainsKey(name);
+            }
+
             private void AddConstantGuid(string defineGuidKeyword, string originalNamespace, string line)
             {
                 int firstComma = line.IndexOf(',');
                 string name = line.Substring(0, firstComma).Trim();
-                if (this.writtenConstants.ContainsKey(name))
+                if (this.ConstantAlreadyWritten(name))
                 {
                     return;
                 }
@@ -414,7 +440,7 @@ namespace MetadataUtils
 
             private void AddConstantInteger(string originalNamespace, string nativeTypeName, string name, string valueText)
             {
-                if (this.writtenConstants.ContainsKey(name))
+                if (this.ConstantAlreadyWritten(name))
                 {
                     return;
                 }
@@ -429,7 +455,7 @@ namespace MetadataUtils
 
             private void AddConstantShort(string originalNamespace, string nativeTypeName, string name, string valueText)
             {
-                if (this.writtenConstants.ContainsKey(name))
+                if (this.ConstantAlreadyWritten(name))
                 {
                     return;
                 }
@@ -484,6 +510,12 @@ namespace MetadataUtils
             {
                 // Load the enums scraped from the docs
                 this.enumObjectsFromJsons = this.LoadEnumsFromJsonFiles(enumJsonFiles);
+                var headerEnums = Directory.GetFiles(this.scraperOutputDir, "*.headerEnums.cs", SearchOption.AllDirectories)
+                    .SelectMany(EnumObject.LoadFromFile).ToArray();
+                this.headerEnumMemberNames = headerEnums.SelectMany(group => group.members)
+                    .Select(member => member.name).ToHashSet(StringComparer.Ordinal);
+                this.headerEnumMemberIdentities = headerEnums.SelectMany(group =>
+                    group.members.Select(member => group.@namespace + "." + member.name)).ToHashSet(StringComparer.Ordinal);
 
                 // Load a map from member names to enum obj
                 this.LoadMemberNameToEnumObjMap(this.enumObjectsFromJsons);
@@ -925,9 +957,35 @@ namespace MetadataUtils
 
                                 matchedToOtherName = true;
 
-                                // Only use a constant as the value if we have seen the constant before
-                                // and we know its type
-                                if (this.writtenConstants.TryGetValue(otherName, out var otherType))
+                                // Compiler-only enum members are binding facts, not public constant targets.
+                                string otherType = null;
+                                if (this.compilerOnlyConstants.Contains(otherName))
+                                {
+                                    string identity = currentNamespace + "." + otherName;
+                                    if (this.headerEnumMemberIdentities.Contains(identity))
+                                        this.compilerConstantTypes.TryGetValue(identity, out otherType);
+                                    if (otherType == null)
+                                    {
+                                        var origins = this.headerConstantOrigins.Where(origin => origin.Name == otherName &&
+                                            string.Equals(origin.Header, Path.GetFullPath(header), StringComparison.OrdinalIgnoreCase) &&
+                                            this.headerEnumMemberIdentities.Contains(origin.Namespace + "." + otherName) &&
+                                            this.compilerConstantTypes.TryGetValue(origin.Namespace + "." + otherName, out string type) &&
+                                            type == origin.Type).ToArray();
+                                        var owners = origins.Select(origin => (origin.Namespace, origin.Type, origin.Value)).Distinct().ToArray();
+                                        if (owners.Length > 1)
+                                            throw new InvalidOperationException($"Ambiguous native binding ownership for '{otherName}' in '{header}'.");
+                                        if (owners.Length == 1)
+                                        {
+                                            otherType = owners[0].Type;
+                                            otherName = "global::" + owners[0].Namespace + ".Apis." + otherName;
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    this.writtenConstants.TryGetValue(otherName, out otherType);
+                                }
+                                if (otherType != null)
                                 {
                                     // Skip guids for now
                                     if (otherType != "Guid")
@@ -1020,7 +1078,7 @@ namespace MetadataUtils
 
                         // If we haven't used the member to update an enum, skip it...
                         // ...unless it's an HRESULT. Always emit them as constants too
-                        if (match.Success && (!updatedEnum || nativeTypeName != null))
+                        if (match.Success && (!updatedEnum || nativeTypeName != null || this.headerEnumMemberNames.Contains(name)))
                         {
                             // Only add the constant if it's not part of a manual enum
                             if (!manualEnumMemberNames.Contains(name))
@@ -1094,6 +1152,14 @@ namespace MetadataUtils
             private void WriteEnumsAndRemaps(
                 Dictionary<string, string> remaps)
             {
+                var headerEnums = new Dictionary<string, List<EnumObject>>(StringComparer.Ordinal);
+                foreach (string file in Directory.GetFiles(this.scraperOutputDir, "*.headerEnums.cs", SearchOption.AllDirectories))
+                    foreach (var group in EnumObject.LoadFromFile(file))
+                    {
+                        if (!headerEnums.TryGetValue(group.name, out var existing))
+                            headerEnums.Add(group.name, existing = new List<EnumObject>());
+                        existing.Add(group);
+                    }
                 // Output the enums and the rsp entries that map parameters and fields to use
                 // enum names
                 var enumRemapsFileName = Path.Combine(this.scraperOutputDir, "enumsRemap.rsp");
@@ -1106,6 +1172,10 @@ namespace MetadataUtils
                     // For each enum object...
                     foreach (EnumObject obj in this.enumObjectsFromJsons)
                     {
+                        List<EnumObject> headerEnum = null;
+                        bool headerAuthored = obj.name != null && headerEnums.TryGetValue(obj.name, out headerEnum);
+                        if (headerAuthored)
+                            foreach (var group in headerEnum) VerifyHeaderEnum(group, obj);
                         string foundNamespace = obj.@namespace;
                         List<string> remapsToAdd = new List<string>();
                         int remapCount = 0;
@@ -1186,7 +1256,11 @@ namespace MetadataUtils
                             this.namespacesToEnumWriters.Add(foundNamespace, enumWriter);
                         }
 
-                        if (obj.name != null)
+                        if (headerAuthored)
+                        {
+                            addedEnum = true;
+                        }
+                        else if (obj.name != null)
                         {
                             if (this.writtenConstants.ContainsKey(obj.name))
                             {
@@ -1230,6 +1304,34 @@ namespace MetadataUtils
                     this.output.AddRange(this.suggestedEnumRenames);
                     this.suggestedEnumRenames.Clear();
                 }
+            }
+
+            private static void VerifyHeaderEnum(EnumObject header, EnumObject legacy)
+            {
+                if (header.flags != legacy.flags || legacy.autoPopulate != null ||
+                    (legacy.@namespace != null && header.@namespace != legacy.@namespace))
+                    throw new FormatException($"Enum group '{header.name}' conflicts with the header definition.");
+                var headerValues = GetEnumValues(header);
+                var legacyValues = GetEnumValues(legacy);
+                if (headerValues.Type != legacyValues.Type || headerValues.Values.Count != legacyValues.Values.Count ||
+                    headerValues.Values.Any(pair => !legacyValues.Values.TryGetValue(pair.Key, out var value) || !Equals(pair.Value, value)))
+                    throw new FormatException($"Enum group '{header.name}' storage, members or values conflict with the header definition.");
+            }
+
+            private static (SpecialType Type, Dictionary<string, object> Values) GetEnumValues(EnumObject group)
+            {
+                if (group.members.Any(member => member.value == null))
+                    throw new FormatException($"Enum group '{group.name}' contains a missing constituent value.");
+                var tree = CSharpSyntaxTree.ParseText("using System;\n" + EnumWriter.GetDeclaration(group));
+                var compilation = CSharpCompilation.Create("EnumDefinition", new[] { tree },
+                    new[] { MetadataReference.CreateFromFile(typeof(object).Assembly.Location) },
+                    new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+                var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
+                if (errors.Length != 0)
+                    throw new FormatException($"Enum group '{group.name}' has unsupported constituent expressions: {string.Join("; ", errors.Select(d => d.ToString()))}");
+                var symbol = compilation.GetTypeByMetadataName(group.name);
+                return (symbol.EnumUnderlyingType.SpecialType, symbol.GetMembers().OfType<IFieldSymbol>()
+                    .Where(field => field.HasConstantValue).ToDictionary(field => field.Name, field => field.ConstantValue, StringComparer.Ordinal));
             }
 
             private class RegexConstMaker

@@ -150,6 +150,8 @@ namespace ClangSharpSourceToWinmd
 
             List<string> modifiedFiles = new List<string>();
             var sourceFiles = Directory.GetFiles(sourceDirectory, "*.cs", SearchOption.AllDirectories).Where(f => IsValidCsSourceFile(f, arch));
+            var headerEnumNames = sourceFiles.Where(f => f.EndsWith(".headerEnums.cs", StringComparison.Ordinal))
+                .SelectMany(EnumObject.LoadFromFile).Select(group => group.name).ToHashSet(StringComparer.Ordinal);
             System.Threading.Tasks.ParallelOptions opt = new System.Threading.Tasks.ParallelOptions();
 
 #if MakeSingleThreaded
@@ -179,6 +181,8 @@ namespace ClangSharpSourceToWinmd
                 modifiedFiles.Add(modifiedFile);
             }
 
+            ScraperUtils.PreserveOrdinaryConstantCompilationOwnership(objDir);
+
             System.Diagnostics.Stopwatch watch = System.Diagnostics.Stopwatch.StartNew();
 
             Console.WriteLine($"  Moving names to correct namespaces...");
@@ -207,7 +211,7 @@ namespace ClangSharpSourceToWinmd
             HashSet<string> enumsMakeFlagsHashSet = enumsMakeFlags != null ? new HashSet<string>(enumsMakeFlags) : new HashSet<string>();
             System.Threading.Tasks.Parallel.ForEach(FilesToTrees(modifiedFiles), opt, (tree) =>
             {
-                var cleanedTree = MetadataSyntaxTreeCleaner.CleanSyntaxTree(tree, remaps, enumAdditions, enumsMakeFlagsHashSet, requiredNamespaces, staticLibs, apiNamesToNamespaces, infoFinder.EmptyStructs, infoFinder.EnumMemberNames, tree.FilePath);
+                var cleanedTree = MetadataSyntaxTreeCleaner.CleanSyntaxTree(tree, remaps, enumAdditions, enumsMakeFlagsHashSet, requiredNamespaces, staticLibs, apiNamesToNamespaces, infoFinder.EmptyStructs, infoFinder.EnumMemberNames, tree.FilePath, headerEnumNames, infoFinder.GetNativeTypedefs(tree.FilePath));
                 WriteTree(cleanedTree, cleanedTree.FilePath);
             });
 
@@ -384,7 +388,7 @@ namespace ClangSharpSourceToWinmd
 
         private static bool IsValidCsSourceFile(string fileName, string arch)
         {
-            if (fileName.EndsWith(".modified.cs"))
+            if (fileName.EndsWith(".modified.cs") || fileName.EndsWith(".headerBindings.cs", StringComparison.Ordinal))
             {
                 return false;
             }
@@ -445,6 +449,12 @@ namespace ClangSharpSourceToWinmd
 
             public HashSet<string> EnumMemberNames { get; } = new HashSet<string>();
 
+            private readonly Dictionary<(Architecture Architecture, string Name), string> nativeTypedefs = new();
+
+            public Dictionary<string, string> GetNativeTypedefs(string fileName) =>
+                this.nativeTypedefs.Where(pair => pair.Key.Architecture == Architecture.None ||
+                    pair.Key.Architecture == GetArchitectureForFileName(fileName))
+                    .ToDictionary(pair => pair.Key.Name, pair => pair.Value, StringComparer.Ordinal);
 
             public void AnalyzeTree(SyntaxTree tree)
             {
@@ -463,6 +473,16 @@ namespace ClangSharpSourceToWinmd
 
             public override void VisitStructDeclaration(StructDeclarationSyntax node)
             {
+                if (node.SyntaxTree.FilePath.EndsWith(".headerTypedefs.modified.cs", StringComparison.Ordinal))
+                {
+                    var value = node.Members.OfType<FieldDeclarationSyntax>().Single();
+                    string name = SyntaxUtils.GetEnclosingNamespace(node) + "." + node.Identifier.ValueText;
+                    lock (this.nativeTypedefs)
+                    {
+                        this.nativeTypedefs.Add((GetArchitectureForFileName(node.SyntaxTree.FilePath), name), value.Declaration.Type.ToString());
+                    }
+                }
+
                 if (!SyntaxUtils.IsEmptyStruct(node))
                 {
                     lock (this.EmptyStructs)
