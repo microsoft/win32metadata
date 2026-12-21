@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace ClangSharpSourceToWinmdTests
@@ -12,6 +13,31 @@ namespace ClangSharpSourceToWinmdTests
     [TestClass]
     public class CiGuardrailTests
     {
+        [TestMethod]
+        public void WinmdGenerator_AllCopiesOfSignedDllsUseSignedInputs()
+        {
+            string root = RepositoryRoot();
+            var package = XDocument.Load(Path.Combine(root, "sources", "GeneratorSdk", "nuget", "BuildSdk.nuspec"));
+            var signedInputs = File.ReadLines(Path.Combine(root, "AzurePipelinesTemplates", "win32metadata-onebranch.yml"))
+                .SkipWhile(line => line.Trim() != "files_to_sign: |")
+                .Skip(1)
+                .Select(line => line.Trim())
+                .TakeWhile(line => line.EndsWith(';'))
+                .Select(line => line.TrimEnd(';'))
+                .Where(path => path.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            // Signing one build output does not sign copies already in the scraper directories.
+            var signedNames = signedInputs.Select(Path.GetFileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            Assert.IsTrue(signedNames.Contains("MetadataUtils.dll"), "Missing MetadataUtils.dll in OneBranch signing inputs.");
+            foreach (var file in package.Descendants("file"))
+            {
+                string source = file.Attribute("src")!.Value.Replace('\\', '/');
+                if (signedNames.Contains(Path.GetFileName(source)))
+                    Assert.IsTrue(signedInputs.Contains(source), $"WinmdGenerator packages {source}, but OneBranch signs a different copy.");
+            }
+        }
+
         [TestMethod]
         public void Workflow_OrdinaryGenerationChecksAndRetention()
         {

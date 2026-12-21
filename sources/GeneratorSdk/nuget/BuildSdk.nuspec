@@ -31,7 +31,10 @@
     <file src="bin\release\net10.0\ConstantsScraper.runtimeconfig.json" target="tools\net10.0"/>
     <file src="bin\release\net10.0\MetadataTasks.deps.json" target="tools\net10.0"/>
     <file src="bin\release\net10.0\MetadataTasks.dll" target="tools\net10.0"/>
+    <!-- OneBranch signs the shared MetadataUtils assembly, not the scraper build copies. -->
     <file src="bin\release\net10.0\MetadataUtils.dll" target="tools\net10.0"/>
+    <file src="bin\release\net10.0\MetadataUtils.dll" target="tools\net10.0\win-x64\" />
+    <file src="bin\release\net10.0\MetadataUtils.dll" target="tools\net10.0\win-arm64\" />
     <file src="bin\release\net10.0\CsvHelper.dll" target="tools\net10.0"/>
     <file src="bin\release\net10.0\Humanizer.dll" target="tools\net10.0"/>
     <file src="bin\release\net10.0\ICSharpCode.Decompiler.dll" target="tools\net10.0"/>
@@ -53,7 +56,6 @@
     <file src="bin\release\net10.0\TestableIO.System.IO.Abstractions.dll" target="tools\net10.0"/>
     <file src="bin\release\net10.0\TestableIO.System.IO.Abstractions.Wrappers.dll" target="tools\net10.0"/>
     <file src="bin\release\net10.0\win-x64\ClangSharp*.dll" target="tools\net10.0\win-x64\" />
-    <file src="bin\release\net10.0\win-x64\MetadataUtils.dll" target="tools\net10.0\win-x64\" />
     <file src="bin\release\net10.0\win-x64\Microsoft.CodeAnalysis.dll" target="tools\net10.0\win-x64\" />
     <file src="bin\release\net10.0\win-x64\Microsoft.CodeAnalysis.CSharp.dll" target="tools\net10.0\win-x64\" />
     <file src="bin\release\net10.0\win-x64\libclang.dll" target="tools\net10.0\win-x64\" />
@@ -62,7 +64,6 @@
     <file src="bin\release\net10.0\win-x64\Win32MetadataScraper.dll" target="tools\net10.0\win-x64\" />
     <file src="bin\release\net10.0\win-x64\Win32MetadataScraper.runtimeconfig.json" target="tools\net10.0\win-x64\" />
     <file src="bin\release\net10.0\win-arm64\ClangSharp*.dll" target="tools\net10.0\win-arm64\" />
-    <file src="bin\release\net10.0\win-arm64\MetadataUtils.dll" target="tools\net10.0\win-arm64\" />
     <file src="bin\release\net10.0\win-arm64\Microsoft.CodeAnalysis.dll" target="tools\net10.0\win-arm64\" />
     <file src="bin\release\net10.0\win-arm64\Microsoft.CodeAnalysis.CSharp.dll" target="tools\net10.0\win-arm64\" />
     <file src="bin\release\net10.0\win-arm64\libclang.dll" target="tools\net10.0\win-arm64\" />
