@@ -1079,7 +1079,8 @@ typedef enum _D3DKMT_DEVICE_MARKED_AS_ERROR_FAILURE_CODE
     D3DKMT_DEVICE_MARKED_AS_ERROR_FAILED_ASYNC_VMBUS_COMMAND                    = 25,
     D3DKMT_DEVICE_MARKED_AS_ERROR_DISPLAY_DISCONNECT                            = 26,
     D3DKMT_DEVICE_MARKED_AS_ERROR_GPU_VA_COMMITMENT_ERROR                       = 27,
-    D3DKMT_DEVICE_MARKED_AS_ERROR_FAILURE_CODE_KERNEL_MAX                       = 28,
+    D3DKMT_DEVICE_MARKED_AS_ERROR_ENGINE_ACCESS_DENIED                          = 28,
+    D3DKMT_DEVICE_MARKED_AS_ERROR_FAILURE_CODE_KERNEL_MAX                       = 29,
     D3DKMT_DEVICE_MARKED_AS_ERROR_FROM_USER_MODE                                = 0x80000000
 } D3DKMT_DEVICE_MARKED_AS_ERROR_FAILURE_CODE;
 
@@ -1095,6 +1096,92 @@ typedef struct _D3DKMT_DEVICE_MARKED_AS_ERROR_INFO
 // packet size, specified in minkernel/manifests/wnf/WNF-Names-DirectX-DXGI.man.
 //
 C_ASSERT(sizeof(D3DKMT_DEVICE_MARKED_AS_ERROR_INFO) <= 24);
+
+typedef struct _D3DKMT_ACQUIREEXCLUSIVEENGINEACCESS_FLAGS
+{
+    union
+    {
+        struct
+        {
+            UINT SetExistingDevicesToError  :  1;   // When set to 1, all existing devices that do not belong to the process
+                                                    // specified in hProcess will be set to error state.
+                                                    // When set to 0, existing devices are not affected.
+            UINT Reserved                   : 31;
+        };
+        UINT Value;
+    };
+} D3DKMT_ACQUIREEXCLUSIVEENGINEACCESS_FLAGS;
+
+typedef struct _D3DKMT_ACQUIREEXCLUSIVEENGINEACCESS
+{
+    D3DKMT_HANDLE                               hAdapter;   // in: Logical adapter handle.
+    DXGK_ENGINE_TYPE                            EngineType; // in: Engine type to acquire or release exclusive access for.
+    HANDLE                                      hProcess;   // in: NT handle of a process object that will acquire exclusive access to GPU engines of EngineType
+                                                            // NULL hProcess value releases exclusive access and allows all processes to use GPU engines of EngineType
+    D3DKMT_ACQUIREEXCLUSIVEENGINEACCESS_FLAGS   Flags;      // in: Flags.
+} D3DKMT_ACQUIREEXCLUSIVEENGINEACCESS;
+
+typedef enum _D3DKMT_ENGINE_ACCESS
+{
+    D3DKMT_ENGINE_ACCESS_ALLOWED_ALL        = 0,
+    D3DKMT_ENGINE_ACCESS_ALLOWED_EXCLUSIVE  = 1,
+    D3DKMT_ENGINE_ACCESS_DENIED             = 2
+} D3DKMT_ENGINE_ACCESS;
+
+typedef struct _D3DKMT_CHECKENGINEACCESS
+{
+    D3DKMT_HANDLE           hAdapter;       // in: Logical adapter handle.
+    DXGK_ENGINE_TYPE        EngineType;     // in: Engine type to acquire or release exclusive access for.
+    D3DKMT_ENGINE_ACCESS    EngineAccess;   // out: Engine access state for the current process.
+} D3DKMT_CHECKENGINEACCESS;
+
+typedef struct _D3DKMT_SETCONTEXTQOSOVERRIDE_FLAGS
+{
+    union
+    {
+        struct
+        {
+            UINT ResetToDefaultQos  :  1;   // When set, intructs the OS to clear a previously set override and use the default QOS value for the context.
+                                            // When this flag is set, the Qos field in D3DKMT_SETCONTEXTQOSOVERRIDE is ignored.
+            UINT Reserved           : 31;
+        };
+        UINT Value;
+    };
+} D3DKMT_SETCONTEXTQOSOVERRIDE_FLAGS;
+
+typedef struct _D3DKMT_SETCONTEXTQOSOVERRIDE
+{
+    D3DKMT_HANDLE                       hContext;   // in: context handle
+
+    D3DDDI_QOS                          Qos;        // in: context QOS that overrides default OS assigned QOS value
+                                                    // This value is ignored if ResetToDefaultQos flag is set,
+                                                    // which indicates the context should use default OS assigned QOS value.
+
+    D3DKMT_SETCONTEXTQOSOVERRIDE_FLAGS  Flags;      // in: flags for setting context QOS override
+} D3DKMT_SETCONTEXTQOSOVERRIDE;
+
+typedef struct _D3DKMT_GETCONTEXTQOS_FLAGS
+{
+    union
+    {
+        struct
+        {
+            UINT QosOverrideActive  :  1;   // out: indicates if the context is currently using a QOS override value
+                                            // previously provided via SETCONTEXTQOSOVERRIDE without ResetToDefaultQos flag set.
+            UINT Reserved           : 31;
+        };
+        UINT Value;
+    };
+} D3DKMT_GETCONTEXTQOS_FLAGS;
+
+typedef struct _D3DKMT_GETCONTEXTQOS
+{
+    D3DKMT_HANDLE               hContext;   // in: context handle
+
+    D3DDDI_QOS                  Qos;        // out: current effective context QOS
+
+    D3DKMT_GETCONTEXTQOS_FLAGS  Flags;      // out: flags for getting context QOS override
+} D3DKMT_GETCONTEXTQOS;
 
 #endif
 
@@ -3071,9 +3158,8 @@ typedef struct _D3DKMT_SEGMENT_CAPS
     D3DKMT_ALIGN64 UINT64 Size;
     UINT    PageSize;
     ULONG   SegmentId;
-    BOOLEAN bAperture;
-    BOOLEAN bReservedSysMem;
     D3DKMT_MEMORY_SEGMENT_GROUP BudgetGroup;
+    UINT    SegmentType;
 } D3DKMT_SEGMENT_CAPS;
 
 typedef struct _D3DKMT_GET_SEGMENT_CAPS
@@ -3503,7 +3589,8 @@ typedef union _D3DKMT_ADAPTER_VERIFIER_VIDMM_FLAGS
         UINT DisableMigration                     : 1;
         UINT ForceDiscardCpuHostApertureRange     : 1;
         UINT PeriodicTrimNeverIdle                : 1;
-        UINT Reserved                             : 6;
+        UINT ExplicitAllocationPreference         : 1;
+        UINT Reserved                             : 5;
     };
     UINT32 Value;
 } D3DKMT_ADAPTER_VERIFIER_VIDMM_FLAGS;
@@ -6112,6 +6199,8 @@ typedef _Check_return_ NTSTATUS (APIENTRY* PFND3DKMT_ENABLEPROCESSDEBUGBLOBCOLLE
 typedef _Check_return_ NTSTATUS (APIENTRY* PFND3DKMT_DISABLEPROCESSDEBUGBLOBCOLLECTION)();
 typedef _Check_return_ NTSTATUS (APIENTRY* PFND3DKMT_MAPPROCESSDEBUGBLOB)(_Inout_ D3DKMT_MAPPROCESSDEBUGBLOB*);
 typedef _Check_return_ NTSTATUS (APIENTRY* PFND3DKMT_UNMAPPROCESSDEBUGBLOB)(_Inout_ D3DKMT_UNMAPPROCESSDEBUGBLOB*);
+typedef _Check_return_ NTSTATUS (APIENTRY *PFND3DKMT_SETCONTEXTQOSOVERRIDE)(_In_ CONST D3DKMT_SETCONTEXTQOSOVERRIDE*);
+typedef _Check_return_ NTSTATUS (APIENTRY *PFND3DKMT_GETCONTEXTQOS)(_Inout_ D3DKMT_GETCONTEXTQOS*);
 
 typedef struct _DXGK_FEATURE_PROCESS_DEBUG_BLOB_COLLECTION_INTERFACE_V1
 {
@@ -6120,6 +6209,27 @@ typedef struct _DXGK_FEATURE_PROCESS_DEBUG_BLOB_COLLECTION_INTERFACE_V1
     PFND3DKMT_MAPPROCESSDEBUGBLOB pfnMapProcessDebugBlob;
     PFND3DKMT_UNMAPPROCESSDEBUGBLOB pfnUnmapProcessDebugBlob;
 } DXGK_FEATURE_PROCESS_DEBUG_BLOB_COLLECTION_INTERFACE_V1;
+
+typedef _Check_return_ NTSTATUS (APIENTRY* PFND3DKMT_ACQUIREEXCLUSIVEENGINEACCESS)(_Inout_ D3DKMT_ACQUIREEXCLUSIVEENGINEACCESS*);
+typedef _Check_return_ NTSTATUS (APIENTRY* PFND3DKMT_CHECKENGINEACCESS)(_Inout_ D3DKMT_CHECKENGINEACCESS*);
+
+// When D3DKMTQueryFeatureInterface call with DXGK_FEATURE_EXCLUSIVE_ENGINE_ACCESS feature
+// returns Enabled and Version 1, InterfaceTable pointer will point to the data structure below.
+typedef struct _DXGK_FEATURE_EXCLUSIVE_ENGINE_ACCESS_INTERFACE_V1
+{
+    PFND3DKMT_ACQUIREEXCLUSIVEENGINEACCESS  pfnAcquireExclusiveEngineAccess;
+    PFND3DKMT_CHECKENGINEACCESS             pfnCheckEngineAccess;
+} DXGK_FEATURE_EXCLUSIVE_ENGINE_ACCESS_INTERFACE_V1;
+
+
+// When D3DKMTQueryFeatureInterface call with FEATURE_ENGINE_PPM_SETTINGS feature
+// returns Enabled and Version 1, InterfaceTable pointer will point to the data structure below.
+typedef struct _DXGK_FEATURE_ENGINE_PPM_SETTINGS_INTERFACE_V1
+{
+    PFND3DKMT_SETCONTEXTQOSOVERRIDE pfnSetContextQosOverride;
+    PFND3DKMT_GETCONTEXTQOS         pfnGetContextQos;
+} DXGK_FEATURE_ENGINE_PPM_SETTINGS_INTERFACE_V1;
+
 
 
 #endif

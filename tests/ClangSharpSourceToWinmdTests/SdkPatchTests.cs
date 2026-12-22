@@ -15,7 +15,7 @@ namespace ClangSharpSourceToWinmdTests
     [TestClass]
     public class SdkPatchTests
     {
-        private const string Version = "10.0.28000.2705";
+        private const string Version = "10.0.28000.3231";
 
         [TestMethod]
         public void RetiringMidlPatch_PreservesOptionalAndLocalSalInSdkHeader()

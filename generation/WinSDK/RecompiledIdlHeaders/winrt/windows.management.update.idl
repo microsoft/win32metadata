@@ -740,7 +740,7 @@ namespace Windows
 
             [contract(Windows.Management.Update.WindowsUpdateContract, 3.0)]
             [exclusiveto(Windows.Management.Update.WindowsSoftwareUpdateProvider)]
-            [uuid(FD6F6D8C-C6FD-58E0-949E-A344717A8166)]
+            [uuid(B573A766-0C05-575A-A948-DA82A59E782B)]
             interface IWindowsSoftwareUpdateProvider : IInspectable
             {
                 HRESULT Register([out] [retval] Windows.Management.Update.WindowsSoftwareUpdateResult** result);
@@ -757,6 +757,7 @@ namespace Windows
                 [propget] HRESULT PayloadFiles([out] [retval] Windows.Foundation.Collections.IVectorView<Windows.Management.Update.WindowsSoftwareUpdateProviderPayloadFileInfo*>** value);
                 [propget] HRESULT TrustState([out] [retval] Windows.Management.Update.WindowsSoftwareUpdateProviderTrustState* value);
                 [propget] HRESULT RegistrationType([out] [retval] Windows.Management.Update.WindowsSoftwareUpdateProviderRegistrationType* value);
+                [propget] HRESULT ProviderIdentity([out] [retval] Windows.Management.Update.WindowsSoftwareUpdateIdentity** value);
                 [propget] HRESULT Properties([out] [retval] Windows.Foundation.Collections.IMapView<HSTRING, IInspectable*>** value);
                 HRESULT GetPropertyValue([in] HSTRING name, [out] [retval] IInspectable** result);
             }

@@ -40,6 +40,30 @@ Abstract:
 #endif
 #endif
 
+//
+// Allow [[nodiscard]] usage
+//
+
+#ifndef ATTRIBUTE_NODISCARD
+
+#if defined(__cplusplus) && defined(__has_cpp_attribute)
+#if __has_cpp_attribute(nodiscard) != 0
+#define ATTRIBUTE_NODISCARD [[nodiscard]]
+#endif
+#endif
+
+#if !defined(__cplusplus) && defined(__has_c_attribute)
+#if __has_c_attribute(nodiscard) != 0
+#define ATTRIBUTE_NODISCARD [[nodiscard]]
+#endif
+#endif
+
+#endif
+
+#ifndef ATTRIBUTE_NODISCARD
+#define ATTRIBUTE_NODISCARD
+#endif
+
 // end_winnt end_ntoshvp end_ntddk
 
 #if _MSC_VER >= 1200

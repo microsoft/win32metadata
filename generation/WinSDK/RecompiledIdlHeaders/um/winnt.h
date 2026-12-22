@@ -48,6 +48,30 @@ extern "C" {
 #endif
 #endif
 
+//
+// Allow [[nodiscard]] usage
+//
+
+#ifndef ATTRIBUTE_NODISCARD
+
+#if defined(__cplusplus) && defined(__has_cpp_attribute)
+#if __has_cpp_attribute(nodiscard) != 0
+#define ATTRIBUTE_NODISCARD [[nodiscard]]
+#endif
+#endif
+
+#if !defined(__cplusplus) && defined(__has_c_attribute)
+#if __has_c_attribute(nodiscard) != 0
+#define ATTRIBUTE_NODISCARD [[nodiscard]]
+#endif
+#endif
+
+#endif
+
+#ifndef ATTRIBUTE_NODISCARD
+#define ATTRIBUTE_NODISCARD
+#endif
+
 #define ANYSIZE_ARRAY 1       
 
 //
@@ -6311,6 +6335,7 @@ BarrierAfterRead (
 #define ARM64_CNTVCT            ARM64_SYSREG(3,3,14, 0,2)  // Generic Timer counter register
 #define ARM64_CNTVCT_EL0        ARM64_SYSREG(3,3,14, 0,2)  // Generic Timer counter register
 #define ARM64_CNTFRQ_EL0        ARM64_SYSREG(3,3,14, 0,0)  // Counter-timer Frequency register
+#define ARM64_CNTVCTSS_EL0      ARM64_SYSREG(3,3,14, 0,6)  // Counter-timer Self-Synchronized Virtual Count Register
 #define ARM64_PMCCNTR_EL0       ARM64_SYSREG(3,3, 9,13,0)  // Cycle Count Register [CP15_PMCCNTR]
 #define ARM64_PMSELR_EL0        ARM64_SYSREG(3,3, 9,12,5)  // Event Counter Selection Register [CP15_PMSELR]
 #define ARM64_PMXEVCNTR_EL0     ARM64_SYSREG(3,3, 9,13,2)  // Event Count Register [CP15_PMXEVCNTR]
@@ -11179,6 +11204,20 @@ typedef struct _ATTRIBUTES_AND_SID {
 #define SECURITY_PROCESS_PROTECTION_LEVEL_NONE_RID          (0x00000000L)
 
 //
+// Anti-Tamper Authority
+//
+
+#define SECURITY_ANTI_TAMPER_AUTHORITY                      {0,0,0,0,0,20}
+#define SECURITY_ANTI_TAMPER_AUTHORITY_RID_COUNT            (8L)
+#define SECURITY_ANTI_TAMPER_AUTHORITY_INSTANCE_RID_COUNT   (3L)
+
+#define SECURITY_ANTI_TAMPER_APP_ID_BASE_RID                (0x00000001L)
+#define SECURITY_ANTI_TAMPER_MUTABLE_APP_ID_BASE_RID        (0x00000002L)
+#define SECURITY_ANTI_TAMPER_APP_INSTANCE_BASE_RID          (0x00000003L)
+#define SECURITY_ANTI_TAMPER_ENTITLEMENT_BASE_RID           (0x00000004L)
+#define SECURITY_ANTI_TAMPER_APP_SUITE_BASE_RID             (0x00000005L)
+
+//
 // Trusted Installer RIDs
 //
 
@@ -11490,12 +11529,14 @@ typedef ACE_HEADER *PACE_HEADER;
 #define SYSTEM_AUDIT_CALLBACK_OBJECT_ACE_TYPE   (0xF)
 #define SYSTEM_ALARM_CALLBACK_OBJECT_ACE_TYPE   (0x10)
 
-#define SYSTEM_MANDATORY_LABEL_ACE_TYPE         (0x11)
-#define SYSTEM_RESOURCE_ATTRIBUTE_ACE_TYPE      (0x12)
-#define SYSTEM_SCOPED_POLICY_ID_ACE_TYPE        (0x13)
-#define SYSTEM_PROCESS_TRUST_LABEL_ACE_TYPE     (0x14)
-#define SYSTEM_ACCESS_FILTER_ACE_TYPE           (0x15)
-#define ACCESS_MAX_MS_V5_ACE_TYPE               (0x15)
+#define SYSTEM_MANDATORY_LABEL_ACE_TYPE                 (0x11)
+#define SYSTEM_RESOURCE_ATTRIBUTE_ACE_TYPE              (0x12)
+#define SYSTEM_SCOPED_POLICY_ID_ACE_TYPE                (0x13)
+#define SYSTEM_PROCESS_TRUST_LABEL_ACE_TYPE             (0x14)
+#define SYSTEM_ACCESS_FILTER_ACE_TYPE                   (0x15)
+#define SYSTEM_MANDATORY_APP_ACCESS_ALLOWED_ACE_TYPE    (0x16)
+#define SYSTEM_MANDATORY_ACCESS_ALLOWED_ACE_TYPE        (0x17)
+#define ACCESS_MAX_MS_V5_ACE_TYPE                       (0x17)
 
 
 //
@@ -12465,6 +12506,12 @@ typedef enum _TOKEN_INFORMATION_CLASS {
     TokenLearningMode,
     TokenIsSystemManagedAdmin,
     TokenIsInstaller,
+    TokenHasTamperProtection,
+    TokenAppIdentitySid,
+    TokenAppInstanceSid,
+    TokenAppSuiteSid,
+    TokenEntitlements,
+    TokenAgentId,
     MaxTokenInfoClass  // MaxTokenInfoClass should always be the last enum
 } TOKEN_INFORMATION_CLASS, *PTOKEN_INFORMATION_CLASS;
 
@@ -12983,6 +13030,7 @@ typedef DWORD SECURITY_INFORMATION, *PSECURITY_INFORMATION;
 #define SCOPE_SECURITY_INFORMATION                  (0x00000040L)
 #define PROCESS_TRUST_LABEL_SECURITY_INFORMATION    (0x00000080L)
 #define ACCESS_FILTER_SECURITY_INFORMATION          (0x00000100L)
+#define MANDATORY_ACCESS_SECURITY_INFORMATION       (0x00000200L)
 #define BACKUP_SECURITY_INFORMATION                 (0x00010000L)
 
 #define PROTECTED_DACL_SECURITY_INFORMATION         (0x80000000L)
@@ -13059,6 +13107,769 @@ typedef struct _SECURITY_CONTAINMENT_CONFIGURATION {
     SECURITY_CAPABILITIES SecurityCapabilities;
     DWORD AppContainerIntegrityLevel;
 } SECURITY_CONTAINMENT_CONFIGURATION, *PSECURITY_CONTAINMENT_CONFIGURATION, *LPSECURITY_CONTAINMENT_CONFIGURATION;
+
+//
+// Isolation configuration sub-structures.
+//
+// These mirror the kernel-internal SE_ANTITAMPER_POLICY decomposition (one
+// typed structure per configuration domain) so that translation from this
+// public configuration into the kernel policy is a direct, field-for-field
+// copy. Only the options currently surfaced through
+// SECURITY_ISOLATION_CONFIGURATION are represented here; additional kernel
+// policy options (protection type, entitlement requirements, per-thread /
+// per-token object policy, cross-instance access controls) are intentionally
+// omitted from the public surface.
+//
+
+//
+// General configuration - master protection switch.
+//
+// Canonical definition shared with the application-manifest carrier:
+// SECURITY_ANTITAMPER_POLICY_GENERAL (later in this file) is a typedef alias of
+// this struct. Any field change here changes both carriers - intentional, as
+// this domain must stay identical across them.
+//
+
+typedef struct _SECURITY_ISOLATION_CONFIGURATION_GENERAL {
+    union {
+        DWORD Flags;
+        struct {
+
+            //
+            // When set, tamper protection is enabled for the process.
+            //
+
+            DWORD ProtectionEnabled : 1;
+            DWORD Reserved : 31;
+        };
+    };
+} SECURITY_ISOLATION_CONFIGURATION_GENERAL, *PSECURITY_ISOLATION_CONFIGURATION_GENERAL;
+
+//
+// Debug configuration - debugger attach controls.
+//
+
+typedef struct _SECURITY_ISOLATION_CONFIGURATION_DEBUG {
+    union {
+        DWORD Flags;
+        struct {
+
+            //
+            // When set, debugging of the protected process is permitted.
+            // Default is 0 (debugging blocked).
+            //
+
+            DWORD AllowDebugging : 1;
+            DWORD Reserved : 31;
+        };
+    };
+} SECURITY_ISOLATION_CONFIGURATION_DEBUG, *PSECURITY_ISOLATION_CONFIGURATION_DEBUG;
+
+//
+// UI configuration - UI interaction and accessibility controls.
+//
+// Canonical definition shared with the application-manifest carrier:
+// SECURITY_ANTITAMPER_POLICY_UI (later in this file) is a typedef alias of this
+// struct. Any field change here changes both carriers - intentional, as this
+// domain must stay identical across them.
+//
+
+typedef struct _SECURITY_ISOLATION_CONFIGURATION_UI {
+    union {
+        DWORD Flags;
+        struct {
+
+            //
+            // When set, UIAccess (assistive technology, IMEs etc.) is blocked
+            // across the compartment boundary.
+            //
+            // Default is 0 (allowed).
+            //
+
+            DWORD BlockUiAccess : 1;
+
+            //
+            // When set, external hooks (e.g. SetWindowsHookEx) into the
+            // protected process are allowed.
+            //
+            // Default is 0 (blocked).
+            //
+
+            DWORD AllowExternalHook : 1;
+
+            //
+            // When set, access to the USER handles owned by the protected
+            // process is allowed.
+            //
+            // Default is 0 (blocked).
+            //
+
+            DWORD AllowHandleAccess : 1;
+
+            //
+            // When set, window messages sent to the protected process are
+            // allowed.
+            //
+            // Default is 0 (blocked).
+            //
+
+            DWORD AllowWindowMessages : 1;
+
+            //
+            // When set, injected input targeting the protected process is
+            // allowed.
+            //
+            // Default is 0 (blocked).
+            //
+
+            DWORD AllowSyntheticInput : 1;
+
+            DWORD Reserved : 27;
+        };
+    };
+} SECURITY_ISOLATION_CONFIGURATION_UI, *PSECURITY_ISOLATION_CONFIGURATION_UI;
+
+//
+// Process configuration - instance isolation and inheritance controls.
+//
+
+typedef struct _SECURITY_ISOLATION_CONFIGURATION_PROCESS {
+    union {
+        DWORD Flags;
+        struct {
+
+            //
+            // When set, the process will not inherit any protection from its
+            // parent under any circumstances and always receives its own
+            // isolated instance. Default is 0.
+            //
+
+            DWORD NeverInheritFromParent : 1;
+
+            //
+            // When clear, the process inherits protection from its parent only
+            // when the parent and child share the same application identity
+            // (determined from a package or other manifest, or from the hash
+            // of the PE image file). Default is 0.
+            //
+
+            DWORD AllowInheritFromAnyIdentity : 1;
+
+            //
+            // When set, this process shares its anti-tamper instance (entry and
+            // policy) with its child processes, so children inherit the same
+            // isolation security context rather than receiving their own
+            // isolated instance. This is the parent-side opt-in that a child's
+            // NeverInheritFromParent can override. Default is 0.
+            //
+
+            DWORD ShareInstanceWithChildren : 1;
+
+            DWORD Reserved : 29;
+        };
+    };
+} SECURITY_ISOLATION_CONFIGURATION_PROCESS, *PSECURITY_ISOLATION_CONFIGURATION_PROCESS;
+
+//
+// Signing configuration - code integrity requirements.
+//
+
+typedef struct _SECURITY_ISOLATION_CONFIGURATION_SIGNING {
+    union {
+        DWORD Flags;
+        struct {
+
+            //
+            // When set, code signing is required for the main executable.
+            //
+
+            DWORD RequireSigning : 1;
+
+            //
+            // When set (and RequireSigning = 1), all loaded DLLs/libraries must
+            // also be signed.
+            //
+
+            DWORD RequireSignedLibraries : 1;
+
+            DWORD Reserved : 30;
+        };
+    };
+
+    //
+    // Minimum signing level required for the process.
+    //
+
+    SE_SIGNING_LEVEL RequiredSigningLevel;
+
+} SECURITY_ISOLATION_CONFIGURATION_SIGNING, *PSECURITY_ISOLATION_CONFIGURATION_SIGNING;
+
+//
+// SECURITY_ISOLATION_CONFIGURATION is the proc/thread create-attribute carrier
+// of anti-tamper policy: a pointer-free blob captured verbatim across the
+// process-creation boundary.
+//
+// Every sub-configuration is always populated and always honored. The zero
+// value of every field is the most-secure state (protection off is expressed
+// only by leaving ProtectionEnabled clear; every relaxation bit defaults to
+// clear = not relaxed), so a zero-initialized structure requests maximum
+// lockdown and there is no need for present/optional gating - hence there is no
+// ConfigurationPresent bitmask.
+//
+// Relationship to the other anti-tamper policy carriers -- if a sub-structure
+// or field is added, removed, or changed here, review the corresponding surface
+// in each peer so the merge stays complete and lossless:
+//
+//   * SECURITY_ANTITAMPER_POLICY (application manifest projection)
+//         minkernel\published\base\ntseapi_x.w (this file)
+//         Superset surface; also carries entitlements and module policy.
+//   * SE_ISOLATION_POLICY_OPTIONS_MAP (IFEO administrative override)
+//         minkernel\published\base\ntseapi.w
+//         Packed tri-state option map; add a matching option enum slot.
+//   * SE_ANTITAMPER_POLICY (derived, merged kernel-internal result)
+//         minkernel\ntos\inc\se_x.h
+//         The merged output; add the matching derived field.
+//
+// The three carriers are merged to their most-secure combination by
+// SeConstructAntiTamperPolicy() in minkernel\ntos\se\token.c; a new field there
+// needs merge handling.
+//
+
+typedef struct _SECURITY_ISOLATION_CONFIGURATION {
+
+    //
+    // Size, in bytes, of this structure. Used for versioning as the structure
+    // grows in later OS releases.
+    //
+
+    DWORD Size;
+
+    //
+    // General configuration - master protection switch.
+    //
+
+    SECURITY_ISOLATION_CONFIGURATION_GENERAL GeneralConfiguration;
+
+    //
+    // Debugger attach controls.
+    //
+
+    SECURITY_ISOLATION_CONFIGURATION_DEBUG DebugConfiguration;
+
+    //
+    // UI interaction and accessibility controls.
+    //
+
+    SECURITY_ISOLATION_CONFIGURATION_UI UiConfiguration;
+
+    //
+    // Instance isolation and inheritance controls.
+    //
+
+    SECURITY_ISOLATION_CONFIGURATION_PROCESS ProcessConfiguration;
+
+    //
+    // Code integrity requirements.
+    //
+
+    SECURITY_ISOLATION_CONFIGURATION_SIGNING SigningConfiguration;
+
+} SECURITY_ISOLATION_CONFIGURATION, *PSECURITY_ISOLATION_CONFIGURATION, *LPSECURITY_ISOLATION_CONFIGURATION;
+
+
+//
+// Anti-tamper policy configuration.
+//
+// SECURITY_ANTITAMPER_POLICY is the full, developer-facing projection of the
+// per-application "tamperProtection" policy schema. Unlike
+// SECURITY_ISOLATION_CONFIGURATION (which exposes only the subset of options
+// consumed today by the process-creation attribute), this structure mirrors
+// the entire declarative schema, including entitlement requirements, cross-
+// instance access controls, persistent-data protection, and module
+// restriction. The kernel-internal protection type is intentionally omitted;
+// it is derived from the process identity rather than declared here.
+//
+// Every field defaults to the most restrictive value, so a zero-initialized
+// structure (other than Size and the always-present general policy) requests
+// maximum lockdown.
+//
+
+//
+// Entitlement requirements - conditions under which a debug entitlement is
+// granted for an otherwise-denied cross-compartment access.
+//
+// Shared with the kernel: the derived kernel-internal type
+// SE_ANTITAMPER_ENTITLEMENT_REQUIREMENTS (minkernel\ntos\inc\se_x.h) is a typedef
+// alias of this struct. If a field is added, removed, or changed here it changes
+// the kernel type too - intentional, as the two must stay identical.
+//
+
+typedef struct _SECURITY_ANTITAMPER_ENTITLEMENT {
+
+    //
+    // Minimum signing level the caller must present to be granted the
+    // entitlement.
+    //
+
+    SE_SIGNING_LEVEL RequiredSigningLevel;
+
+    //
+    // Counted array of SIDs that must all be present on the caller's token to
+    // grant the entitlement. Only evaluated when the owning debug policy sets
+    // RequireEntitlement = 1 and UseSpecificEntitlement = 1. When
+    // UseSpecificEntitlement = 0, the system uses the built-in anti-tamper
+    // debug entitlement SID and ignores this array.
+    //
+
+    DWORD RequiredSidCount;
+    PSID *RequiredSids;
+
+} SECURITY_ANTITAMPER_ENTITLEMENT, *PSECURITY_ANTITAMPER_ENTITLEMENT;
+
+//
+// General policy - master protection switch.
+//
+// This domain is field-for-field identical to the CreateProcess isolation-config
+// counterpart SECURITY_ISOLATION_CONFIGURATION_GENERAL (defined earlier in this
+// file), so it is defined once there and aliased here to keep the two public
+// anti-tamper carriers from silently diverging. Field semantics: when
+// ProtectionEnabled is set, tamper protection is enabled for the process; when
+// clear, the entire anti-tamper policy is disabled and no protections apply.
+//
+// If this policy ever needs a field the isolation-config surface must NOT
+// expose, break the alias and give it its own struct definition.
+//
+
+typedef SECURITY_ISOLATION_CONFIGURATION_GENERAL SECURITY_ANTITAMPER_POLICY_GENERAL;
+typedef SECURITY_ISOLATION_CONFIGURATION_GENERAL *PSECURITY_ANTITAMPER_POLICY_GENERAL;
+
+//
+// Debug policy - debugger attach controls and entitlement configuration.
+//
+
+typedef struct _SECURITY_ANTITAMPER_POLICY_DEBUG {
+    union {
+        DWORD Flags;
+        struct {
+
+            //
+            // When set, debugging of the protected process (debugger attach,
+            // SeDebugPrivilege-based manipulation) is permitted. Default is 0
+            // (debugging blocked).
+            //
+
+            DWORD AllowDebugging : 1;
+
+            //
+            // When set, an entitlement is required for any cross-compartment
+            // access that would otherwise be denied, enabling controlled
+            // exceptions (e.g. anti-malware scanning).
+            //
+
+            DWORD RequireEntitlement : 1;
+
+            //
+            // Selects the entitlement required when RequireEntitlement is set:
+            //   0 = built-in anti-tamper debug entitlement SID
+            //   1 = the specific entitlement described by Entitlement below
+            //
+
+            DWORD UseSpecificEntitlement : 1;
+
+            DWORD Reserved : 29;
+        };
+    };
+
+    //
+    // Requirements for granting the debug entitlement.
+    //
+
+    SECURITY_ANTITAMPER_ENTITLEMENT Entitlement;
+
+} SECURITY_ANTITAMPER_POLICY_DEBUG, *PSECURITY_ANTITAMPER_POLICY_DEBUG;
+
+//
+// UI policy - UI interaction and accessibility controls. With the exception of
+// BlockUiAccess, every field is allow-by-exception: cleared (default) blocks
+// the interaction, set permits it.
+//
+// This domain is field-for-field identical to the CreateProcess isolation-config
+// counterpart SECURITY_ISOLATION_CONFIGURATION_UI (defined earlier in this
+// file), so it is defined once there and aliased here to keep the two public
+// anti-tamper carriers from silently diverging. Fields: BlockUiAccess (block
+// UIAccess across the boundary; default 0 = allowed), AllowExternalHook,
+// AllowHandleAccess, AllowWindowMessages, AllowSyntheticInput (each default
+// 0 = blocked).
+//
+// If this policy ever needs a field the isolation-config surface must NOT
+// expose, break the alias and give it its own struct definition.
+//
+
+typedef SECURITY_ISOLATION_CONFIGURATION_UI SECURITY_ANTITAMPER_POLICY_UI;
+typedef SECURITY_ISOLATION_CONFIGURATION_UI *PSECURITY_ANTITAMPER_POLICY_UI;
+
+//
+// Cross-instance access controls - operations permitted between separate
+// instances of the same protected application. Each instance is isolated by
+// default; these bits selectively relax that isolation.
+//
+// Shared with the kernel: the derived kernel-internal type
+// SE_ANTITAMPER_POLICY_CROSS_INSTANCE_ACCESS (minkernel\ntos\inc\se_x.h) is a
+// typedef alias of this struct, and it reaches the merged SE_ANTITAMPER_POLICY
+// via ObjectTypePolicy.Process.CrossInstanceAccess. A field change here changes
+// the kernel type too - intentional, as the two must stay identical.
+//
+
+typedef struct _SECURITY_ANTITAMPER_POLICY_CROSS_INSTANCE_ACCESS {
+    union {
+        DWORD Flags;
+        struct {
+
+            //
+            // When set, cross-instance PROCESS_VM_READ is permitted. Default
+            // is 0 (blocked).
+            //
+
+            DWORD AllowReadVirtualMemory : 1;
+
+            //
+            // When set, cross-instance DuplicateHandle is permitted. Default
+            // is 0 (blocked).
+            //
+
+            DWORD AllowDuplicateHandle : 1;
+
+            DWORD Reserved : 30;
+        };
+    };
+} SECURITY_ANTITAMPER_POLICY_CROSS_INSTANCE_ACCESS, *PSECURITY_ANTITAMPER_POLICY_CROSS_INSTANCE_ACCESS;
+
+//
+// Process policy - instance isolation and inheritance controls.
+//
+// Shared with the kernel: the derived kernel-internal type
+// SE_ANTITAMPER_POLICY_PROCESS (minkernel\ntos\inc\se_x.h) is a typedef alias of
+// this struct and is embedded in SE_ANTITAMPER_POLICY as
+// ObjectTypePolicy.Process. A field change here changes the kernel type too -
+// intentional, as the two must stay identical.
+//
+
+typedef struct _SECURITY_ANTITAMPER_POLICY_PROCESS {
+    union {
+        DWORD Flags;
+        struct {
+
+            //
+            // When set, the process will not inherit any protection from its
+            // parent under any circumstances and always receives its own
+            // isolated instance. Default is 0.
+            //
+
+            DWORD NeverInheritFromParent : 1;
+
+            //
+            // When clear, the process inherits protection from its parent only
+            // when the parent and child share the same application identity
+            // (determined from a package or other manifest, or from the hash
+            // of the PE image file). Default is 0.
+            //
+
+            DWORD AllowInheritFromAnyIdentity : 1;
+
+            //
+            // When set, this process shares its anti-tamper instance (entry and
+            // policy) with its child processes, so children inherit the same
+            // isolation security context rather than receiving their own
+            // isolated instance. This is the parent-side opt-in that a child's
+            // NeverInheritFromParent can override. Default is 0.
+            //
+
+            DWORD ShareInstanceWithChildren : 1;
+
+            DWORD Reserved : 29;
+        };
+    };
+
+    //
+    // Cross-instance access controls for separate instances of this same
+    // application.
+    //
+
+    SECURITY_ANTITAMPER_POLICY_CROSS_INSTANCE_ACCESS CrossInstanceAccess;
+
+} SECURITY_ANTITAMPER_POLICY_PROCESS, *PSECURITY_ANTITAMPER_POLICY_PROCESS;
+
+//
+// Signing policy - code integrity requirements.
+//
+
+typedef struct _SECURITY_ANTITAMPER_POLICY_SIGNING {
+    union {
+        DWORD Flags;
+        struct {
+
+            //
+            // When set, the main executable (or package) must be signed with a
+            // valid signature.
+            //
+
+            DWORD RequireExecutableSigning : 1;
+
+            //
+            // When set, all loaded DLLs/libraries must also be signed.
+            //
+
+            DWORD RequireLibrarySigning : 1;
+
+            DWORD Reserved : 30;
+        };
+    };
+
+    //
+    // Minimum signing level required for the process.
+    //
+
+    SE_SIGNING_LEVEL RequiredSigningLevel;
+
+} SECURITY_ANTITAMPER_POLICY_SIGNING, *PSECURITY_ANTITAMPER_POLICY_SIGNING;
+
+//
+// Module identifier type - how an allowed module is described.
+//
+
+typedef enum _SECURITY_ANTITAMPER_MODULE_IDENTIFIER_TYPE {
+
+    //
+    // The module is identified by a cryptographic hash of the module image.
+    // The descriptor Data holds the raw hash bytes.
+    //
+
+    SecurityAntiTamperModuleIdentifierHash = 0,
+
+    //
+    // The module is identified by publisher identity (e.g. a certificate
+    // subject or signer). The descriptor Data holds the publisher identity
+    // in its natural encoding.
+    //
+
+    SecurityAntiTamperModuleIdentifierPublisher = 1,
+
+} SECURITY_ANTITAMPER_MODULE_IDENTIFIER_TYPE, *PSECURITY_ANTITAMPER_MODULE_IDENTIFIER_TYPE;
+
+//
+// Allowed-module descriptor - a single entry in the module allow-list. The
+// entry identifies a permitted module either by image hash or by publisher
+// identity; the interpretation of Data is selected by Type.
+//
+
+typedef struct _SECURITY_ANTITAMPER_MODULE_IDENTIFIER {
+
+    //
+    // Selects how this entry identifies the module and how Data is
+    // interpreted.
+    //
+
+    SECURITY_ANTITAMPER_MODULE_IDENTIFIER_TYPE Type;
+
+    //
+    // Size, in bytes, of the Data buffer below.
+    //
+
+    DWORD DataSize;
+
+    //
+    // Opaque identity bytes whose meaning is determined by Type (raw hash
+    // bytes for Hash, publisher identity bytes for Publisher).
+    //
+
+    _Field_size_bytes_(DataSize) PBYTE  Data;
+
+} SECURITY_ANTITAMPER_MODULE_IDENTIFIER, *PSECURITY_ANTITAMPER_MODULE_IDENTIFIER;
+
+//
+// Module policy - restricts third-party module loading to an explicit
+// allow-list.
+//
+
+typedef struct _SECURITY_ANTITAMPER_POLICY_MODULES {
+    union {
+        DWORD Flags;
+        struct {
+
+            //
+            // When set, only modules named in AllowedModules may load into the
+            // process; all unlisted modules are rejected. When clear, no module
+            // filtering is applied and AllowedModules is ignored.
+            //
+
+            DWORD RestrictModules : 1;
+
+            DWORD Reserved : 31;
+        };
+    };
+
+    //
+    // Counted array of allowed external modules, each identified by file hash
+    // or publisher identity. Only evaluated when RestrictModules = 1. A count
+    // of zero means no third-party modules are permitted to load.
+    //
+
+    DWORD AllowedModuleCount;
+    _Field_size_(AllowedModuleCount) PSECURITY_ANTITAMPER_MODULE_IDENTIFIER AllowedModules;
+
+} SECURITY_ANTITAMPER_POLICY_MODULES, *PSECURITY_ANTITAMPER_POLICY_MODULES;
+
+//
+// Application identity descriptor.
+//
+// Identifies the protected application so that a launched file can be
+// verified against it. Name is the expected application identity name and
+// Publisher is the expected signer/publisher; at process creation the image's
+// signature and publisher are validated against these values.
+//
+
+typedef struct _SECURITY_ANTITAMPER_IDENTITY {
+
+    //
+    // Expected application identity name (e.g. the package family name or
+    // manifest identity name) the launched image must match.
+    //
+
+    PCWSTR Name;
+
+    //
+    // Expected publisher/signer the launched image's signature must be
+    // verified against.
+    //
+
+    PCWSTR Publisher;
+
+} SECURITY_ANTITAMPER_IDENTITY, *PSECURITY_ANTITAMPER_IDENTITY;
+
+//
+// PolicyPresent bits for SECURITY_ANTITAMPER_POLICY.
+//
+// Every embedded sub-policy other than the general policy is optional. The
+// corresponding bit in SECURITY_ANTITAMPER_POLICY::PolicyPresent selects which
+// inline sub-structures are populated and should be honored; sub-structures
+// whose bit is clear are ignored and must be zero. The general policy is always
+// present and always consumed regardless of its bit, which is defined for
+// symmetry and should be set by producers.
+//
+
+#define SECURITY_ANTITAMPER_POLICY_PRESENT_GENERAL         0x00000001UL
+#define SECURITY_ANTITAMPER_POLICY_PRESENT_DEBUG           0x00000002UL
+#define SECURITY_ANTITAMPER_POLICY_PRESENT_UI              0x00000004UL
+#define SECURITY_ANTITAMPER_POLICY_PRESENT_PROCESS         0x00000008UL
+#define SECURITY_ANTITAMPER_POLICY_PRESENT_SIGNING         0x00000010UL
+#define SECURITY_ANTITAMPER_POLICY_PRESENT_MODULES         0x00000020UL
+
+#define SECURITY_ANTITAMPER_POLICY_PRESENT_VALID_MASK ( \
+    SECURITY_ANTITAMPER_POLICY_PRESENT_GENERAL         | \
+    SECURITY_ANTITAMPER_POLICY_PRESENT_DEBUG           | \
+    SECURITY_ANTITAMPER_POLICY_PRESENT_UI              | \
+    SECURITY_ANTITAMPER_POLICY_PRESENT_PROCESS         | \
+    SECURITY_ANTITAMPER_POLICY_PRESENT_SIGNING         | \
+    SECURITY_ANTITAMPER_POLICY_PRESENT_MODULES)
+
+//
+// Top-level anti-tamper policy - the full developer-facing "tamperProtection"
+// configuration for a protected application.
+//
+// SECURITY_ANTITAMPER_POLICY is the application-manifest carrier of anti-tamper
+// policy and the widest of the three carriers.
+//
+// Relationship to the other anti-tamper policy carriers -- if a sub-policy or
+// field is added, removed, or changed here, review the corresponding surface in
+// each peer so the merge stays complete and lossless:
+//
+//   * SECURITY_ISOLATION_CONFIGURATION (proc/thread create attribute)
+//         minkernel\published\base\ntseapi_x.w (this file)
+//         Narrower create-time attribute; a field common to both belongs here
+//         too if it should be settable at CreateProcess.
+//   * SE_ISOLATION_POLICY_OPTIONS_MAP (IFEO administrative override)
+//         minkernel\published\base\ntseapi.w
+//         Packed tri-state option map; add a matching option enum slot.
+//   * SE_ANTITAMPER_POLICY (derived, merged kernel-internal result)
+//         minkernel\ntos\inc\se_x.h
+//         The merged output; add the matching derived field.
+//
+// The three carriers are merged to their most-secure combination by
+// SeConstructAntiTamperPolicy() in minkernel\ntos\se\token.c; a new field there
+// needs merge handling. Sub-policies are honored only when their
+// SECURITY_ANTITAMPER_POLICY_PRESENT_* bit is set (general is always consumed).
+//
+
+typedef struct _SECURITY_ANTITAMPER_POLICY {
+
+    //
+    // Structure version, which replaces an explicit size for compatibility.
+    // MajorVersion changes on a breaking layout change (e.g. V1 -> V2);
+    // MinorVersion changes on an additive, backward-compatible revision that
+    // appends new structures (e.g. V1 -> V1.1). Consumers use the version to
+    // determine which trailing members are present.
+    //
+
+    union {
+        DWORD Version;
+        struct {
+            DWORD MinorVersion : 20;
+            DWORD MajorVersion : 12;
+        };
+    };
+
+    //
+    // Bitmask of SECURITY_ANTITAMPER_POLICY_PRESENT_* flags indicating which of
+    // the optional sub-policies below are populated.
+    //
+
+    DWORD PolicyPresent;
+
+    //
+    // Expected application identity (name and publisher) the launched image is
+    // verified against.
+    //
+
+    SECURITY_ANTITAMPER_IDENTITY Identity;
+
+    //
+    // Always present. See SECURITY_ANTITAMPER_POLICY_PRESENT_GENERAL.
+    //
+
+    SECURITY_ANTITAMPER_POLICY_GENERAL GeneralPolicy;
+
+    //
+    // Optional. Honored only when SECURITY_ANTITAMPER_POLICY_PRESENT_DEBUG is set.
+    //
+
+    SECURITY_ANTITAMPER_POLICY_DEBUG DebugPolicy;
+
+    //
+    // Optional. Honored only when SECURITY_ANTITAMPER_POLICY_PRESENT_UI is set.
+    //
+
+    SECURITY_ANTITAMPER_POLICY_UI UiPolicy;
+
+    //
+    // Optional. Honored only when SECURITY_ANTITAMPER_POLICY_PRESENT_PROCESS is set.
+    //
+
+    SECURITY_ANTITAMPER_POLICY_PROCESS ProcessPolicy;
+
+    //
+    // Optional. Honored only when SECURITY_ANTITAMPER_POLICY_PRESENT_SIGNING is set.
+    //
+
+    SECURITY_ANTITAMPER_POLICY_SIGNING SigningPolicy;
+
+    //
+    // Optional. Honored only when SECURITY_ANTITAMPER_POLICY_PRESENT_MODULES is set.
+    //
+
+    SECURITY_ANTITAMPER_POLICY_MODULES ModulePolicy;
+
+} SECURITY_ANTITAMPER_POLICY, *PSECURITY_ANTITAMPER_POLICY, *LPSECURITY_ANTITAMPER_POLICY;
+
 
 #define PROCESS_TERMINATE                  (0x0001)  
 #define PROCESS_CREATE_THREAD              (0x0002)  
@@ -14392,7 +15203,9 @@ typedef struct _SYSTEM_LOGICAL_PROCESSOR_INFORMATION {
 typedef struct _PROCESSOR_RELATIONSHIP {
     BYTE  Flags;
     BYTE  EfficiencyClass;
-    BYTE  Reserved[20];
+    WORD   RelativePerformance;
+    WORD   RelativeEfficiency;
+    BYTE  Reserved[16];
     WORD   GroupCount;
     _Field_size_(GroupCount) GROUP_AFFINITY GroupMask[ANYSIZE_ARRAY];
 } PROCESSOR_RELATIONSHIP, *PPROCESSOR_RELATIONSHIP;
@@ -14665,6 +15478,9 @@ typedef struct _SYSTEM_SUPPORTED_PROCESSOR_ARCHITECTURES_INFORMATION {
 #define PF_ARM_SME_LUTv2_INSTRUCTIONS_AVAILABLE     87   
 #define PF_ARM_SME_FA64_INSTRUCTIONS_AVAILABLE      88   
 #define PF_UMONITOR_INSTRUCTION_AVAILABLE           89   
+#define PF_APX_F_INSTRUCTIONS_AVAILABLE             90   
+#define PF_ARM_FEAT_ECV_INSTRUCTIONS_AVAILABLE      91   
+#define PF_ARM_FEAT_ECV_POFF_INSTRUCTIONS_AVAILABLE 92   
 //
 
 //
@@ -14685,6 +15501,7 @@ typedef struct _SYSTEM_SUPPORTED_PROCESSOR_ARCHITECTURES_INFORMATION {
 //
 // 17   TILE_CONFIG
 // 18   TILE_DATA                           XFD, Large
+// 19   APX_F
 //
 // 62   LWP                                 Persistent
 //
@@ -14706,6 +15523,7 @@ typedef struct _SYSTEM_SUPPORTED_PROCESSOR_ARCHITECTURES_INFORMATION {
 #define XSTATE_CET_S                        (12)
 #define XSTATE_AMX_TILE_CONFIG              (17)
 #define XSTATE_AMX_TILE_DATA                (18)
+#define XSTATE_APX_F                        (19)
 #define XSTATE_LWP                          (62)
 #define MAXIMUM_XSTATE_FEATURES             (64)
 
@@ -14731,6 +15549,7 @@ typedef struct _SYSTEM_SUPPORTED_PROCESSOR_ARCHITECTURES_INFORMATION {
 #define XSTATE_MASK_CET_S                   (1ui64 << (XSTATE_CET_S))
 #define XSTATE_MASK_AMX_TILE_CONFIG         (1ui64 << (XSTATE_AMX_TILE_CONFIG))
 #define XSTATE_MASK_AMX_TILE_DATA           (1ui64 << (XSTATE_AMX_TILE_DATA))
+#define XSTATE_MASK_APX_F                   (1ui64 << (XSTATE_APX_F))
 #define XSTATE_MASK_LWP                     (1ui64 << (XSTATE_LWP))
 
 //
@@ -14772,6 +15591,7 @@ typedef struct _SYSTEM_SUPPORTED_PROCESSOR_ARCHITECTURES_INFORMATION {
                                              XSTATE_MASK_CET_U | \
                                              XSTATE_MASK_AMX_TILE_CONFIG | \
                                              XSTATE_MASK_AMX_TILE_DATA | \
+                                             XSTATE_MASK_APX_F | \
                                              XSTATE_MASK_LWP)
 
 #define XSTATE_MASK_PERSISTENT              ((1ui64 << (XSTATE_MPX_BNDCSR)) | \
@@ -25150,8 +25970,15 @@ typedef enum _HEAP_INFORMATION_CLASS {
 
     ,
 
-    HeapTag = 7,
+    HeapTag = 7
+
+#if (NTDDI_VERSION >= NTDDI_WIN11_GE)
+
+    ,
+
     HeapMemoryUsageInformation = 8
+
+#endif
 
 
 } HEAP_INFORMATION_CLASS;
@@ -25169,6 +25996,8 @@ typedef struct _HEAP_OPTIMIZE_RESOURCES_INFORMATION {
 #endif
 
 
+#if (NTDDI_VERSION >= NTDDI_WIN11_GE)
+
 #define HEAP_MEMORY_USAGE_INFO_CURRENT_VERSION  0x1
 
 typedef struct _HEAP_MEMORY_USAGE_ENTRY {
@@ -25182,6 +26011,8 @@ typedef struct _HEAP_MEMORY_USAGE_INFORMATION {
     SIZE_T EntryCount;
     HEAP_MEMORY_USAGE_ENTRY Entries[ANYSIZE_ARRAY];
 } HEAP_MEMORY_USAGE_INFORMATION, *PHEAP_MEMORY_USAGE_INFORMATION;
+
+#endif
 
 
 #define WT_EXECUTEDEFAULT       0x00000000                           

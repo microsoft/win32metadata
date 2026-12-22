@@ -165,7 +165,8 @@ struct DXCoreEngineQueryOutput
 enum class DXCoreMemoryType : uint32_t
 {
     Dedicated = 0,
-    Shared = 1
+    Shared = 1,
+    ReservedPartition = 2
 };
 
 struct DXCoreMemoryUsage
@@ -224,6 +225,24 @@ struct DXCoreFrequencyQueryOutput
     uint64_t maxOverclockedFrequency;
 };
 
+enum class DXCoreReservedAcceleratorMemoryFlags : uint32_t
+{
+    None = 0x0,
+    UserConfigured = 0x1
+};
+
+DEFINE_ENUM_FLAG_OPERATORS(DXCoreReservedAcceleratorMemoryFlags)
+
+struct DXCoreReservedAcceleratorMemoryInfo
+{
+    uint64_t maximumSize;
+    uint64_t recommendedSize;
+    uint64_t currentSize;
+    uint64_t userConfiguredSize;
+    uint64_t currentCacheSize;
+    DXCoreReservedAcceleratorMemoryFlags flags;
+};
+
 typedef void (STDMETHODCALLTYPE *PFN_DXCORE_NOTIFICATION_CALLBACK)(
     DXCoreNotificationType notificationType,
     _In_ IUnknown *object,
@@ -233,6 +252,7 @@ static_assert(sizeof(bool) == 1, "bool assumed as one byte");
 
 DEFINE_GUID(IID_IDXCoreAdapterFactory, 0x78ee5945, 0xc36e, 0x4b13, 0xa6, 0x69, 0x00, 0x5d, 0xd1, 0x1c, 0x0f, 0x06);
 DEFINE_GUID(IID_IDXCoreAdapterFactory1, 0xd5682e19, 0x6d21, 0x401c, 0x82, 0x7a, 0x9a, 0x51, 0xa4, 0xea, 0x35, 0xd7);
+DEFINE_GUID(IID_IDXCoreAdapterFactory2, 0xb2b98767, 0xbfed, 0x412b, 0xbb, 0xde, 0x50, 0x91, 0x71, 0xb2, 0x26, 0xba);
 DEFINE_GUID(IID_IDXCoreAdapterList, 0x526c7776, 0x40e9, 0x459b, 0xb7, 0x11, 0xf3, 0x2a, 0xd7, 0x6d, 0xfc, 0x28);
 DEFINE_GUID(IID_IDXCoreAdapter, 0xf0db4c7f, 0xfe5a, 0x42a2, 0xbd, 0x62, 0xf2, 0xa6, 0xcf, 0x6f, 0xc8, 0x3e);
 DEFINE_GUID(IID_IDXCoreAdapter1, 0xa0783366, 0xcfa3, 0x43be, 0x9d, 0x79, 0x55, 0xb2, 0xda, 0x97, 0xc6, 0x3c);
@@ -497,6 +517,15 @@ public:
                                            hardwareTypeFilter,
                                            IID_PPV_ARGS(ppvAdapterList));
     }
+};
+
+/* interface IDXCoreAdapterFactory2 */
+MIDL_INTERFACE("b2b98767-bfed-412b-bbde-509171b226ba")
+IDXCoreAdapterFactory2 : public IDXCoreAdapterFactory1
+{
+public:
+    virtual HRESULT STDMETHODCALLTYPE GetReservedAcceleratorMemoryInfo(
+        _Out_ DXCoreReservedAcceleratorMemoryInfo *pReservedAcceleratorMemoryInfo) = 0;
 };
 
 #endif // __cplusplus

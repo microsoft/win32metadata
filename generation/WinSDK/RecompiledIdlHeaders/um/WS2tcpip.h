@@ -1218,7 +1218,7 @@ WSASetReceivedProcessorOption(
 {
     return setsockopt(Socket, SOL_SOCKET, SO_RECEIVED_PROCESSOR, (PCHAR)&Enabled, sizeof(Enabled));
 }
-#endif // NTDDI_VERSION >= NTDDI_WIN10_GE
+#endif // NTDDI_VERSION >= NTDDI_WIN11_GE
 
 #if (_WIN32_WINNT >= 0x0600)
 #ifdef _SECURE_SOCKET_TYPES_DEFINED_

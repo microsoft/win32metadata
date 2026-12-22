@@ -31,7 +31,7 @@ shorthand for all four. Review the resulting API diff even when headers are unch
 ## SDK ingestion patches
 
 Under `generation/WinSDK/patches`, name each patch `<owner>.patch`. Start with
-`# SDK-Version: 10.0.28000.2705` (use the exact `Microsoft.Windows.SDK.CPP` package
+`# SDK-Version: 10.0.28000.3231` (use the exact `Microsoft.Windows.SDK.CPP` package
 version), followed by a single-file Git diff against the unpatched input at
 `generation/WinSDK/RecompiledIdlHeaders/...`. [Windows.Win32.proj](../../../generation/WinSDK/Windows.Win32.proj)
 selects both wildcards by default:

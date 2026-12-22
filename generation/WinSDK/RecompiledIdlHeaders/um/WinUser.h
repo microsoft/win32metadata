@@ -1567,7 +1567,7 @@ GetThreadDesktop(
  */
 #define CWF_CREATE_ONLY           0x00000001
 
-// Remove when Feature_MarkWinstaIOForAgentic is removed.
+// Remove when Feature_AgentSessionsBaseSupport is removed.
 
 /*
  * Windowstation-specific attribute flags
@@ -15807,8 +15807,6 @@ ChangeWindowMessageFilterEx(
 
 #endif /* WINVER >= 0x0601 */
 
-#if(WINVER >= 0x0601)
-#endif /* WINVER >= 0x0601 */
 
 #if(WINVER >= 0x0601)
 

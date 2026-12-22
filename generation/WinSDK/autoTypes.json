@@ -680,6 +680,18 @@
   },
   {
     "Namespace": "Windows.Win32.System.Threading",
+    "Name": "HPROCESS_SECURITY_ENVIRONMENT",
+    "ValueType": "DECLARE_HANDLE",
+    "NativeTypedef": true
+  },
+  {
+    "Namespace": "Windows.Win32.System.Threading",
+    "Name": "HLEARNINGMODE_TRACE",
+    "ValueType": "DECLARE_HANDLE",
+    "NativeTypedef": true
+  },
+  {
+    "Namespace": "Windows.Win32.System.Threading",
     "Name": "AVRT_TASK_HANDLE",
     "ValueType": "void*",
     "CloseApi": "AvRevertMmThreadCharacteristics",
@@ -1678,6 +1690,18 @@
     "Namespace": "Windows.Win32.Networking.WinSock",
     "Name": "socklen_t",
     "ValueType": "int",
+    "NativeTypedef": true
+  },
+  {
+    "Namespace": "Windows.Win32.Devices.I3c",
+    "Name": "WinI3CTarget",
+    "ValueType": "DECLARE_HANDLE",
+    "NativeTypedef": true
+  },
+  {
+    "Namespace": "Windows.Win32.Devices.I3c",
+    "Name": "WinI3CAsyncOperation",
+    "ValueType": "DECLARE_HANDLE",
     "NativeTypedef": true
   },
   {

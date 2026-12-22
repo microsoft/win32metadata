@@ -3934,7 +3934,7 @@ namespace ABI {
     namespace Windows {
         namespace Management {
             namespace Update {
-                MIDL_INTERFACE("fd6f6d8c-c6fd-58e0-949e-a344717a8166")
+                MIDL_INTERFACE("b573a766-0c05-575a-a948-da82a59e782b")
                 IWindowsSoftwareUpdateProvider : public IInspectable
                 {
                 public:
@@ -3979,6 +3979,9 @@ namespace ABI {
                         ) = 0;
                     virtual HRESULT STDMETHODCALLTYPE get_RegistrationType(
                         ABI::Windows::Management::Update::WindowsSoftwareUpdateProviderRegistrationType* value
+                        ) = 0;
+                    virtual HRESULT STDMETHODCALLTYPE get_ProviderIdentity(
+                        ABI::Windows::Management::Update::IWindowsSoftwareUpdateIdentity** value
                         ) = 0;
                     virtual HRESULT STDMETHODCALLTYPE get_Properties(
                         __FIMapView_2_HSTRING_IInspectable** value
@@ -6245,8 +6248,8 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Management.Update.WindowsUpdateContract in version 1.0
  *
  * RuntimeClass can be activated.
- *   Type can be activated via RoActivateInstance starting with version 1.0 of the Windows.Management.Update.WindowsUpdateContract API contract
  *   Type can be activated via the Windows.Management.Update.IWindowsUpdateRestartRequestOptionsFactory interface starting with version 1.0 of the Windows.Management.Update.WindowsUpdateContract API contract
+ *   Type can be activated via RoActivateInstance starting with version 1.0 of the Windows.Management.Update.WindowsUpdateContract API contract
  *
  * Class implements the following interfaces:
  *    Windows.Management.Update.IWindowsUpdateRestartRequestOptions ** Default Interface **
@@ -11452,6 +11455,8 @@ typedef struct __x_ABI_CWindows_CManagement_CUpdate_CIWindowsSoftwareUpdateProvi
         enum __x_ABI_CWindows_CManagement_CUpdate_CWindowsSoftwareUpdateProviderTrustState* value);
     HRESULT (STDMETHODCALLTYPE* get_RegistrationType)(__x_ABI_CWindows_CManagement_CUpdate_CIWindowsSoftwareUpdateProvider* This,
         enum __x_ABI_CWindows_CManagement_CUpdate_CWindowsSoftwareUpdateProviderRegistrationType* value);
+    HRESULT (STDMETHODCALLTYPE* get_ProviderIdentity)(__x_ABI_CWindows_CManagement_CUpdate_CIWindowsSoftwareUpdateProvider* This,
+        __x_ABI_CWindows_CManagement_CUpdate_CIWindowsSoftwareUpdateIdentity** value);
     HRESULT (STDMETHODCALLTYPE* get_Properties)(__x_ABI_CWindows_CManagement_CUpdate_CIWindowsSoftwareUpdateProvider* This,
         __FIMapView_2_HSTRING_IInspectable** value);
     HRESULT (STDMETHODCALLTYPE* GetPropertyValue)(__x_ABI_CWindows_CManagement_CUpdate_CIWindowsSoftwareUpdateProvider* This,
@@ -11527,6 +11532,9 @@ interface __x_ABI_CWindows_CManagement_CUpdate_CIWindowsSoftwareUpdateProvider
 
 #define __x_ABI_CWindows_CManagement_CUpdate_CIWindowsSoftwareUpdateProvider_get_RegistrationType(This, value) \
     ((This)->lpVtbl->get_RegistrationType(This, value))
+
+#define __x_ABI_CWindows_CManagement_CUpdate_CIWindowsSoftwareUpdateProvider_get_ProviderIdentity(This, value) \
+    ((This)->lpVtbl->get_ProviderIdentity(This, value))
 
 #define __x_ABI_CWindows_CManagement_CUpdate_CIWindowsSoftwareUpdateProvider_get_Properties(This, value) \
     ((This)->lpVtbl->get_Properties(This, value))
@@ -15049,8 +15057,8 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Management.Update.WindowsUpdateContract in version 1.0
  *
  * RuntimeClass can be activated.
- *   Type can be activated via RoActivateInstance starting with version 1.0 of the Windows.Management.Update.WindowsUpdateContract API contract
  *   Type can be activated via the Windows.Management.Update.IWindowsUpdateRestartRequestOptionsFactory interface starting with version 1.0 of the Windows.Management.Update.WindowsUpdateContract API contract
+ *   Type can be activated via RoActivateInstance starting with version 1.0 of the Windows.Management.Update.WindowsUpdateContract API contract
  *
  * Class implements the following interfaces:
  *    Windows.Management.Update.IWindowsUpdateRestartRequestOptions ** Default Interface **

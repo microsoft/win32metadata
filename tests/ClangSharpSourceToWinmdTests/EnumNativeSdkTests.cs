@@ -174,7 +174,7 @@ namespace ClangSharpSourceToWinmdTests
         {
             var declarations = Regex.Matches(File.ReadAllText(Sdk("um", "dxcore_interface.h")),
                 @"enum class (?<name>DXCore\w+) : uint32_t\s*\{[^}]+\};").Cast<Match>().ToArray();
-            Assert.AreEqual(10, declarations.Length);
+            Assert.AreEqual(11, declarations.Length);
             string source = "typedef unsigned int uint32_t;\n" + string.Join("\n", declarations.Select(match => match.Value));
             string sidecar = File.ReadAllText(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
                 "generation", "WinSDK", "emitter.settings.rsp"));

@@ -351,7 +351,8 @@ typedef enum _WTS_INFO_CLASS {
     WTSSessionAddressV4,
     WTSIsRemoteSession,
     WTSSessionActivityId,
-    WTSCapabilityCheck
+    WTSCapabilityCheck,
+    WTSUserSid,
 } WTS_INFO_CLASS;
 
 /*=====================================================================
@@ -1666,6 +1667,45 @@ WINAPI
 WTSActiveSessionExists(
     _Out_ PBOOL pbActiveSessionExists
     );
+
+#if (NTDDI_VERSION >= NTDDI_WIN11_GE)
+
+typedef enum _EXPERIMENTAL_WTS_HEADLESS_SESSION_KIND {
+    WTSHeadlessSessionKindUtility = 0,
+    WTSHeadlessSessionKindFull = 1,
+} EXPERIMENTAL_WTS_HEADLESS_SESSION_KIND;
+
+typedef struct _EXPERIMENTAL_HEADLESS_SESSION_PARAMS
+{
+    ULONG Size;
+    EXPERIMENTAL_WTS_HEADLESS_SESSION_KIND Kind;
+    ULONG LogonTimeoutMs;
+    ULONG cbAuthIdentity;
+    struct _SEC_WINNT_AUTH_IDENTITY_EX2 *pAuthIdentity;
+    LPWSTR pszInitialProgram;
+    ULONG ParentSessionId;
+} EXPERIMENTAL_HEADLESS_SESSION_PARAMS, *PEXPERIMENTAL_HEADLESS_SESSION_PARAMS;
+
+#define EXPERIMENTAL_HEADLESS_SESSION_PARAMS_V1_SIZE \
+    (FIELD_OFFSET( EXPERIMENTAL_HEADLESS_SESSION_PARAMS, ParentSessionId ) + sizeof(ULONG))
+
+#define EXPERIMENTAL_HEADLESS_PARENT_SESSION_CALLER 0xFFFFFFFF
+#define EXPERIMENTAL_HEADLESS_PARENT_SESSION_CONSOLE 0xFFFFFFFE
+
+BOOL
+WINAPI
+EXPERIMENTAL_WTSCreateHeadlessSession(
+    __in PEXPERIMENTAL_HEADLESS_SESSION_PARAMS pParams,
+    __out PLONG pSessionId
+    );
+
+BOOL
+WINAPI
+EXPERIMENTAL_WTSStopHeadlessSession(
+    __in LONG SessionId
+    );
+
+#endif // (NTDDI_VERSION >= NTDDI_WIN11_GE)
 
 #ifdef __cplusplus
 }

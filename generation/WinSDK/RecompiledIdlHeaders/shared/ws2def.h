@@ -1149,6 +1149,7 @@ typedef struct addrinfoex6
 //
 
 #define AI_EXTRA_DNSSEC_REQUIRED    0x0000000000000001 // Set DO and AD bits in request, returns IP address info IF DNSSEC authenticated, NOTE: only the IP address will be returned not the DNSSEC specific records
+#define AI_EXTRA_UNTRUSTED_QUERY    0x0000000000000002 // Reserved
 
 typedef struct addrinfoex7
 {
