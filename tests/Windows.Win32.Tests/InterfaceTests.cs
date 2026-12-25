@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using ICSharpCode.Decompiler.TypeSystem;
 using MetadataUtils;
 using Xunit;
@@ -13,6 +14,22 @@ namespace Windows.Win32.Tests
         public InterfaceTests()
         {
             this.typeSystem = DecompilerUtils.LoadDecompilerTypeSystem(TestCommon.TestUtils.Win32WinmdPath);
+        }
+
+        [Fact]
+        public void IsFormatSupportedMeasuresTheInputBufferInBytes()
+        {
+            var type = DecompilerUtils.GetSelfDefinedWinmdToplevelTypes(this.typeSystem)
+                .Single(type => type.FullName == "Windows.Win32.Media.KernelStreaming.IKsFormatSupport");
+            var method = type.Methods.Single(method => method.Name == "IsFormatSupported");
+            var attributes = method.Parameters.Single(parameter => parameter.Name == "pKsFormat").GetAttributes().ToArray();
+
+            Assert.Contains(attributes, attribute => attribute.AttributeType.Name == "InAttribute");
+            Assert.DoesNotContain(attributes, attribute => attribute.AttributeType.Name == "OutAttribute");
+            Assert.DoesNotContain(attributes, attribute => attribute.AttributeType.Name == "NativeArrayInfoAttribute");
+            var size = attributes.Single(attribute => attribute.AttributeType.Name == "MemorySizeAttribute");
+            var index = (short)size.NamedArguments.Single(argument => argument.Name == "BytesParamIndex").Value;
+            Assert.Equal("cbFormat", method.Parameters[index].Name);
         }
 
         [Theory]

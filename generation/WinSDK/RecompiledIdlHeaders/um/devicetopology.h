@@ -2398,7 +2398,7 @@ EXTERN_C const IID IID_IKsFormatSupport;
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsFormatSupported( 
             /* [annotation][size_is][in] */ 
-            _In_reads_(cbFormat)  PKSDATAFORMAT pKsFormat,
+            _In_reads_bytes_(cbFormat)  PKSDATAFORMAT pKsFormat,
             /* [annotation][in] */ 
             _In_  DWORD cbFormat,
             /* [annotation][out] */ 
@@ -2437,7 +2437,7 @@ EXTERN_C const IID IID_IKsFormatSupport;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsFormatSupported )( 
             IKsFormatSupport * This,
             /* [annotation][size_is][in] */ 
-            _In_reads_(cbFormat)  PKSDATAFORMAT pKsFormat,
+            _In_reads_bytes_(cbFormat)  PKSDATAFORMAT pKsFormat,
             /* [annotation][in] */ 
             _In_  DWORD cbFormat,
             /* [annotation][out] */ 
