@@ -1002,15 +1002,15 @@ EXTERN_C const IID IID_ITsSbEnvironment;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ServerWeight( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pVal) = 0;
+            _Out_  DWORD *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EnvironmentPropertySet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbEnvironmentPropertySet **ppPropertySet) = 0;
+            _Out_  ITsSbEnvironmentPropertySet **ppPropertySet) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_EnvironmentPropertySet( 
             /* [annotation][in] */ 
@@ -1045,19 +1045,19 @@ EXTERN_C const IID IID_ITsSbEnvironment;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ITsSbEnvironment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ITsSbEnvironment, get_ServerWeight)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ServerWeight )( 
             __RPC__in ITsSbEnvironment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pVal);
+            _Out_  DWORD *pVal);
         
         DECLSPEC_XFGVIRT(ITsSbEnvironment, get_EnvironmentPropertySet)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnvironmentPropertySet )( 
             __RPC__in ITsSbEnvironment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbEnvironmentPropertySet **ppPropertySet);
+            _Out_  ITsSbEnvironmentPropertySet **ppPropertySet);
         
         DECLSPEC_XFGVIRT(ITsSbEnvironment, put_EnvironmentPropertySet)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EnvironmentPropertySet )( 
@@ -1128,7 +1128,7 @@ EXTERN_C const IID IID_ITsSbLoadBalanceResult;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TargetName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
     };
     
@@ -1159,7 +1159,7 @@ EXTERN_C const IID IID_ITsSbLoadBalanceResult;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TargetName )( 
             __RPC__in ITsSbLoadBalanceResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         END_INTERFACE
     } ITsSbLoadBalanceResultVtbl;
@@ -1215,7 +1215,7 @@ EXTERN_C const IID IID_ITsSbTarget;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TargetName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_TargetName( 
             /* [annotation][in] */ 
@@ -1223,7 +1223,7 @@ EXTERN_C const IID IID_ITsSbTarget;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FarmName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_FarmName( 
             /* [annotation][in] */ 
@@ -1231,7 +1231,7 @@ EXTERN_C const IID IID_ITsSbTarget;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TargetFQDN( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *TargetFqdnName) = 0;
+            _Out_  BSTR *TargetFqdnName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_TargetFQDN( 
             /* [annotation][in] */ 
@@ -1239,7 +1239,7 @@ EXTERN_C const IID IID_ITsSbTarget;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TargetNetbios( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *TargetNetbiosName) = 0;
+            _Out_  BSTR *TargetNetbiosName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_TargetNetbios( 
             /* [annotation][in] */ 
@@ -1259,7 +1259,7 @@ EXTERN_C const IID IID_ITsSbTarget;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TargetState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TARGET_STATE *pState) = 0;
+            _Out_  TARGET_STATE *pState) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_TargetState( 
             /* [annotation][in] */ 
@@ -1267,7 +1267,7 @@ EXTERN_C const IID IID_ITsSbTarget;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TargetPropertySet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbTargetPropertySet **ppPropertySet) = 0;
+            _Out_  ITsSbTargetPropertySet **ppPropertySet) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_TargetPropertySet( 
             /* [annotation][in] */ 
@@ -1275,7 +1275,7 @@ EXTERN_C const IID IID_ITsSbTarget;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EnvironmentName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_EnvironmentName( 
             /* [annotation][in] */ 
@@ -1283,15 +1283,15 @@ EXTERN_C const IID IID_ITsSbTarget;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NumSessions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pNumSessions) = 0;
+            _Out_  DWORD *pNumSessions) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NumPendingConnections( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pNumPendingConnections) = 0;
+            _Out_  DWORD *pNumPendingConnections) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TargetLoad( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pTargetLoad) = 0;
+            _Out_  DWORD *pTargetLoad) = 0;
         
     };
     
@@ -1322,7 +1322,7 @@ EXTERN_C const IID IID_ITsSbTarget;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TargetName )( 
             __RPC__in ITsSbTarget * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ITsSbTarget, put_TargetName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TargetName )( 
@@ -1334,7 +1334,7 @@ EXTERN_C const IID IID_ITsSbTarget;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FarmName )( 
             __RPC__in ITsSbTarget * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ITsSbTarget, put_FarmName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FarmName )( 
@@ -1346,7 +1346,7 @@ EXTERN_C const IID IID_ITsSbTarget;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TargetFQDN )( 
             __RPC__in ITsSbTarget * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *TargetFqdnName);
+            _Out_  BSTR *TargetFqdnName);
         
         DECLSPEC_XFGVIRT(ITsSbTarget, put_TargetFQDN)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TargetFQDN )( 
@@ -1358,7 +1358,7 @@ EXTERN_C const IID IID_ITsSbTarget;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TargetNetbios )( 
             __RPC__in ITsSbTarget * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *TargetNetbiosName);
+            _Out_  BSTR *TargetNetbiosName);
         
         DECLSPEC_XFGVIRT(ITsSbTarget, put_TargetNetbios)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TargetNetbios )( 
@@ -1386,7 +1386,7 @@ EXTERN_C const IID IID_ITsSbTarget;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TargetState )( 
             __RPC__in ITsSbTarget * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TARGET_STATE *pState);
+            _Out_  TARGET_STATE *pState);
         
         DECLSPEC_XFGVIRT(ITsSbTarget, put_TargetState)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TargetState )( 
@@ -1398,7 +1398,7 @@ EXTERN_C const IID IID_ITsSbTarget;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TargetPropertySet )( 
             __RPC__in ITsSbTarget * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbTargetPropertySet **ppPropertySet);
+            _Out_  ITsSbTargetPropertySet **ppPropertySet);
         
         DECLSPEC_XFGVIRT(ITsSbTarget, put_TargetPropertySet)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TargetPropertySet )( 
@@ -1410,7 +1410,7 @@ EXTERN_C const IID IID_ITsSbTarget;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnvironmentName )( 
             __RPC__in ITsSbTarget * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ITsSbTarget, put_EnvironmentName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EnvironmentName )( 
@@ -1422,19 +1422,19 @@ EXTERN_C const IID IID_ITsSbTarget;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NumSessions )( 
             __RPC__in ITsSbTarget * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pNumSessions);
+            _Out_  DWORD *pNumSessions);
         
         DECLSPEC_XFGVIRT(ITsSbTarget, get_NumPendingConnections)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NumPendingConnections )( 
             __RPC__in ITsSbTarget * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pNumPendingConnections);
+            _Out_  DWORD *pNumPendingConnections);
         
         DECLSPEC_XFGVIRT(ITsSbTarget, get_TargetLoad)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TargetLoad )( 
             __RPC__in ITsSbTarget * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pTargetLoad);
+            _Out_  DWORD *pTargetLoad);
         
         END_INTERFACE
     } ITsSbTargetVtbl;
@@ -1544,11 +1544,11 @@ EXTERN_C const IID IID_ITsSbSession;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SessionId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pVal) = 0;
+            _Out_  DWORD *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TargetName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *targetName) = 0;
+            _Out_  BSTR *targetName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_TargetName( 
             /* [annotation][in] */ 
@@ -1556,15 +1556,15 @@ EXTERN_C const IID IID_ITsSbSession;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Username( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userName) = 0;
+            _Out_  BSTR *userName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Domain( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *domain) = 0;
+            _Out_  BSTR *domain) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TSSESSION_STATE *pState) = 0;
+            _Out_  TSSESSION_STATE *pState) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_State( 
             /* [annotation][in] */ 
@@ -1572,7 +1572,7 @@ EXTERN_C const IID IID_ITsSbSession;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CreateTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FILETIME *pTime) = 0;
+            _Out_  FILETIME *pTime) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CreateTime( 
             /* [annotation][in] */ 
@@ -1580,7 +1580,7 @@ EXTERN_C const IID IID_ITsSbSession;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DisconnectTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FILETIME *pTime) = 0;
+            _Out_  FILETIME *pTime) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DisconnectTime( 
             /* [annotation][in] */ 
@@ -1588,7 +1588,7 @@ EXTERN_C const IID IID_ITsSbSession;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InitialProgram( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *app) = 0;
+            _Out_  BSTR *app) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_InitialProgram( 
             /* [annotation][in] */ 
@@ -1596,7 +1596,7 @@ EXTERN_C const IID IID_ITsSbSession;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ClientDisplay( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLIENT_DISPLAY *pClientDisplay) = 0;
+            _Out_  CLIENT_DISPLAY *pClientDisplay) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ClientDisplay( 
             /* [annotation][in] */ 
@@ -1604,7 +1604,7 @@ EXTERN_C const IID IID_ITsSbSession;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ProtocolType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pVal) = 0;
+            _Out_  DWORD *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ProtocolType( 
             /* [annotation][in] */ 
@@ -1639,13 +1639,13 @@ EXTERN_C const IID IID_ITsSbSession;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SessionId )( 
             __RPC__in ITsSbSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pVal);
+            _Out_  DWORD *pVal);
         
         DECLSPEC_XFGVIRT(ITsSbSession, get_TargetName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TargetName )( 
             __RPC__in ITsSbSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *targetName);
+            _Out_  BSTR *targetName);
         
         DECLSPEC_XFGVIRT(ITsSbSession, put_TargetName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TargetName )( 
@@ -1657,19 +1657,19 @@ EXTERN_C const IID IID_ITsSbSession;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Username )( 
             __RPC__in ITsSbSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userName);
+            _Out_  BSTR *userName);
         
         DECLSPEC_XFGVIRT(ITsSbSession, get_Domain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Domain )( 
             __RPC__in ITsSbSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *domain);
+            _Out_  BSTR *domain);
         
         DECLSPEC_XFGVIRT(ITsSbSession, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in ITsSbSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TSSESSION_STATE *pState);
+            _Out_  TSSESSION_STATE *pState);
         
         DECLSPEC_XFGVIRT(ITsSbSession, put_State)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_State )( 
@@ -1681,7 +1681,7 @@ EXTERN_C const IID IID_ITsSbSession;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CreateTime )( 
             __RPC__in ITsSbSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FILETIME *pTime);
+            _Out_  FILETIME *pTime);
         
         DECLSPEC_XFGVIRT(ITsSbSession, put_CreateTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CreateTime )( 
@@ -1693,7 +1693,7 @@ EXTERN_C const IID IID_ITsSbSession;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisconnectTime )( 
             __RPC__in ITsSbSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FILETIME *pTime);
+            _Out_  FILETIME *pTime);
         
         DECLSPEC_XFGVIRT(ITsSbSession, put_DisconnectTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DisconnectTime )( 
@@ -1705,7 +1705,7 @@ EXTERN_C const IID IID_ITsSbSession;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InitialProgram )( 
             __RPC__in ITsSbSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *app);
+            _Out_  BSTR *app);
         
         DECLSPEC_XFGVIRT(ITsSbSession, put_InitialProgram)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InitialProgram )( 
@@ -1717,7 +1717,7 @@ EXTERN_C const IID IID_ITsSbSession;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientDisplay )( 
             __RPC__in ITsSbSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLIENT_DISPLAY *pClientDisplay);
+            _Out_  CLIENT_DISPLAY *pClientDisplay);
         
         DECLSPEC_XFGVIRT(ITsSbSession, put_ClientDisplay)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ClientDisplay )( 
@@ -1729,7 +1729,7 @@ EXTERN_C const IID IID_ITsSbSession;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProtocolType )( 
             __RPC__in ITsSbSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pVal);
+            _Out_  DWORD *pVal);
         
         DECLSPEC_XFGVIRT(ITsSbSession, put_ProtocolType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ProtocolType )( 
@@ -2117,39 +2117,39 @@ EXTERN_C const IID IID_ITsSbTaskInfo;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TargetId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pName) = 0;
+            _Out_  BSTR *pName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StartTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FILETIME *pStartTime) = 0;
+            _Out_  FILETIME *pStartTime) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EndTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FILETIME *pEndTime) = 0;
+            _Out_  FILETIME *pEndTime) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Deadline( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FILETIME *pDeadline) = 0;
+            _Out_  FILETIME *pDeadline) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Identifier( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pIdentifier) = 0;
+            _Out_  BSTR *pIdentifier) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Label( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pLabel) = 0;
+            _Out_  BSTR *pLabel) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Context( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pContext) = 0;
+            _Out_  SAFEARRAY * *pContext) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Plugin( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pPlugin) = 0;
+            _Out_  BSTR *pPlugin) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Status( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RDV_TASK_STATUS *pStatus) = 0;
+            _Out_  RDV_TASK_STATUS *pStatus) = 0;
         
     };
     
@@ -2180,55 +2180,55 @@ EXTERN_C const IID IID_ITsSbTaskInfo;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TargetId )( 
             __RPC__in ITsSbTaskInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pName);
+            _Out_  BSTR *pName);
         
         DECLSPEC_XFGVIRT(ITsSbTaskInfo, get_StartTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StartTime )( 
             __RPC__in ITsSbTaskInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FILETIME *pStartTime);
+            _Out_  FILETIME *pStartTime);
         
         DECLSPEC_XFGVIRT(ITsSbTaskInfo, get_EndTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EndTime )( 
             __RPC__in ITsSbTaskInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FILETIME *pEndTime);
+            _Out_  FILETIME *pEndTime);
         
         DECLSPEC_XFGVIRT(ITsSbTaskInfo, get_Deadline)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Deadline )( 
             __RPC__in ITsSbTaskInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FILETIME *pDeadline);
+            _Out_  FILETIME *pDeadline);
         
         DECLSPEC_XFGVIRT(ITsSbTaskInfo, get_Identifier)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Identifier )( 
             __RPC__in ITsSbTaskInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pIdentifier);
+            _Out_  BSTR *pIdentifier);
         
         DECLSPEC_XFGVIRT(ITsSbTaskInfo, get_Label)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Label )( 
             __RPC__in ITsSbTaskInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pLabel);
+            _Out_  BSTR *pLabel);
         
         DECLSPEC_XFGVIRT(ITsSbTaskInfo, get_Context)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Context )( 
             __RPC__in ITsSbTaskInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pContext);
+            _Out_  SAFEARRAY * *pContext);
         
         DECLSPEC_XFGVIRT(ITsSbTaskInfo, get_Plugin)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Plugin )( 
             __RPC__in ITsSbTaskInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pPlugin);
+            _Out_  BSTR *pPlugin);
         
         DECLSPEC_XFGVIRT(ITsSbTaskInfo, get_Status)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in ITsSbTaskInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RDV_TASK_STATUS *pStatus);
+            _Out_  RDV_TASK_STATUS *pStatus);
         
         END_INTERFACE
     } ITsSbTaskInfoVtbl;
@@ -3678,23 +3678,23 @@ EXTERN_C const IID IID_ITsSbClientConnection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UserName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Domain( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InitialProgram( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LoadBalanceResult( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbLoadBalanceResult **ppVal) = 0;
+            _Out_  ITsSbLoadBalanceResult **ppVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FarmName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][local] */ HRESULT STDMETHODCALLTYPE PutContext( 
             /* [annotation] */ 
@@ -3708,33 +3708,33 @@ EXTERN_C const IID IID_ITsSbClientConnection;
             /* [annotation][in] */ 
             _In_  BSTR contextId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *context) = 0;
+            _Out_  VARIANT *context) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Environment( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbEnvironment **ppEnvironment) = 0;
+            _Out_  ITsSbEnvironment **ppEnvironment) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ConnectionError( void) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SamUserAccount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ClientConnectionPropertySet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbClientConnectionPropertySet **ppPropertySet) = 0;
+            _Out_  ITsSbClientConnectionPropertySet **ppPropertySet) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_IsFirstAssignment( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *ppVal) = 0;
+            _Out_  BOOL *ppVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RdFarmType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RD_FARM_TYPE *pRdFarmType) = 0;
+            _Out_  RD_FARM_TYPE *pRdFarmType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UserSidString( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPTSTR *pszUserSidString) = 0;
+            _Out_  LPTSTR *pszUserSidString) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetDisconnectedSession( 
             /* [annotation][out] */ 
@@ -3769,31 +3769,31 @@ EXTERN_C const IID IID_ITsSbClientConnection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserName )( 
             __RPC__in ITsSbClientConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ITsSbClientConnection, get_Domain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Domain )( 
             __RPC__in ITsSbClientConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ITsSbClientConnection, get_InitialProgram)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InitialProgram )( 
             __RPC__in ITsSbClientConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ITsSbClientConnection, get_LoadBalanceResult)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LoadBalanceResult )( 
             __RPC__in ITsSbClientConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbLoadBalanceResult **ppVal);
+            _Out_  ITsSbLoadBalanceResult **ppVal);
         
         DECLSPEC_XFGVIRT(ITsSbClientConnection, get_FarmName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FarmName )( 
             __RPC__in ITsSbClientConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ITsSbClientConnection, PutContext)
         /* [helpstring][id][local] */ HRESULT ( STDMETHODCALLTYPE *PutContext )( 
@@ -3811,13 +3811,13 @@ EXTERN_C const IID IID_ITsSbClientConnection;
             /* [annotation][in] */ 
             _In_  BSTR contextId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *context);
+            _Out_  VARIANT *context);
         
         DECLSPEC_XFGVIRT(ITsSbClientConnection, get_Environment)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Environment )( 
             __RPC__in ITsSbClientConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbEnvironment **ppEnvironment);
+            _Out_  ITsSbEnvironment **ppEnvironment);
         
         DECLSPEC_XFGVIRT(ITsSbClientConnection, get_ConnectionError)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConnectionError )( 
@@ -3827,31 +3827,31 @@ EXTERN_C const IID IID_ITsSbClientConnection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SamUserAccount )( 
             __RPC__in ITsSbClientConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ITsSbClientConnection, get_ClientConnectionPropertySet)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientConnectionPropertySet )( 
             __RPC__in ITsSbClientConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbClientConnectionPropertySet **ppPropertySet);
+            _Out_  ITsSbClientConnectionPropertySet **ppPropertySet);
         
         DECLSPEC_XFGVIRT(ITsSbClientConnection, get_IsFirstAssignment)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsFirstAssignment )( 
             __RPC__in ITsSbClientConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *ppVal);
+            _Out_  BOOL *ppVal);
         
         DECLSPEC_XFGVIRT(ITsSbClientConnection, get_RdFarmType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RdFarmType )( 
             __RPC__in ITsSbClientConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RD_FARM_TYPE *pRdFarmType);
+            _Out_  RD_FARM_TYPE *pRdFarmType);
         
         DECLSPEC_XFGVIRT(ITsSbClientConnection, get_UserSidString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserSidString )( 
             __RPC__in ITsSbClientConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPTSTR *pszUserSidString);
+            _Out_  LPTSTR *pszUserSidString);
         
         DECLSPEC_XFGVIRT(ITsSbClientConnection, GetDisconnectedSession)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetDisconnectedSession )( 
@@ -3981,7 +3981,7 @@ EXTERN_C const IID IID_ITsSbProvider;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreatePluginPropertySet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbPluginPropertySet **ppPropertySet) = 0;
+            _Out_  ITsSbPluginPropertySet **ppPropertySet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateTargetPropertySetObject( 
             /* [annotation][out] */ 
@@ -4086,7 +4086,7 @@ EXTERN_C const IID IID_ITsSbProvider;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreatePluginPropertySet )( 
             __RPC__in ITsSbProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbPluginPropertySet **ppPropertySet);
+            _Out_  ITsSbPluginPropertySet **ppPropertySet);
         
         DECLSPEC_XFGVIRT(ITsSbProvider, CreateTargetPropertySetObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTargetPropertySetObject )( 
@@ -4854,7 +4854,7 @@ EXTERN_C const IID IID_ITsSbFilterPluginStore;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumerateProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbPropertySet **ppPropertySet) = 0;
+            _Out_  ITsSbPropertySet **ppPropertySet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeleteProperties( 
             /* [annotation][in] */ 
@@ -4895,7 +4895,7 @@ EXTERN_C const IID IID_ITsSbFilterPluginStore;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateProperties )( 
             __RPC__in ITsSbFilterPluginStore * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITsSbPropertySet **ppPropertySet);
+            _Out_  ITsSbPropertySet **ppPropertySet);
         
         DECLSPEC_XFGVIRT(ITsSbFilterPluginStore, DeleteProperties)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteProperties )( 

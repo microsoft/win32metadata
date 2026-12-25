@@ -26,7 +26,8 @@ namespace ClangSharpSourceToWinmdTests
                 @"MIDL_INTERFACE\(""(?<uuid>[^""\r\n]+)""\)\s+IPresentationManager\s*:\s*public IUnknown\s*\{[^{}]*?" +
                 @"(?<method>virtual HRESULT STDMETHODCALLTYPE GetPresentRetiringFence\([^;]+;)");
             string declaration = match.Groups["method"].Value;
-            StringAssert.Contains(declaration, "_Out_retval_");
+            StringAssert.Contains(declaration, "[retval][out]");
+            StringAssert.Contains(declaration, "_Out_");
             string header = @"typedef long HRESULT;
 struct GUID { unsigned long a; unsigned short b, c; unsigned char d[8]; };
 typedef const GUID& REFIID;
@@ -40,7 +41,7 @@ struct __declspec(uuid(""" + match.Groups["uuid"].Value + @""")) IPresentationMa
             byte[] baseline = File.ReadAllBytes(output);
             string saved = Path.ChangeExtension(output, "old.winmd");
             File.Copy(output, saved);
-            result = fixture.Scrape(header.Replace("_Out_retval_", "_COM_Outptr_"), target, sal: true);
+            result = fixture.Scrape(header.Replace("_Out_", "_COM_Outptr_"), target, sal: true);
             Assert.AreEqual(0, result.ExitCode, result.Output);
             output = fixture.Emit();
             using var oldPe = new PEReader(new MemoryStream(baseline));

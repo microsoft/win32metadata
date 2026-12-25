@@ -92,11 +92,11 @@ EXTERN_C const IID IID_ICorrelationVectorInformation;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_LastCorrelationVectorForThread( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HSTRING *cv) = 0;
+            _Out_  HSTRING *cv) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_NextCorrelationVectorForThread( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HSTRING *cv) = 0;
+            _Out_  HSTRING *cv) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_NextCorrelationVectorForThread( 
             /* [annotation][in] */ 
@@ -147,13 +147,13 @@ EXTERN_C const IID IID_ICorrelationVectorInformation;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastCorrelationVectorForThread )( 
             ICorrelationVectorInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HSTRING *cv);
+            _Out_  HSTRING *cv);
         
         DECLSPEC_XFGVIRT(ICorrelationVectorInformation, get_NextCorrelationVectorForThread)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_NextCorrelationVectorForThread )( 
             ICorrelationVectorInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HSTRING *cv);
+            _Out_  HSTRING *cv);
         
         DECLSPEC_XFGVIRT(ICorrelationVectorInformation, put_NextCorrelationVectorForThread)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_NextCorrelationVectorForThread )( 

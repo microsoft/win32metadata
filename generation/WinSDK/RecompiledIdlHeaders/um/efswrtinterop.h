@@ -114,7 +114,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetForWindow( 
             /* [annotation][in] */ 
@@ -122,7 +122,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **result) = 0;
+            _COM_Outptr_  void **result) = 0;
         
     };
     
@@ -177,7 +177,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         DECLSPEC_XFGVIRT(IProtectionPolicyManagerInterop, GetForWindow)
         HRESULT ( STDMETHODCALLTYPE *GetForWindow )( 
@@ -187,7 +187,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **result);
+            _COM_Outptr_  void **result);
         
         END_INTERFACE
     } IProtectionPolicyManagerInteropVtbl;
@@ -264,7 +264,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestAccessWithAuditingInfoForWindowAsync( 
             /* [annotation][in] */ 
@@ -278,7 +278,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestAccessWithMessageForWindowAsync( 
             /* [annotation][in] */ 
@@ -294,7 +294,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestAccessForAppWithAuditingInfoForWindowAsync( 
             /* [annotation][in] */ 
@@ -308,7 +308,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestAccessForAppWithMessageForWindowAsync( 
             /* [annotation][in] */ 
@@ -324,7 +324,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
     };
     
@@ -379,7 +379,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         DECLSPEC_XFGVIRT(IProtectionPolicyManagerInterop2, RequestAccessWithAuditingInfoForWindowAsync)
         HRESULT ( STDMETHODCALLTYPE *RequestAccessWithAuditingInfoForWindowAsync )( 
@@ -395,7 +395,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         DECLSPEC_XFGVIRT(IProtectionPolicyManagerInterop2, RequestAccessWithMessageForWindowAsync)
         HRESULT ( STDMETHODCALLTYPE *RequestAccessWithMessageForWindowAsync )( 
@@ -413,7 +413,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         DECLSPEC_XFGVIRT(IProtectionPolicyManagerInterop2, RequestAccessForAppWithAuditingInfoForWindowAsync)
         HRESULT ( STDMETHODCALLTYPE *RequestAccessForAppWithAuditingInfoForWindowAsync )( 
@@ -429,7 +429,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         DECLSPEC_XFGVIRT(IProtectionPolicyManagerInterop2, RequestAccessForAppWithMessageForWindowAsync)
         HRESULT ( STDMETHODCALLTYPE *RequestAccessForAppWithMessageForWindowAsync )( 
@@ -447,7 +447,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         END_INTERFACE
     } IProtectionPolicyManagerInterop2Vtbl;
@@ -539,7 +539,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestAccessForAppWithBehaviorForWindowAsync( 
             /* [annotation][in] */ 
@@ -557,7 +557,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestAccessToFilesForAppForWindowAsync( 
             /* [annotation][in] */ 
@@ -571,7 +571,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestAccessToFilesForAppWithMessageAndBehaviorForWindowAsync( 
             /* [annotation][in] */ 
@@ -589,7 +589,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestAccessToFilesForProcessForWindowAsync( 
             /* [annotation][in] */ 
@@ -603,7 +603,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestAccessToFilesForProcessWithMessageAndBehaviorForWindowAsync( 
             /* [annotation][in] */ 
@@ -621,7 +621,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
     };
     
@@ -682,7 +682,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         DECLSPEC_XFGVIRT(IProtectionPolicyManagerInterop3, RequestAccessForAppWithBehaviorForWindowAsync)
         HRESULT ( STDMETHODCALLTYPE *RequestAccessForAppWithBehaviorForWindowAsync )( 
@@ -702,7 +702,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         DECLSPEC_XFGVIRT(IProtectionPolicyManagerInterop3, RequestAccessToFilesForAppForWindowAsync)
         HRESULT ( STDMETHODCALLTYPE *RequestAccessToFilesForAppForWindowAsync )( 
@@ -718,7 +718,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         DECLSPEC_XFGVIRT(IProtectionPolicyManagerInterop3, RequestAccessToFilesForAppWithMessageAndBehaviorForWindowAsync)
         HRESULT ( STDMETHODCALLTYPE *RequestAccessToFilesForAppWithMessageAndBehaviorForWindowAsync )( 
@@ -738,7 +738,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         DECLSPEC_XFGVIRT(IProtectionPolicyManagerInterop3, RequestAccessToFilesForProcessForWindowAsync)
         HRESULT ( STDMETHODCALLTYPE *RequestAccessToFilesForProcessForWindowAsync )( 
@@ -754,7 +754,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         DECLSPEC_XFGVIRT(IProtectionPolicyManagerInterop3, RequestAccessToFilesForProcessWithMessageAndBehaviorForWindowAsync)
         HRESULT ( STDMETHODCALLTYPE *RequestAccessToFilesForProcessWithMessageAndBehaviorForWindowAsync )( 
@@ -774,7 +774,7 @@ EXTERN_C const IID IID_IProtectionPolicyManagerInterop3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         END_INTERFACE
     } IProtectionPolicyManagerInterop3Vtbl;

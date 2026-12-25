@@ -95,7 +95,7 @@ EXTERN_C const IID IID_IUIViewSettingsInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppv) = 0;
+            _COM_Outptr_  void **ppv) = 0;
         
     };
     
@@ -146,7 +146,7 @@ EXTERN_C const IID IID_IUIViewSettingsInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppv);
+            _COM_Outptr_  void **ppv);
         
         END_INTERFACE
     } IUIViewSettingsInteropVtbl;

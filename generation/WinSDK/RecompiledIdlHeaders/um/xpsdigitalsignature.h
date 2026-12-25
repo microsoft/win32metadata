@@ -203,7 +203,7 @@ EXTERN_C const IID IID_IXpsSigningOptions;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetSignatureId( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *signatureId) = 0;
+            _Out_  LPWSTR *signatureId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSignatureId( 
             /* [annotation][string][in] */ 
@@ -211,7 +211,7 @@ EXTERN_C const IID IID_IXpsSigningOptions;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatureMethod( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *signatureMethod) = 0;
+            _Out_  LPWSTR *signatureMethod) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSignatureMethod( 
             /* [annotation][string][in] */ 
@@ -219,7 +219,7 @@ EXTERN_C const IID IID_IXpsSigningOptions;
         
         virtual HRESULT STDMETHODCALLTYPE GetDigestMethod( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *digestMethod) = 0;
+            _Out_  LPWSTR *digestMethod) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetDigestMethod( 
             /* [annotation][string][in] */ 
@@ -227,7 +227,7 @@ EXTERN_C const IID IID_IXpsSigningOptions;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignaturePartName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **signaturePartName) = 0;
+            _Out_  IOpcPartUri **signaturePartName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSignaturePartName( 
             /* [annotation][in] */ 
@@ -235,7 +235,7 @@ EXTERN_C const IID IID_IXpsSigningOptions;
         
         virtual HRESULT STDMETHODCALLTYPE GetPolicy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIGN_POLICY *policy) = 0;
+            _Out_  XPS_SIGN_POLICY *policy) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetPolicy( 
             /* [annotation][in] */ 
@@ -243,7 +243,7 @@ EXTERN_C const IID IID_IXpsSigningOptions;
         
         virtual HRESULT STDMETHODCALLTYPE GetSigningTimeFormat( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_SIGNATURE_TIME_FORMAT *timeFormat) = 0;
+            _Out_  OPC_SIGNATURE_TIME_FORMAT *timeFormat) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSigningTimeFormat( 
             /* [annotation][in] */ 
@@ -251,19 +251,19 @@ EXTERN_C const IID IID_IXpsSigningOptions;
         
         virtual HRESULT STDMETHODCALLTYPE GetCustomObjects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObjectSet **customObjectSet) = 0;
+            _Out_  IOpcSignatureCustomObjectSet **customObjectSet) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCustomReferences( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReferenceSet **customReferenceSet) = 0;
+            _Out_  IOpcSignatureReferenceSet **customReferenceSet) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCertificateSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcCertificateSet **certificateSet) = 0;
+            _Out_  IOpcCertificateSet **certificateSet) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIGN_FLAGS *flags) = 0;
+            _Out_  XPS_SIGN_FLAGS *flags) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetFlags( 
             /* [annotation][in] */ 
@@ -298,7 +298,7 @@ EXTERN_C const IID IID_IXpsSigningOptions;
         HRESULT ( STDMETHODCALLTYPE *GetSignatureId )( 
             __RPC__in IXpsSigningOptions * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *signatureId);
+            _Out_  LPWSTR *signatureId);
         
         DECLSPEC_XFGVIRT(IXpsSigningOptions, SetSignatureId)
         HRESULT ( STDMETHODCALLTYPE *SetSignatureId )( 
@@ -310,7 +310,7 @@ EXTERN_C const IID IID_IXpsSigningOptions;
         HRESULT ( STDMETHODCALLTYPE *GetSignatureMethod )( 
             __RPC__in IXpsSigningOptions * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *signatureMethod);
+            _Out_  LPWSTR *signatureMethod);
         
         DECLSPEC_XFGVIRT(IXpsSigningOptions, SetSignatureMethod)
         HRESULT ( STDMETHODCALLTYPE *SetSignatureMethod )( 
@@ -322,7 +322,7 @@ EXTERN_C const IID IID_IXpsSigningOptions;
         HRESULT ( STDMETHODCALLTYPE *GetDigestMethod )( 
             __RPC__in IXpsSigningOptions * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *digestMethod);
+            _Out_  LPWSTR *digestMethod);
         
         DECLSPEC_XFGVIRT(IXpsSigningOptions, SetDigestMethod)
         HRESULT ( STDMETHODCALLTYPE *SetDigestMethod )( 
@@ -334,7 +334,7 @@ EXTERN_C const IID IID_IXpsSigningOptions;
         HRESULT ( STDMETHODCALLTYPE *GetSignaturePartName )( 
             __RPC__in IXpsSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **signaturePartName);
+            _Out_  IOpcPartUri **signaturePartName);
         
         DECLSPEC_XFGVIRT(IXpsSigningOptions, SetSignaturePartName)
         HRESULT ( STDMETHODCALLTYPE *SetSignaturePartName )( 
@@ -346,7 +346,7 @@ EXTERN_C const IID IID_IXpsSigningOptions;
         HRESULT ( STDMETHODCALLTYPE *GetPolicy )( 
             __RPC__in IXpsSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIGN_POLICY *policy);
+            _Out_  XPS_SIGN_POLICY *policy);
         
         DECLSPEC_XFGVIRT(IXpsSigningOptions, SetPolicy)
         HRESULT ( STDMETHODCALLTYPE *SetPolicy )( 
@@ -358,7 +358,7 @@ EXTERN_C const IID IID_IXpsSigningOptions;
         HRESULT ( STDMETHODCALLTYPE *GetSigningTimeFormat )( 
             __RPC__in IXpsSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_SIGNATURE_TIME_FORMAT *timeFormat);
+            _Out_  OPC_SIGNATURE_TIME_FORMAT *timeFormat);
         
         DECLSPEC_XFGVIRT(IXpsSigningOptions, SetSigningTimeFormat)
         HRESULT ( STDMETHODCALLTYPE *SetSigningTimeFormat )( 
@@ -370,25 +370,25 @@ EXTERN_C const IID IID_IXpsSigningOptions;
         HRESULT ( STDMETHODCALLTYPE *GetCustomObjects )( 
             __RPC__in IXpsSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObjectSet **customObjectSet);
+            _Out_  IOpcSignatureCustomObjectSet **customObjectSet);
         
         DECLSPEC_XFGVIRT(IXpsSigningOptions, GetCustomReferences)
         HRESULT ( STDMETHODCALLTYPE *GetCustomReferences )( 
             __RPC__in IXpsSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReferenceSet **customReferenceSet);
+            _Out_  IOpcSignatureReferenceSet **customReferenceSet);
         
         DECLSPEC_XFGVIRT(IXpsSigningOptions, GetCertificateSet)
         HRESULT ( STDMETHODCALLTYPE *GetCertificateSet )( 
             __RPC__in IXpsSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcCertificateSet **certificateSet);
+            _Out_  IOpcCertificateSet **certificateSet);
         
         DECLSPEC_XFGVIRT(IXpsSigningOptions, GetFlags)
         HRESULT ( STDMETHODCALLTYPE *GetFlags )( 
             __RPC__in IXpsSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIGN_FLAGS *flags);
+            _Out_  XPS_SIGN_FLAGS *flags);
         
         DECLSPEC_XFGVIRT(IXpsSigningOptions, SetFlags)
         HRESULT ( STDMETHODCALLTYPE *SetFlags )( 
@@ -498,13 +498,13 @@ EXTERN_C const IID IID_IXpsSignatureCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignature **signature) = 0;
+            _Out_  IXpsSignature **signature) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RemoveAt( 
             UINT32 index) = 0;
@@ -538,7 +538,7 @@ EXTERN_C const IID IID_IXpsSignatureCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsSignatureCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsSignatureCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -546,7 +546,7 @@ EXTERN_C const IID IID_IXpsSignatureCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignature **signature);
+            _Out_  IXpsSignature **signature);
         
         DECLSPEC_XFGVIRT(IXpsSignatureCollection, RemoveAt)
         HRESULT ( STDMETHODCALLTYPE *RemoveAt )( 
@@ -613,7 +613,7 @@ EXTERN_C const IID IID_IXpsSignature;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetSignatureId( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *sigId) = 0;
+            _Out_  LPWSTR *sigId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatureValue( 
             /* [annotation][size_is][size_is][out] */ 
@@ -623,37 +623,37 @@ EXTERN_C const IID IID_IXpsSignature;
         
         virtual HRESULT STDMETHODCALLTYPE GetCertificateEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcCertificateEnumerator **certificateEnumerator) = 0;
+            _Out_  IOpcCertificateEnumerator **certificateEnumerator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSigningTime( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *sigDateTimeString) = 0;
+            _Out_  LPWSTR *sigDateTimeString) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSigningTimeFormat( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_SIGNATURE_TIME_FORMAT *timeFormat) = 0;
+            _Out_  OPC_SIGNATURE_TIME_FORMAT *timeFormat) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignaturePartName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **signaturePartName) = 0;
+            _Out_  IOpcPartUri **signaturePartName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Verify( 
             /* [annotation][in] */ 
             _In_  const CERT_CONTEXT *x509Certificate,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIGNATURE_STATUS *sigStatus) = 0;
+            _Out_  XPS_SIGNATURE_STATUS *sigStatus) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPolicy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIGN_POLICY *policy) = 0;
+            _Out_  XPS_SIGN_POLICY *policy) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCustomObjectEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObjectEnumerator **customObjectEnumerator) = 0;
+            _Out_  IOpcSignatureCustomObjectEnumerator **customObjectEnumerator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCustomReferenceEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReferenceEnumerator **customReferenceEnumerator) = 0;
+            _Out_  IOpcSignatureReferenceEnumerator **customReferenceEnumerator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatureXml( 
             /* [annotation][size_is][size_is][out] */ 
@@ -696,7 +696,7 @@ EXTERN_C const IID IID_IXpsSignature;
         HRESULT ( STDMETHODCALLTYPE *GetSignatureId )( 
             IXpsSignature * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *sigId);
+            _Out_  LPWSTR *sigId);
         
         DECLSPEC_XFGVIRT(IXpsSignature, GetSignatureValue)
         HRESULT ( STDMETHODCALLTYPE *GetSignatureValue )( 
@@ -710,25 +710,25 @@ EXTERN_C const IID IID_IXpsSignature;
         HRESULT ( STDMETHODCALLTYPE *GetCertificateEnumerator )( 
             IXpsSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcCertificateEnumerator **certificateEnumerator);
+            _Out_  IOpcCertificateEnumerator **certificateEnumerator);
         
         DECLSPEC_XFGVIRT(IXpsSignature, GetSigningTime)
         HRESULT ( STDMETHODCALLTYPE *GetSigningTime )( 
             IXpsSignature * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *sigDateTimeString);
+            _Out_  LPWSTR *sigDateTimeString);
         
         DECLSPEC_XFGVIRT(IXpsSignature, GetSigningTimeFormat)
         HRESULT ( STDMETHODCALLTYPE *GetSigningTimeFormat )( 
             IXpsSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_SIGNATURE_TIME_FORMAT *timeFormat);
+            _Out_  OPC_SIGNATURE_TIME_FORMAT *timeFormat);
         
         DECLSPEC_XFGVIRT(IXpsSignature, GetSignaturePartName)
         HRESULT ( STDMETHODCALLTYPE *GetSignaturePartName )( 
             IXpsSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **signaturePartName);
+            _Out_  IOpcPartUri **signaturePartName);
         
         DECLSPEC_XFGVIRT(IXpsSignature, Verify)
         HRESULT ( STDMETHODCALLTYPE *Verify )( 
@@ -736,25 +736,25 @@ EXTERN_C const IID IID_IXpsSignature;
             /* [annotation][in] */ 
             _In_  const CERT_CONTEXT *x509Certificate,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIGNATURE_STATUS *sigStatus);
+            _Out_  XPS_SIGNATURE_STATUS *sigStatus);
         
         DECLSPEC_XFGVIRT(IXpsSignature, GetPolicy)
         HRESULT ( STDMETHODCALLTYPE *GetPolicy )( 
             IXpsSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIGN_POLICY *policy);
+            _Out_  XPS_SIGN_POLICY *policy);
         
         DECLSPEC_XFGVIRT(IXpsSignature, GetCustomObjectEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetCustomObjectEnumerator )( 
             IXpsSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObjectEnumerator **customObjectEnumerator);
+            _Out_  IOpcSignatureCustomObjectEnumerator **customObjectEnumerator);
         
         DECLSPEC_XFGVIRT(IXpsSignature, GetCustomReferenceEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetCustomReferenceEnumerator )( 
             IXpsSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReferenceEnumerator **customReferenceEnumerator);
+            _Out_  IOpcSignatureReferenceEnumerator **customReferenceEnumerator);
         
         DECLSPEC_XFGVIRT(IXpsSignature, GetSignatureXml)
         HRESULT ( STDMETHODCALLTYPE *GetSignatureXml )( 
@@ -859,13 +859,13 @@ EXTERN_C const IID IID_IXpsSignatureBlockCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureBlock **signatureBlock) = 0;
+            _Out_  IXpsSignatureBlock **signatureBlock) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RemoveAt( 
             UINT32 index) = 0;
@@ -899,7 +899,7 @@ EXTERN_C const IID IID_IXpsSignatureBlockCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsSignatureBlockCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsSignatureBlockCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -907,7 +907,7 @@ EXTERN_C const IID IID_IXpsSignatureBlockCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureBlock **signatureBlock);
+            _Out_  IXpsSignatureBlock **signatureBlock);
         
         DECLSPEC_XFGVIRT(IXpsSignatureBlockCollection, RemoveAt)
         HRESULT ( STDMETHODCALLTYPE *RemoveAt )( 
@@ -974,25 +974,25 @@ EXTERN_C const IID IID_IXpsSignatureBlock;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetRequests( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureRequestCollection **requests) = 0;
+            _Out_  IXpsSignatureRequestCollection **requests) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPartName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partName) = 0;
+            _Out_  IOpcPartUri **partName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDocumentIndex( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *fixedDocumentIndex) = 0;
+            _Out_  UINT32 *fixedDocumentIndex) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDocumentName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **fixedDocumentName) = 0;
+            _Out_  IOpcPartUri **fixedDocumentName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateRequest( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR requestId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureRequest **signatureRequest) = 0;
+            _Out_  IXpsSignatureRequest **signatureRequest) = 0;
         
     };
     
@@ -1023,25 +1023,25 @@ EXTERN_C const IID IID_IXpsSignatureBlock;
         HRESULT ( STDMETHODCALLTYPE *GetRequests )( 
             __RPC__in IXpsSignatureBlock * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureRequestCollection **requests);
+            _Out_  IXpsSignatureRequestCollection **requests);
         
         DECLSPEC_XFGVIRT(IXpsSignatureBlock, GetPartName)
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsSignatureBlock * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partName);
+            _Out_  IOpcPartUri **partName);
         
         DECLSPEC_XFGVIRT(IXpsSignatureBlock, GetDocumentIndex)
         HRESULT ( STDMETHODCALLTYPE *GetDocumentIndex )( 
             __RPC__in IXpsSignatureBlock * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *fixedDocumentIndex);
+            _Out_  UINT32 *fixedDocumentIndex);
         
         DECLSPEC_XFGVIRT(IXpsSignatureBlock, GetDocumentName)
         HRESULT ( STDMETHODCALLTYPE *GetDocumentName )( 
             __RPC__in IXpsSignatureBlock * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **fixedDocumentName);
+            _Out_  IOpcPartUri **fixedDocumentName);
         
         DECLSPEC_XFGVIRT(IXpsSignatureBlock, CreateRequest)
         HRESULT ( STDMETHODCALLTYPE *CreateRequest )( 
@@ -1049,7 +1049,7 @@ EXTERN_C const IID IID_IXpsSignatureBlock;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR requestId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureRequest **signatureRequest);
+            _Out_  IXpsSignatureRequest **signatureRequest);
         
         END_INTERFACE
     } IXpsSignatureBlockVtbl;
@@ -1117,13 +1117,13 @@ EXTERN_C const IID IID_IXpsSignatureRequestCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureRequest **signatureRequest) = 0;
+            _Out_  IXpsSignatureRequest **signatureRequest) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RemoveAt( 
             /* [annotation][in] */ 
@@ -1158,7 +1158,7 @@ EXTERN_C const IID IID_IXpsSignatureRequestCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsSignatureRequestCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsSignatureRequestCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -1166,7 +1166,7 @@ EXTERN_C const IID IID_IXpsSignatureRequestCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureRequest **signatureRequest);
+            _Out_  IXpsSignatureRequest **signatureRequest);
         
         DECLSPEC_XFGVIRT(IXpsSignatureRequestCollection, RemoveAt)
         HRESULT ( STDMETHODCALLTYPE *RemoveAt )( 
@@ -1234,7 +1234,7 @@ EXTERN_C const IID IID_IXpsSignatureRequest;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetIntent( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *intent) = 0;
+            _Out_  LPWSTR *intent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetIntent( 
             /* [annotation][string][in] */ 
@@ -1242,7 +1242,7 @@ EXTERN_C const IID IID_IXpsSignatureRequest;
         
         virtual HRESULT STDMETHODCALLTYPE GetRequestedSigner( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *signerName) = 0;
+            _Out_  LPWSTR *signerName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetRequestedSigner( 
             /* [annotation][string][in] */ 
@@ -1250,7 +1250,7 @@ EXTERN_C const IID IID_IXpsSignatureRequest;
         
         virtual HRESULT STDMETHODCALLTYPE GetRequestSignByDate( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *dateString) = 0;
+            _Out_  LPWSTR *dateString) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetRequestSignByDate( 
             /* [annotation][string][in] */ 
@@ -1258,7 +1258,7 @@ EXTERN_C const IID IID_IXpsSignatureRequest;
         
         virtual HRESULT STDMETHODCALLTYPE GetSigningLocale( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *place) = 0;
+            _Out_  LPWSTR *place) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSigningLocale( 
             /* [annotation][string][in] */ 
@@ -1284,11 +1284,11 @@ EXTERN_C const IID IID_IXpsSignatureRequest;
         
         virtual HRESULT STDMETHODCALLTYPE GetRequestId( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *requestId) = 0;
+            _Out_  LPWSTR *requestId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignature( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignature **signature) = 0;
+            _Out_  IXpsSignature **signature) = 0;
         
     };
     
@@ -1319,7 +1319,7 @@ EXTERN_C const IID IID_IXpsSignatureRequest;
         HRESULT ( STDMETHODCALLTYPE *GetIntent )( 
             __RPC__in IXpsSignatureRequest * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *intent);
+            _Out_  LPWSTR *intent);
         
         DECLSPEC_XFGVIRT(IXpsSignatureRequest, SetIntent)
         HRESULT ( STDMETHODCALLTYPE *SetIntent )( 
@@ -1331,7 +1331,7 @@ EXTERN_C const IID IID_IXpsSignatureRequest;
         HRESULT ( STDMETHODCALLTYPE *GetRequestedSigner )( 
             __RPC__in IXpsSignatureRequest * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *signerName);
+            _Out_  LPWSTR *signerName);
         
         DECLSPEC_XFGVIRT(IXpsSignatureRequest, SetRequestedSigner)
         HRESULT ( STDMETHODCALLTYPE *SetRequestedSigner )( 
@@ -1343,7 +1343,7 @@ EXTERN_C const IID IID_IXpsSignatureRequest;
         HRESULT ( STDMETHODCALLTYPE *GetRequestSignByDate )( 
             __RPC__in IXpsSignatureRequest * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *dateString);
+            _Out_  LPWSTR *dateString);
         
         DECLSPEC_XFGVIRT(IXpsSignatureRequest, SetRequestSignByDate)
         HRESULT ( STDMETHODCALLTYPE *SetRequestSignByDate )( 
@@ -1355,7 +1355,7 @@ EXTERN_C const IID IID_IXpsSignatureRequest;
         HRESULT ( STDMETHODCALLTYPE *GetSigningLocale )( 
             __RPC__in IXpsSignatureRequest * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *place);
+            _Out_  LPWSTR *place);
         
         DECLSPEC_XFGVIRT(IXpsSignatureRequest, SetSigningLocale)
         HRESULT ( STDMETHODCALLTYPE *SetSigningLocale )( 
@@ -1389,13 +1389,13 @@ EXTERN_C const IID IID_IXpsSignatureRequest;
         HRESULT ( STDMETHODCALLTYPE *GetRequestId )( 
             __RPC__in IXpsSignatureRequest * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *requestId);
+            _Out_  LPWSTR *requestId);
         
         DECLSPEC_XFGVIRT(IXpsSignatureRequest, GetSignature)
         HRESULT ( STDMETHODCALLTYPE *GetSignature )( 
             __RPC__in IXpsSignatureRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignature **signature);
+            _Out_  IXpsSignature **signature);
         
         END_INTERFACE
     } IXpsSignatureRequestVtbl;
@@ -1496,11 +1496,11 @@ EXTERN_C const IID IID_IXpsSignatureManager;
             /* [annotation][in] */ 
             _In_  const CERT_CONTEXT *x509Certificate,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignature **signature) = 0;
+            _Out_  IXpsSignature **signature) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatureOriginPartName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **signatureOriginPartName) = 0;
+            _Out_  IOpcPartUri **signatureOriginPartName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSignatureOriginPartName( 
             /* [annotation][in] */ 
@@ -1508,7 +1508,7 @@ EXTERN_C const IID IID_IXpsSignatureManager;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatures( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureCollection **signatures) = 0;
+            _Out_  IXpsSignatureCollection **signatures) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AddSignatureBlock( 
             /* [annotation][in] */ 
@@ -1516,15 +1516,15 @@ EXTERN_C const IID IID_IXpsSignatureManager;
             /* [annotation][in] */ 
             _In_  UINT32 fixedDocumentIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureBlock **signatureBlock) = 0;
+            _Out_  IXpsSignatureBlock **signatureBlock) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatureBlocks( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureBlockCollection **signatureBlocks) = 0;
+            _Out_  IXpsSignatureBlockCollection **signatureBlocks) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateSigningOptions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSigningOptions **signingOptions) = 0;
+            _Out_  IXpsSigningOptions **signingOptions) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SavePackageToFile( 
             /* [annotation][string][in] */ 
@@ -1583,13 +1583,13 @@ EXTERN_C const IID IID_IXpsSignatureManager;
             /* [annotation][in] */ 
             _In_  const CERT_CONTEXT *x509Certificate,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignature **signature);
+            _Out_  IXpsSignature **signature);
         
         DECLSPEC_XFGVIRT(IXpsSignatureManager, GetSignatureOriginPartName)
         HRESULT ( STDMETHODCALLTYPE *GetSignatureOriginPartName )( 
             IXpsSignatureManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **signatureOriginPartName);
+            _Out_  IOpcPartUri **signatureOriginPartName);
         
         DECLSPEC_XFGVIRT(IXpsSignatureManager, SetSignatureOriginPartName)
         HRESULT ( STDMETHODCALLTYPE *SetSignatureOriginPartName )( 
@@ -1601,7 +1601,7 @@ EXTERN_C const IID IID_IXpsSignatureManager;
         HRESULT ( STDMETHODCALLTYPE *GetSignatures )( 
             IXpsSignatureManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureCollection **signatures);
+            _Out_  IXpsSignatureCollection **signatures);
         
         DECLSPEC_XFGVIRT(IXpsSignatureManager, AddSignatureBlock)
         HRESULT ( STDMETHODCALLTYPE *AddSignatureBlock )( 
@@ -1611,19 +1611,19 @@ EXTERN_C const IID IID_IXpsSignatureManager;
             /* [annotation][in] */ 
             _In_  UINT32 fixedDocumentIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureBlock **signatureBlock);
+            _Out_  IXpsSignatureBlock **signatureBlock);
         
         DECLSPEC_XFGVIRT(IXpsSignatureManager, GetSignatureBlocks)
         HRESULT ( STDMETHODCALLTYPE *GetSignatureBlocks )( 
             IXpsSignatureManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSignatureBlockCollection **signatureBlocks);
+            _Out_  IXpsSignatureBlockCollection **signatureBlocks);
         
         DECLSPEC_XFGVIRT(IXpsSignatureManager, CreateSigningOptions)
         HRESULT ( STDMETHODCALLTYPE *CreateSigningOptions )( 
             IXpsSignatureManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsSigningOptions **signingOptions);
+            _Out_  IXpsSigningOptions **signingOptions);
         
         DECLSPEC_XFGVIRT(IXpsSignatureManager, SavePackageToFile)
         HRESULT ( STDMETHODCALLTYPE *SavePackageToFile )( 

@@ -301,7 +301,7 @@ EXTERN_C const IID IID_IEvalRat;
             /* [annotation][in] */ 
             _In_  EnTvRat_GenericLevel enLevel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plbfAttrs) = 0;
+            _Out_  LONG *plbfAttrs) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_BlockedRatingAttributes( 
             /* [annotation][in] */ 
@@ -313,7 +313,7 @@ EXTERN_C const IID IID_IEvalRat;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BlockUnRated( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfBlockUnRatedShows) = 0;
+            _Out_  BOOL *pfBlockUnRatedShows) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_BlockUnRated( 
             /* [annotation][in] */ 
@@ -429,7 +429,7 @@ EXTERN_C const IID IID_IEvalRat;
             /* [annotation][in] */ 
             _In_  EnTvRat_GenericLevel enLevel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plbfAttrs);
+            _Out_  LONG *plbfAttrs);
         
         DECLSPEC_XFGVIRT(IEvalRat, put_BlockedRatingAttributes)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockedRatingAttributes )( 
@@ -445,7 +445,7 @@ EXTERN_C const IID IID_IEvalRat;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockUnRated )( 
             __RPC__in IEvalRat * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfBlockUnRatedShows);
+            _Out_  BOOL *pfBlockUnRatedShows);
         
         DECLSPEC_XFGVIRT(IEvalRat, put_BlockUnRated)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockUnRated )( 

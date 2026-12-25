@@ -407,7 +407,8 @@ EXTERN_C const IID IID_IAudioProcessingObjectLoggingService;
     {
     public:
         virtual void STDMETHODCALLTYPE ApoLog( 
-            /* [in] */ APO_LOG_LEVEL level,
+            /* [annotation][in] */ 
+            _In_  APO_LOG_LEVEL level,
             /* [annotation][in] */ 
             _In_  LPCWSTR format,
             ...) = 0;
@@ -440,7 +441,8 @@ EXTERN_C const IID IID_IAudioProcessingObjectLoggingService;
         DECLSPEC_XFGVIRT(IAudioProcessingObjectLoggingService, ApoLog)
         void ( STDMETHODCALLTYPE *ApoLog )( 
             IAudioProcessingObjectLoggingService * This,
-            /* [in] */ APO_LOG_LEVEL level,
+            /* [annotation][in] */ 
+            _In_  APO_LOG_LEVEL level,
             /* [annotation][in] */ 
             _In_  LPCWSTR format,
             ...);

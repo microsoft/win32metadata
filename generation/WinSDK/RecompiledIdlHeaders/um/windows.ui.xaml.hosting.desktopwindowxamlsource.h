@@ -99,7 +99,7 @@ EXTERN_C const IID IID_IDesktopWindowXamlSourceNative;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_WindowHandle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *hWnd) = 0;
+            _Out_  HWND *hWnd) = 0;
         
     };
     
@@ -136,7 +136,7 @@ EXTERN_C const IID IID_IDesktopWindowXamlSourceNative;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_WindowHandle )( 
             IDesktopWindowXamlSourceNative * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *hWnd);
+            _Out_  HWND *hWnd);
         
         END_INTERFACE
     } IDesktopWindowXamlSourceNativeVtbl;
@@ -206,7 +206,8 @@ EXTERN_C const IID IID_IDesktopWindowXamlSourceNative2;
         virtual HRESULT STDMETHODCALLTYPE PreTranslateMessage( 
             /* [annotation][in] */ 
             _In_  const MSG *message,
-            /* [retval][out] */ BOOL *result) = 0;
+            /* [annotation][retval][out] */ 
+            _Out_  BOOL *result) = 0;
         
     };
     
@@ -243,14 +244,15 @@ EXTERN_C const IID IID_IDesktopWindowXamlSourceNative2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_WindowHandle )( 
             IDesktopWindowXamlSourceNative2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *hWnd);
+            _Out_  HWND *hWnd);
         
         DECLSPEC_XFGVIRT(IDesktopWindowXamlSourceNative2, PreTranslateMessage)
         HRESULT ( STDMETHODCALLTYPE *PreTranslateMessage )( 
             IDesktopWindowXamlSourceNative2 * This,
             /* [annotation][in] */ 
             _In_  const MSG *message,
-            /* [retval][out] */ BOOL *result);
+            /* [annotation][retval][out] */ 
+            _Out_  BOOL *result);
         
         END_INTERFACE
     } IDesktopWindowXamlSourceNative2Vtbl;

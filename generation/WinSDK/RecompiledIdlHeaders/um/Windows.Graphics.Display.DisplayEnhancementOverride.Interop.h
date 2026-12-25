@@ -96,7 +96,7 @@ EXTERN_C const IID IID_IDisplayEnhancementOverrideInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **displayEnhancementOverride) = 0;
+            _COM_Outptr_  void **displayEnhancementOverride) = 0;
         
     };
     
@@ -147,7 +147,7 @@ EXTERN_C const IID IID_IDisplayEnhancementOverrideInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **displayEnhancementOverride);
+            _COM_Outptr_  void **displayEnhancementOverride);
         
         END_INTERFACE
     } IDisplayEnhancementOverrideInteropVtbl;

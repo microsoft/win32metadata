@@ -363,19 +363,19 @@ EXTERN_C const IID IID_IWSMan;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *connectionOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **session) = 0;
+            _Out_  IDispatch **session) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE CreateConnectionOptions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **connectionOptions) = 0;
+            _Out_  IDispatch **connectionOptions) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_CommandLine( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value) = 0;
+            _Out_  BSTR *value) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Error( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value) = 0;
+            _Out_  BSTR *value) = 0;
         
     };
     
@@ -461,25 +461,25 @@ EXTERN_C const IID IID_IWSMan;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *connectionOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **session);
+            _Out_  IDispatch **session);
         
         DECLSPEC_XFGVIRT(IWSMan, CreateConnectionOptions)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *CreateConnectionOptions )( 
             IWSMan * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **connectionOptions);
+            _Out_  IDispatch **connectionOptions);
         
         DECLSPEC_XFGVIRT(IWSMan, get_CommandLine)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CommandLine )( 
             IWSMan * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         DECLSPEC_XFGVIRT(IWSMan, get_Error)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Error )( 
             IWSMan * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         END_INTERFACE
     } IWSManVtbl;
@@ -559,85 +559,85 @@ EXTERN_C const IID IID_IWSManEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR strResourceLocator,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **newResourceLocator) = 0;
+            _Out_  IDispatch **newResourceLocator) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagUTF8( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagCredUsernamePassword( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagSkipCACheck( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagSkipCNCheck( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagUseDigest( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagUseNegotiate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagUseBasic( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagUseKerberos( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagNoEncryption( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagEnableSPNServerPort( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagUseNoAuthentication( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE EnumerationFlagNonXmlText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE EnumerationFlagReturnEPR( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE EnumerationFlagReturnObjectAndEPR( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetErrorMessage( 
             /* [annotation][in] */ 
             _In_  DWORD errorNumber,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *errorMessage) = 0;
+            _Out_  BSTR *errorMessage) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE EnumerationFlagHierarchyDeep( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE EnumerationFlagHierarchyShallow( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE EnumerationFlagHierarchyDeepBasePropsOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE EnumerationFlagReturnObject( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
     };
     
@@ -723,25 +723,25 @@ EXTERN_C const IID IID_IWSManEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *connectionOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **session);
+            _Out_  IDispatch **session);
         
         DECLSPEC_XFGVIRT(IWSMan, CreateConnectionOptions)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *CreateConnectionOptions )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **connectionOptions);
+            _Out_  IDispatch **connectionOptions);
         
         DECLSPEC_XFGVIRT(IWSMan, get_CommandLine)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CommandLine )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         DECLSPEC_XFGVIRT(IWSMan, get_Error)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Error )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         DECLSPEC_XFGVIRT(IWSManEx, CreateResourceLocator)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *CreateResourceLocator )( 
@@ -749,91 +749,91 @@ EXTERN_C const IID IID_IWSManEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR strResourceLocator,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **newResourceLocator);
+            _Out_  IDispatch **newResourceLocator);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUTF8)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUTF8 )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagCredUsernamePassword)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagCredUsernamePassword )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagSkipCACheck)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagSkipCACheck )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagSkipCNCheck)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagSkipCNCheck )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseDigest)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseDigest )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseNegotiate)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseNegotiate )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseBasic)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseBasic )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseKerberos)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseKerberos )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagNoEncryption)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagNoEncryption )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagEnableSPNServerPort)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagEnableSPNServerPort )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseNoAuthentication)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseNoAuthentication )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagNonXmlText)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagNonXmlText )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagReturnEPR)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagReturnEPR )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagReturnObjectAndEPR)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagReturnObjectAndEPR )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, GetErrorMessage)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetErrorMessage )( 
@@ -841,31 +841,31 @@ EXTERN_C const IID IID_IWSManEx;
             /* [annotation][in] */ 
             _In_  DWORD errorNumber,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *errorMessage);
+            _Out_  BSTR *errorMessage);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagHierarchyDeep)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagHierarchyDeep )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagHierarchyShallow)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagHierarchyShallow )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagHierarchyDeepBasePropsOnly)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagHierarchyDeepBasePropsOnly )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagReturnObject)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagReturnObject )( 
             IWSManEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         END_INTERFACE
     } IWSManExVtbl;
@@ -1004,7 +1004,7 @@ EXTERN_C const IID IID_IWSManEx2;
     public:
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagUseClientCertificate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
     };
     
@@ -1090,25 +1090,25 @@ EXTERN_C const IID IID_IWSManEx2;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *connectionOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **session);
+            _Out_  IDispatch **session);
         
         DECLSPEC_XFGVIRT(IWSMan, CreateConnectionOptions)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *CreateConnectionOptions )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **connectionOptions);
+            _Out_  IDispatch **connectionOptions);
         
         DECLSPEC_XFGVIRT(IWSMan, get_CommandLine)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CommandLine )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         DECLSPEC_XFGVIRT(IWSMan, get_Error)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Error )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         DECLSPEC_XFGVIRT(IWSManEx, CreateResourceLocator)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *CreateResourceLocator )( 
@@ -1116,91 +1116,91 @@ EXTERN_C const IID IID_IWSManEx2;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR strResourceLocator,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **newResourceLocator);
+            _Out_  IDispatch **newResourceLocator);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUTF8)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUTF8 )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagCredUsernamePassword)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagCredUsernamePassword )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagSkipCACheck)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagSkipCACheck )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagSkipCNCheck)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagSkipCNCheck )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseDigest)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseDigest )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseNegotiate)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseNegotiate )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseBasic)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseBasic )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseKerberos)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseKerberos )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagNoEncryption)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagNoEncryption )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagEnableSPNServerPort)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagEnableSPNServerPort )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseNoAuthentication)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseNoAuthentication )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagNonXmlText)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagNonXmlText )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagReturnEPR)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagReturnEPR )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagReturnObjectAndEPR)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagReturnObjectAndEPR )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, GetErrorMessage)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetErrorMessage )( 
@@ -1208,37 +1208,37 @@ EXTERN_C const IID IID_IWSManEx2;
             /* [annotation][in] */ 
             _In_  DWORD errorNumber,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *errorMessage);
+            _Out_  BSTR *errorMessage);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagHierarchyDeep)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagHierarchyDeep )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagHierarchyShallow)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagHierarchyShallow )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagHierarchyDeepBasePropsOnly)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagHierarchyDeepBasePropsOnly )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagReturnObject)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagReturnObject )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx2, SessionFlagUseClientCertificate)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseClientCertificate )( 
             IWSManEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         END_INTERFACE
     } IWSManEx2Vtbl;
@@ -1381,31 +1381,31 @@ EXTERN_C const IID IID_IWSManEx3;
     public:
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagUTF16( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagUseCredSsp( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE EnumerationFlagAssociationInstance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE EnumerationFlagAssociatedInstance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagSkipRevocationCheck( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagAllowNegotiateImplicitCredentials( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SessionFlagUseSsl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
     };
     
@@ -1491,25 +1491,25 @@ EXTERN_C const IID IID_IWSManEx3;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *connectionOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **session);
+            _Out_  IDispatch **session);
         
         DECLSPEC_XFGVIRT(IWSMan, CreateConnectionOptions)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *CreateConnectionOptions )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **connectionOptions);
+            _Out_  IDispatch **connectionOptions);
         
         DECLSPEC_XFGVIRT(IWSMan, get_CommandLine)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CommandLine )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         DECLSPEC_XFGVIRT(IWSMan, get_Error)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Error )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         DECLSPEC_XFGVIRT(IWSManEx, CreateResourceLocator)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *CreateResourceLocator )( 
@@ -1517,91 +1517,91 @@ EXTERN_C const IID IID_IWSManEx3;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR strResourceLocator,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **newResourceLocator);
+            _Out_  IDispatch **newResourceLocator);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUTF8)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUTF8 )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagCredUsernamePassword)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagCredUsernamePassword )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagSkipCACheck)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagSkipCACheck )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagSkipCNCheck)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagSkipCNCheck )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseDigest)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseDigest )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseNegotiate)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseNegotiate )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseBasic)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseBasic )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseKerberos)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseKerberos )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagNoEncryption)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagNoEncryption )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagEnableSPNServerPort)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagEnableSPNServerPort )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, SessionFlagUseNoAuthentication)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseNoAuthentication )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagNonXmlText)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagNonXmlText )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagReturnEPR)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagReturnEPR )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagReturnObjectAndEPR)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagReturnObjectAndEPR )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, GetErrorMessage)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetErrorMessage )( 
@@ -1609,79 +1609,79 @@ EXTERN_C const IID IID_IWSManEx3;
             /* [annotation][in] */ 
             _In_  DWORD errorNumber,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *errorMessage);
+            _Out_  BSTR *errorMessage);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagHierarchyDeep)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagHierarchyDeep )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagHierarchyShallow)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagHierarchyShallow )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagHierarchyDeepBasePropsOnly)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagHierarchyDeepBasePropsOnly )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx, EnumerationFlagReturnObject)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagReturnObject )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx2, SessionFlagUseClientCertificate)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseClientCertificate )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx3, SessionFlagUTF16)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUTF16 )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx3, SessionFlagUseCredSsp)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseCredSsp )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx3, EnumerationFlagAssociationInstance)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagAssociationInstance )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx3, EnumerationFlagAssociatedInstance)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumerationFlagAssociatedInstance )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx3, SessionFlagSkipRevocationCheck)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagSkipRevocationCheck )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx3, SessionFlagAllowNegotiateImplicitCredentials)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagAllowNegotiateImplicitCredentials )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         DECLSPEC_XFGVIRT(IWSManEx3, SessionFlagUseSsl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SessionFlagUseSsl )( 
             IWSManEx3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         END_INTERFACE
     } IWSManEx3Vtbl;
@@ -1846,7 +1846,7 @@ EXTERN_C const IID IID_IWSManConnectionOptions;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_UserName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_UserName( 
             /* [annotation][in] */ 
@@ -1934,7 +1934,7 @@ EXTERN_C const IID IID_IWSManConnectionOptions;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UserName )( 
             IWSManConnectionOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IWSManConnectionOptions, put_UserName)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_UserName )( 
@@ -2021,7 +2021,7 @@ EXTERN_C const IID IID_IWSManConnectionOptionsEx;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_CertificateThumbprint( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *thumbprint) = 0;
+            _Out_  BSTR *thumbprint) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_CertificateThumbprint( 
             /* [annotation][in] */ 
@@ -2105,7 +2105,7 @@ EXTERN_C const IID IID_IWSManConnectionOptionsEx;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UserName )( 
             IWSManConnectionOptionsEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IWSManConnectionOptions, put_UserName)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_UserName )( 
@@ -2123,7 +2123,7 @@ EXTERN_C const IID IID_IWSManConnectionOptionsEx;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CertificateThumbprint )( 
             IWSManConnectionOptionsEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *thumbprint);
+            _Out_  BSTR *thumbprint);
         
         DECLSPEC_XFGVIRT(IWSManConnectionOptionsEx, put_CertificateThumbprint)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_CertificateThumbprint )( 
@@ -2221,31 +2221,31 @@ EXTERN_C const IID IID_IWSManConnectionOptionsEx2;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE ProxyIEConfig( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value) = 0;
+            _Out_  long *value) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE ProxyWinHttpConfig( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value) = 0;
+            _Out_  long *value) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE ProxyAutoDetect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value) = 0;
+            _Out_  long *value) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE ProxyNoProxyServer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value) = 0;
+            _Out_  long *value) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE ProxyAuthenticationUseNegotiate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value) = 0;
+            _Out_  long *value) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE ProxyAuthenticationUseBasic( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value) = 0;
+            _Out_  long *value) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE ProxyAuthenticationUseDigest( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value) = 0;
+            _Out_  long *value) = 0;
         
     };
     
@@ -2325,7 +2325,7 @@ EXTERN_C const IID IID_IWSManConnectionOptionsEx2;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UserName )( 
             IWSManConnectionOptionsEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IWSManConnectionOptions, put_UserName)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_UserName )( 
@@ -2343,7 +2343,7 @@ EXTERN_C const IID IID_IWSManConnectionOptionsEx2;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CertificateThumbprint )( 
             IWSManConnectionOptionsEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *thumbprint);
+            _Out_  BSTR *thumbprint);
         
         DECLSPEC_XFGVIRT(IWSManConnectionOptionsEx, put_CertificateThumbprint)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_CertificateThumbprint )( 
@@ -2367,43 +2367,43 @@ EXTERN_C const IID IID_IWSManConnectionOptionsEx2;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ProxyIEConfig )( 
             IWSManConnectionOptionsEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value);
+            _Out_  long *value);
         
         DECLSPEC_XFGVIRT(IWSManConnectionOptionsEx2, ProxyWinHttpConfig)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ProxyWinHttpConfig )( 
             IWSManConnectionOptionsEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value);
+            _Out_  long *value);
         
         DECLSPEC_XFGVIRT(IWSManConnectionOptionsEx2, ProxyAutoDetect)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ProxyAutoDetect )( 
             IWSManConnectionOptionsEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value);
+            _Out_  long *value);
         
         DECLSPEC_XFGVIRT(IWSManConnectionOptionsEx2, ProxyNoProxyServer)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ProxyNoProxyServer )( 
             IWSManConnectionOptionsEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value);
+            _Out_  long *value);
         
         DECLSPEC_XFGVIRT(IWSManConnectionOptionsEx2, ProxyAuthenticationUseNegotiate)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ProxyAuthenticationUseNegotiate )( 
             IWSManConnectionOptionsEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value);
+            _Out_  long *value);
         
         DECLSPEC_XFGVIRT(IWSManConnectionOptionsEx2, ProxyAuthenticationUseBasic)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ProxyAuthenticationUseBasic )( 
             IWSManConnectionOptionsEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value);
+            _Out_  long *value);
         
         DECLSPEC_XFGVIRT(IWSManConnectionOptionsEx2, ProxyAuthenticationUseDigest)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ProxyAuthenticationUseDigest )( 
             IWSManConnectionOptionsEx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value);
+            _Out_  long *value);
         
         END_INTERFACE
     } IWSManConnectionOptionsEx2Vtbl;
@@ -2514,7 +2514,7 @@ EXTERN_C const IID IID_IWSManSession;
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *resource) = 0;
+            _Out_  BSTR *resource) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Put( 
             /* [annotation][in] */ 
@@ -2524,7 +2524,7 @@ EXTERN_C const IID IID_IWSManSession;
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *resultResource) = 0;
+            _Out_  BSTR *resultResource) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Create( 
             /* [annotation][in] */ 
@@ -2534,7 +2534,7 @@ EXTERN_C const IID IID_IWSManSession;
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *newUri) = 0;
+            _Out_  BSTR *newUri) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Delete( 
             /* [annotation][in] */ 
@@ -2552,7 +2552,7 @@ EXTERN_C const IID IID_IWSManSession;
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *result) = 0;
+            _Out_  BSTR *result) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Enumerate( 
             /* [annotation][in] */ 
@@ -2564,21 +2564,21 @@ EXTERN_C const IID IID_IWSManSession;
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **resultSet) = 0;
+            _Out_  IDispatch **resultSet) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Identify( 
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *result) = 0;
+            _Out_  BSTR *result) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Error( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value) = 0;
+            _Out_  BSTR *value) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_BatchItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value) = 0;
+            _Out_  long *value) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_BatchItems( 
             /* [annotation][in] */ 
@@ -2586,7 +2586,7 @@ EXTERN_C const IID IID_IWSManSession;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Timeout( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value) = 0;
+            _Out_  long *value) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Timeout( 
             /* [annotation][in] */ 
@@ -2674,7 +2674,7 @@ EXTERN_C const IID IID_IWSManSession;
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *resource);
+            _Out_  BSTR *resource);
         
         DECLSPEC_XFGVIRT(IWSManSession, Put)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Put )( 
@@ -2686,7 +2686,7 @@ EXTERN_C const IID IID_IWSManSession;
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *resultResource);
+            _Out_  BSTR *resultResource);
         
         DECLSPEC_XFGVIRT(IWSManSession, Create)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Create )( 
@@ -2698,7 +2698,7 @@ EXTERN_C const IID IID_IWSManSession;
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *newUri);
+            _Out_  BSTR *newUri);
         
         DECLSPEC_XFGVIRT(IWSManSession, Delete)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -2720,7 +2720,7 @@ EXTERN_C const IID IID_IWSManSession;
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *result);
+            _Out_  BSTR *result);
         
         DECLSPEC_XFGVIRT(IWSManSession, Enumerate)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Enumerate )( 
@@ -2734,7 +2734,7 @@ EXTERN_C const IID IID_IWSManSession;
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **resultSet);
+            _Out_  IDispatch **resultSet);
         
         DECLSPEC_XFGVIRT(IWSManSession, Identify)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Identify )( 
@@ -2742,19 +2742,19 @@ EXTERN_C const IID IID_IWSManSession;
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *result);
+            _Out_  BSTR *result);
         
         DECLSPEC_XFGVIRT(IWSManSession, get_Error)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Error )( 
             IWSManSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         DECLSPEC_XFGVIRT(IWSManSession, get_BatchItems)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BatchItems )( 
             IWSManSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value);
+            _Out_  long *value);
         
         DECLSPEC_XFGVIRT(IWSManSession, put_BatchItems)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_BatchItems )( 
@@ -2766,7 +2766,7 @@ EXTERN_C const IID IID_IWSManSession;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Timeout )( 
             IWSManSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *value);
+            _Out_  long *value);
         
         DECLSPEC_XFGVIRT(IWSManSession, put_Timeout)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Timeout )( 
@@ -2874,15 +2874,15 @@ EXTERN_C const IID IID_IWSManEnumerator;
     public:
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE ReadItem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *resource) = 0;
+            _Out_  BSTR *resource) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_AtEndOfStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *eos) = 0;
+            _Out_  VARIANT_BOOL *eos) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Error( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value) = 0;
+            _Out_  BSTR *value) = 0;
         
     };
     
@@ -2962,19 +2962,19 @@ EXTERN_C const IID IID_IWSManEnumerator;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ReadItem )( 
             IWSManEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *resource);
+            _Out_  BSTR *resource);
         
         DECLSPEC_XFGVIRT(IWSManEnumerator, get_AtEndOfStream)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AtEndOfStream )( 
             IWSManEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *eos);
+            _Out_  VARIANT_BOOL *eos);
         
         DECLSPEC_XFGVIRT(IWSManEnumerator, get_Error)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Error )( 
             IWSManEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         END_INTERFACE
     } IWSManEnumeratorVtbl;
@@ -3053,7 +3053,7 @@ EXTERN_C const IID IID_IWSManResourceLocator;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ResourceURI( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *uri) = 0;
+            _Out_  BSTR *uri) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddSelector( 
             /* [annotation][in] */ 
@@ -3065,7 +3065,7 @@ EXTERN_C const IID IID_IWSManResourceLocator;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_FragmentPath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *text) = 0;
+            _Out_  BSTR *text) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_FragmentPath( 
             /* [annotation][in] */ 
@@ -3073,7 +3073,7 @@ EXTERN_C const IID IID_IWSManResourceLocator;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_FragmentDialect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *text) = 0;
+            _Out_  BSTR *text) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_FragmentDialect( 
             /* [annotation][in] */ 
@@ -3093,13 +3093,13 @@ EXTERN_C const IID IID_IWSManResourceLocator;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_MustUnderstandOptions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *mustUnderstand) = 0;
+            _Out_  BOOL *mustUnderstand) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ClearOptions( void) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Error( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value) = 0;
+            _Out_  BSTR *value) = 0;
         
     };
     
@@ -3185,7 +3185,7 @@ EXTERN_C const IID IID_IWSManResourceLocator;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ResourceURI )( 
             IWSManResourceLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *uri);
+            _Out_  BSTR *uri);
         
         DECLSPEC_XFGVIRT(IWSManResourceLocator, AddSelector)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddSelector )( 
@@ -3203,7 +3203,7 @@ EXTERN_C const IID IID_IWSManResourceLocator;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_FragmentPath )( 
             IWSManResourceLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IWSManResourceLocator, put_FragmentPath)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_FragmentPath )( 
@@ -3215,7 +3215,7 @@ EXTERN_C const IID IID_IWSManResourceLocator;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_FragmentDialect )( 
             IWSManResourceLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IWSManResourceLocator, put_FragmentDialect)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_FragmentDialect )( 
@@ -3243,7 +3243,7 @@ EXTERN_C const IID IID_IWSManResourceLocator;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MustUnderstandOptions )( 
             IWSManResourceLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *mustUnderstand);
+            _Out_  BOOL *mustUnderstand);
         
         DECLSPEC_XFGVIRT(IWSManResourceLocator, ClearOptions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ClearOptions )( 
@@ -3253,7 +3253,7 @@ EXTERN_C const IID IID_IWSManResourceLocator;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Error )( 
             IWSManResourceLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         END_INTERFACE
     } IWSManResourceLocatorVtbl;
@@ -3446,7 +3446,7 @@ EXTERN_C const IID IID_IWSManInternal;
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *resource) = 0;
+            _Out_  BSTR *resource) = 0;
         
     };
     
@@ -3532,7 +3532,7 @@ EXTERN_C const IID IID_IWSManInternal;
             /* [annotation][defaultvalue][in] */ 
             _In_  long flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *resource);
+            _Out_  BSTR *resource);
         
         END_INTERFACE
     } IWSManInternalVtbl;

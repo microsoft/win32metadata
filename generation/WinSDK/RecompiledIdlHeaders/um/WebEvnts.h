@@ -118,7 +118,7 @@ EXTERN_C const IID IID_IWebBrowserEventsService;
     public:
         virtual /* [helpcontext][helpstring] */ HRESULT STDMETHODCALLTYPE FireBeforeNavigate2Event( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfCancel) = 0;
+            _Out_  VARIANT_BOOL *pfCancel) = 0;
         
         virtual /* [helpcontext][helpstring] */ HRESULT STDMETHODCALLTYPE FireNavigateComplete2Event( void) = 0;
         
@@ -157,7 +157,7 @@ EXTERN_C const IID IID_IWebBrowserEventsService;
         /* [helpcontext][helpstring] */ HRESULT ( STDMETHODCALLTYPE *FireBeforeNavigate2Event )( 
             __RPC__in IWebBrowserEventsService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfCancel);
+            _Out_  VARIANT_BOOL *pfCancel);
         
         DECLSPEC_XFGVIRT(IWebBrowserEventsService, FireNavigateComplete2Event)
         /* [helpcontext][helpstring] */ HRESULT ( STDMETHODCALLTYPE *FireNavigateComplete2Event )( 
@@ -241,7 +241,7 @@ EXTERN_C const IID IID_IWebBrowserEventsUrlService;
     public:
         virtual /* [helpcontext][helpstring] */ HRESULT STDMETHODCALLTYPE GetUrlForEvents( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pUrl) = 0;
+            _Out_  BSTR *pUrl) = 0;
         
     };
     
@@ -272,7 +272,7 @@ EXTERN_C const IID IID_IWebBrowserEventsUrlService;
         /* [helpcontext][helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetUrlForEvents )( 
             __RPC__in IWebBrowserEventsUrlService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pUrl);
+            _Out_  BSTR *pUrl);
         
         END_INTERFACE
     } IWebBrowserEventsUrlServiceVtbl;

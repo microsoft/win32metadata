@@ -98,7 +98,7 @@ EXTERN_C const IID IID_IUserConsentVerifierInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
     };
     
@@ -151,7 +151,7 @@ EXTERN_C const IID IID_IUserConsentVerifierInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         END_INTERFACE
     } IUserConsentVerifierInteropVtbl;

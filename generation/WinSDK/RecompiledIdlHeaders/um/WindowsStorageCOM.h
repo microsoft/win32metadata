@@ -305,7 +305,7 @@ EXTERN_C const IID IID_IUnbufferedFileHandleProvider;
             /* [annotation][in] */ 
             _In_  IUnbufferedFileHandleOplockCallback *oplockBreakCallback,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD_PTR *fileHandle) = 0;
+            _Out_  DWORD_PTR *fileHandle) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CloseUnbufferedFileHandle( void) = 0;
         
@@ -340,7 +340,7 @@ EXTERN_C const IID IID_IUnbufferedFileHandleProvider;
             /* [annotation][in] */ 
             _In_  IUnbufferedFileHandleOplockCallback *oplockBreakCallback,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD_PTR *fileHandle);
+            _Out_  DWORD_PTR *fileHandle);
         
         DECLSPEC_XFGVIRT(IUnbufferedFileHandleProvider, CloseUnbufferedFileHandle)
         HRESULT ( STDMETHODCALLTYPE *CloseUnbufferedFileHandle )( 

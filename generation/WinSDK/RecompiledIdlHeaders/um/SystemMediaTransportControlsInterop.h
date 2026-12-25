@@ -95,7 +95,7 @@ EXTERN_C const IID IID_ISystemMediaTransportControlsInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **mediaTransportControl) = 0;
+            _COM_Outptr_  void **mediaTransportControl) = 0;
         
     };
     
@@ -146,7 +146,7 @@ EXTERN_C const IID IID_ISystemMediaTransportControlsInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **mediaTransportControl);
+            _COM_Outptr_  void **mediaTransportControl);
         
         END_INTERFACE
     } ISystemMediaTransportControlsInteropVtbl;

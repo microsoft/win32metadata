@@ -1443,7 +1443,7 @@ EXTERN_C const IID IID_IRTCClient;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_EventFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFilter) = 0;
+            _Out_  long *plFilter) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetPreferredMediaTypes( 
             /* [annotation][in] */ 
@@ -1453,11 +1453,11 @@ EXTERN_C const IID IID_IRTCClient;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_PreferredMediaTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypes) = 0;
+            _Out_  long *plMediaTypes) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_MediaCapabilities( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypes) = 0;
+            _Out_  long *plMediaTypes) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE CreateSession( 
             /* [annotation][in] */ 
@@ -1469,7 +1469,7 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession **ppSession) = 0;
+            _Out_  IRTCSession **ppSession) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_ListenForIncomingSessions( 
             /* [annotation][in] */ 
@@ -1477,7 +1477,7 @@ EXTERN_C const IID IID_IRTCClient;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_ListenForIncomingSessions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_LISTEN_MODE *penListen) = 0;
+            _Out_  RTC_LISTEN_MODE *penListen) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_NetworkAddresses( 
             /* [annotation][in] */ 
@@ -1485,7 +1485,7 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fExternal,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvAddresses) = 0;
+            _Out_  VARIANT *pvAddresses) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_Volume( 
             /* [annotation][in] */ 
@@ -1497,7 +1497,7 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  RTC_AUDIO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVolume) = 0;
+            _Out_  long *plVolume) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_AudioMuted( 
             /* [annotation][in] */ 
@@ -1509,13 +1509,13 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  RTC_AUDIO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMuted) = 0;
+            _Out_  VARIANT_BOOL *pfMuted) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_IVideoWindow( 
             /* [annotation][in] */ 
             _In_  RTC_VIDEO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVideoWindow **ppIVideoWindow) = 0;
+            _Out_  IVideoWindow **ppIVideoWindow) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_PreferredAudioDevice( 
             /* [annotation][in] */ 
@@ -1527,7 +1527,7 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  RTC_AUDIO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceName) = 0;
+            _Out_  BSTR *pbstrDeviceName) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_PreferredVolume( 
             /* [annotation][in] */ 
@@ -1539,7 +1539,7 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  RTC_AUDIO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVolume) = 0;
+            _Out_  long *plVolume) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_PreferredAEC( 
             /* [annotation][in] */ 
@@ -1547,7 +1547,7 @@ EXTERN_C const IID IID_IRTCClient;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_PreferredAEC( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEnabled) = 0;
+            _Out_  VARIANT_BOOL *pbEnabled) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_PreferredVideoDevice( 
             /* [annotation][in] */ 
@@ -1555,11 +1555,11 @@ EXTERN_C const IID IID_IRTCClient;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_PreferredVideoDevice( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceName) = 0;
+            _Out_  BSTR *pbstrDeviceName) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_ActiveMedia( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaType) = 0;
+            _Out_  long *plMediaType) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_MaxBitrate( 
             /* [annotation][in] */ 
@@ -1567,7 +1567,7 @@ EXTERN_C const IID IID_IRTCClient;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_MaxBitrate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMaxBitrate) = 0;
+            _Out_  long *plMaxBitrate) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_TemporalSpatialTradeOff( 
             /* [annotation][in] */ 
@@ -1575,11 +1575,11 @@ EXTERN_C const IID IID_IRTCClient;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_TemporalSpatialTradeOff( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plValue) = 0;
+            _Out_  long *plValue) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_NetworkQuality( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plNetworkQuality) = 0;
+            _Out_  long *plNetworkQuality) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE StartT120Applet( 
             /* [annotation][in] */ 
@@ -1591,11 +1591,11 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  RTC_T120_APPLET enApplet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfRunning) = 0;
+            _Out_  VARIANT_BOOL *pfRunning) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_LocalUserURI( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserURI) = 0;
+            _Out_  BSTR *pbstrUserURI) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_LocalUserURI( 
             /* [annotation][in] */ 
@@ -1603,7 +1603,7 @@ EXTERN_C const IID IID_IRTCClient;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_LocalUserName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserName) = 0;
+            _Out_  BSTR *pbstrUserName) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_LocalUserName( 
             /* [annotation][in] */ 
@@ -1625,7 +1625,7 @@ EXTERN_C const IID IID_IRTCClient;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_IsTuned( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfTuned) = 0;
+            _Out_  VARIANT_BOOL *pfTuned) = 0;
         
     };
     
@@ -1674,7 +1674,7 @@ EXTERN_C const IID IID_IRTCClient;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventFilter )( 
             __RPC__in IRTCClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFilter);
+            _Out_  long *plFilter);
         
         DECLSPEC_XFGVIRT(IRTCClient, SetPreferredMediaTypes)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetPreferredMediaTypes )( 
@@ -1688,13 +1688,13 @@ EXTERN_C const IID IID_IRTCClient;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredMediaTypes )( 
             __RPC__in IRTCClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypes);
+            _Out_  long *plMediaTypes);
         
         DECLSPEC_XFGVIRT(IRTCClient, get_MediaCapabilities)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaCapabilities )( 
             __RPC__in IRTCClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypes);
+            _Out_  long *plMediaTypes);
         
         DECLSPEC_XFGVIRT(IRTCClient, CreateSession)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateSession )( 
@@ -1708,7 +1708,7 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession **ppSession);
+            _Out_  IRTCSession **ppSession);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_ListenForIncomingSessions)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ListenForIncomingSessions )( 
@@ -1720,7 +1720,7 @@ EXTERN_C const IID IID_IRTCClient;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ListenForIncomingSessions )( 
             __RPC__in IRTCClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_LISTEN_MODE *penListen);
+            _Out_  RTC_LISTEN_MODE *penListen);
         
         DECLSPEC_XFGVIRT(IRTCClient, get_NetworkAddresses)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkAddresses )( 
@@ -1730,7 +1730,7 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fExternal,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvAddresses);
+            _Out_  VARIANT *pvAddresses);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_Volume)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Volume )( 
@@ -1746,7 +1746,7 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  RTC_AUDIO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVolume);
+            _Out_  long *plVolume);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_AudioMuted)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AudioMuted )( 
@@ -1762,7 +1762,7 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  RTC_AUDIO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMuted);
+            _Out_  VARIANT_BOOL *pfMuted);
         
         DECLSPEC_XFGVIRT(IRTCClient, get_IVideoWindow)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IVideoWindow )( 
@@ -1770,7 +1770,7 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  RTC_VIDEO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVideoWindow **ppIVideoWindow);
+            _Out_  IVideoWindow **ppIVideoWindow);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_PreferredAudioDevice)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PreferredAudioDevice )( 
@@ -1786,7 +1786,7 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  RTC_AUDIO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceName);
+            _Out_  BSTR *pbstrDeviceName);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_PreferredVolume)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PreferredVolume )( 
@@ -1802,7 +1802,7 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  RTC_AUDIO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVolume);
+            _Out_  long *plVolume);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_PreferredAEC)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PreferredAEC )( 
@@ -1814,7 +1814,7 @@ EXTERN_C const IID IID_IRTCClient;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredAEC )( 
             __RPC__in IRTCClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEnabled);
+            _Out_  VARIANT_BOOL *pbEnabled);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_PreferredVideoDevice)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PreferredVideoDevice )( 
@@ -1826,13 +1826,13 @@ EXTERN_C const IID IID_IRTCClient;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredVideoDevice )( 
             __RPC__in IRTCClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceName);
+            _Out_  BSTR *pbstrDeviceName);
         
         DECLSPEC_XFGVIRT(IRTCClient, get_ActiveMedia)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActiveMedia )( 
             __RPC__in IRTCClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaType);
+            _Out_  long *plMediaType);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_MaxBitrate)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxBitrate )( 
@@ -1844,7 +1844,7 @@ EXTERN_C const IID IID_IRTCClient;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxBitrate )( 
             __RPC__in IRTCClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMaxBitrate);
+            _Out_  long *plMaxBitrate);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_TemporalSpatialTradeOff)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TemporalSpatialTradeOff )( 
@@ -1856,13 +1856,13 @@ EXTERN_C const IID IID_IRTCClient;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TemporalSpatialTradeOff )( 
             __RPC__in IRTCClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plValue);
+            _Out_  long *plValue);
         
         DECLSPEC_XFGVIRT(IRTCClient, get_NetworkQuality)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkQuality )( 
             __RPC__in IRTCClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plNetworkQuality);
+            _Out_  long *plNetworkQuality);
         
         DECLSPEC_XFGVIRT(IRTCClient, StartT120Applet)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *StartT120Applet )( 
@@ -1880,13 +1880,13 @@ EXTERN_C const IID IID_IRTCClient;
             /* [annotation][in] */ 
             _In_  RTC_T120_APPLET enApplet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfRunning);
+            _Out_  VARIANT_BOOL *pfRunning);
         
         DECLSPEC_XFGVIRT(IRTCClient, get_LocalUserURI)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalUserURI )( 
             __RPC__in IRTCClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserURI);
+            _Out_  BSTR *pbstrUserURI);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_LocalUserURI)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LocalUserURI )( 
@@ -1898,7 +1898,7 @@ EXTERN_C const IID IID_IRTCClient;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalUserName )( 
             __RPC__in IRTCClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserName);
+            _Out_  BSTR *pbstrUserName);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_LocalUserName)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LocalUserName )( 
@@ -1930,7 +1930,7 @@ EXTERN_C const IID IID_IRTCClient;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsTuned )( 
             __RPC__in IRTCClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfTuned);
+            _Out_  VARIANT_BOOL *pfTuned);
         
         END_INTERFACE
     } IRTCClientVtbl;
@@ -2117,7 +2117,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  RTC_SESSION_TYPE enType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_ANSWER_MODE *penMode) = 0;
+            _Out_  RTC_ANSWER_MODE *penMode) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE InvokeTuningWizardEx( 
             /* [annotation][in] */ 
@@ -2129,7 +2129,7 @@ EXTERN_C const IID IID_IRTCClient2;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Version( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVersion) = 0;
+            _Out_  long *plVersion) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_ClientName( 
             /* [annotation][in] */ 
@@ -2153,7 +2153,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession2 **ppSession2) = 0;
+            _Out_  IRTCSession2 **ppSession2) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetSessionDescriptionManager( 
             /* [annotation][in] */ 
@@ -2169,7 +2169,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  RTC_SECURITY_TYPE enSecurityType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SECURITY_LEVEL *penSecurityLevel) = 0;
+            _Out_  RTC_SECURITY_LEVEL *penSecurityLevel) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_AllowedPorts( 
             /* [annotation][in] */ 
@@ -2181,7 +2181,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  long lTransport,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_LISTEN_MODE *penListenMode) = 0;
+            _Out_  RTC_LISTEN_MODE *penListenMode) = 0;
         
     };
     
@@ -2230,7 +2230,7 @@ EXTERN_C const IID IID_IRTCClient2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventFilter )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFilter);
+            _Out_  long *plFilter);
         
         DECLSPEC_XFGVIRT(IRTCClient, SetPreferredMediaTypes)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetPreferredMediaTypes )( 
@@ -2244,13 +2244,13 @@ EXTERN_C const IID IID_IRTCClient2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredMediaTypes )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypes);
+            _Out_  long *plMediaTypes);
         
         DECLSPEC_XFGVIRT(IRTCClient, get_MediaCapabilities)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaCapabilities )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypes);
+            _Out_  long *plMediaTypes);
         
         DECLSPEC_XFGVIRT(IRTCClient, CreateSession)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateSession )( 
@@ -2264,7 +2264,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession **ppSession);
+            _Out_  IRTCSession **ppSession);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_ListenForIncomingSessions)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ListenForIncomingSessions )( 
@@ -2276,7 +2276,7 @@ EXTERN_C const IID IID_IRTCClient2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ListenForIncomingSessions )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_LISTEN_MODE *penListen);
+            _Out_  RTC_LISTEN_MODE *penListen);
         
         DECLSPEC_XFGVIRT(IRTCClient, get_NetworkAddresses)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkAddresses )( 
@@ -2286,7 +2286,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fExternal,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvAddresses);
+            _Out_  VARIANT *pvAddresses);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_Volume)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Volume )( 
@@ -2302,7 +2302,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  RTC_AUDIO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVolume);
+            _Out_  long *plVolume);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_AudioMuted)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AudioMuted )( 
@@ -2318,7 +2318,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  RTC_AUDIO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMuted);
+            _Out_  VARIANT_BOOL *pfMuted);
         
         DECLSPEC_XFGVIRT(IRTCClient, get_IVideoWindow)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IVideoWindow )( 
@@ -2326,7 +2326,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  RTC_VIDEO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVideoWindow **ppIVideoWindow);
+            _Out_  IVideoWindow **ppIVideoWindow);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_PreferredAudioDevice)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PreferredAudioDevice )( 
@@ -2342,7 +2342,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  RTC_AUDIO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceName);
+            _Out_  BSTR *pbstrDeviceName);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_PreferredVolume)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PreferredVolume )( 
@@ -2358,7 +2358,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  RTC_AUDIO_DEVICE enDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVolume);
+            _Out_  long *plVolume);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_PreferredAEC)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PreferredAEC )( 
@@ -2370,7 +2370,7 @@ EXTERN_C const IID IID_IRTCClient2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredAEC )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEnabled);
+            _Out_  VARIANT_BOOL *pbEnabled);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_PreferredVideoDevice)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PreferredVideoDevice )( 
@@ -2382,13 +2382,13 @@ EXTERN_C const IID IID_IRTCClient2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredVideoDevice )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceName);
+            _Out_  BSTR *pbstrDeviceName);
         
         DECLSPEC_XFGVIRT(IRTCClient, get_ActiveMedia)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActiveMedia )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaType);
+            _Out_  long *plMediaType);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_MaxBitrate)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxBitrate )( 
@@ -2400,7 +2400,7 @@ EXTERN_C const IID IID_IRTCClient2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxBitrate )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMaxBitrate);
+            _Out_  long *plMaxBitrate);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_TemporalSpatialTradeOff)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TemporalSpatialTradeOff )( 
@@ -2412,13 +2412,13 @@ EXTERN_C const IID IID_IRTCClient2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TemporalSpatialTradeOff )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plValue);
+            _Out_  long *plValue);
         
         DECLSPEC_XFGVIRT(IRTCClient, get_NetworkQuality)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkQuality )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plNetworkQuality);
+            _Out_  long *plNetworkQuality);
         
         DECLSPEC_XFGVIRT(IRTCClient, StartT120Applet)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *StartT120Applet )( 
@@ -2436,13 +2436,13 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  RTC_T120_APPLET enApplet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfRunning);
+            _Out_  VARIANT_BOOL *pfRunning);
         
         DECLSPEC_XFGVIRT(IRTCClient, get_LocalUserURI)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalUserURI )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserURI);
+            _Out_  BSTR *pbstrUserURI);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_LocalUserURI)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LocalUserURI )( 
@@ -2454,7 +2454,7 @@ EXTERN_C const IID IID_IRTCClient2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalUserName )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserName);
+            _Out_  BSTR *pbstrUserName);
         
         DECLSPEC_XFGVIRT(IRTCClient, put_LocalUserName)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LocalUserName )( 
@@ -2486,7 +2486,7 @@ EXTERN_C const IID IID_IRTCClient2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsTuned )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfTuned);
+            _Out_  VARIANT_BOOL *pfTuned);
         
         DECLSPEC_XFGVIRT(IRTCClient2, put_AnswerMode)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AnswerMode )( 
@@ -2502,7 +2502,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  RTC_SESSION_TYPE enType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_ANSWER_MODE *penMode);
+            _Out_  RTC_ANSWER_MODE *penMode);
         
         DECLSPEC_XFGVIRT(IRTCClient2, InvokeTuningWizardEx)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *InvokeTuningWizardEx )( 
@@ -2518,7 +2518,7 @@ EXTERN_C const IID IID_IRTCClient2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Version )( 
             __RPC__in IRTCClient2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVersion);
+            _Out_  long *plVersion);
         
         DECLSPEC_XFGVIRT(IRTCClient2, put_ClientName)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ClientName )( 
@@ -2550,7 +2550,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession2 **ppSession2);
+            _Out_  IRTCSession2 **ppSession2);
         
         DECLSPEC_XFGVIRT(IRTCClient2, SetSessionDescriptionManager)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetSessionDescriptionManager )( 
@@ -2572,7 +2572,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  RTC_SECURITY_TYPE enSecurityType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SECURITY_LEVEL *penSecurityLevel);
+            _Out_  RTC_SECURITY_LEVEL *penSecurityLevel);
         
         DECLSPEC_XFGVIRT(IRTCClient2, put_AllowedPorts)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AllowedPorts )( 
@@ -2588,7 +2588,7 @@ EXTERN_C const IID IID_IRTCClient2;
             /* [annotation][in] */ 
             _In_  long lTransport,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_LISTEN_MODE *penListenMode);
+            _Out_  RTC_LISTEN_MODE *penListenMode);
         
         END_INTERFACE
     } IRTCClient2Vtbl;
@@ -2823,17 +2823,17 @@ EXTERN_C const IID IID_IRTCClientPresence;
         
         virtual /* [helpstring][hidden] */ HRESULT STDMETHODCALLTYPE EnumerateBuddies( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumBuddies **ppEnum) = 0;
+            _Out_  IRTCEnumBuddies **ppEnum) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Buddies( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection) = 0;
+            _Out_  IRTCCollection **ppCollection) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Buddy( 
             /* [annotation][in] */ 
             _In_  BSTR bstrPresentityURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddy **ppBuddy) = 0;
+            _Out_  IRTCBuddy **ppBuddy) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE AddBuddy( 
             /* [annotation][in] */ 
@@ -2849,7 +2849,7 @@ EXTERN_C const IID IID_IRTCClientPresence;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddy **ppBuddy) = 0;
+            _Out_  IRTCBuddy **ppBuddy) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE RemoveBuddy( 
             /* [annotation][in] */ 
@@ -2857,17 +2857,17 @@ EXTERN_C const IID IID_IRTCClientPresence;
         
         virtual /* [helpstring][hidden] */ HRESULT STDMETHODCALLTYPE EnumerateWatchers( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumWatchers **ppEnum) = 0;
+            _Out_  IRTCEnumWatchers **ppEnum) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Watchers( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection) = 0;
+            _Out_  IRTCCollection **ppCollection) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Watcher( 
             /* [annotation][in] */ 
             _In_  BSTR bstrPresentityURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCWatcher **ppWatcher) = 0;
+            _Out_  IRTCWatcher **ppWatcher) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE AddWatcher( 
             /* [annotation][in] */ 
@@ -2881,7 +2881,7 @@ EXTERN_C const IID IID_IRTCClientPresence;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fPersistent,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCWatcher **ppWatcher) = 0;
+            _Out_  IRTCWatcher **ppWatcher) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE RemoveWatcher( 
             /* [annotation][in] */ 
@@ -2895,7 +2895,7 @@ EXTERN_C const IID IID_IRTCClientPresence;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_OfferWatcherMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_OFFER_WATCHER_MODE *penMode) = 0;
+            _Out_  RTC_OFFER_WATCHER_MODE *penMode) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_OfferWatcherMode( 
             /* [annotation][in] */ 
@@ -2903,7 +2903,7 @@ EXTERN_C const IID IID_IRTCClientPresence;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_PrivacyMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PRIVACY_MODE *penMode) = 0;
+            _Out_  RTC_PRIVACY_MODE *penMode) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_PrivacyMode( 
             /* [annotation][in] */ 
@@ -2960,13 +2960,13 @@ EXTERN_C const IID IID_IRTCClientPresence;
         /* [helpstring][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumerateBuddies )( 
             __RPC__in IRTCClientPresence * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumBuddies **ppEnum);
+            _Out_  IRTCEnumBuddies **ppEnum);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, get_Buddies)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Buddies )( 
             __RPC__in IRTCClientPresence * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection);
+            _Out_  IRTCCollection **ppCollection);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, get_Buddy)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Buddy )( 
@@ -2974,7 +2974,7 @@ EXTERN_C const IID IID_IRTCClientPresence;
             /* [annotation][in] */ 
             _In_  BSTR bstrPresentityURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddy **ppBuddy);
+            _Out_  IRTCBuddy **ppBuddy);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, AddBuddy)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *AddBuddy )( 
@@ -2992,7 +2992,7 @@ EXTERN_C const IID IID_IRTCClientPresence;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddy **ppBuddy);
+            _Out_  IRTCBuddy **ppBuddy);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, RemoveBuddy)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RemoveBuddy )( 
@@ -3004,13 +3004,13 @@ EXTERN_C const IID IID_IRTCClientPresence;
         /* [helpstring][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumerateWatchers )( 
             __RPC__in IRTCClientPresence * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumWatchers **ppEnum);
+            _Out_  IRTCEnumWatchers **ppEnum);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, get_Watchers)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Watchers )( 
             __RPC__in IRTCClientPresence * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection);
+            _Out_  IRTCCollection **ppCollection);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, get_Watcher)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Watcher )( 
@@ -3018,7 +3018,7 @@ EXTERN_C const IID IID_IRTCClientPresence;
             /* [annotation][in] */ 
             _In_  BSTR bstrPresentityURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCWatcher **ppWatcher);
+            _Out_  IRTCWatcher **ppWatcher);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, AddWatcher)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *AddWatcher )( 
@@ -3034,7 +3034,7 @@ EXTERN_C const IID IID_IRTCClientPresence;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fPersistent,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCWatcher **ppWatcher);
+            _Out_  IRTCWatcher **ppWatcher);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, RemoveWatcher)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RemoveWatcher )( 
@@ -3054,7 +3054,7 @@ EXTERN_C const IID IID_IRTCClientPresence;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OfferWatcherMode )( 
             __RPC__in IRTCClientPresence * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_OFFER_WATCHER_MODE *penMode);
+            _Out_  RTC_OFFER_WATCHER_MODE *penMode);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, put_OfferWatcherMode)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OfferWatcherMode )( 
@@ -3066,7 +3066,7 @@ EXTERN_C const IID IID_IRTCClientPresence;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivacyMode )( 
             __RPC__in IRTCClientPresence * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PRIVACY_MODE *penMode);
+            _Out_  RTC_PRIVACY_MODE *penMode);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, put_PrivacyMode)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PrivacyMode )( 
@@ -3197,7 +3197,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddyGroup **ppGroup) = 0;
+            _Out_  IRTCBuddyGroup **ppGroup) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE RemoveGroup( 
             /* [annotation][in] */ 
@@ -3205,17 +3205,17 @@ EXTERN_C const IID IID_IRTCClientPresence2;
         
         virtual /* [helpstring][hidden] */ HRESULT STDMETHODCALLTYPE EnumerateGroups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumGroups **ppEnum) = 0;
+            _Out_  IRTCEnumGroups **ppEnum) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Groups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection) = 0;
+            _Out_  IRTCCollection **ppCollection) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Group( 
             /* [annotation][in] */ 
             _In_  BSTR bstrGroupName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddyGroup **ppGroup) = 0;
+            _Out_  IRTCBuddyGroup **ppGroup) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE AddWatcherEx( 
             /* [annotation][in] */ 
@@ -3235,7 +3235,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCWatcher2 **ppWatcher) = 0;
+            _Out_  IRTCWatcher2 **ppWatcher) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_WatcherEx( 
             /* [annotation][in] */ 
@@ -3243,7 +3243,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  BSTR bstrPresentityURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCWatcher2 **ppWatcher) = 0;
+            _Out_  IRTCWatcher2 **ppWatcher) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_PresenceProperty( 
             /* [annotation][in] */ 
@@ -3255,7 +3255,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  RTC_PRESENCE_PROPERTY enProperty,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrProperty) = 0;
+            _Out_  BSTR *pbstrProperty) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetPresenceData( 
             /* [annotation][in] */ 
@@ -3291,7 +3291,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddy2 **ppBuddy) = 0;
+            _Out_  IRTCBuddy2 **ppBuddy) = 0;
         
     };
     
@@ -3344,13 +3344,13 @@ EXTERN_C const IID IID_IRTCClientPresence2;
         /* [helpstring][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumerateBuddies )( 
             __RPC__in IRTCClientPresence2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumBuddies **ppEnum);
+            _Out_  IRTCEnumBuddies **ppEnum);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, get_Buddies)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Buddies )( 
             __RPC__in IRTCClientPresence2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection);
+            _Out_  IRTCCollection **ppCollection);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, get_Buddy)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Buddy )( 
@@ -3358,7 +3358,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  BSTR bstrPresentityURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddy **ppBuddy);
+            _Out_  IRTCBuddy **ppBuddy);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, AddBuddy)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *AddBuddy )( 
@@ -3376,7 +3376,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddy **ppBuddy);
+            _Out_  IRTCBuddy **ppBuddy);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, RemoveBuddy)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RemoveBuddy )( 
@@ -3388,13 +3388,13 @@ EXTERN_C const IID IID_IRTCClientPresence2;
         /* [helpstring][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumerateWatchers )( 
             __RPC__in IRTCClientPresence2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumWatchers **ppEnum);
+            _Out_  IRTCEnumWatchers **ppEnum);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, get_Watchers)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Watchers )( 
             __RPC__in IRTCClientPresence2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection);
+            _Out_  IRTCCollection **ppCollection);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, get_Watcher)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Watcher )( 
@@ -3402,7 +3402,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  BSTR bstrPresentityURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCWatcher **ppWatcher);
+            _Out_  IRTCWatcher **ppWatcher);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, AddWatcher)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *AddWatcher )( 
@@ -3418,7 +3418,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fPersistent,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCWatcher **ppWatcher);
+            _Out_  IRTCWatcher **ppWatcher);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, RemoveWatcher)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RemoveWatcher )( 
@@ -3438,7 +3438,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OfferWatcherMode )( 
             __RPC__in IRTCClientPresence2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_OFFER_WATCHER_MODE *penMode);
+            _Out_  RTC_OFFER_WATCHER_MODE *penMode);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, put_OfferWatcherMode)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OfferWatcherMode )( 
@@ -3450,7 +3450,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivacyMode )( 
             __RPC__in IRTCClientPresence2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PRIVACY_MODE *penMode);
+            _Out_  RTC_PRIVACY_MODE *penMode);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence, put_PrivacyMode)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PrivacyMode )( 
@@ -3484,7 +3484,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddyGroup **ppGroup);
+            _Out_  IRTCBuddyGroup **ppGroup);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence2, RemoveGroup)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RemoveGroup )( 
@@ -3496,13 +3496,13 @@ EXTERN_C const IID IID_IRTCClientPresence2;
         /* [helpstring][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumerateGroups )( 
             __RPC__in IRTCClientPresence2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumGroups **ppEnum);
+            _Out_  IRTCEnumGroups **ppEnum);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence2, get_Groups)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Groups )( 
             __RPC__in IRTCClientPresence2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection);
+            _Out_  IRTCCollection **ppCollection);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence2, get_Group)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Group )( 
@@ -3510,7 +3510,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  BSTR bstrGroupName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddyGroup **ppGroup);
+            _Out_  IRTCBuddyGroup **ppGroup);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence2, AddWatcherEx)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *AddWatcherEx )( 
@@ -3532,7 +3532,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCWatcher2 **ppWatcher);
+            _Out_  IRTCWatcher2 **ppWatcher);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence2, get_WatcherEx)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WatcherEx )( 
@@ -3542,7 +3542,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  BSTR bstrPresentityURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCWatcher2 **ppWatcher);
+            _Out_  IRTCWatcher2 **ppWatcher);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence2, put_PresenceProperty)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PresenceProperty )( 
@@ -3558,7 +3558,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  RTC_PRESENCE_PROPERTY enProperty,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrProperty);
+            _Out_  BSTR *pbstrProperty);
         
         DECLSPEC_XFGVIRT(IRTCClientPresence2, SetPresenceData)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetPresenceData )( 
@@ -3602,7 +3602,7 @@ EXTERN_C const IID IID_IRTCClientPresence2;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddy2 **ppBuddy);
+            _Out_  IRTCBuddy2 **ppBuddy);
         
         END_INTERFACE
     } IRTCClientPresence2Vtbl;
@@ -3757,7 +3757,7 @@ EXTERN_C const IID IID_IRTCClientProvisioning;
             /* [annotation][in] */ 
             _In_  BSTR bstrProfileXML,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile **ppProfile) = 0;
+            _Out_  IRTCProfile **ppProfile) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE EnableProfile( 
             /* [annotation][in] */ 
@@ -3771,11 +3771,11 @@ EXTERN_C const IID IID_IRTCClientProvisioning;
         
         virtual /* [helpstring][hidden] */ HRESULT STDMETHODCALLTYPE EnumerateProfiles( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumProfiles **ppEnum) = 0;
+            _Out_  IRTCEnumProfiles **ppEnum) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Profiles( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection) = 0;
+            _Out_  IRTCCollection **ppCollection) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetProfile( 
             /* [annotation][in] */ 
@@ -3793,7 +3793,7 @@ EXTERN_C const IID IID_IRTCClientProvisioning;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_SessionCapabilities( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSupportedSessions) = 0;
+            _Out_  long *plSupportedSessions) = 0;
         
     };
     
@@ -3826,7 +3826,7 @@ EXTERN_C const IID IID_IRTCClientProvisioning;
             /* [annotation][in] */ 
             _In_  BSTR bstrProfileXML,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile **ppProfile);
+            _Out_  IRTCProfile **ppProfile);
         
         DECLSPEC_XFGVIRT(IRTCClientProvisioning, EnableProfile)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *EnableProfile )( 
@@ -3846,13 +3846,13 @@ EXTERN_C const IID IID_IRTCClientProvisioning;
         /* [helpstring][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumerateProfiles )( 
             __RPC__in IRTCClientProvisioning * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumProfiles **ppEnum);
+            _Out_  IRTCEnumProfiles **ppEnum);
         
         DECLSPEC_XFGVIRT(IRTCClientProvisioning, get_Profiles)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Profiles )( 
             __RPC__in IRTCClientProvisioning * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection);
+            _Out_  IRTCCollection **ppCollection);
         
         DECLSPEC_XFGVIRT(IRTCClientProvisioning, GetProfile)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetProfile )( 
@@ -3874,7 +3874,7 @@ EXTERN_C const IID IID_IRTCClientProvisioning;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SessionCapabilities )( 
             __RPC__in IRTCClientProvisioning * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSupportedSessions);
+            _Out_  long *plSupportedSessions);
         
         END_INTERFACE
     } IRTCClientProvisioningVtbl;
@@ -3985,7 +3985,7 @@ EXTERN_C const IID IID_IRTCClientProvisioning2;
             /* [annotation][in] */ 
             _In_  BSTR bstrProfileXML,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile **ppProfile);
+            _Out_  IRTCProfile **ppProfile);
         
         DECLSPEC_XFGVIRT(IRTCClientProvisioning, EnableProfile)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *EnableProfile )( 
@@ -4005,13 +4005,13 @@ EXTERN_C const IID IID_IRTCClientProvisioning2;
         /* [helpstring][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumerateProfiles )( 
             __RPC__in IRTCClientProvisioning2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumProfiles **ppEnum);
+            _Out_  IRTCEnumProfiles **ppEnum);
         
         DECLSPEC_XFGVIRT(IRTCClientProvisioning, get_Profiles)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Profiles )( 
             __RPC__in IRTCClientProvisioning2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection);
+            _Out_  IRTCCollection **ppCollection);
         
         DECLSPEC_XFGVIRT(IRTCClientProvisioning, GetProfile)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetProfile )( 
@@ -4033,7 +4033,7 @@ EXTERN_C const IID IID_IRTCClientProvisioning2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SessionCapabilities )( 
             __RPC__in IRTCClientProvisioning2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSupportedSessions);
+            _Out_  long *plSupportedSessions);
         
         DECLSPEC_XFGVIRT(IRTCClientProvisioning2, EnableProfileEx)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *EnableProfileEx )( 
@@ -4121,65 +4121,65 @@ EXTERN_C const IID IID_IRTCProfile;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Key( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrKey) = 0;
+            _Out_  BSTR *pbstrKey) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_XML( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrXML) = 0;
+            _Out_  BSTR *pbstrXML) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_ProviderName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_ProviderURI( 
             /* [annotation][in] */ 
             _In_  RTC_PROVIDER_URI enURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrURI) = 0;
+            _Out_  BSTR *pbstrURI) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_ProviderData( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData) = 0;
+            _Out_  BSTR *pbstrData) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_ClientName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_ClientBanner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfBanner) = 0;
+            _Out_  VARIANT_BOOL *pfBanner) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_ClientMinVer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrMinVer) = 0;
+            _Out_  BSTR *pbstrMinVer) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_ClientCurVer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrCurVer) = 0;
+            _Out_  BSTR *pbstrCurVer) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_ClientUpdateURI( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUpdateURI) = 0;
+            _Out_  BSTR *pbstrUpdateURI) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_ClientData( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData) = 0;
+            _Out_  BSTR *pbstrData) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_UserURI( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserURI) = 0;
+            _Out_  BSTR *pbstrUserURI) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_UserName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserName) = 0;
+            _Out_  BSTR *pbstrUserName) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_UserAccount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserAccount) = 0;
+            _Out_  BSTR *pbstrUserAccount) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetCredentials( 
             /* [annotation][in] */ 
@@ -4191,11 +4191,11 @@ EXTERN_C const IID IID_IRTCProfile;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_SessionCapabilities( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSupportedSessions) = 0;
+            _Out_  long *plSupportedSessions) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_REGISTRATION_STATE *penState) = 0;
+            _Out_  RTC_REGISTRATION_STATE *penState) = 0;
         
     };
     
@@ -4226,25 +4226,25 @@ EXTERN_C const IID IID_IRTCProfile;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Key )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrKey);
+            _Out_  BSTR *pbstrKey);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_Name)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_XML)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XML )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrXML);
+            _Out_  BSTR *pbstrXML);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ProviderName)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProviderName )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ProviderURI)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProviderURI )( 
@@ -4252,67 +4252,67 @@ EXTERN_C const IID IID_IRTCProfile;
             /* [annotation][in] */ 
             _In_  RTC_PROVIDER_URI enURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrURI);
+            _Out_  BSTR *pbstrURI);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ProviderData)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProviderData )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ClientName)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientName )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ClientBanner)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientBanner )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfBanner);
+            _Out_  VARIANT_BOOL *pfBanner);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ClientMinVer)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientMinVer )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrMinVer);
+            _Out_  BSTR *pbstrMinVer);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ClientCurVer)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientCurVer )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrCurVer);
+            _Out_  BSTR *pbstrCurVer);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ClientUpdateURI)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientUpdateURI )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUpdateURI);
+            _Out_  BSTR *pbstrUpdateURI);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ClientData)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientData )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_UserURI)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserURI )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserURI);
+            _Out_  BSTR *pbstrUserURI);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_UserName)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserName )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserName);
+            _Out_  BSTR *pbstrUserName);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_UserAccount)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserAccount )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserAccount);
+            _Out_  BSTR *pbstrUserAccount);
         
         DECLSPEC_XFGVIRT(IRTCProfile, SetCredentials)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetCredentials )( 
@@ -4328,13 +4328,13 @@ EXTERN_C const IID IID_IRTCProfile;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SessionCapabilities )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSupportedSessions);
+            _Out_  long *plSupportedSessions);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_State)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IRTCProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_REGISTRATION_STATE *penState);
+            _Out_  RTC_REGISTRATION_STATE *penState);
         
         END_INTERFACE
     } IRTCProfileVtbl;
@@ -4441,7 +4441,7 @@ EXTERN_C const IID IID_IRTCProfile2;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Realm( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrRealm) = 0;
+            _Out_  BSTR *pbstrRealm) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_Realm( 
             /* [annotation][in] */ 
@@ -4449,7 +4449,7 @@ EXTERN_C const IID IID_IRTCProfile2;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_AllowedAuth( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plAllowedAuth) = 0;
+            _Out_  long *plAllowedAuth) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_AllowedAuth( 
             /* [annotation][in] */ 
@@ -4484,25 +4484,25 @@ EXTERN_C const IID IID_IRTCProfile2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Key )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrKey);
+            _Out_  BSTR *pbstrKey);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_Name)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_XML)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XML )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrXML);
+            _Out_  BSTR *pbstrXML);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ProviderName)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProviderName )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ProviderURI)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProviderURI )( 
@@ -4510,67 +4510,67 @@ EXTERN_C const IID IID_IRTCProfile2;
             /* [annotation][in] */ 
             _In_  RTC_PROVIDER_URI enURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrURI);
+            _Out_  BSTR *pbstrURI);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ProviderData)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProviderData )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ClientName)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientName )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ClientBanner)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientBanner )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfBanner);
+            _Out_  VARIANT_BOOL *pfBanner);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ClientMinVer)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientMinVer )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrMinVer);
+            _Out_  BSTR *pbstrMinVer);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ClientCurVer)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientCurVer )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrCurVer);
+            _Out_  BSTR *pbstrCurVer);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ClientUpdateURI)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientUpdateURI )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUpdateURI);
+            _Out_  BSTR *pbstrUpdateURI);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_ClientData)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClientData )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_UserURI)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserURI )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserURI);
+            _Out_  BSTR *pbstrUserURI);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_UserName)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserName )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserName);
+            _Out_  BSTR *pbstrUserName);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_UserAccount)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserAccount )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserAccount);
+            _Out_  BSTR *pbstrUserAccount);
         
         DECLSPEC_XFGVIRT(IRTCProfile, SetCredentials)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetCredentials )( 
@@ -4586,19 +4586,19 @@ EXTERN_C const IID IID_IRTCProfile2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SessionCapabilities )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSupportedSessions);
+            _Out_  long *plSupportedSessions);
         
         DECLSPEC_XFGVIRT(IRTCProfile, get_State)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_REGISTRATION_STATE *penState);
+            _Out_  RTC_REGISTRATION_STATE *penState);
         
         DECLSPEC_XFGVIRT(IRTCProfile2, get_Realm)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Realm )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrRealm);
+            _Out_  BSTR *pbstrRealm);
         
         DECLSPEC_XFGVIRT(IRTCProfile2, put_Realm)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Realm )( 
@@ -4610,7 +4610,7 @@ EXTERN_C const IID IID_IRTCProfile2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AllowedAuth )( 
             __RPC__in IRTCProfile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plAllowedAuth);
+            _Out_  long *plAllowedAuth);
         
         DECLSPEC_XFGVIRT(IRTCProfile2, put_AllowedAuth)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AllowedAuth )( 
@@ -4736,23 +4736,23 @@ EXTERN_C const IID IID_IRTCSession;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Client( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCClient **ppClient) = 0;
+            _Out_  IRTCClient **ppClient) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SESSION_STATE *penState) = 0;
+            _Out_  RTC_SESSION_STATE *penState) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SESSION_TYPE *penType) = 0;
+            _Out_  RTC_SESSION_TYPE *penType) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Profile( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile **ppProfile) = 0;
+            _Out_  IRTCProfile **ppProfile) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Participants( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection) = 0;
+            _Out_  IRTCCollection **ppCollection) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Answer( void) = 0;
         
@@ -4776,7 +4776,7 @@ EXTERN_C const IID IID_IRTCSession;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCParticipant **ppParticipant) = 0;
+            _Out_  IRTCParticipant **ppParticipant) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE RemoveParticipant( 
             /* [annotation][in] */ 
@@ -4784,19 +4784,19 @@ EXTERN_C const IID IID_IRTCSession;
         
         virtual /* [helpstring][hidden] */ HRESULT STDMETHODCALLTYPE EnumerateParticipants( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumParticipants **ppEnum) = 0;
+            _Out_  IRTCEnumParticipants **ppEnum) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_CanAddParticipants( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfCanAdd) = 0;
+            _Out_  VARIANT_BOOL *pfCanAdd) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_RedirectedUserURI( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserURI) = 0;
+            _Out_  BSTR *pbstrUserURI) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_RedirectedUserName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserName) = 0;
+            _Out_  BSTR *pbstrUserName) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE NextRedirectedUser( void) = 0;
         
@@ -4861,31 +4861,31 @@ EXTERN_C const IID IID_IRTCSession;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Client )( 
             __RPC__in IRTCSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCClient **ppClient);
+            _Out_  IRTCClient **ppClient);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_State)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IRTCSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SESSION_STATE *penState);
+            _Out_  RTC_SESSION_STATE *penState);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_Type)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IRTCSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SESSION_TYPE *penType);
+            _Out_  RTC_SESSION_TYPE *penType);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_Profile)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Profile )( 
             __RPC__in IRTCSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile **ppProfile);
+            _Out_  IRTCProfile **ppProfile);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_Participants)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Participants )( 
             __RPC__in IRTCSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection);
+            _Out_  IRTCCollection **ppCollection);
         
         DECLSPEC_XFGVIRT(IRTCSession, Answer)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Answer )( 
@@ -4917,7 +4917,7 @@ EXTERN_C const IID IID_IRTCSession;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCParticipant **ppParticipant);
+            _Out_  IRTCParticipant **ppParticipant);
         
         DECLSPEC_XFGVIRT(IRTCSession, RemoveParticipant)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RemoveParticipant )( 
@@ -4929,25 +4929,25 @@ EXTERN_C const IID IID_IRTCSession;
         /* [helpstring][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumerateParticipants )( 
             __RPC__in IRTCSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumParticipants **ppEnum);
+            _Out_  IRTCEnumParticipants **ppEnum);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_CanAddParticipants)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanAddParticipants )( 
             __RPC__in IRTCSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfCanAdd);
+            _Out_  VARIANT_BOOL *pfCanAdd);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_RedirectedUserURI)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RedirectedUserURI )( 
             __RPC__in IRTCSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserURI);
+            _Out_  BSTR *pbstrUserURI);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_RedirectedUserName)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RedirectedUserName )( 
             __RPC__in IRTCSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserName);
+            _Out_  BSTR *pbstrUserName);
         
         DECLSPEC_XFGVIRT(IRTCSession, NextRedirectedUser)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *NextRedirectedUser )( 
@@ -5122,13 +5122,13 @@ EXTERN_C const IID IID_IRTCSession2;
             /* [annotation][in] */ 
             _In_  RTC_SECURITY_TYPE enSecurityType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SECURITY_LEVEL *penSecurityLevel) = 0;
+            _Out_  RTC_SECURITY_LEVEL *penSecurityLevel) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE IsSecurityEnabled( 
             /* [annotation][in] */ 
             _In_  RTC_SECURITY_TYPE enSecurityType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSecurityEnabled) = 0;
+            _Out_  VARIANT_BOOL *pfSecurityEnabled) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE AnswerWithSessionDescription( 
             /* [annotation][in] */ 
@@ -5173,31 +5173,31 @@ EXTERN_C const IID IID_IRTCSession2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Client )( 
             __RPC__in IRTCSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCClient **ppClient);
+            _Out_  IRTCClient **ppClient);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_State)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IRTCSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SESSION_STATE *penState);
+            _Out_  RTC_SESSION_STATE *penState);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_Type)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IRTCSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SESSION_TYPE *penType);
+            _Out_  RTC_SESSION_TYPE *penType);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_Profile)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Profile )( 
             __RPC__in IRTCSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile **ppProfile);
+            _Out_  IRTCProfile **ppProfile);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_Participants)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Participants )( 
             __RPC__in IRTCSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection);
+            _Out_  IRTCCollection **ppCollection);
         
         DECLSPEC_XFGVIRT(IRTCSession, Answer)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Answer )( 
@@ -5229,7 +5229,7 @@ EXTERN_C const IID IID_IRTCSession2;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCParticipant **ppParticipant);
+            _Out_  IRTCParticipant **ppParticipant);
         
         DECLSPEC_XFGVIRT(IRTCSession, RemoveParticipant)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RemoveParticipant )( 
@@ -5241,25 +5241,25 @@ EXTERN_C const IID IID_IRTCSession2;
         /* [helpstring][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumerateParticipants )( 
             __RPC__in IRTCSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumParticipants **ppEnum);
+            _Out_  IRTCEnumParticipants **ppEnum);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_CanAddParticipants)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanAddParticipants )( 
             __RPC__in IRTCSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfCanAdd);
+            _Out_  VARIANT_BOOL *pfCanAdd);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_RedirectedUserURI)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RedirectedUserURI )( 
             __RPC__in IRTCSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserURI);
+            _Out_  BSTR *pbstrUserURI);
         
         DECLSPEC_XFGVIRT(IRTCSession, get_RedirectedUserName)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RedirectedUserName )( 
             __RPC__in IRTCSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserName);
+            _Out_  BSTR *pbstrUserName);
         
         DECLSPEC_XFGVIRT(IRTCSession, NextRedirectedUser)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *NextRedirectedUser )( 
@@ -5331,7 +5331,7 @@ EXTERN_C const IID IID_IRTCSession2;
             /* [annotation][in] */ 
             _In_  RTC_SECURITY_TYPE enSecurityType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SECURITY_LEVEL *penSecurityLevel);
+            _Out_  RTC_SECURITY_LEVEL *penSecurityLevel);
         
         DECLSPEC_XFGVIRT(IRTCSession2, IsSecurityEnabled)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *IsSecurityEnabled )( 
@@ -5339,7 +5339,7 @@ EXTERN_C const IID IID_IRTCSession2;
             /* [annotation][in] */ 
             _In_  RTC_SECURITY_TYPE enSecurityType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSecurityEnabled);
+            _Out_  VARIANT_BOOL *pfSecurityEnabled);
         
         DECLSPEC_XFGVIRT(IRTCSession2, AnswerWithSessionDescription)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *AnswerWithSessionDescription )( 
@@ -5511,7 +5511,7 @@ EXTERN_C const IID IID_IRTCSessionCallControl;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_ReferredByURI( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrReferredByURI) = 0;
+            _Out_  BSTR *pbstrReferredByURI) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_ReferCookie( 
             /* [annotation][in] */ 
@@ -5519,11 +5519,11 @@ EXTERN_C const IID IID_IRTCSessionCallControl;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_ReferCookie( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrReferCookie) = 0;
+            _Out_  BSTR *pbstrReferCookie) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_IsReferred( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsReferred) = 0;
+            _Out_  VARIANT_BOOL *pfIsReferred) = 0;
         
     };
     
@@ -5586,7 +5586,7 @@ EXTERN_C const IID IID_IRTCSessionCallControl;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReferredByURI )( 
             __RPC__in IRTCSessionCallControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrReferredByURI);
+            _Out_  BSTR *pbstrReferredByURI);
         
         DECLSPEC_XFGVIRT(IRTCSessionCallControl, put_ReferCookie)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ReferCookie )( 
@@ -5598,13 +5598,13 @@ EXTERN_C const IID IID_IRTCSessionCallControl;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReferCookie )( 
             __RPC__in IRTCSessionCallControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrReferCookie);
+            _Out_  BSTR *pbstrReferCookie);
         
         DECLSPEC_XFGVIRT(IRTCSessionCallControl, get_IsReferred)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsReferred )( 
             __RPC__in IRTCSessionCallControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsReferred);
+            _Out_  VARIANT_BOOL *pfIsReferred);
         
         END_INTERFACE
     } IRTCSessionCallControlVtbl;
@@ -5684,23 +5684,23 @@ EXTERN_C const IID IID_IRTCParticipant;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_UserURI( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserURI) = 0;
+            _Out_  BSTR *pbstrUserURI) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Removable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfRemovable) = 0;
+            _Out_  VARIANT_BOOL *pfRemovable) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PARTICIPANT_STATE *penState) = 0;
+            _Out_  RTC_PARTICIPANT_STATE *penState) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Session( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession **ppSession) = 0;
+            _Out_  IRTCSession **ppSession) = 0;
         
     };
     
@@ -5731,31 +5731,31 @@ EXTERN_C const IID IID_IRTCParticipant;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserURI )( 
             __RPC__in IRTCParticipant * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUserURI);
+            _Out_  BSTR *pbstrUserURI);
         
         DECLSPEC_XFGVIRT(IRTCParticipant, get_Name)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IRTCParticipant * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IRTCParticipant, get_Removable)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Removable )( 
             __RPC__in IRTCParticipant * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfRemovable);
+            _Out_  VARIANT_BOOL *pfRemovable);
         
         DECLSPEC_XFGVIRT(IRTCParticipant, get_State)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IRTCParticipant * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PARTICIPANT_STATE *penState);
+            _Out_  RTC_PARTICIPANT_STATE *penState);
         
         DECLSPEC_XFGVIRT(IRTCParticipant, get_Session)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Session )( 
             __RPC__in IRTCParticipant * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession **ppSession);
+            _Out_  IRTCSession **ppSession);
         
         END_INTERFACE
     } IRTCParticipantVtbl;
@@ -5823,19 +5823,19 @@ EXTERN_C const IID IID_IRTCRoamingEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_ROAMING_EVENT_TYPE *pEventType) = 0;
+            _Out_  RTC_ROAMING_EVENT_TYPE *pEventType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Profile( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile2 **ppProfile) = 0;
+            _Out_  IRTCProfile2 **ppProfile) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText) = 0;
+            _Out_  BSTR *pbstrStatusText) = 0;
         
     };
     
@@ -5915,25 +5915,25 @@ EXTERN_C const IID IID_IRTCRoamingEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventType )( 
             __RPC__in IRTCRoamingEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_ROAMING_EVENT_TYPE *pEventType);
+            _Out_  RTC_ROAMING_EVENT_TYPE *pEventType);
         
         DECLSPEC_XFGVIRT(IRTCRoamingEvent, get_Profile)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Profile )( 
             __RPC__in IRTCRoamingEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile2 **ppProfile);
+            _Out_  IRTCProfile2 **ppProfile);
         
         DECLSPEC_XFGVIRT(IRTCRoamingEvent, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCRoamingEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         DECLSPEC_XFGVIRT(IRTCRoamingEvent, get_StatusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IRTCRoamingEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText);
+            _Out_  BSTR *pbstrStatusText);
         
         END_INTERFACE
     } IRTCRoamingEventVtbl;
@@ -6011,15 +6011,15 @@ EXTERN_C const IID IID_IRTCProfileEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Profile( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile **ppProfile) = 0;
+            _Out_  IRTCProfile **ppProfile) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Cookie( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG_PTR *plCookie) = 0;
+            _Out_  LONG_PTR *plCookie) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
     };
     
@@ -6099,19 +6099,19 @@ EXTERN_C const IID IID_IRTCProfileEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Profile )( 
             __RPC__in IRTCProfileEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile **ppProfile);
+            _Out_  IRTCProfile **ppProfile);
         
         DECLSPEC_XFGVIRT(IRTCProfileEvent, get_Cookie)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cookie )( 
             __RPC__in IRTCProfileEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG_PTR *plCookie);
+            _Out_  LONG_PTR *plCookie);
         
         DECLSPEC_XFGVIRT(IRTCProfileEvent, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCProfileEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         END_INTERFACE
     } IRTCProfileEventVtbl;
@@ -6186,7 +6186,7 @@ EXTERN_C const IID IID_IRTCProfileEvent2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PROFILE_EVENT_TYPE *pEventType) = 0;
+            _Out_  RTC_PROFILE_EVENT_TYPE *pEventType) = 0;
         
     };
     
@@ -6266,25 +6266,25 @@ EXTERN_C const IID IID_IRTCProfileEvent2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Profile )( 
             __RPC__in IRTCProfileEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile **ppProfile);
+            _Out_  IRTCProfile **ppProfile);
         
         DECLSPEC_XFGVIRT(IRTCProfileEvent, get_Cookie)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cookie )( 
             __RPC__in IRTCProfileEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG_PTR *plCookie);
+            _Out_  LONG_PTR *plCookie);
         
         DECLSPEC_XFGVIRT(IRTCProfileEvent, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCProfileEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         DECLSPEC_XFGVIRT(IRTCProfileEvent2, get_EventType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventType )( 
             __RPC__in IRTCProfileEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PROFILE_EVENT_TYPE *pEventType);
+            _Out_  RTC_PROFILE_EVENT_TYPE *pEventType);
         
         END_INTERFACE
     } IRTCProfileEvent2Vtbl;
@@ -6363,11 +6363,11 @@ EXTERN_C const IID IID_IRTCClientEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_CLIENT_EVENT_TYPE *penEventType) = 0;
+            _Out_  RTC_CLIENT_EVENT_TYPE *penEventType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Client( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCClient **ppClient) = 0;
+            _Out_  IRTCClient **ppClient) = 0;
         
     };
     
@@ -6447,13 +6447,13 @@ EXTERN_C const IID IID_IRTCClientEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventType )( 
             __RPC__in IRTCClientEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_CLIENT_EVENT_TYPE *penEventType);
+            _Out_  RTC_CLIENT_EVENT_TYPE *penEventType);
         
         DECLSPEC_XFGVIRT(IRTCClientEvent, get_Client)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Client )( 
             __RPC__in IRTCClientEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCClient **ppClient);
+            _Out_  IRTCClient **ppClient);
         
         END_INTERFACE
     } IRTCClientEventVtbl;
@@ -6525,19 +6525,19 @@ EXTERN_C const IID IID_IRTCRegistrationStateChangeEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Profile( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile **ppProfile) = 0;
+            _Out_  IRTCProfile **ppProfile) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_REGISTRATION_STATE *penState) = 0;
+            _Out_  RTC_REGISTRATION_STATE *penState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText) = 0;
+            _Out_  BSTR *pbstrStatusText) = 0;
         
     };
     
@@ -6617,25 +6617,25 @@ EXTERN_C const IID IID_IRTCRegistrationStateChangeEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Profile )( 
             __RPC__in IRTCRegistrationStateChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile **ppProfile);
+            _Out_  IRTCProfile **ppProfile);
         
         DECLSPEC_XFGVIRT(IRTCRegistrationStateChangeEvent, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IRTCRegistrationStateChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_REGISTRATION_STATE *penState);
+            _Out_  RTC_REGISTRATION_STATE *penState);
         
         DECLSPEC_XFGVIRT(IRTCRegistrationStateChangeEvent, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCRegistrationStateChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         DECLSPEC_XFGVIRT(IRTCRegistrationStateChangeEvent, get_StatusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IRTCRegistrationStateChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText);
+            _Out_  BSTR *pbstrStatusText);
         
         END_INTERFACE
     } IRTCRegistrationStateChangeEventVtbl;
@@ -6713,19 +6713,19 @@ EXTERN_C const IID IID_IRTCSessionStateChangeEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Session( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession **ppSession) = 0;
+            _Out_  IRTCSession **ppSession) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SESSION_STATE *penState) = 0;
+            _Out_  RTC_SESSION_STATE *penState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText) = 0;
+            _Out_  BSTR *pbstrStatusText) = 0;
         
     };
     
@@ -6805,25 +6805,25 @@ EXTERN_C const IID IID_IRTCSessionStateChangeEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Session )( 
             __RPC__in IRTCSessionStateChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession **ppSession);
+            _Out_  IRTCSession **ppSession);
         
         DECLSPEC_XFGVIRT(IRTCSessionStateChangeEvent, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IRTCSessionStateChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SESSION_STATE *penState);
+            _Out_  RTC_SESSION_STATE *penState);
         
         DECLSPEC_XFGVIRT(IRTCSessionStateChangeEvent, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCSessionStateChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         DECLSPEC_XFGVIRT(IRTCSessionStateChangeEvent, get_StatusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IRTCSessionStateChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText);
+            _Out_  BSTR *pbstrStatusText);
         
         END_INTERFACE
     } IRTCSessionStateChangeEventVtbl;
@@ -6901,17 +6901,17 @@ EXTERN_C const IID IID_IRTCSessionStateChangeEvent2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pMediaTypes) = 0;
+            _Out_  long *pMediaTypes) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RemotePreferredSecurityLevel( 
             /* [annotation][in] */ 
             _In_  RTC_SECURITY_TYPE enSecurityType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SECURITY_LEVEL *penSecurityLevel) = 0;
+            _Out_  RTC_SECURITY_LEVEL *penSecurityLevel) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_IsForked( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsForked) = 0;
+            _Out_  VARIANT_BOOL *pfIsForked) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetRemoteSessionDescription( 
             /* [annotation][out] */ 
@@ -6997,31 +6997,31 @@ EXTERN_C const IID IID_IRTCSessionStateChangeEvent2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Session )( 
             __RPC__in IRTCSessionStateChangeEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession **ppSession);
+            _Out_  IRTCSession **ppSession);
         
         DECLSPEC_XFGVIRT(IRTCSessionStateChangeEvent, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IRTCSessionStateChangeEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SESSION_STATE *penState);
+            _Out_  RTC_SESSION_STATE *penState);
         
         DECLSPEC_XFGVIRT(IRTCSessionStateChangeEvent, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCSessionStateChangeEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         DECLSPEC_XFGVIRT(IRTCSessionStateChangeEvent, get_StatusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IRTCSessionStateChangeEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText);
+            _Out_  BSTR *pbstrStatusText);
         
         DECLSPEC_XFGVIRT(IRTCSessionStateChangeEvent2, get_MediaTypes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaTypes )( 
             __RPC__in IRTCSessionStateChangeEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pMediaTypes);
+            _Out_  long *pMediaTypes);
         
         DECLSPEC_XFGVIRT(IRTCSessionStateChangeEvent2, get_RemotePreferredSecurityLevel)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RemotePreferredSecurityLevel )( 
@@ -7029,13 +7029,13 @@ EXTERN_C const IID IID_IRTCSessionStateChangeEvent2;
             /* [annotation][in] */ 
             _In_  RTC_SECURITY_TYPE enSecurityType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SECURITY_LEVEL *penSecurityLevel);
+            _Out_  RTC_SECURITY_LEVEL *penSecurityLevel);
         
         DECLSPEC_XFGVIRT(IRTCSessionStateChangeEvent2, get_IsForked)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsForked )( 
             __RPC__in IRTCSessionStateChangeEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsForked);
+            _Out_  VARIANT_BOOL *pfIsForked);
         
         DECLSPEC_XFGVIRT(IRTCSessionStateChangeEvent2, GetRemoteSessionDescription)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetRemoteSessionDescription )( 
@@ -7134,19 +7134,19 @@ EXTERN_C const IID IID_IRTCSessionOperationCompleteEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Session( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession **ppSession) = 0;
+            _Out_  IRTCSession **ppSession) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Cookie( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG_PTR *plCookie) = 0;
+            _Out_  LONG_PTR *plCookie) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText) = 0;
+            _Out_  BSTR *pbstrStatusText) = 0;
         
     };
     
@@ -7226,25 +7226,25 @@ EXTERN_C const IID IID_IRTCSessionOperationCompleteEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Session )( 
             __RPC__in IRTCSessionOperationCompleteEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession **ppSession);
+            _Out_  IRTCSession **ppSession);
         
         DECLSPEC_XFGVIRT(IRTCSessionOperationCompleteEvent, get_Cookie)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cookie )( 
             __RPC__in IRTCSessionOperationCompleteEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG_PTR *plCookie);
+            _Out_  LONG_PTR *plCookie);
         
         DECLSPEC_XFGVIRT(IRTCSessionOperationCompleteEvent, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCSessionOperationCompleteEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         DECLSPEC_XFGVIRT(IRTCSessionOperationCompleteEvent, get_StatusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IRTCSessionOperationCompleteEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText);
+            _Out_  BSTR *pbstrStatusText);
         
         END_INTERFACE
     } IRTCSessionOperationCompleteEventVtbl;
@@ -7322,7 +7322,7 @@ EXTERN_C const IID IID_IRTCSessionOperationCompleteEvent2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Participant( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCParticipant **ppParticipant) = 0;
+            _Out_  IRTCParticipant **ppParticipant) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetRemoteSessionDescription( 
             /* [annotation][out] */ 
@@ -7408,31 +7408,31 @@ EXTERN_C const IID IID_IRTCSessionOperationCompleteEvent2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Session )( 
             __RPC__in IRTCSessionOperationCompleteEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession **ppSession);
+            _Out_  IRTCSession **ppSession);
         
         DECLSPEC_XFGVIRT(IRTCSessionOperationCompleteEvent, get_Cookie)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cookie )( 
             __RPC__in IRTCSessionOperationCompleteEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG_PTR *plCookie);
+            _Out_  LONG_PTR *plCookie);
         
         DECLSPEC_XFGVIRT(IRTCSessionOperationCompleteEvent, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCSessionOperationCompleteEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         DECLSPEC_XFGVIRT(IRTCSessionOperationCompleteEvent, get_StatusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IRTCSessionOperationCompleteEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText);
+            _Out_  BSTR *pbstrStatusText);
         
         DECLSPEC_XFGVIRT(IRTCSessionOperationCompleteEvent2, get_Participant)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Participant )( 
             __RPC__in IRTCSessionOperationCompleteEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCParticipant **ppParticipant);
+            _Out_  IRTCParticipant **ppParticipant);
         
         DECLSPEC_XFGVIRT(IRTCSessionOperationCompleteEvent2, GetRemoteSessionDescription)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetRemoteSessionDescription )( 
@@ -7525,15 +7525,15 @@ EXTERN_C const IID IID_IRTCParticipantStateChangeEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Participant( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCParticipant **ppParticipant) = 0;
+            _Out_  IRTCParticipant **ppParticipant) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PARTICIPANT_STATE *penState) = 0;
+            _Out_  RTC_PARTICIPANT_STATE *penState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
     };
     
@@ -7613,19 +7613,19 @@ EXTERN_C const IID IID_IRTCParticipantStateChangeEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Participant )( 
             __RPC__in IRTCParticipantStateChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCParticipant **ppParticipant);
+            _Out_  IRTCParticipant **ppParticipant);
         
         DECLSPEC_XFGVIRT(IRTCParticipantStateChangeEvent, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IRTCParticipantStateChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PARTICIPANT_STATE *penState);
+            _Out_  RTC_PARTICIPANT_STATE *penState);
         
         DECLSPEC_XFGVIRT(IRTCParticipantStateChangeEvent, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCParticipantStateChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         END_INTERFACE
     } IRTCParticipantStateChangeEventVtbl;
@@ -7700,15 +7700,15 @@ EXTERN_C const IID IID_IRTCMediaEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pMediaType) = 0;
+            _Out_  long *pMediaType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_MEDIA_EVENT_TYPE *penEventType) = 0;
+            _Out_  RTC_MEDIA_EVENT_TYPE *penEventType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventReason( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_MEDIA_EVENT_REASON *penEventReason) = 0;
+            _Out_  RTC_MEDIA_EVENT_REASON *penEventReason) = 0;
         
     };
     
@@ -7788,19 +7788,19 @@ EXTERN_C const IID IID_IRTCMediaEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaType )( 
             __RPC__in IRTCMediaEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pMediaType);
+            _Out_  long *pMediaType);
         
         DECLSPEC_XFGVIRT(IRTCMediaEvent, get_EventType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventType )( 
             __RPC__in IRTCMediaEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_MEDIA_EVENT_TYPE *penEventType);
+            _Out_  RTC_MEDIA_EVENT_TYPE *penEventType);
         
         DECLSPEC_XFGVIRT(IRTCMediaEvent, get_EventReason)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventReason )( 
             __RPC__in IRTCMediaEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_MEDIA_EVENT_REASON *penEventReason);
+            _Out_  RTC_MEDIA_EVENT_REASON *penEventReason);
         
         END_INTERFACE
     } IRTCMediaEventVtbl;
@@ -7875,19 +7875,19 @@ EXTERN_C const IID IID_IRTCIntensityEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Level( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plLevel) = 0;
+            _Out_  long *plLevel) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Min( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMin) = 0;
+            _Out_  long *plMin) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Max( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMax) = 0;
+            _Out_  long *plMax) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Direction( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_AUDIO_DEVICE *penDirection) = 0;
+            _Out_  RTC_AUDIO_DEVICE *penDirection) = 0;
         
     };
     
@@ -7967,25 +7967,25 @@ EXTERN_C const IID IID_IRTCIntensityEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Level )( 
             __RPC__in IRTCIntensityEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plLevel);
+            _Out_  long *plLevel);
         
         DECLSPEC_XFGVIRT(IRTCIntensityEvent, get_Min)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Min )( 
             __RPC__in IRTCIntensityEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMin);
+            _Out_  long *plMin);
         
         DECLSPEC_XFGVIRT(IRTCIntensityEvent, get_Max)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Max )( 
             __RPC__in IRTCIntensityEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMax);
+            _Out_  long *plMax);
         
         DECLSPEC_XFGVIRT(IRTCIntensityEvent, get_Direction)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Direction )( 
             __RPC__in IRTCIntensityEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_AUDIO_DEVICE *penDirection);
+            _Out_  RTC_AUDIO_DEVICE *penDirection);
         
         END_INTERFACE
     } IRTCIntensityEventVtbl;
@@ -8063,27 +8063,27 @@ EXTERN_C const IID IID_IRTCMessagingEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Session( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession **ppSession) = 0;
+            _Out_  IRTCSession **ppSession) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Participant( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCParticipant **ppParticipant) = 0;
+            _Out_  IRTCParticipant **ppParticipant) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_MESSAGING_EVENT_TYPE *penEventType) = 0;
+            _Out_  RTC_MESSAGING_EVENT_TYPE *penEventType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Message( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrMessage) = 0;
+            _Out_  BSTR *pbstrMessage) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MessageHeader( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrMessageHeader) = 0;
+            _Out_  BSTR *pbstrMessageHeader) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UserStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_MESSAGING_USER_STATUS *penUserStatus) = 0;
+            _Out_  RTC_MESSAGING_USER_STATUS *penUserStatus) = 0;
         
     };
     
@@ -8163,37 +8163,37 @@ EXTERN_C const IID IID_IRTCMessagingEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Session )( 
             __RPC__in IRTCMessagingEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession **ppSession);
+            _Out_  IRTCSession **ppSession);
         
         DECLSPEC_XFGVIRT(IRTCMessagingEvent, get_Participant)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Participant )( 
             __RPC__in IRTCMessagingEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCParticipant **ppParticipant);
+            _Out_  IRTCParticipant **ppParticipant);
         
         DECLSPEC_XFGVIRT(IRTCMessagingEvent, get_EventType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventType )( 
             __RPC__in IRTCMessagingEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_MESSAGING_EVENT_TYPE *penEventType);
+            _Out_  RTC_MESSAGING_EVENT_TYPE *penEventType);
         
         DECLSPEC_XFGVIRT(IRTCMessagingEvent, get_Message)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Message )( 
             __RPC__in IRTCMessagingEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrMessage);
+            _Out_  BSTR *pbstrMessage);
         
         DECLSPEC_XFGVIRT(IRTCMessagingEvent, get_MessageHeader)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MessageHeader )( 
             __RPC__in IRTCMessagingEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrMessageHeader);
+            _Out_  BSTR *pbstrMessageHeader);
         
         DECLSPEC_XFGVIRT(IRTCMessagingEvent, get_UserStatus)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserStatus )( 
             __RPC__in IRTCMessagingEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_MESSAGING_USER_STATUS *penUserStatus);
+            _Out_  RTC_MESSAGING_USER_STATUS *penUserStatus);
         
         END_INTERFACE
     } IRTCMessagingEventVtbl;
@@ -8277,7 +8277,7 @@ EXTERN_C const IID IID_IRTCBuddyEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Buddy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddy **ppBuddy) = 0;
+            _Out_  IRTCBuddy **ppBuddy) = 0;
         
     };
     
@@ -8357,7 +8357,7 @@ EXTERN_C const IID IID_IRTCBuddyEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Buddy )( 
             __RPC__in IRTCBuddyEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddy **ppBuddy);
+            _Out_  IRTCBuddy **ppBuddy);
         
         END_INTERFACE
     } IRTCBuddyEventVtbl;
@@ -8426,15 +8426,15 @@ EXTERN_C const IID IID_IRTCBuddyEvent2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_BUDDY_EVENT_TYPE *pEventType) = 0;
+            _Out_  RTC_BUDDY_EVENT_TYPE *pEventType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText) = 0;
+            _Out_  BSTR *pbstrStatusText) = 0;
         
     };
     
@@ -8514,25 +8514,25 @@ EXTERN_C const IID IID_IRTCBuddyEvent2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Buddy )( 
             __RPC__in IRTCBuddyEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddy **ppBuddy);
+            _Out_  IRTCBuddy **ppBuddy);
         
         DECLSPEC_XFGVIRT(IRTCBuddyEvent2, get_EventType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventType )( 
             __RPC__in IRTCBuddyEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_BUDDY_EVENT_TYPE *pEventType);
+            _Out_  RTC_BUDDY_EVENT_TYPE *pEventType);
         
         DECLSPEC_XFGVIRT(IRTCBuddyEvent2, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCBuddyEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         DECLSPEC_XFGVIRT(IRTCBuddyEvent2, get_StatusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IRTCBuddyEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText);
+            _Out_  BSTR *pbstrStatusText);
         
         END_INTERFACE
     } IRTCBuddyEvent2Vtbl;
@@ -8611,7 +8611,7 @@ EXTERN_C const IID IID_IRTCWatcherEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Watcher( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCWatcher **ppWatcher) = 0;
+            _Out_  IRTCWatcher **ppWatcher) = 0;
         
     };
     
@@ -8691,7 +8691,7 @@ EXTERN_C const IID IID_IRTCWatcherEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Watcher )( 
             __RPC__in IRTCWatcherEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCWatcher **ppWatcher);
+            _Out_  IRTCWatcher **ppWatcher);
         
         END_INTERFACE
     } IRTCWatcherEventVtbl;
@@ -8760,11 +8760,11 @@ EXTERN_C const IID IID_IRTCWatcherEvent2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_WATCHER_EVENT_TYPE *pEventType) = 0;
+            _Out_  RTC_WATCHER_EVENT_TYPE *pEventType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
     };
     
@@ -8844,19 +8844,19 @@ EXTERN_C const IID IID_IRTCWatcherEvent2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Watcher )( 
             __RPC__in IRTCWatcherEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCWatcher **ppWatcher);
+            _Out_  IRTCWatcher **ppWatcher);
         
         DECLSPEC_XFGVIRT(IRTCWatcherEvent2, get_EventType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventType )( 
             __RPC__in IRTCWatcherEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_WATCHER_EVENT_TYPE *pEventType);
+            _Out_  RTC_WATCHER_EVENT_TYPE *pEventType);
         
         DECLSPEC_XFGVIRT(IRTCWatcherEvent2, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCWatcherEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         END_INTERFACE
     } IRTCWatcherEvent2Vtbl;
@@ -8932,19 +8932,19 @@ EXTERN_C const IID IID_IRTCBuddyGroupEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_GROUP_EVENT_TYPE *pEventType) = 0;
+            _Out_  RTC_GROUP_EVENT_TYPE *pEventType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Group( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddyGroup **ppGroup) = 0;
+            _Out_  IRTCBuddyGroup **ppGroup) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Buddy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddy2 **ppBuddy) = 0;
+            _Out_  IRTCBuddy2 **ppBuddy) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
     };
     
@@ -9024,25 +9024,25 @@ EXTERN_C const IID IID_IRTCBuddyGroupEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventType )( 
             __RPC__in IRTCBuddyGroupEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_GROUP_EVENT_TYPE *pEventType);
+            _Out_  RTC_GROUP_EVENT_TYPE *pEventType);
         
         DECLSPEC_XFGVIRT(IRTCBuddyGroupEvent, get_Group)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Group )( 
             __RPC__in IRTCBuddyGroupEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddyGroup **ppGroup);
+            _Out_  IRTCBuddyGroup **ppGroup);
         
         DECLSPEC_XFGVIRT(IRTCBuddyGroupEvent, get_Buddy)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Buddy )( 
             __RPC__in IRTCBuddyGroupEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCBuddy2 **ppBuddy);
+            _Out_  IRTCBuddy2 **ppBuddy);
         
         DECLSPEC_XFGVIRT(IRTCBuddyGroupEvent, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCBuddyGroupEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         END_INTERFACE
     } IRTCBuddyGroupEventVtbl;
@@ -9120,19 +9120,19 @@ EXTERN_C const IID IID_IRTCInfoEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Session( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession2 **ppSession) = 0;
+            _Out_  IRTCSession2 **ppSession) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Participant( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCParticipant **ppParticipant) = 0;
+            _Out_  IRTCParticipant **ppParticipant) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Info( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrInfo) = 0;
+            _Out_  BSTR *pbstrInfo) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InfoHeader( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrInfoHeader) = 0;
+            _Out_  BSTR *pbstrInfoHeader) = 0;
         
     };
     
@@ -9212,25 +9212,25 @@ EXTERN_C const IID IID_IRTCInfoEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Session )( 
             __RPC__in IRTCInfoEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession2 **ppSession);
+            _Out_  IRTCSession2 **ppSession);
         
         DECLSPEC_XFGVIRT(IRTCInfoEvent, get_Participant)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Participant )( 
             __RPC__in IRTCInfoEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCParticipant **ppParticipant);
+            _Out_  IRTCParticipant **ppParticipant);
         
         DECLSPEC_XFGVIRT(IRTCInfoEvent, get_Info)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Info )( 
             __RPC__in IRTCInfoEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrInfo);
+            _Out_  BSTR *pbstrInfo);
         
         DECLSPEC_XFGVIRT(IRTCInfoEvent, get_InfoHeader)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InfoHeader )( 
             __RPC__in IRTCInfoEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrInfoHeader);
+            _Out_  BSTR *pbstrInfoHeader);
         
         END_INTERFACE
     } IRTCInfoEventVtbl;
@@ -9308,15 +9308,15 @@ EXTERN_C const IID IID_IRTCMediaRequestEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Session( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession2 **ppSession) = 0;
+            _Out_  IRTCSession2 **ppSession) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ProposedMedia( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypes) = 0;
+            _Out_  long *plMediaTypes) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentMedia( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypes) = 0;
+            _Out_  long *plMediaTypes) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Accept( 
             /* [annotation][in] */ 
@@ -9326,13 +9326,13 @@ EXTERN_C const IID IID_IRTCMediaRequestEvent;
             /* [annotation][in] */ 
             _In_  RTC_SECURITY_TYPE enSecurityType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SECURITY_LEVEL *penSecurityLevel) = 0;
+            _Out_  RTC_SECURITY_LEVEL *penSecurityLevel) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Reject( void) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_REINVITE_STATE *pState) = 0;
+            _Out_  RTC_REINVITE_STATE *pState) = 0;
         
     };
     
@@ -9412,19 +9412,19 @@ EXTERN_C const IID IID_IRTCMediaRequestEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Session )( 
             __RPC__in IRTCMediaRequestEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession2 **ppSession);
+            _Out_  IRTCSession2 **ppSession);
         
         DECLSPEC_XFGVIRT(IRTCMediaRequestEvent, get_ProposedMedia)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProposedMedia )( 
             __RPC__in IRTCMediaRequestEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypes);
+            _Out_  long *plMediaTypes);
         
         DECLSPEC_XFGVIRT(IRTCMediaRequestEvent, get_CurrentMedia)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentMedia )( 
             __RPC__in IRTCMediaRequestEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypes);
+            _Out_  long *plMediaTypes);
         
         DECLSPEC_XFGVIRT(IRTCMediaRequestEvent, Accept)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Accept )( 
@@ -9438,7 +9438,7 @@ EXTERN_C const IID IID_IRTCMediaRequestEvent;
             /* [annotation][in] */ 
             _In_  RTC_SECURITY_TYPE enSecurityType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SECURITY_LEVEL *penSecurityLevel);
+            _Out_  RTC_SECURITY_LEVEL *penSecurityLevel);
         
         DECLSPEC_XFGVIRT(IRTCMediaRequestEvent, Reject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Reject )( 
@@ -9448,7 +9448,7 @@ EXTERN_C const IID IID_IRTCMediaRequestEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IRTCMediaRequestEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_REINVITE_STATE *pState);
+            _Out_  RTC_REINVITE_STATE *pState);
         
         END_INTERFACE
     } IRTCMediaRequestEventVtbl;
@@ -9535,7 +9535,7 @@ EXTERN_C const IID IID_IRTCReInviteEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Session( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession2 **ppSession2) = 0;
+            _Out_  IRTCSession2 **ppSession2) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Accept( 
             /* [annotation][in] */ 
@@ -9547,7 +9547,7 @@ EXTERN_C const IID IID_IRTCReInviteEvent;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_REINVITE_STATE *pState) = 0;
+            _Out_  RTC_REINVITE_STATE *pState) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetRemoteSessionDescription( 
             /* [annotation][out] */ 
@@ -9633,7 +9633,7 @@ EXTERN_C const IID IID_IRTCReInviteEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Session )( 
             __RPC__in IRTCReInviteEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession2 **ppSession2);
+            _Out_  IRTCSession2 **ppSession2);
         
         DECLSPEC_XFGVIRT(IRTCReInviteEvent, Accept)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Accept )( 
@@ -9651,7 +9651,7 @@ EXTERN_C const IID IID_IRTCReInviteEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IRTCReInviteEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_REINVITE_STATE *pState);
+            _Out_  RTC_REINVITE_STATE *pState);
         
         DECLSPEC_XFGVIRT(IRTCReInviteEvent, GetRemoteSessionDescription)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetRemoteSessionDescription )( 
@@ -9740,19 +9740,19 @@ EXTERN_C const IID IID_IRTCPresencePropertyEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText) = 0;
+            _Out_  BSTR *pbstrStatusText) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PresenceProperty( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PRESENCE_PROPERTY *penPresProp) = 0;
+            _Out_  RTC_PRESENCE_PROPERTY *penPresProp) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue) = 0;
+            _Out_  BSTR *pbstrValue) = 0;
         
     };
     
@@ -9832,25 +9832,25 @@ EXTERN_C const IID IID_IRTCPresencePropertyEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCPresencePropertyEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         DECLSPEC_XFGVIRT(IRTCPresencePropertyEvent, get_StatusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IRTCPresencePropertyEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText);
+            _Out_  BSTR *pbstrStatusText);
         
         DECLSPEC_XFGVIRT(IRTCPresencePropertyEvent, get_PresenceProperty)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PresenceProperty )( 
             __RPC__in IRTCPresencePropertyEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PRESENCE_PROPERTY *penPresProp);
+            _Out_  RTC_PRESENCE_PROPERTY *penPresProp);
         
         DECLSPEC_XFGVIRT(IRTCPresencePropertyEvent, get_Value)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             __RPC__in IRTCPresencePropertyEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue);
+            _Out_  BSTR *pbstrValue);
         
         END_INTERFACE
     } IRTCPresencePropertyEventVtbl;
@@ -9928,11 +9928,11 @@ EXTERN_C const IID IID_IRTCPresenceDataEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText) = 0;
+            _Out_  BSTR *pbstrStatusText) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetPresenceData( 
             /* [annotation][out] */ 
@@ -10018,13 +10018,13 @@ EXTERN_C const IID IID_IRTCPresenceDataEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCPresenceDataEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         DECLSPEC_XFGVIRT(IRTCPresenceDataEvent, get_StatusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IRTCPresenceDataEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText);
+            _Out_  BSTR *pbstrStatusText);
         
         DECLSPEC_XFGVIRT(IRTCPresenceDataEvent, GetPresenceData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetPresenceData )( 
@@ -10107,11 +10107,11 @@ EXTERN_C const IID IID_IRTCPresenceStatusEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText) = 0;
+            _Out_  BSTR *pbstrStatusText) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetLocalPresenceInfo( 
             /* [annotation][out] */ 
@@ -10197,13 +10197,13 @@ EXTERN_C const IID IID_IRTCPresenceStatusEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCPresenceStatusEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         DECLSPEC_XFGVIRT(IRTCPresenceStatusEvent, get_StatusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IRTCPresenceStatusEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText);
+            _Out_  BSTR *pbstrStatusText);
         
         DECLSPEC_XFGVIRT(IRTCPresenceStatusEvent, GetLocalPresenceInfo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetLocalPresenceInfo )( 
@@ -10286,17 +10286,17 @@ EXTERN_C const IID IID_IRTCCollection;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount) = 0;
+            _Out_  long *lCount) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppNewEnum) = 0;
+            _Out_  IUnknown **ppNewEnum) = 0;
         
     };
     
@@ -10376,7 +10376,7 @@ EXTERN_C const IID IID_IRTCCollection;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IRTCCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount);
+            _Out_  long *lCount);
         
         DECLSPEC_XFGVIRT(IRTCCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -10384,13 +10384,13 @@ EXTERN_C const IID IID_IRTCCollection;
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(IRTCCollection, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IRTCCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppNewEnum);
+            _Out_  IUnknown **ppNewEnum);
         
         END_INTERFACE
     } IRTCCollectionVtbl;
@@ -10478,7 +10478,7 @@ EXTERN_C const IID IID_IRTCEnumParticipants;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumParticipants **ppEnum) = 0;
+            _Out_  IRTCEnumParticipants **ppEnum) = 0;
         
     };
     
@@ -10528,7 +10528,7 @@ EXTERN_C const IID IID_IRTCEnumParticipants;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IRTCEnumParticipants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumParticipants **ppEnum);
+            _Out_  IRTCEnumParticipants **ppEnum);
         
         END_INTERFACE
     } IRTCEnumParticipantsVtbl;
@@ -10606,7 +10606,7 @@ EXTERN_C const IID IID_IRTCEnumProfiles;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumProfiles **ppEnum) = 0;
+            _Out_  IRTCEnumProfiles **ppEnum) = 0;
         
     };
     
@@ -10656,7 +10656,7 @@ EXTERN_C const IID IID_IRTCEnumProfiles;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IRTCEnumProfiles * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumProfiles **ppEnum);
+            _Out_  IRTCEnumProfiles **ppEnum);
         
         END_INTERFACE
     } IRTCEnumProfilesVtbl;
@@ -10734,7 +10734,7 @@ EXTERN_C const IID IID_IRTCEnumBuddies;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumBuddies **ppEnum) = 0;
+            _Out_  IRTCEnumBuddies **ppEnum) = 0;
         
     };
     
@@ -10784,7 +10784,7 @@ EXTERN_C const IID IID_IRTCEnumBuddies;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IRTCEnumBuddies * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumBuddies **ppEnum);
+            _Out_  IRTCEnumBuddies **ppEnum);
         
         END_INTERFACE
     } IRTCEnumBuddiesVtbl;
@@ -10862,7 +10862,7 @@ EXTERN_C const IID IID_IRTCEnumWatchers;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumWatchers **ppEnum) = 0;
+            _Out_  IRTCEnumWatchers **ppEnum) = 0;
         
     };
     
@@ -10912,7 +10912,7 @@ EXTERN_C const IID IID_IRTCEnumWatchers;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IRTCEnumWatchers * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumWatchers **ppEnum);
+            _Out_  IRTCEnumWatchers **ppEnum);
         
         END_INTERFACE
     } IRTCEnumWatchersVtbl;
@@ -10990,7 +10990,7 @@ EXTERN_C const IID IID_IRTCEnumGroups;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumGroups **ppEnum) = 0;
+            _Out_  IRTCEnumGroups **ppEnum) = 0;
         
     };
     
@@ -11040,7 +11040,7 @@ EXTERN_C const IID IID_IRTCEnumGroups;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IRTCEnumGroups * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumGroups **ppEnum);
+            _Out_  IRTCEnumGroups **ppEnum);
         
         END_INTERFACE
     } IRTCEnumGroupsVtbl;
@@ -11105,7 +11105,7 @@ EXTERN_C const IID IID_IRTCPresenceContact;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_PresentityURI( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPresentityURI) = 0;
+            _Out_  BSTR *pbstrPresentityURI) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_PresentityURI( 
             /* [annotation][in] */ 
@@ -11113,7 +11113,7 @@ EXTERN_C const IID IID_IRTCPresenceContact;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -11121,7 +11121,7 @@ EXTERN_C const IID IID_IRTCPresenceContact;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Data( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData) = 0;
+            _Out_  BSTR *pbstrData) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_Data( 
             /* [annotation][in] */ 
@@ -11129,7 +11129,7 @@ EXTERN_C const IID IID_IRTCPresenceContact;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Persistent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfPersistent) = 0;
+            _Out_  VARIANT_BOOL *pfPersistent) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_Persistent( 
             /* [annotation][in] */ 
@@ -11164,7 +11164,7 @@ EXTERN_C const IID IID_IRTCPresenceContact;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PresentityURI )( 
             __RPC__in IRTCPresenceContact * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPresentityURI);
+            _Out_  BSTR *pbstrPresentityURI);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_PresentityURI)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PresentityURI )( 
@@ -11176,7 +11176,7 @@ EXTERN_C const IID IID_IRTCPresenceContact;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IRTCPresenceContact * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Name)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -11188,7 +11188,7 @@ EXTERN_C const IID IID_IRTCPresenceContact;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Data )( 
             __RPC__in IRTCPresenceContact * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Data)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Data )( 
@@ -11200,7 +11200,7 @@ EXTERN_C const IID IID_IRTCPresenceContact;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Persistent )( 
             __RPC__in IRTCPresenceContact * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfPersistent);
+            _Out_  VARIANT_BOOL *pfPersistent);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Persistent)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Persistent )( 
@@ -11283,11 +11283,11 @@ EXTERN_C const IID IID_IRTCBuddy;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Status( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PRESENCE_STATUS *penStatus) = 0;
+            _Out_  RTC_PRESENCE_STATUS *penStatus) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Notes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNotes) = 0;
+            _Out_  BSTR *pbstrNotes) = 0;
         
     };
     
@@ -11318,7 +11318,7 @@ EXTERN_C const IID IID_IRTCBuddy;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PresentityURI )( 
             __RPC__in IRTCBuddy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPresentityURI);
+            _Out_  BSTR *pbstrPresentityURI);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_PresentityURI)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PresentityURI )( 
@@ -11330,7 +11330,7 @@ EXTERN_C const IID IID_IRTCBuddy;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IRTCBuddy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Name)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -11342,7 +11342,7 @@ EXTERN_C const IID IID_IRTCBuddy;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Data )( 
             __RPC__in IRTCBuddy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Data)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Data )( 
@@ -11354,7 +11354,7 @@ EXTERN_C const IID IID_IRTCBuddy;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Persistent )( 
             __RPC__in IRTCBuddy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfPersistent);
+            _Out_  VARIANT_BOOL *pfPersistent);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Persistent)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Persistent )( 
@@ -11366,13 +11366,13 @@ EXTERN_C const IID IID_IRTCBuddy;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IRTCBuddy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PRESENCE_STATUS *penStatus);
+            _Out_  RTC_PRESENCE_STATUS *penStatus);
         
         DECLSPEC_XFGVIRT(IRTCBuddy, get_Notes)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Notes )( 
             __RPC__in IRTCBuddy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNotes);
+            _Out_  BSTR *pbstrNotes);
         
         END_INTERFACE
     } IRTCBuddyVtbl;
@@ -11456,35 +11456,35 @@ EXTERN_C const IID IID_IRTCBuddy2;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Profile( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile2 **ppProfile) = 0;
+            _Out_  IRTCProfile2 **ppProfile) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
         virtual /* [helpstring][hidden] */ HRESULT STDMETHODCALLTYPE EnumerateGroups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumGroups **ppEnum) = 0;
+            _Out_  IRTCEnumGroups **ppEnum) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Groups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection) = 0;
+            _Out_  IRTCCollection **ppCollection) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_PresenceProperty( 
             /* [annotation][in] */ 
             _In_  RTC_PRESENCE_PROPERTY enProperty,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrProperty) = 0;
+            _Out_  BSTR *pbstrProperty) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE EnumeratePresenceDevices( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumPresenceDevices **ppEnumDevices) = 0;
+            _Out_  IRTCEnumPresenceDevices **ppEnumDevices) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_PresenceDevices( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppDevicesCollection) = 0;
+            _Out_  IRTCCollection **ppDevicesCollection) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_SubscriptionType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_BUDDY_SUBSCRIPTION_TYPE *penSubscriptionType) = 0;
+            _Out_  RTC_BUDDY_SUBSCRIPTION_TYPE *penSubscriptionType) = 0;
         
     };
     
@@ -11515,7 +11515,7 @@ EXTERN_C const IID IID_IRTCBuddy2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PresentityURI )( 
             __RPC__in IRTCBuddy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPresentityURI);
+            _Out_  BSTR *pbstrPresentityURI);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_PresentityURI)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PresentityURI )( 
@@ -11527,7 +11527,7 @@ EXTERN_C const IID IID_IRTCBuddy2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IRTCBuddy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Name)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -11539,7 +11539,7 @@ EXTERN_C const IID IID_IRTCBuddy2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Data )( 
             __RPC__in IRTCBuddy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Data)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Data )( 
@@ -11551,7 +11551,7 @@ EXTERN_C const IID IID_IRTCBuddy2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Persistent )( 
             __RPC__in IRTCBuddy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfPersistent);
+            _Out_  VARIANT_BOOL *pfPersistent);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Persistent)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Persistent )( 
@@ -11563,19 +11563,19 @@ EXTERN_C const IID IID_IRTCBuddy2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IRTCBuddy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PRESENCE_STATUS *penStatus);
+            _Out_  RTC_PRESENCE_STATUS *penStatus);
         
         DECLSPEC_XFGVIRT(IRTCBuddy, get_Notes)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Notes )( 
             __RPC__in IRTCBuddy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNotes);
+            _Out_  BSTR *pbstrNotes);
         
         DECLSPEC_XFGVIRT(IRTCBuddy2, get_Profile)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Profile )( 
             __RPC__in IRTCBuddy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile2 **ppProfile);
+            _Out_  IRTCProfile2 **ppProfile);
         
         DECLSPEC_XFGVIRT(IRTCBuddy2, Refresh)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -11585,13 +11585,13 @@ EXTERN_C const IID IID_IRTCBuddy2;
         /* [helpstring][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumerateGroups )( 
             __RPC__in IRTCBuddy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumGroups **ppEnum);
+            _Out_  IRTCEnumGroups **ppEnum);
         
         DECLSPEC_XFGVIRT(IRTCBuddy2, get_Groups)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Groups )( 
             __RPC__in IRTCBuddy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection);
+            _Out_  IRTCCollection **ppCollection);
         
         DECLSPEC_XFGVIRT(IRTCBuddy2, get_PresenceProperty)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PresenceProperty )( 
@@ -11599,25 +11599,25 @@ EXTERN_C const IID IID_IRTCBuddy2;
             /* [annotation][in] */ 
             _In_  RTC_PRESENCE_PROPERTY enProperty,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrProperty);
+            _Out_  BSTR *pbstrProperty);
         
         DECLSPEC_XFGVIRT(IRTCBuddy2, EnumeratePresenceDevices)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *EnumeratePresenceDevices )( 
             __RPC__in IRTCBuddy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumPresenceDevices **ppEnumDevices);
+            _Out_  IRTCEnumPresenceDevices **ppEnumDevices);
         
         DECLSPEC_XFGVIRT(IRTCBuddy2, get_PresenceDevices)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PresenceDevices )( 
             __RPC__in IRTCBuddy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppDevicesCollection);
+            _Out_  IRTCCollection **ppDevicesCollection);
         
         DECLSPEC_XFGVIRT(IRTCBuddy2, get_SubscriptionType)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SubscriptionType )( 
             __RPC__in IRTCBuddy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_BUDDY_SUBSCRIPTION_TYPE *penSubscriptionType);
+            _Out_  RTC_BUDDY_SUBSCRIPTION_TYPE *penSubscriptionType);
         
         END_INTERFACE
     } IRTCBuddy2Vtbl;
@@ -11726,7 +11726,7 @@ EXTERN_C const IID IID_IRTCWatcher;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_WATCHER_STATE *penState) = 0;
+            _Out_  RTC_WATCHER_STATE *penState) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_State( 
             /* [annotation][in] */ 
@@ -11761,7 +11761,7 @@ EXTERN_C const IID IID_IRTCWatcher;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PresentityURI )( 
             __RPC__in IRTCWatcher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPresentityURI);
+            _Out_  BSTR *pbstrPresentityURI);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_PresentityURI)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PresentityURI )( 
@@ -11773,7 +11773,7 @@ EXTERN_C const IID IID_IRTCWatcher;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IRTCWatcher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Name)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -11785,7 +11785,7 @@ EXTERN_C const IID IID_IRTCWatcher;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Data )( 
             __RPC__in IRTCWatcher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Data)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Data )( 
@@ -11797,7 +11797,7 @@ EXTERN_C const IID IID_IRTCWatcher;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Persistent )( 
             __RPC__in IRTCWatcher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfPersistent);
+            _Out_  VARIANT_BOOL *pfPersistent);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Persistent)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Persistent )( 
@@ -11809,7 +11809,7 @@ EXTERN_C const IID IID_IRTCWatcher;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IRTCWatcher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_WATCHER_STATE *penState);
+            _Out_  RTC_WATCHER_STATE *penState);
         
         DECLSPEC_XFGVIRT(IRTCWatcher, put_State)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_State )( 
@@ -11899,11 +11899,11 @@ EXTERN_C const IID IID_IRTCWatcher2;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Profile( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile2 **ppProfile) = 0;
+            _Out_  IRTCProfile2 **ppProfile) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Scope( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_ACE_SCOPE *penScope) = 0;
+            _Out_  RTC_ACE_SCOPE *penScope) = 0;
         
     };
     
@@ -11934,7 +11934,7 @@ EXTERN_C const IID IID_IRTCWatcher2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PresentityURI )( 
             __RPC__in IRTCWatcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPresentityURI);
+            _Out_  BSTR *pbstrPresentityURI);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_PresentityURI)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PresentityURI )( 
@@ -11946,7 +11946,7 @@ EXTERN_C const IID IID_IRTCWatcher2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IRTCWatcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Name)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -11958,7 +11958,7 @@ EXTERN_C const IID IID_IRTCWatcher2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Data )( 
             __RPC__in IRTCWatcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Data)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Data )( 
@@ -11970,7 +11970,7 @@ EXTERN_C const IID IID_IRTCWatcher2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Persistent )( 
             __RPC__in IRTCWatcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfPersistent);
+            _Out_  VARIANT_BOOL *pfPersistent);
         
         DECLSPEC_XFGVIRT(IRTCPresenceContact, put_Persistent)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Persistent )( 
@@ -11982,7 +11982,7 @@ EXTERN_C const IID IID_IRTCWatcher2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IRTCWatcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_WATCHER_STATE *penState);
+            _Out_  RTC_WATCHER_STATE *penState);
         
         DECLSPEC_XFGVIRT(IRTCWatcher, put_State)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_State )( 
@@ -11994,13 +11994,13 @@ EXTERN_C const IID IID_IRTCWatcher2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Profile )( 
             __RPC__in IRTCWatcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile2 **ppProfile);
+            _Out_  IRTCProfile2 **ppProfile);
         
         DECLSPEC_XFGVIRT(IRTCWatcher2, get_Scope)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Scope )( 
             __RPC__in IRTCWatcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_ACE_SCOPE *penScope);
+            _Out_  RTC_ACE_SCOPE *penScope);
         
         END_INTERFACE
     } IRTCWatcher2Vtbl;
@@ -12091,7 +12091,7 @@ EXTERN_C const IID IID_IRTCBuddyGroup;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrGroupName) = 0;
+            _Out_  BSTR *pbstrGroupName) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -12107,15 +12107,15 @@ EXTERN_C const IID IID_IRTCBuddyGroup;
         
         virtual /* [helpstring][hidden] */ HRESULT STDMETHODCALLTYPE EnumerateBuddies( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumBuddies **ppEnum) = 0;
+            _Out_  IRTCEnumBuddies **ppEnum) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Buddies( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection) = 0;
+            _Out_  IRTCCollection **ppCollection) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Data( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData) = 0;
+            _Out_  BSTR *pbstrData) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_Data( 
             /* [annotation][in] */ 
@@ -12123,7 +12123,7 @@ EXTERN_C const IID IID_IRTCBuddyGroup;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Profile( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile2 **ppProfile) = 0;
+            _Out_  IRTCProfile2 **ppProfile) = 0;
         
     };
     
@@ -12154,7 +12154,7 @@ EXTERN_C const IID IID_IRTCBuddyGroup;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IRTCBuddyGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrGroupName);
+            _Out_  BSTR *pbstrGroupName);
         
         DECLSPEC_XFGVIRT(IRTCBuddyGroup, put_Name)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -12178,19 +12178,19 @@ EXTERN_C const IID IID_IRTCBuddyGroup;
         /* [helpstring][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumerateBuddies )( 
             __RPC__in IRTCBuddyGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumBuddies **ppEnum);
+            _Out_  IRTCEnumBuddies **ppEnum);
         
         DECLSPEC_XFGVIRT(IRTCBuddyGroup, get_Buddies)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Buddies )( 
             __RPC__in IRTCBuddyGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection);
+            _Out_  IRTCCollection **ppCollection);
         
         DECLSPEC_XFGVIRT(IRTCBuddyGroup, get_Data)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Data )( 
             __RPC__in IRTCBuddyGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IRTCBuddyGroup, put_Data)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Data )( 
@@ -12202,7 +12202,7 @@ EXTERN_C const IID IID_IRTCBuddyGroup;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Profile )( 
             __RPC__in IRTCBuddyGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile2 **ppProfile);
+            _Out_  IRTCProfile2 **ppProfile);
         
         END_INTERFACE
     } IRTCBuddyGroupVtbl;
@@ -12750,7 +12750,7 @@ EXTERN_C const IID IID_IRTCUserSearch;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE CreateQuery( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCUserSearchQuery **ppQuery) = 0;
+            _Out_  IRTCUserSearchQuery **ppQuery) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE ExecuteSearch( 
             /* [annotation][in] */ 
@@ -12789,7 +12789,7 @@ EXTERN_C const IID IID_IRTCUserSearch;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateQuery )( 
             __RPC__in IRTCUserSearch * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCUserSearchQuery **ppQuery);
+            _Out_  IRTCUserSearchQuery **ppQuery);
         
         DECLSPEC_XFGVIRT(IRTCUserSearch, ExecuteSearch)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *ExecuteSearch )( 
@@ -12866,11 +12866,11 @@ EXTERN_C const IID IID_IRTCUserSearchQuery;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue) = 0;
+            _Out_  BSTR *pbstrValue) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_SearchTerms( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNames) = 0;
+            _Out_  BSTR *pbstrNames) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_SearchPreference( 
             /* [annotation][in] */ 
@@ -12882,7 +12882,7 @@ EXTERN_C const IID IID_IRTCUserSearchQuery;
             /* [annotation][in] */ 
             _In_  RTC_USER_SEARCH_PREFERENCE enPreference,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plValue) = 0;
+            _Out_  long *plValue) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_SearchDomain( 
             /* [annotation][in] */ 
@@ -12890,7 +12890,7 @@ EXTERN_C const IID IID_IRTCUserSearchQuery;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_SearchDomain( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDomain) = 0;
+            _Out_  BSTR *pbstrDomain) = 0;
         
     };
     
@@ -12931,13 +12931,13 @@ EXTERN_C const IID IID_IRTCUserSearchQuery;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue);
+            _Out_  BSTR *pbstrValue);
         
         DECLSPEC_XFGVIRT(IRTCUserSearchQuery, get_SearchTerms)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchTerms )( 
             __RPC__in IRTCUserSearchQuery * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNames);
+            _Out_  BSTR *pbstrNames);
         
         DECLSPEC_XFGVIRT(IRTCUserSearchQuery, put_SearchPreference)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SearchPreference )( 
@@ -12953,7 +12953,7 @@ EXTERN_C const IID IID_IRTCUserSearchQuery;
             /* [annotation][in] */ 
             _In_  RTC_USER_SEARCH_PREFERENCE enPreference,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plValue);
+            _Out_  long *plValue);
         
         DECLSPEC_XFGVIRT(IRTCUserSearchQuery, put_SearchDomain)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SearchDomain )( 
@@ -12965,7 +12965,7 @@ EXTERN_C const IID IID_IRTCUserSearchQuery;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchDomain )( 
             __RPC__in IRTCUserSearchQuery * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDomain);
+            _Out_  BSTR *pbstrDomain);
         
         END_INTERFACE
     } IRTCUserSearchQueryVtbl;
@@ -13041,7 +13041,7 @@ EXTERN_C const IID IID_IRTCUserSearchResult;
             /* [annotation][in] */ 
             _In_  RTC_USER_SEARCH_COLUMN enColumn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue) = 0;
+            _Out_  BSTR *pbstrValue) = 0;
         
     };
     
@@ -13074,7 +13074,7 @@ EXTERN_C const IID IID_IRTCUserSearchResult;
             /* [annotation][in] */ 
             _In_  RTC_USER_SEARCH_COLUMN enColumn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue);
+            _Out_  BSTR *pbstrValue);
         
         END_INTERFACE
     } IRTCUserSearchResultVtbl;
@@ -13143,7 +13143,7 @@ EXTERN_C const IID IID_IRTCEnumUserSearchResults;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumUserSearchResults **ppEnum) = 0;
+            _Out_  IRTCEnumUserSearchResults **ppEnum) = 0;
         
     };
     
@@ -13193,7 +13193,7 @@ EXTERN_C const IID IID_IRTCEnumUserSearchResults;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IRTCEnumUserSearchResults * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumUserSearchResults **ppEnum);
+            _Out_  IRTCEnumUserSearchResults **ppEnum);
         
         END_INTERFACE
     } IRTCEnumUserSearchResultsVtbl;
@@ -13258,31 +13258,31 @@ EXTERN_C const IID IID_IRTCUserSearchResultsEvent;
     public:
         virtual /* [helpstring][id][hidden] */ HRESULT STDMETHODCALLTYPE EnumerateResults( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumUserSearchResults **ppEnum) = 0;
+            _Out_  IRTCEnumUserSearchResults **ppEnum) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Results( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection) = 0;
+            _Out_  IRTCCollection **ppCollection) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Profile( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile2 **ppProfile) = 0;
+            _Out_  IRTCProfile2 **ppProfile) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Query( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCUserSearchQuery **ppQuery) = 0;
+            _Out_  IRTCUserSearchQuery **ppQuery) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Cookie( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG_PTR *plCookie) = 0;
+            _Out_  LONG_PTR *plCookie) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MoreAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMoreAvailable) = 0;
+            _Out_  VARIANT_BOOL *pfMoreAvailable) = 0;
         
     };
     
@@ -13362,43 +13362,43 @@ EXTERN_C const IID IID_IRTCUserSearchResultsEvent;
         /* [helpstring][id][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumerateResults )( 
             __RPC__in IRTCUserSearchResultsEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumUserSearchResults **ppEnum);
+            _Out_  IRTCEnumUserSearchResults **ppEnum);
         
         DECLSPEC_XFGVIRT(IRTCUserSearchResultsEvent, get_Results)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Results )( 
             __RPC__in IRTCUserSearchResultsEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCCollection **ppCollection);
+            _Out_  IRTCCollection **ppCollection);
         
         DECLSPEC_XFGVIRT(IRTCUserSearchResultsEvent, get_Profile)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Profile )( 
             __RPC__in IRTCUserSearchResultsEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCProfile2 **ppProfile);
+            _Out_  IRTCProfile2 **ppProfile);
         
         DECLSPEC_XFGVIRT(IRTCUserSearchResultsEvent, get_Query)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Query )( 
             __RPC__in IRTCUserSearchResultsEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCUserSearchQuery **ppQuery);
+            _Out_  IRTCUserSearchQuery **ppQuery);
         
         DECLSPEC_XFGVIRT(IRTCUserSearchResultsEvent, get_Cookie)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cookie )( 
             __RPC__in IRTCUserSearchResultsEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG_PTR *plCookie);
+            _Out_  LONG_PTR *plCookie);
         
         DECLSPEC_XFGVIRT(IRTCUserSearchResultsEvent, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCUserSearchResultsEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         DECLSPEC_XFGVIRT(IRTCUserSearchResultsEvent, get_MoreAvailable)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MoreAvailable )( 
             __RPC__in IRTCUserSearchResultsEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMoreAvailable);
+            _Out_  VARIANT_BOOL *pfMoreAvailable);
         
         END_INTERFACE
     } IRTCUserSearchResultsEventVtbl;
@@ -13485,19 +13485,19 @@ EXTERN_C const IID IID_IRTCSessionReferStatusEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Session( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession2 **ppSession) = 0;
+            _Out_  IRTCSession2 **ppSession) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ReferStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SESSION_REFER_STATUS *penReferStatus) = 0;
+            _Out_  RTC_SESSION_REFER_STATUS *penReferStatus) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode) = 0;
+            _Out_  long *plStatusCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText) = 0;
+            _Out_  BSTR *pbstrStatusText) = 0;
         
     };
     
@@ -13577,25 +13577,25 @@ EXTERN_C const IID IID_IRTCSessionReferStatusEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Session )( 
             __RPC__in IRTCSessionReferStatusEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession2 **ppSession);
+            _Out_  IRTCSession2 **ppSession);
         
         DECLSPEC_XFGVIRT(IRTCSessionReferStatusEvent, get_ReferStatus)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReferStatus )( 
             __RPC__in IRTCSessionReferStatusEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_SESSION_REFER_STATUS *penReferStatus);
+            _Out_  RTC_SESSION_REFER_STATUS *penReferStatus);
         
         DECLSPEC_XFGVIRT(IRTCSessionReferStatusEvent, get_StatusCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusCode )( 
             __RPC__in IRTCSessionReferStatusEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatusCode);
+            _Out_  long *plStatusCode);
         
         DECLSPEC_XFGVIRT(IRTCSessionReferStatusEvent, get_StatusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IRTCSessionReferStatusEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatusText);
+            _Out_  BSTR *pbstrStatusText);
         
         END_INTERFACE
     } IRTCSessionReferStatusEventVtbl;
@@ -13673,19 +13673,19 @@ EXTERN_C const IID IID_IRTCSessionReferredEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Session( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession2 **ppSession) = 0;
+            _Out_  IRTCSession2 **ppSession) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ReferredByURI( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrReferredByURI) = 0;
+            _Out_  BSTR *pbstrReferredByURI) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ReferToURI( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrReferoURI) = 0;
+            _Out_  BSTR *pbstrReferoURI) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ReferCookie( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrReferCookie) = 0;
+            _Out_  BSTR *pbstrReferCookie) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Accept( void) = 0;
         
@@ -13773,25 +13773,25 @@ EXTERN_C const IID IID_IRTCSessionReferredEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Session )( 
             __RPC__in IRTCSessionReferredEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCSession2 **ppSession);
+            _Out_  IRTCSession2 **ppSession);
         
         DECLSPEC_XFGVIRT(IRTCSessionReferredEvent, get_ReferredByURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReferredByURI )( 
             __RPC__in IRTCSessionReferredEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrReferredByURI);
+            _Out_  BSTR *pbstrReferredByURI);
         
         DECLSPEC_XFGVIRT(IRTCSessionReferredEvent, get_ReferToURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReferToURI )( 
             __RPC__in IRTCSessionReferredEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrReferoURI);
+            _Out_  BSTR *pbstrReferoURI);
         
         DECLSPEC_XFGVIRT(IRTCSessionReferredEvent, get_ReferCookie)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReferCookie )( 
             __RPC__in IRTCSessionReferredEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrReferCookie);
+            _Out_  BSTR *pbstrReferCookie);
         
         DECLSPEC_XFGVIRT(IRTCSessionReferredEvent, Accept)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Accept )( 
@@ -14000,7 +14000,7 @@ EXTERN_C const IID IID_IRTCEnumPresenceDevices;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumPresenceDevices **ppEnum) = 0;
+            _Out_  IRTCEnumPresenceDevices **ppEnum) = 0;
         
     };
     
@@ -14050,7 +14050,7 @@ EXTERN_C const IID IID_IRTCEnumPresenceDevices;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IRTCEnumPresenceDevices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRTCEnumPresenceDevices **ppEnum);
+            _Out_  IRTCEnumPresenceDevices **ppEnum);
         
         END_INTERFACE
     } IRTCEnumPresenceDevicesVtbl;
@@ -14115,17 +14115,17 @@ EXTERN_C const IID IID_IRTCPresenceDevice;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Status( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PRESENCE_STATUS *penStatus) = 0;
+            _Out_  RTC_PRESENCE_STATUS *penStatus) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Notes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNotes) = 0;
+            _Out_  BSTR *pbstrNotes) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_PresenceProperty( 
             /* [annotation][in] */ 
             _In_  RTC_PRESENCE_PROPERTY enProperty,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrProperty) = 0;
+            _Out_  BSTR *pbstrProperty) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetPresenceData( 
             /* [annotation][out] */ 
@@ -14162,13 +14162,13 @@ EXTERN_C const IID IID_IRTCPresenceDevice;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IRTCPresenceDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RTC_PRESENCE_STATUS *penStatus);
+            _Out_  RTC_PRESENCE_STATUS *penStatus);
         
         DECLSPEC_XFGVIRT(IRTCPresenceDevice, get_Notes)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Notes )( 
             __RPC__in IRTCPresenceDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNotes);
+            _Out_  BSTR *pbstrNotes);
         
         DECLSPEC_XFGVIRT(IRTCPresenceDevice, get_PresenceProperty)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PresenceProperty )( 
@@ -14176,7 +14176,7 @@ EXTERN_C const IID IID_IRTCPresenceDevice;
             /* [annotation][in] */ 
             _In_  RTC_PRESENCE_PROPERTY enProperty,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrProperty);
+            _Out_  BSTR *pbstrProperty);
         
         DECLSPEC_XFGVIRT(IRTCPresenceDevice, GetPresenceData)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetPresenceData )( 

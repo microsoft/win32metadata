@@ -414,10 +414,10 @@ extern "C"{
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)
@@ -3851,7 +3851,7 @@ EXTERN_C const IID IID_ICCSubStreamFiltering;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_SubstreamTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pTypes) = 0;
+            _Out_  long *pTypes) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_SubstreamTypes( 
             /* [annotation][in] */ 
@@ -3886,7 +3886,7 @@ EXTERN_C const IID IID_ICCSubStreamFiltering;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SubstreamTypes )( 
             __RPC__in ICCSubStreamFiltering * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pTypes);
+            _Out_  long *pTypes);
         
         DECLSPEC_XFGVIRT(ICCSubStreamFiltering, put_SubstreamTypes)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SubstreamTypes )( 
@@ -7937,11 +7937,11 @@ EXTERN_C const IID IID_IESEvent;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetEventId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId) = 0;
+            _Out_  DWORD *pdwEventId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEventType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType) = 0;
+            _Out_  GUID *pguidEventType) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetCompletionStatus( 
             /* [annotation][in] */ 
@@ -7949,11 +7949,11 @@ EXTERN_C const IID IID_IESEvent;
         
         virtual HRESULT STDMETHODCALLTYPE GetData( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData) = 0;
+            _Out_  SAFEARRAY * *pbData) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStringData( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData) = 0;
+            _Out_  BSTR *pbstrData) = 0;
         
     };
     
@@ -7984,13 +7984,13 @@ EXTERN_C const IID IID_IESEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -8002,13 +8002,13 @@ EXTERN_C const IID IID_IESEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         END_INTERFACE
     } IESEventVtbl;

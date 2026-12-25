@@ -4012,7 +4012,7 @@ EXTERN_C const IID IID_IDebugDocument;
 /* [local] */ 
 
 #pragma warning(push)
-#pragma warning(disable:28718)	
+#pragma warning(disable: 28718)
 
 
 extern RPC_IF_HANDLE __MIDL_itf_activdbg_0000_0023_v0_0_c_ifspec;
@@ -4428,7 +4428,7 @@ EXTERN_C const IID IID_IDebugDocumentTextEvents;
 /* [local] */ 
 
 #pragma warning(push)
-#pragma warning(disable:28718)	
+#pragma warning(disable: 28718)
 
 
 extern RPC_IF_HANDLE __MIDL_itf_activdbg_0000_0025_v0_0_c_ifspec;
@@ -5531,7 +5531,7 @@ EXTERN_C const IID IID_IDebugDocumentHelper64;
 /* [local] */ 
 
 #pragma warning(push)
-#pragma warning(disable:28718)
+#pragma warning(disable: 28718)
 
 
 extern RPC_IF_HANDLE __MIDL_itf_activdbg_0000_0029_v0_0_c_ifspec;

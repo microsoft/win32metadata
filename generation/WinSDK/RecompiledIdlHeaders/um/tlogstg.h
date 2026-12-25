@@ -370,7 +370,8 @@ EXTERN_C const IID IID_IEnumTravelLogEntry;
         virtual /* [helpcontext][helpstring] */ HRESULT STDMETHODCALLTYPE Next( 
             /* [annotation][in] */ 
             _In_  ULONG cElt,
-            /* [length_is][size_is][out] */ __RPC__out_ecount_part(cElt, *pcEltFetched) ITravelLogEntry **rgElt,
+            /* [annotation][length_is][size_is][out] */ 
+            _Out_writes_to_(cElt,*pcEltFetched)  ITravelLogEntry **rgElt,
             /* [annotation][out] */ 
             _Out_  ULONG *pcEltFetched) = 0;
         
@@ -414,7 +415,8 @@ EXTERN_C const IID IID_IEnumTravelLogEntry;
             __RPC__in IEnumTravelLogEntry * This,
             /* [annotation][in] */ 
             _In_  ULONG cElt,
-            /* [length_is][size_is][out] */ __RPC__out_ecount_part(cElt, *pcEltFetched) ITravelLogEntry **rgElt,
+            /* [annotation][length_is][size_is][out] */ 
+            _Out_writes_to_(cElt,*pcEltFetched)  ITravelLogEntry **rgElt,
             /* [annotation][out] */ 
             _Out_  ULONG *pcEltFetched);
         

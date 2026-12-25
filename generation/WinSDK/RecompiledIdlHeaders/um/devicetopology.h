@@ -1082,13 +1082,14 @@ EXTERN_C const IID IID_IAudioChannelConfig;
     {
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetChannelConfig( 
-            /* [in] */ DWORD dwConfig,
+            /* [annotation][in] */ 
+            _In_  DWORD dwConfig,
             /* [annotation][unique][in] */ 
             _In_opt_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetChannelConfig( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwConfig) = 0;
+            _Out_  DWORD *pdwConfig) = 0;
         
     };
     
@@ -1118,7 +1119,8 @@ EXTERN_C const IID IID_IAudioChannelConfig;
         DECLSPEC_XFGVIRT(IAudioChannelConfig, SetChannelConfig)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetChannelConfig )( 
             IAudioChannelConfig * This,
-            /* [in] */ DWORD dwConfig,
+            /* [annotation][in] */ 
+            _In_  DWORD dwConfig,
             /* [annotation][unique][in] */ 
             _In_opt_  LPCGUID pguidEventContext);
         
@@ -1126,7 +1128,7 @@ EXTERN_C const IID IID_IAudioChannelConfig;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetChannelConfig )( 
             IAudioChannelConfig * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwConfig);
+            _Out_  DWORD *pdwConfig);
         
         END_INTERFACE
     } IAudioChannelConfigVtbl;
@@ -2261,7 +2263,8 @@ EXTERN_C const IID IID_IDeviceSpecificProperty;
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetValue( 
             /* [annotation][in] */ 
             _In_  void *pvValue,
-            /* [in] */ DWORD cbValue,
+            /* [annotation][in] */ 
+            _In_  DWORD cbValue,
             /* [annotation][unique][in] */ 
             _In_opt_  LPCGUID pguidEventContext) = 0;
         
@@ -2317,7 +2320,8 @@ EXTERN_C const IID IID_IDeviceSpecificProperty;
             IDeviceSpecificProperty * This,
             /* [annotation][in] */ 
             _In_  void *pvValue,
-            /* [in] */ DWORD cbValue,
+            /* [annotation][in] */ 
+            _In_  DWORD cbValue,
             /* [annotation][unique][in] */ 
             _In_opt_  LPCGUID pguidEventContext);
         
@@ -2393,7 +2397,8 @@ EXTERN_C const IID IID_IKsFormatSupport;
     {
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsFormatSupported( 
-            /* [size_is][in] */ PKSDATAFORMAT pKsFormat,
+            /* [annotation][size_is][in] */ 
+            _In_reads_(cbFormat)  PKSDATAFORMAT pKsFormat,
             /* [annotation][in] */ 
             _In_  DWORD cbFormat,
             /* [annotation][out] */ 
@@ -2431,7 +2436,8 @@ EXTERN_C const IID IID_IKsFormatSupport;
         DECLSPEC_XFGVIRT(IKsFormatSupport, IsFormatSupported)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsFormatSupported )( 
             IKsFormatSupport * This,
-            /* [size_is][in] */ PKSDATAFORMAT pKsFormat,
+            /* [annotation][size_is][in] */ 
+            _In_reads_(cbFormat)  PKSDATAFORMAT pKsFormat,
             /* [annotation][in] */ 
             _In_  DWORD cbFormat,
             /* [annotation][out] */ 
@@ -2503,7 +2509,8 @@ EXTERN_C const IID IID_IKsJackDescription;
             _Out_  UINT *pcJacks) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetJackDescription( 
-            /* [in] */ UINT nJack,
+            /* [annotation][in] */ 
+            _In_  UINT nJack,
             /* [annotation][out] */ 
             _Out_  KSJACK_DESCRIPTION *pDescription) = 0;
         
@@ -2541,7 +2548,8 @@ EXTERN_C const IID IID_IKsJackDescription;
         DECLSPEC_XFGVIRT(IKsJackDescription, GetJackDescription)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetJackDescription )( 
             IKsJackDescription * This,
-            /* [in] */ UINT nJack,
+            /* [annotation][in] */ 
+            _In_  UINT nJack,
             /* [annotation][out] */ 
             _Out_  KSJACK_DESCRIPTION *pDescription);
         
@@ -2605,7 +2613,8 @@ EXTERN_C const IID IID_IKsJackDescription2;
             _Out_  UINT *pcJacks) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetJackDescription2( 
-            /* [in] */ UINT nJack,
+            /* [annotation][in] */ 
+            _In_  UINT nJack,
             /* [annotation][out] */ 
             _Out_  KSJACK_DESCRIPTION2 *pDescription2) = 0;
         
@@ -2643,7 +2652,8 @@ EXTERN_C const IID IID_IKsJackDescription2;
         DECLSPEC_XFGVIRT(IKsJackDescription2, GetJackDescription2)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetJackDescription2 )( 
             IKsJackDescription2 * This,
-            /* [in] */ UINT nJack,
+            /* [annotation][in] */ 
+            _In_  UINT nJack,
             /* [annotation][out] */ 
             _Out_  KSJACK_DESCRIPTION2 *pDescription2);
         
@@ -2716,7 +2726,8 @@ EXTERN_C const IID IID_IKsJackDescription3;
             _Out_  UINT *pcJacks) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetJackDescription3( 
-            /* [in] */ UINT nJack,
+            /* [annotation][in] */ 
+            _In_  UINT nJack,
             /* [annotation][out] */ 
             _Out_  KSJACK_DESCRIPTION3 *pDescription3) = 0;
         
@@ -2754,7 +2765,8 @@ EXTERN_C const IID IID_IKsJackDescription3;
         DECLSPEC_XFGVIRT(IKsJackDescription3, GetJackDescription3)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetJackDescription3 )( 
             IKsJackDescription3 * This,
-            /* [in] */ UINT nJack,
+            /* [annotation][in] */ 
+            _In_  UINT nJack,
             /* [annotation][out] */ 
             _Out_  KSJACK_DESCRIPTION3 *pDescription3);
         

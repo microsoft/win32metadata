@@ -711,7 +711,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pName) = 0;
+            _Out_  BSTR *pName) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -719,7 +719,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Company( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCompany) = 0;
+            _Out_  BSTR *pCompany) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Company( 
             /* [annotation][in] */ 
@@ -727,7 +727,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Version( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVersion) = 0;
+            _Out_  BSTR *pVersion) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Version( 
             /* [annotation][in] */ 
@@ -735,7 +735,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_TerminalClass( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pTerminalClass) = 0;
+            _Out_  BSTR *pTerminalClass) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_TerminalClass( 
             /* [annotation][in] */ 
@@ -743,7 +743,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CLSID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCLSID) = 0;
+            _Out_  BSTR *pCLSID) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_CLSID( 
             /* [annotation][in] */ 
@@ -751,7 +751,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Direction( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TMGR_DIRECTION *pDirection) = 0;
+            _Out_  TMGR_DIRECTION *pDirection) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Direction( 
             /* [annotation][in] */ 
@@ -759,7 +759,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_MediaTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pMediaTypes) = 0;
+            _Out_  long *pMediaTypes) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_MediaTypes( 
             /* [annotation][in] */ 
@@ -855,7 +855,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ITPluggableTerminalClassRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pName);
+            _Out_  BSTR *pName);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalClassRegistration, put_Name)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -867,7 +867,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Company )( 
             __RPC__in ITPluggableTerminalClassRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCompany);
+            _Out_  BSTR *pCompany);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalClassRegistration, put_Company)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Company )( 
@@ -879,7 +879,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Version )( 
             __RPC__in ITPluggableTerminalClassRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVersion);
+            _Out_  BSTR *pVersion);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalClassRegistration, put_Version)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Version )( 
@@ -891,7 +891,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_TerminalClass )( 
             __RPC__in ITPluggableTerminalClassRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pTerminalClass);
+            _Out_  BSTR *pTerminalClass);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalClassRegistration, put_TerminalClass)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_TerminalClass )( 
@@ -903,7 +903,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in ITPluggableTerminalClassRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCLSID);
+            _Out_  BSTR *pCLSID);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalClassRegistration, put_CLSID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_CLSID )( 
@@ -915,7 +915,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Direction )( 
             __RPC__in ITPluggableTerminalClassRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TMGR_DIRECTION *pDirection);
+            _Out_  TMGR_DIRECTION *pDirection);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalClassRegistration, put_Direction)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Direction )( 
@@ -927,7 +927,7 @@ EXTERN_C const IID IID_ITPluggableTerminalClassRegistration;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MediaTypes )( 
             __RPC__in ITPluggableTerminalClassRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pMediaTypes);
+            _Out_  long *pMediaTypes);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalClassRegistration, put_MediaTypes)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_MediaTypes )( 
@@ -1068,7 +1068,7 @@ EXTERN_C const IID IID_ITPluggableTerminalSuperclassRegistration;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pName) = 0;
+            _Out_  BSTR *pName) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -1076,7 +1076,7 @@ EXTERN_C const IID IID_ITPluggableTerminalSuperclassRegistration;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CLSID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCLSID) = 0;
+            _Out_  BSTR *pCLSID) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_CLSID( 
             /* [annotation][in] */ 
@@ -1090,11 +1090,11 @@ EXTERN_C const IID IID_ITPluggableTerminalSuperclassRegistration;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_TerminalClasses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pTerminals) = 0;
+            _Out_  VARIANT *pTerminals) = 0;
         
         virtual /* [hidden][helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumerateTerminalClasses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminalClass **ppTerminals) = 0;
+            _Out_  IEnumTerminalClass **ppTerminals) = 0;
         
     };
     
@@ -1174,7 +1174,7 @@ EXTERN_C const IID IID_ITPluggableTerminalSuperclassRegistration;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ITPluggableTerminalSuperclassRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pName);
+            _Out_  BSTR *pName);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalSuperclassRegistration, put_Name)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -1186,7 +1186,7 @@ EXTERN_C const IID IID_ITPluggableTerminalSuperclassRegistration;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in ITPluggableTerminalSuperclassRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCLSID);
+            _Out_  BSTR *pCLSID);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalSuperclassRegistration, put_CLSID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_CLSID )( 
@@ -1210,13 +1210,13 @@ EXTERN_C const IID IID_ITPluggableTerminalSuperclassRegistration;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_TerminalClasses )( 
             __RPC__in ITPluggableTerminalSuperclassRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pTerminals);
+            _Out_  VARIANT *pTerminals);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalSuperclassRegistration, EnumerateTerminalClasses)
         /* [hidden][helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateTerminalClasses )( 
             __RPC__in ITPluggableTerminalSuperclassRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminalClass **ppTerminals);
+            _Out_  IEnumTerminalClass **ppTerminals);
         
         END_INTERFACE
     } ITPluggableTerminalSuperclassRegistrationVtbl;

@@ -347,7 +347,7 @@ EXTERN_C const IID IID_IWebAppDiagnosticsSetup;
     public:
         virtual HRESULT STDMETHODCALLTYPE DiagnosticsSupported( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pRetVal) = 0;
+            _Out_  VARIANT_BOOL *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateObjectWithSiteAtWebApp( 
             /* [annotation][in] */ 
@@ -388,7 +388,7 @@ EXTERN_C const IID IID_IWebAppDiagnosticsSetup;
         HRESULT ( STDMETHODCALLTYPE *DiagnosticsSupported )( 
             __RPC__in IWebAppDiagnosticsSetup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pRetVal);
+            _Out_  VARIANT_BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(IWebAppDiagnosticsSetup, CreateObjectWithSiteAtWebApp)
         HRESULT ( STDMETHODCALLTYPE *CreateObjectWithSiteAtWebApp )( 

@@ -1658,7 +1658,8 @@ EXTERN_C const IID IID_ISimpleAudioVolume;
         virtual HRESULT STDMETHODCALLTYPE SetMasterVolume( 
             /* [annotation][in] */ 
             _In_  float fLevel,
-            /* [unique][in] */ LPCGUID EventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMasterVolume( 
             /* [annotation][out] */ 
@@ -1667,7 +1668,8 @@ EXTERN_C const IID IID_ISimpleAudioVolume;
         virtual HRESULT STDMETHODCALLTYPE SetMute( 
             /* [annotation][in] */ 
             _In_  const BOOL bMute,
-            /* [unique][in] */ LPCGUID EventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMute( 
             /* [annotation][out] */ 
@@ -1703,7 +1705,8 @@ EXTERN_C const IID IID_ISimpleAudioVolume;
             ISimpleAudioVolume * This,
             /* [annotation][in] */ 
             _In_  float fLevel,
-            /* [unique][in] */ LPCGUID EventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(ISimpleAudioVolume, GetMasterVolume)
         HRESULT ( STDMETHODCALLTYPE *GetMasterVolume )( 
@@ -1716,7 +1719,8 @@ EXTERN_C const IID IID_ISimpleAudioVolume;
             ISimpleAudioVolume * This,
             /* [annotation][in] */ 
             _In_  const BOOL bMute,
-            /* [unique][in] */ LPCGUID EventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(ISimpleAudioVolume, GetMute)
         HRESULT ( STDMETHODCALLTYPE *GetMute )( 
@@ -2091,7 +2095,8 @@ EXTERN_C const IID IID_IAudioEffectsManager;
         virtual HRESULT STDMETHODCALLTYPE GetAudioEffects( 
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_result_buffer_maybenull_(*numEffects)  AUDIO_EFFECT **effects,
-            /* [out] */ UINT32 *numEffects) = 0;
+            /* [annotation][out] */ 
+            _Out_  UINT32 *numEffects) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetAudioEffectState( 
             /* [annotation][in] */ 
@@ -2141,7 +2146,8 @@ EXTERN_C const IID IID_IAudioEffectsManager;
             IAudioEffectsManager * This,
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_result_buffer_maybenull_(*numEffects)  AUDIO_EFFECT **effects,
-            /* [out] */ UINT32 *numEffects);
+            /* [annotation][out] */ 
+            _Out_  UINT32 *numEffects);
         
         DECLSPEC_XFGVIRT(IAudioEffectsManager, SetAudioEffectState)
         HRESULT ( STDMETHODCALLTYPE *SetAudioEffectState )( 
@@ -2595,7 +2601,8 @@ EXTERN_C const IID IID_IChannelAudioVolume;
             _In_  UINT32 dwIndex,
             /* [annotation][in] */ 
             _In_  const float fLevel,
-            /* [unique][in] */ LPCGUID EventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetChannelVolume( 
             /* [annotation][in] */ 
@@ -2608,7 +2615,8 @@ EXTERN_C const IID IID_IChannelAudioVolume;
             _In_  UINT32 dwCount,
             /* [annotation][size_is][in] */ 
             _In_reads_(dwCount)  const float *pfVolumes,
-            /* [unique][in] */ LPCGUID EventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAllVolumes( 
             /* [annotation][in] */ 
@@ -2654,7 +2662,8 @@ EXTERN_C const IID IID_IChannelAudioVolume;
             _In_  UINT32 dwIndex,
             /* [annotation][in] */ 
             _In_  const float fLevel,
-            /* [unique][in] */ LPCGUID EventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IChannelAudioVolume, GetChannelVolume)
         HRESULT ( STDMETHODCALLTYPE *GetChannelVolume )( 
@@ -2671,7 +2680,8 @@ EXTERN_C const IID IID_IChannelAudioVolume;
             _In_  UINT32 dwCount,
             /* [annotation][size_is][in] */ 
             _In_reads_(dwCount)  const float *pfVolumes,
-            /* [unique][in] */ LPCGUID EventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IChannelAudioVolume, GetAllVolumes)
         HRESULT ( STDMETHODCALLTYPE *GetAllVolumes )( 

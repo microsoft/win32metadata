@@ -239,17 +239,17 @@ EXTERN_C const IID IID_DataSource;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppunk) = 0;
+            _Out_  IUnknown **ppunk) = 0;
         
         virtual /* [hidden] */ HRESULT STDMETHODCALLTYPE getDataMemberName( 
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DataMember *pbstrDM) = 0;
+            _Out_  DataMember *pbstrDM) = 0;
         
         virtual /* [hidden] */ HRESULT STDMETHODCALLTYPE getDataMemberCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [hidden] */ HRESULT STDMETHODCALLTYPE addDataSourceListener( 
             /* [annotation][in] */ 
@@ -292,7 +292,7 @@ EXTERN_C const IID IID_DataSource;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppunk);
+            _Out_  IUnknown **ppunk);
         
         DECLSPEC_XFGVIRT(DataSource, getDataMemberName)
         /* [hidden] */ HRESULT ( STDMETHODCALLTYPE *getDataMemberName )( 
@@ -300,13 +300,13 @@ EXTERN_C const IID IID_DataSource;
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DataMember *pbstrDM);
+            _Out_  DataMember *pbstrDM);
         
         DECLSPEC_XFGVIRT(DataSource, getDataMemberCount)
         /* [hidden] */ HRESULT ( STDMETHODCALLTYPE *getDataMemberCount )( 
             __RPC__in DataSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(DataSource, addDataSourceListener)
         /* [hidden] */ HRESULT ( STDMETHODCALLTYPE *addDataSourceListener )( 

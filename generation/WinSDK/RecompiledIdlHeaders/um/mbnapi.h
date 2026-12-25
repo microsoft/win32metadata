@@ -1666,7 +1666,7 @@ EXTERN_C const IID IID_IMbnInterface;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetSubscriberInformation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMbnSubscriberInformation **subscriberInformation) = 0;
+            _Out_  IMbnSubscriberInformation **subscriberInformation) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetReadyState( 
             /* [retval][ref][out] */ __RPC__out MBN_READY_STATE *readyState) = 0;
@@ -1690,7 +1690,7 @@ EXTERN_C const IID IID_IMbnInterface;
             /* [annotation][out] */ 
             _Out_  ULONG *age,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *visibleProviders) = 0;
+            _Out_  SAFEARRAY * *visibleProviders) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ScanNetwork( 
             /* [annotation][out] */ 
@@ -1698,7 +1698,7 @@ EXTERN_C const IID IID_IMbnInterface;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetConnection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMbnConnection **mbnConnection) = 0;
+            _Out_  IMbnConnection **mbnConnection) = 0;
         
     };
     
@@ -1739,7 +1739,7 @@ EXTERN_C const IID IID_IMbnInterface;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSubscriberInformation )( 
             __RPC__in IMbnInterface * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMbnSubscriberInformation **subscriberInformation);
+            _Out_  IMbnSubscriberInformation **subscriberInformation);
         
         DECLSPEC_XFGVIRT(IMbnInterface, GetReadyState)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetReadyState )( 
@@ -1775,7 +1775,7 @@ EXTERN_C const IID IID_IMbnInterface;
             /* [annotation][out] */ 
             _Out_  ULONG *age,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *visibleProviders);
+            _Out_  SAFEARRAY * *visibleProviders);
         
         DECLSPEC_XFGVIRT(IMbnInterface, ScanNetwork)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ScanNetwork )( 
@@ -1787,7 +1787,7 @@ EXTERN_C const IID IID_IMbnInterface;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetConnection )( 
             __RPC__in IMbnInterface * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMbnConnection **mbnConnection);
+            _Out_  IMbnConnection **mbnConnection);
         
         END_INTERFACE
     } IMbnInterfaceVtbl;
@@ -5901,7 +5901,7 @@ EXTERN_C const IID IID_IMbnMultiCarrier;
             /* [annotation][out] */ 
             _Out_  ULONG *age,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *visibleProviders) = 0;
+            _Out_  SAFEARRAY * *visibleProviders) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetSupportedCellularClasses( 
             /* [retval][ref][out] */ __RPC__deref_out_opt SAFEARRAY * *cellularClasses) = 0;
@@ -5957,7 +5957,7 @@ EXTERN_C const IID IID_IMbnMultiCarrier;
             /* [annotation][out] */ 
             _Out_  ULONG *age,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *visibleProviders);
+            _Out_  SAFEARRAY * *visibleProviders);
         
         DECLSPEC_XFGVIRT(IMbnMultiCarrier, GetSupportedCellularClasses)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSupportedCellularClasses )( 
@@ -6419,7 +6419,7 @@ EXTERN_C const IID IID_IMbnDeviceServicesContext;
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumerateDeviceServices( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *deviceServices) = 0;
+            _Out_  SAFEARRAY * *deviceServices) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetDeviceService( 
             /* [annotation][in] */ 
@@ -6461,7 +6461,7 @@ EXTERN_C const IID IID_IMbnDeviceServicesContext;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateDeviceServices )( 
             __RPC__in IMbnDeviceServicesContext * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *deviceServices);
+            _Out_  SAFEARRAY * *deviceServices);
         
         DECLSPEC_XFGVIRT(IMbnDeviceServicesContext, GetDeviceService)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetDeviceService )( 

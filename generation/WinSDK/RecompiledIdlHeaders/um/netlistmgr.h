@@ -334,35 +334,35 @@ EXTERN_C const IID IID_INetworkListManager;
             /* [annotation][in] */ 
             _In_  NLM_ENUM_NETWORK Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumNetworks **ppEnumNetwork) = 0;
+            _Out_  IEnumNetworks **ppEnumNetwork) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetNetwork( 
             /* [annotation][in] */ 
             _In_  GUID gdNetworkId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetwork **ppNetwork) = 0;
+            _Out_  INetwork **ppNetwork) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetNetworkConnections( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumNetworkConnections **ppEnum) = 0;
+            _Out_  IEnumNetworkConnections **ppEnum) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetNetworkConnection( 
             /* [annotation][in] */ 
             _In_  GUID gdNetworkConnectionId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetworkConnection **ppNetworkConnection) = 0;
+            _Out_  INetworkConnection **ppNetworkConnection) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_IsConnectedToInternet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected) = 0;
+            _Out_  VARIANT_BOOL *pbIsConnected) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_IsConnected( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected) = 0;
+            _Out_  VARIANT_BOOL *pbIsConnected) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetConnectivity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_CONNECTIVITY *pConnectivity) = 0;
+            _Out_  NLM_CONNECTIVITY *pConnectivity) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetSimulatedProfileInfo( 
             /* [annotation][in] */ 
@@ -450,7 +450,7 @@ EXTERN_C const IID IID_INetworkListManager;
             /* [annotation][in] */ 
             _In_  NLM_ENUM_NETWORK Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumNetworks **ppEnumNetwork);
+            _Out_  IEnumNetworks **ppEnumNetwork);
         
         DECLSPEC_XFGVIRT(INetworkListManager, GetNetwork)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetNetwork )( 
@@ -458,13 +458,13 @@ EXTERN_C const IID IID_INetworkListManager;
             /* [annotation][in] */ 
             _In_  GUID gdNetworkId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetwork **ppNetwork);
+            _Out_  INetwork **ppNetwork);
         
         DECLSPEC_XFGVIRT(INetworkListManager, GetNetworkConnections)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetNetworkConnections )( 
             __RPC__in INetworkListManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumNetworkConnections **ppEnum);
+            _Out_  IEnumNetworkConnections **ppEnum);
         
         DECLSPEC_XFGVIRT(INetworkListManager, GetNetworkConnection)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetNetworkConnection )( 
@@ -472,25 +472,25 @@ EXTERN_C const IID IID_INetworkListManager;
             /* [annotation][in] */ 
             _In_  GUID gdNetworkConnectionId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetworkConnection **ppNetworkConnection);
+            _Out_  INetworkConnection **ppNetworkConnection);
         
         DECLSPEC_XFGVIRT(INetworkListManager, get_IsConnectedToInternet)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsConnectedToInternet )( 
             __RPC__in INetworkListManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected);
+            _Out_  VARIANT_BOOL *pbIsConnected);
         
         DECLSPEC_XFGVIRT(INetworkListManager, get_IsConnected)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsConnected )( 
             __RPC__in INetworkListManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected);
+            _Out_  VARIANT_BOOL *pbIsConnected);
         
         DECLSPEC_XFGVIRT(INetworkListManager, GetConnectivity)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetConnectivity )( 
             __RPC__in INetworkListManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_CONNECTIVITY *pConnectivity);
+            _Out_  NLM_CONNECTIVITY *pConnectivity);
         
         DECLSPEC_XFGVIRT(INetworkListManager, SetSimulatedProfileInfo)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetSimulatedProfileInfo )( 
@@ -688,7 +688,7 @@ EXTERN_C const IID IID_INetwork;
     public:
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pszNetworkName) = 0;
+            _Out_  BSTR *pszNetworkName) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetName( 
             /* [annotation][string][in] */ 
@@ -696,7 +696,7 @@ EXTERN_C const IID IID_INetwork;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetDescription( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pszDescription) = 0;
+            _Out_  BSTR *pszDescription) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetDescription( 
             /* [annotation][string][in] */ 
@@ -704,15 +704,15 @@ EXTERN_C const IID IID_INetwork;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetNetworkId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pgdGuidNetworkId) = 0;
+            _Out_  GUID *pgdGuidNetworkId) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetDomainType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_DOMAIN_TYPE *pNetworkType) = 0;
+            _Out_  NLM_DOMAIN_TYPE *pNetworkType) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetNetworkConnections( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumNetworkConnections **ppEnumNetworkConnection) = 0;
+            _Out_  IEnumNetworkConnections **ppEnumNetworkConnection) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetTimeCreatedAndConnected( 
             /* [annotation][out] */ 
@@ -726,19 +726,19 @@ EXTERN_C const IID IID_INetwork;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_IsConnectedToInternet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected) = 0;
+            _Out_  VARIANT_BOOL *pbIsConnected) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_IsConnected( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected) = 0;
+            _Out_  VARIANT_BOOL *pbIsConnected) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetConnectivity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_CONNECTIVITY *pConnectivity) = 0;
+            _Out_  NLM_CONNECTIVITY *pConnectivity) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetCategory( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_NETWORK_CATEGORY *pCategory) = 0;
+            _Out_  NLM_NETWORK_CATEGORY *pCategory) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetCategory( 
             /* [annotation][in] */ 
@@ -822,7 +822,7 @@ EXTERN_C const IID IID_INetwork;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in INetwork * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pszNetworkName);
+            _Out_  BSTR *pszNetworkName);
         
         DECLSPEC_XFGVIRT(INetwork, SetName)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetName )( 
@@ -834,7 +834,7 @@ EXTERN_C const IID IID_INetwork;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
             __RPC__in INetwork * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pszDescription);
+            _Out_  BSTR *pszDescription);
         
         DECLSPEC_XFGVIRT(INetwork, SetDescription)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetDescription )( 
@@ -846,19 +846,19 @@ EXTERN_C const IID IID_INetwork;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetNetworkId )( 
             __RPC__in INetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pgdGuidNetworkId);
+            _Out_  GUID *pgdGuidNetworkId);
         
         DECLSPEC_XFGVIRT(INetwork, GetDomainType)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetDomainType )( 
             __RPC__in INetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_DOMAIN_TYPE *pNetworkType);
+            _Out_  NLM_DOMAIN_TYPE *pNetworkType);
         
         DECLSPEC_XFGVIRT(INetwork, GetNetworkConnections)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetNetworkConnections )( 
             __RPC__in INetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumNetworkConnections **ppEnumNetworkConnection);
+            _Out_  IEnumNetworkConnections **ppEnumNetworkConnection);
         
         DECLSPEC_XFGVIRT(INetwork, GetTimeCreatedAndConnected)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetTimeCreatedAndConnected )( 
@@ -876,25 +876,25 @@ EXTERN_C const IID IID_INetwork;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsConnectedToInternet )( 
             __RPC__in INetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected);
+            _Out_  VARIANT_BOOL *pbIsConnected);
         
         DECLSPEC_XFGVIRT(INetwork, get_IsConnected)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsConnected )( 
             __RPC__in INetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected);
+            _Out_  VARIANT_BOOL *pbIsConnected);
         
         DECLSPEC_XFGVIRT(INetwork, GetConnectivity)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetConnectivity )( 
             __RPC__in INetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_CONNECTIVITY *pConnectivity);
+            _Out_  NLM_CONNECTIVITY *pConnectivity);
         
         DECLSPEC_XFGVIRT(INetwork, GetCategory)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetCategory )( 
             __RPC__in INetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_NETWORK_CATEGORY *pCategory);
+            _Out_  NLM_NETWORK_CATEGORY *pCategory);
         
         DECLSPEC_XFGVIRT(INetwork, SetCategory)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetCategory )( 
@@ -1007,7 +1007,7 @@ EXTERN_C const IID IID_INetwork2;
             /* [annotation][in] */ 
             _In_  NLM_DOMAIN_AUTHENTICATION_KIND domainAuthenticationKind,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pValue) = 0;
+            _Out_  BOOL *pValue) = 0;
         
     };
     
@@ -1087,7 +1087,7 @@ EXTERN_C const IID IID_INetwork2;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in INetwork2 * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pszNetworkName);
+            _Out_  BSTR *pszNetworkName);
         
         DECLSPEC_XFGVIRT(INetwork, SetName)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetName )( 
@@ -1099,7 +1099,7 @@ EXTERN_C const IID IID_INetwork2;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
             __RPC__in INetwork2 * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pszDescription);
+            _Out_  BSTR *pszDescription);
         
         DECLSPEC_XFGVIRT(INetwork, SetDescription)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetDescription )( 
@@ -1111,19 +1111,19 @@ EXTERN_C const IID IID_INetwork2;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetNetworkId )( 
             __RPC__in INetwork2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pgdGuidNetworkId);
+            _Out_  GUID *pgdGuidNetworkId);
         
         DECLSPEC_XFGVIRT(INetwork, GetDomainType)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetDomainType )( 
             __RPC__in INetwork2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_DOMAIN_TYPE *pNetworkType);
+            _Out_  NLM_DOMAIN_TYPE *pNetworkType);
         
         DECLSPEC_XFGVIRT(INetwork, GetNetworkConnections)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetNetworkConnections )( 
             __RPC__in INetwork2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumNetworkConnections **ppEnumNetworkConnection);
+            _Out_  IEnumNetworkConnections **ppEnumNetworkConnection);
         
         DECLSPEC_XFGVIRT(INetwork, GetTimeCreatedAndConnected)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetTimeCreatedAndConnected )( 
@@ -1141,25 +1141,25 @@ EXTERN_C const IID IID_INetwork2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsConnectedToInternet )( 
             __RPC__in INetwork2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected);
+            _Out_  VARIANT_BOOL *pbIsConnected);
         
         DECLSPEC_XFGVIRT(INetwork, get_IsConnected)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsConnected )( 
             __RPC__in INetwork2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected);
+            _Out_  VARIANT_BOOL *pbIsConnected);
         
         DECLSPEC_XFGVIRT(INetwork, GetConnectivity)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetConnectivity )( 
             __RPC__in INetwork2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_CONNECTIVITY *pConnectivity);
+            _Out_  NLM_CONNECTIVITY *pConnectivity);
         
         DECLSPEC_XFGVIRT(INetwork, GetCategory)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetCategory )( 
             __RPC__in INetwork2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_NETWORK_CATEGORY *pCategory);
+            _Out_  NLM_NETWORK_CATEGORY *pCategory);
         
         DECLSPEC_XFGVIRT(INetwork, SetCategory)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetCategory )( 
@@ -1173,7 +1173,7 @@ EXTERN_C const IID IID_INetwork2;
             /* [annotation][in] */ 
             _In_  NLM_DOMAIN_AUTHENTICATION_KIND domainAuthenticationKind,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pValue);
+            _Out_  BOOL *pValue);
         
         END_INTERFACE
     } INetwork2Vtbl;
@@ -1282,7 +1282,7 @@ EXTERN_C const IID IID_IEnumNetworks;
     public:
         virtual /* [restricted][hidden][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppEnumVar) = 0;
+            _Out_  IEnumVARIANT **ppEnumVar) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Next( 
             /* [annotation][in] */ 
@@ -1299,7 +1299,7 @@ EXTERN_C const IID IID_IEnumNetworks;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumNetworks **ppEnumNetwork) = 0;
+            _Out_  IEnumNetworks **ppEnumNetwork) = 0;
         
     };
     
@@ -1379,7 +1379,7 @@ EXTERN_C const IID IID_IEnumNetworks;
         /* [restricted][hidden][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IEnumNetworks * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppEnumVar);
+            _Out_  IEnumVARIANT **ppEnumVar);
         
         DECLSPEC_XFGVIRT(IEnumNetworks, Next)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Next )( 
@@ -1404,7 +1404,7 @@ EXTERN_C const IID IID_IEnumNetworks;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumNetworks * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumNetworks **ppEnumNetwork);
+            _Out_  IEnumNetworks **ppEnumNetwork);
         
         END_INTERFACE
     } IEnumNetworksVtbl;
@@ -1629,31 +1629,31 @@ EXTERN_C const IID IID_INetworkConnection;
     public:
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetNetwork( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetwork **ppNetwork) = 0;
+            _Out_  INetwork **ppNetwork) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_IsConnectedToInternet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected) = 0;
+            _Out_  VARIANT_BOOL *pbIsConnected) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_IsConnected( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected) = 0;
+            _Out_  VARIANT_BOOL *pbIsConnected) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetConnectivity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_CONNECTIVITY *pConnectivity) = 0;
+            _Out_  NLM_CONNECTIVITY *pConnectivity) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetConnectionId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pgdConnectionId) = 0;
+            _Out_  GUID *pgdConnectionId) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetAdapterId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pgdAdapterId) = 0;
+            _Out_  GUID *pgdAdapterId) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetDomainType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_DOMAIN_TYPE *pDomainType) = 0;
+            _Out_  NLM_DOMAIN_TYPE *pDomainType) = 0;
         
     };
     
@@ -1733,43 +1733,43 @@ EXTERN_C const IID IID_INetworkConnection;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetNetwork )( 
             __RPC__in INetworkConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetwork **ppNetwork);
+            _Out_  INetwork **ppNetwork);
         
         DECLSPEC_XFGVIRT(INetworkConnection, get_IsConnectedToInternet)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsConnectedToInternet )( 
             __RPC__in INetworkConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected);
+            _Out_  VARIANT_BOOL *pbIsConnected);
         
         DECLSPEC_XFGVIRT(INetworkConnection, get_IsConnected)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsConnected )( 
             __RPC__in INetworkConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected);
+            _Out_  VARIANT_BOOL *pbIsConnected);
         
         DECLSPEC_XFGVIRT(INetworkConnection, GetConnectivity)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetConnectivity )( 
             __RPC__in INetworkConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_CONNECTIVITY *pConnectivity);
+            _Out_  NLM_CONNECTIVITY *pConnectivity);
         
         DECLSPEC_XFGVIRT(INetworkConnection, GetConnectionId)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetConnectionId )( 
             __RPC__in INetworkConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pgdConnectionId);
+            _Out_  GUID *pgdConnectionId);
         
         DECLSPEC_XFGVIRT(INetworkConnection, GetAdapterId)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetAdapterId )( 
             __RPC__in INetworkConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pgdAdapterId);
+            _Out_  GUID *pgdAdapterId);
         
         DECLSPEC_XFGVIRT(INetworkConnection, GetDomainType)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetDomainType )( 
             __RPC__in INetworkConnection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_DOMAIN_TYPE *pDomainType);
+            _Out_  NLM_DOMAIN_TYPE *pDomainType);
         
         END_INTERFACE
     } INetworkConnectionVtbl;
@@ -1937,43 +1937,43 @@ EXTERN_C const IID IID_INetworkConnection2;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetNetwork )( 
             __RPC__in INetworkConnection2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetwork **ppNetwork);
+            _Out_  INetwork **ppNetwork);
         
         DECLSPEC_XFGVIRT(INetworkConnection, get_IsConnectedToInternet)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsConnectedToInternet )( 
             __RPC__in INetworkConnection2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected);
+            _Out_  VARIANT_BOOL *pbIsConnected);
         
         DECLSPEC_XFGVIRT(INetworkConnection, get_IsConnected)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsConnected )( 
             __RPC__in INetworkConnection2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIsConnected);
+            _Out_  VARIANT_BOOL *pbIsConnected);
         
         DECLSPEC_XFGVIRT(INetworkConnection, GetConnectivity)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetConnectivity )( 
             __RPC__in INetworkConnection2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_CONNECTIVITY *pConnectivity);
+            _Out_  NLM_CONNECTIVITY *pConnectivity);
         
         DECLSPEC_XFGVIRT(INetworkConnection, GetConnectionId)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetConnectionId )( 
             __RPC__in INetworkConnection2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pgdConnectionId);
+            _Out_  GUID *pgdConnectionId);
         
         DECLSPEC_XFGVIRT(INetworkConnection, GetAdapterId)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetAdapterId )( 
             __RPC__in INetworkConnection2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pgdAdapterId);
+            _Out_  GUID *pgdAdapterId);
         
         DECLSPEC_XFGVIRT(INetworkConnection, GetDomainType)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetDomainType )( 
             __RPC__in INetworkConnection2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NLM_DOMAIN_TYPE *pDomainType);
+            _Out_  NLM_DOMAIN_TYPE *pDomainType);
         
         DECLSPEC_XFGVIRT(INetworkConnection2, IsDomainAuthenticatedBy)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsDomainAuthenticatedBy )( 
@@ -2071,7 +2071,7 @@ EXTERN_C const IID IID_IEnumNetworkConnections;
     public:
         virtual /* [restricted][hidden][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppEnumVar) = 0;
+            _Out_  IEnumVARIANT **ppEnumVar) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Next( 
             /* [annotation][in] */ 
@@ -2088,7 +2088,7 @@ EXTERN_C const IID IID_IEnumNetworkConnections;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumNetworkConnections **ppEnumNetwork) = 0;
+            _Out_  IEnumNetworkConnections **ppEnumNetwork) = 0;
         
     };
     
@@ -2168,7 +2168,7 @@ EXTERN_C const IID IID_IEnumNetworkConnections;
         /* [restricted][hidden][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IEnumNetworkConnections * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppEnumVar);
+            _Out_  IEnumVARIANT **ppEnumVar);
         
         DECLSPEC_XFGVIRT(IEnumNetworkConnections, Next)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Next )( 
@@ -2193,7 +2193,7 @@ EXTERN_C const IID IID_IEnumNetworkConnections;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumNetworkConnections * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumNetworkConnections **ppEnumNetwork);
+            _Out_  IEnumNetworkConnections **ppEnumNetwork);
         
         END_INTERFACE
     } IEnumNetworkConnectionsVtbl;

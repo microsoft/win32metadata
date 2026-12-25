@@ -1273,7 +1273,7 @@ EXTERN_C const IID IID_IFunctionDiscoveryServiceProvider;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **ppv) = 0;
+            _COM_Outptr_  void **ppv) = 0;
         
     };
     
@@ -1308,7 +1308,7 @@ EXTERN_C const IID IID_IFunctionDiscoveryServiceProvider;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **ppv);
+            _COM_Outptr_  void **ppv);
         
         END_INTERFACE
     } IFunctionDiscoveryServiceProviderVtbl;

@@ -97,31 +97,31 @@ EXTERN_C const IID IID_IUserDataPathsInterop;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AdminTools( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CDBurning( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_NetworkShortcuts( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Programs( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_SendTo( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_StartMenu( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Startup( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
     };
     
@@ -152,43 +152,43 @@ EXTERN_C const IID IID_IUserDataPathsInterop;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AdminTools )( 
             __RPC__in IUserDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(IUserDataPathsInterop, get_CDBurning)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CDBurning )( 
             __RPC__in IUserDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(IUserDataPathsInterop, get_NetworkShortcuts)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkShortcuts )( 
             __RPC__in IUserDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(IUserDataPathsInterop, get_Programs)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Programs )( 
             __RPC__in IUserDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(IUserDataPathsInterop, get_SendTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_SendTo )( 
             __RPC__in IUserDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(IUserDataPathsInterop, get_StartMenu)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_StartMenu )( 
             __RPC__in IUserDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(IUserDataPathsInterop, get_Startup)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Startup )( 
             __RPC__in IUserDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         END_INTERFACE
     } IUserDataPathsInteropVtbl;
@@ -262,75 +262,75 @@ EXTERN_C const IID IID_ISystemDataPathsInterop;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CommonAdminTools( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CommonOemLinks( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CommonPrograms( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CommonStartMenu( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CommonStartup( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CommonTemplates( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_LocalizedResources( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProgramFiles( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProgramFilesCommon( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProgramFilesCommonHost( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProgramFilesCommonX64( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProgramFilesCommonX86( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProgramFilesCommonArm( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProgramFilesHost( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProgramFilesX64( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProgramFilesX86( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProgramFilesArm( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Resource( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
     };
     
@@ -361,109 +361,109 @@ EXTERN_C const IID IID_ISystemDataPathsInterop;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonAdminTools )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_CommonOemLinks)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonOemLinks )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_CommonPrograms)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonPrograms )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_CommonStartMenu)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonStartMenu )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_CommonStartup)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonStartup )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_CommonTemplates)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonTemplates )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_LocalizedResources)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalizedResources )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_ProgramFiles)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgramFiles )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_ProgramFilesCommon)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgramFilesCommon )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_ProgramFilesCommonHost)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgramFilesCommonHost )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_ProgramFilesCommonX64)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgramFilesCommonX64 )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_ProgramFilesCommonX86)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgramFilesCommonX86 )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_ProgramFilesCommonArm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgramFilesCommonArm )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_ProgramFilesHost)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgramFilesHost )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_ProgramFilesX64)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgramFilesX64 )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_ProgramFilesX86)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgramFilesX86 )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_ProgramFilesArm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgramFilesArm )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISystemDataPathsInterop, get_Resource)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Resource )( 
             __RPC__in ISystemDataPathsInterop * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         END_INTERFACE
     } ISystemDataPathsInteropVtbl;

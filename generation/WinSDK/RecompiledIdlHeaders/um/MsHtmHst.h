@@ -508,7 +508,8 @@ EXTERN_C const IID IID_IDocHostUIHandler;
         virtual HRESULT STDMETHODCALLTYPE GetOptionKeyPath( 
             /* [annotation][out] */ 
             _Out_  LPOLESTR *pchKey,
-            /* [in] */ DWORD dw) = 0;
+            /* [annotation][in] */ 
+            _In_  DWORD dw) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDropTarget( 
             /* [annotation][in] */ 
@@ -521,7 +522,8 @@ EXTERN_C const IID IID_IDocHostUIHandler;
             _Outptr_result_maybenull_  IDispatch **ppDispatch) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE TranslateUrl( 
-            /* [in] */ DWORD dwTranslate,
+            /* [annotation][in] */ 
+            _In_  DWORD dwTranslate,
             /* [annotation][in] */ 
             _In_  LPWSTR pchURLIn,
             /* [annotation][out] */ 
@@ -641,7 +643,8 @@ EXTERN_C const IID IID_IDocHostUIHandler;
             IDocHostUIHandler * This,
             /* [annotation][out] */ 
             _Out_  LPOLESTR *pchKey,
-            /* [in] */ DWORD dw);
+            /* [annotation][in] */ 
+            _In_  DWORD dw);
         
         DECLSPEC_XFGVIRT(IDocHostUIHandler, GetDropTarget)
         HRESULT ( STDMETHODCALLTYPE *GetDropTarget )( 
@@ -660,7 +663,8 @@ EXTERN_C const IID IID_IDocHostUIHandler;
         DECLSPEC_XFGVIRT(IDocHostUIHandler, TranslateUrl)
         HRESULT ( STDMETHODCALLTYPE *TranslateUrl )( 
             IDocHostUIHandler * This,
-            /* [in] */ DWORD dwTranslate,
+            /* [annotation][in] */ 
+            _In_  DWORD dwTranslate,
             /* [annotation][in] */ 
             _In_  LPWSTR pchURLIn,
             /* [annotation][out] */ 
@@ -771,7 +775,8 @@ EXTERN_C const IID IID_IDocHostUIHandler2;
         virtual HRESULT STDMETHODCALLTYPE GetOverrideKeyPath( 
             /* [annotation][out] */ 
             _Outptr_  LPOLESTR *pchKey,
-            /* [in] */ DWORD dw) = 0;
+            /* [annotation][in] */ 
+            _In_  DWORD dw) = 0;
         
     };
     
@@ -881,7 +886,8 @@ EXTERN_C const IID IID_IDocHostUIHandler2;
             IDocHostUIHandler2 * This,
             /* [annotation][out] */ 
             _Out_  LPOLESTR *pchKey,
-            /* [in] */ DWORD dw);
+            /* [annotation][in] */ 
+            _In_  DWORD dw);
         
         DECLSPEC_XFGVIRT(IDocHostUIHandler, GetDropTarget)
         HRESULT ( STDMETHODCALLTYPE *GetDropTarget )( 
@@ -900,7 +906,8 @@ EXTERN_C const IID IID_IDocHostUIHandler2;
         DECLSPEC_XFGVIRT(IDocHostUIHandler, TranslateUrl)
         HRESULT ( STDMETHODCALLTYPE *TranslateUrl )( 
             IDocHostUIHandler2 * This,
-            /* [in] */ DWORD dwTranslate,
+            /* [annotation][in] */ 
+            _In_  DWORD dwTranslate,
             /* [annotation][in] */ 
             _In_  LPWSTR pchURLIn,
             /* [annotation][out] */ 
@@ -919,7 +926,8 @@ EXTERN_C const IID IID_IDocHostUIHandler2;
             IDocHostUIHandler2 * This,
             /* [annotation][out] */ 
             _Outptr_  LPOLESTR *pchKey,
-            /* [in] */ DWORD dw);
+            /* [annotation][in] */ 
+            _In_  DWORD dw);
         
         END_INTERFACE
     } IDocHostUIHandler2Vtbl;

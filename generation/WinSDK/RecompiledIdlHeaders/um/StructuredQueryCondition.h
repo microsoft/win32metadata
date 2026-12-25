@@ -253,13 +253,13 @@ EXTERN_C const IID IID_ICondition;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetConditionType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONDITION_TYPE *pNodeType) = 0;
+            _Out_  CONDITION_TYPE *pNodeType) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSubConditions( 
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppv) = 0;
+            _COM_Outptr_  void **ppv) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE GetComparisonInfo( 
             /* [annotation][unique][out] */ 
@@ -271,11 +271,11 @@ EXTERN_C const IID IID_ICondition;
         
         virtual HRESULT STDMETHODCALLTYPE GetValueType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszValueTypeName) = 0;
+            _Out_  LPWSTR *ppszValueTypeName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetValueNormalization( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszNormalization) = 0;
+            _Out_  LPWSTR *ppszNormalization) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE GetInputTerms( 
             /* [annotation][unique][out] */ 
@@ -287,7 +287,7 @@ EXTERN_C const IID IID_ICondition;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppc) = 0;
+            _Out_  ICondition **ppc) = 0;
         
     };
     
@@ -348,7 +348,7 @@ EXTERN_C const IID IID_ICondition;
         HRESULT ( STDMETHODCALLTYPE *GetConditionType )( 
             __RPC__in ICondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONDITION_TYPE *pNodeType);
+            _Out_  CONDITION_TYPE *pNodeType);
         
         DECLSPEC_XFGVIRT(ICondition, GetSubConditions)
         HRESULT ( STDMETHODCALLTYPE *GetSubConditions )( 
@@ -356,7 +356,7 @@ EXTERN_C const IID IID_ICondition;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppv);
+            _COM_Outptr_  void **ppv);
         
         DECLSPEC_XFGVIRT(ICondition, GetComparisonInfo)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetComparisonInfo )( 
@@ -372,13 +372,13 @@ EXTERN_C const IID IID_ICondition;
         HRESULT ( STDMETHODCALLTYPE *GetValueType )( 
             __RPC__in ICondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszValueTypeName);
+            _Out_  LPWSTR *ppszValueTypeName);
         
         DECLSPEC_XFGVIRT(ICondition, GetValueNormalization)
         HRESULT ( STDMETHODCALLTYPE *GetValueNormalization )( 
             __RPC__in ICondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszNormalization);
+            _Out_  LPWSTR *ppszNormalization);
         
         DECLSPEC_XFGVIRT(ICondition, GetInputTerms)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetInputTerms )( 
@@ -394,7 +394,7 @@ EXTERN_C const IID IID_ICondition;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in ICondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppc);
+            _Out_  ICondition **ppc);
         
         END_INTERFACE
     } IConditionVtbl;
@@ -588,7 +588,7 @@ EXTERN_C const IID IID_ICondition2;
         HRESULT ( STDMETHODCALLTYPE *GetConditionType )( 
             __RPC__in ICondition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONDITION_TYPE *pNodeType);
+            _Out_  CONDITION_TYPE *pNodeType);
         
         DECLSPEC_XFGVIRT(ICondition, GetSubConditions)
         HRESULT ( STDMETHODCALLTYPE *GetSubConditions )( 
@@ -596,7 +596,7 @@ EXTERN_C const IID IID_ICondition2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppv);
+            _COM_Outptr_  void **ppv);
         
         DECLSPEC_XFGVIRT(ICondition, GetComparisonInfo)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetComparisonInfo )( 
@@ -612,13 +612,13 @@ EXTERN_C const IID IID_ICondition2;
         HRESULT ( STDMETHODCALLTYPE *GetValueType )( 
             __RPC__in ICondition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszValueTypeName);
+            _Out_  LPWSTR *ppszValueTypeName);
         
         DECLSPEC_XFGVIRT(ICondition, GetValueNormalization)
         HRESULT ( STDMETHODCALLTYPE *GetValueNormalization )( 
             __RPC__in ICondition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszNormalization);
+            _Out_  LPWSTR *ppszNormalization);
         
         DECLSPEC_XFGVIRT(ICondition, GetInputTerms)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetInputTerms )( 
@@ -634,7 +634,7 @@ EXTERN_C const IID IID_ICondition2;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in ICondition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppc);
+            _Out_  ICondition **ppc);
         
         DECLSPEC_XFGVIRT(ICondition2, GetLocale)
         HRESULT ( STDMETHODCALLTYPE *GetLocale )( 

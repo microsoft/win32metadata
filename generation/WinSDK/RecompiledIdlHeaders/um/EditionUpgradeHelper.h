@@ -488,7 +488,7 @@ EXTERN_C const IID IID_IContainerActivationHelper;
     public:
         virtual HRESULT STDMETHODCALLTYPE CanActivateClientVM( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isAllowed) = 0;
+            _Out_  VARIANT_BOOL *isAllowed) = 0;
         
     };
     
@@ -519,7 +519,7 @@ EXTERN_C const IID IID_IContainerActivationHelper;
         HRESULT ( STDMETHODCALLTYPE *CanActivateClientVM )( 
             __RPC__in IContainerActivationHelper * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isAllowed);
+            _Out_  VARIANT_BOOL *isAllowed);
         
         END_INTERFACE
     } IContainerActivationHelperVtbl;

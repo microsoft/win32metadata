@@ -205,7 +205,7 @@ EXTERN_C const IID IID_ICorrelationVectorSource;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CorrelationVector( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HSTRING *cv) = 0;
+            _Out_  HSTRING *cv) = 0;
         
     };
     
@@ -236,7 +236,7 @@ EXTERN_C const IID IID_ICorrelationVectorSource;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CorrelationVector )( 
             __RPC__in ICorrelationVectorSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HSTRING *cv);
+            _Out_  HSTRING *cv);
         
         END_INTERFACE
     } ICorrelationVectorSourceVtbl;

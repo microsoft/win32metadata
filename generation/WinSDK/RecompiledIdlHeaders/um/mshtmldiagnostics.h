@@ -115,7 +115,8 @@ EXTERN_C const IID IID_IDiagnosticsScriptEngineSite;
         virtual HRESULT STDMETHODCALLTYPE OnMessage( 
             /* [annotation][size_is][in] */ 
             _In_reads_(ulDataCount)  LPCWSTR *pszData,
-            /* [in] */ ULONG ulDataCount) = 0;
+            /* [annotation][in] */ 
+            _In_  ULONG ulDataCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE OnScriptError( 
             /* [annotation][in] */ 
@@ -151,7 +152,8 @@ EXTERN_C const IID IID_IDiagnosticsScriptEngineSite;
             IDiagnosticsScriptEngineSite * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(ulDataCount)  LPCWSTR *pszData,
-            /* [in] */ ULONG ulDataCount);
+            /* [annotation][in] */ 
+            _In_  ULONG ulDataCount);
         
         DECLSPEC_XFGVIRT(IDiagnosticsScriptEngineSite, OnScriptError)
         HRESULT ( STDMETHODCALLTYPE *OnScriptError )( 
@@ -336,8 +338,10 @@ EXTERN_C const IID IID_IDiagnosticsScriptEngineProvider;
         virtual HRESULT STDMETHODCALLTYPE CreateDiagnosticsScriptEngine( 
             /* [annotation][in] */ 
             _In_opt_  IDiagnosticsScriptEngineSite *pScriptSite,
-            /* [in] */ BOOL fDebuggingEnabled,
-            /* [in] */ ULONG ulProcessId,
+            /* [annotation][in] */ 
+            _In_  BOOL fDebuggingEnabled,
+            /* [annotation][in] */ 
+            _In_  ULONG ulProcessId,
             /* [annotation][out] */ 
             _Out_  IDiagnosticsScriptEngine **ppEngine) = 0;
         
@@ -371,8 +375,10 @@ EXTERN_C const IID IID_IDiagnosticsScriptEngineProvider;
             IDiagnosticsScriptEngineProvider * This,
             /* [annotation][in] */ 
             _In_opt_  IDiagnosticsScriptEngineSite *pScriptSite,
-            /* [in] */ BOOL fDebuggingEnabled,
-            /* [in] */ ULONG ulProcessId,
+            /* [annotation][in] */ 
+            _In_  BOOL fDebuggingEnabled,
+            /* [annotation][in] */ 
+            _In_  ULONG ulProcessId,
             /* [annotation][out] */ 
             _Out_  IDiagnosticsScriptEngine **ppEngine);
         

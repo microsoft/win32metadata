@@ -149,11 +149,11 @@ EXTERN_C const IID IID_IPresentationBuffer;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetAvailableEvent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *availableEventHandle) = 0;
+            _Out_  HANDLE *availableEventHandle) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE IsAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  boolean *isAvailable) = 0;
+            _Out_  boolean *isAvailable) = 0;
         
     };
     
@@ -184,13 +184,13 @@ EXTERN_C const IID IID_IPresentationBuffer;
         HRESULT ( STDMETHODCALLTYPE *GetAvailableEvent )( 
             IPresentationBuffer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *availableEventHandle);
+            _Out_  HANDLE *availableEventHandle);
         
         DECLSPEC_XFGVIRT(IPresentationBuffer, IsAvailable)
         HRESULT ( STDMETHODCALLTYPE *IsAvailable )( 
             IPresentationBuffer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  boolean *isAvailable);
+            _Out_  boolean *isAvailable);
         
         END_INTERFACE
     } IPresentationBufferVtbl;
@@ -806,13 +806,13 @@ EXTERN_C const IID IID_IPresentationManager;
             /* [annotation][in] */ 
             _In_  IUnknown *resource,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPresentationBuffer **presentationBuffer) = 0;
+            _Out_  IPresentationBuffer **presentationBuffer) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePresentationSurface( 
             /* [annotation][in] */ 
             _In_  HANDLE compositionSurfaceHandle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPresentationSurface **presentationSurface) = 0;
+            _Out_  IPresentationSurface **presentationSurface) = 0;
         
         virtual UINT64 STDMETHODCALLTYPE GetNextPresentId( void) = 0;
         
@@ -836,7 +836,7 @@ EXTERN_C const IID IID_IPresentationManager;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  void **fence) = 0;
+            _Out_  void **fence) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CancelPresentsFrom( 
             /* [annotation][in] */ 
@@ -844,11 +844,11 @@ EXTERN_C const IID IID_IPresentationManager;
         
         virtual HRESULT STDMETHODCALLTYPE GetLostEvent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *lostEventHandle) = 0;
+            _Out_  HANDLE *lostEventHandle) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPresentStatisticsAvailableEvent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *presentStatisticsAvailableEventHandle) = 0;
+            _Out_  HANDLE *presentStatisticsAvailableEventHandle) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE EnablePresentStatisticsKind( 
             /* [annotation][in] */ 
@@ -858,7 +858,7 @@ EXTERN_C const IID IID_IPresentationManager;
         
         virtual HRESULT STDMETHODCALLTYPE GetNextPresentStatistics( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPresentStatistics **nextPresentStatistics) = 0;
+            _Out_  IPresentStatistics **nextPresentStatistics) = 0;
         
     };
     
@@ -891,7 +891,7 @@ EXTERN_C const IID IID_IPresentationManager;
             /* [annotation][in] */ 
             _In_  IUnknown *resource,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPresentationBuffer **presentationBuffer);
+            _Out_  IPresentationBuffer **presentationBuffer);
         
         DECLSPEC_XFGVIRT(IPresentationManager, CreatePresentationSurface)
         HRESULT ( STDMETHODCALLTYPE *CreatePresentationSurface )( 
@@ -899,7 +899,7 @@ EXTERN_C const IID IID_IPresentationManager;
             /* [annotation][in] */ 
             _In_  HANDLE compositionSurfaceHandle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPresentationSurface **presentationSurface);
+            _Out_  IPresentationSurface **presentationSurface);
         
         DECLSPEC_XFGVIRT(IPresentationManager, GetNextPresentId)
         UINT64 ( STDMETHODCALLTYPE *GetNextPresentId )( 
@@ -935,7 +935,7 @@ EXTERN_C const IID IID_IPresentationManager;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  void **fence);
+            _Out_  void **fence);
         
         DECLSPEC_XFGVIRT(IPresentationManager, CancelPresentsFrom)
         HRESULT ( STDMETHODCALLTYPE *CancelPresentsFrom )( 
@@ -947,13 +947,13 @@ EXTERN_C const IID IID_IPresentationManager;
         HRESULT ( STDMETHODCALLTYPE *GetLostEvent )( 
             IPresentationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *lostEventHandle);
+            _Out_  HANDLE *lostEventHandle);
         
         DECLSPEC_XFGVIRT(IPresentationManager, GetPresentStatisticsAvailableEvent)
         HRESULT ( STDMETHODCALLTYPE *GetPresentStatisticsAvailableEvent )( 
             IPresentationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *presentStatisticsAvailableEventHandle);
+            _Out_  HANDLE *presentStatisticsAvailableEventHandle);
         
         DECLSPEC_XFGVIRT(IPresentationManager, EnablePresentStatisticsKind)
         HRESULT ( STDMETHODCALLTYPE *EnablePresentStatisticsKind )( 
@@ -967,7 +967,7 @@ EXTERN_C const IID IID_IPresentationManager;
         HRESULT ( STDMETHODCALLTYPE *GetNextPresentStatistics )( 
             IPresentationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPresentStatistics **nextPresentStatistics);
+            _Out_  IPresentStatistics **nextPresentStatistics);
         
         END_INTERFACE
     } IPresentationManagerVtbl;
@@ -1063,7 +1063,7 @@ EXTERN_C const IID IID_IPresentationFactory;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePresentationManager( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPresentationManager **ppPresentationManager) = 0;
+            _Out_  IPresentationManager **ppPresentationManager) = 0;
         
     };
     
@@ -1102,7 +1102,7 @@ EXTERN_C const IID IID_IPresentationFactory;
         HRESULT ( STDMETHODCALLTYPE *CreatePresentationManager )( 
             IPresentationFactory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPresentationManager **ppPresentationManager);
+            _Out_  IPresentationManager **ppPresentationManager);
         
         END_INTERFACE
     } IPresentationFactoryVtbl;

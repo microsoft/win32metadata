@@ -1378,11 +1378,11 @@ EXTERN_C const IID IID_ITTAPI;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Addresses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateAddresses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumAddress **ppEnumAddress) = 0;
+            _Out_  IEnumAddress **ppEnumAddress) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RegisterCallNotifications( 
             /* [annotation][in] */ 
@@ -1396,7 +1396,7 @@ EXTERN_C const IID IID_ITTAPI;
             /* [annotation][in] */ 
             _In_  long lCallbackInstance,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRegister) = 0;
+            _Out_  long *plRegister) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE UnregisterNotifications( 
             /* [annotation][in] */ 
@@ -1404,11 +1404,11 @@ EXTERN_C const IID IID_ITTAPI;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallHubs( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateCallHubs( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCallHub **ppEnumCallHub) = 0;
+            _Out_  IEnumCallHub **ppEnumCallHub) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetCallHubTracking( 
             /* [annotation][in] */ 
@@ -1422,7 +1422,7 @@ EXTERN_C const IID IID_ITTAPI;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateTAPIObjects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RegisterRequestRecipient( 
             /* [annotation][in] */ 
@@ -1452,7 +1452,7 @@ EXTERN_C const IID IID_ITTAPI;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFilterMask) = 0;
+            _Out_  long *plFilterMask) = 0;
         
     };
     
@@ -1540,13 +1540,13 @@ EXTERN_C const IID IID_ITTAPI;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Addresses )( 
             __RPC__in ITTAPI * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITTAPI, EnumerateAddresses)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateAddresses )( 
             __RPC__in ITTAPI * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumAddress **ppEnumAddress);
+            _Out_  IEnumAddress **ppEnumAddress);
         
         DECLSPEC_XFGVIRT(ITTAPI, RegisterCallNotifications)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RegisterCallNotifications )( 
@@ -1562,7 +1562,7 @@ EXTERN_C const IID IID_ITTAPI;
             /* [annotation][in] */ 
             _In_  long lCallbackInstance,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRegister);
+            _Out_  long *plRegister);
         
         DECLSPEC_XFGVIRT(ITTAPI, UnregisterNotifications)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *UnregisterNotifications )( 
@@ -1574,13 +1574,13 @@ EXTERN_C const IID IID_ITTAPI;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallHubs )( 
             __RPC__in ITTAPI * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITTAPI, EnumerateCallHubs)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateCallHubs )( 
             __RPC__in ITTAPI * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCallHub **ppEnumCallHub);
+            _Out_  IEnumCallHub **ppEnumCallHub);
         
         DECLSPEC_XFGVIRT(ITTAPI, SetCallHubTracking)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetCallHubTracking )( 
@@ -1600,7 +1600,7 @@ EXTERN_C const IID IID_ITTAPI;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateTAPIObjects )( 
             __RPC__in ITTAPI * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITTAPI, RegisterRequestRecipient)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RegisterRequestRecipient )( 
@@ -1640,7 +1640,7 @@ EXTERN_C const IID IID_ITTAPI;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventFilter )( 
             __RPC__in ITTAPI * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFilterMask);
+            _Out_  long *plFilterMask);
         
         END_INTERFACE
     } ITTAPIVtbl;
@@ -1754,15 +1754,15 @@ EXTERN_C const IID IID_ITTAPI2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Phones( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pPhones) = 0;
+            _Out_  VARIANT *pPhones) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumeratePhones( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPhone **ppEnumPhone) = 0;
+            _Out_  IEnumPhone **ppEnumPhone) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateEmptyCollectionObject( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCollection2 **ppCollection) = 0;
+            _Out_  ITCollection2 **ppCollection) = 0;
         
     };
     
@@ -1850,13 +1850,13 @@ EXTERN_C const IID IID_ITTAPI2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Addresses )( 
             __RPC__in ITTAPI2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITTAPI, EnumerateAddresses)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateAddresses )( 
             __RPC__in ITTAPI2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumAddress **ppEnumAddress);
+            _Out_  IEnumAddress **ppEnumAddress);
         
         DECLSPEC_XFGVIRT(ITTAPI, RegisterCallNotifications)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RegisterCallNotifications )( 
@@ -1872,7 +1872,7 @@ EXTERN_C const IID IID_ITTAPI2;
             /* [annotation][in] */ 
             _In_  long lCallbackInstance,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRegister);
+            _Out_  long *plRegister);
         
         DECLSPEC_XFGVIRT(ITTAPI, UnregisterNotifications)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *UnregisterNotifications )( 
@@ -1884,13 +1884,13 @@ EXTERN_C const IID IID_ITTAPI2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallHubs )( 
             __RPC__in ITTAPI2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITTAPI, EnumerateCallHubs)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateCallHubs )( 
             __RPC__in ITTAPI2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCallHub **ppEnumCallHub);
+            _Out_  IEnumCallHub **ppEnumCallHub);
         
         DECLSPEC_XFGVIRT(ITTAPI, SetCallHubTracking)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetCallHubTracking )( 
@@ -1910,7 +1910,7 @@ EXTERN_C const IID IID_ITTAPI2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateTAPIObjects )( 
             __RPC__in ITTAPI2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITTAPI, RegisterRequestRecipient)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RegisterRequestRecipient )( 
@@ -1950,25 +1950,25 @@ EXTERN_C const IID IID_ITTAPI2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventFilter )( 
             __RPC__in ITTAPI2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFilterMask);
+            _Out_  long *plFilterMask);
         
         DECLSPEC_XFGVIRT(ITTAPI2, get_Phones)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Phones )( 
             __RPC__in ITTAPI2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pPhones);
+            _Out_  VARIANT *pPhones);
         
         DECLSPEC_XFGVIRT(ITTAPI2, EnumeratePhones)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumeratePhones )( 
             __RPC__in ITTAPI2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPhone **ppEnumPhone);
+            _Out_  IEnumPhone **ppEnumPhone);
         
         DECLSPEC_XFGVIRT(ITTAPI2, CreateEmptyCollectionObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateEmptyCollectionObject )( 
             __RPC__in ITTAPI2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCollection2 **ppCollection);
+            _Out_  ITCollection2 **ppCollection);
         
         END_INTERFACE
     } ITTAPI2Vtbl;
@@ -2092,13 +2092,13 @@ EXTERN_C const IID IID_ITMediaSupport;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypes) = 0;
+            _Out_  long *plMediaTypes) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE QueryMediaType( 
             /* [annotation][in] */ 
             _In_  long lMediaType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSupport) = 0;
+            _Out_  VARIANT_BOOL *pfSupport) = 0;
         
     };
     
@@ -2178,7 +2178,7 @@ EXTERN_C const IID IID_ITMediaSupport;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaTypes )( 
             __RPC__in ITMediaSupport * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypes);
+            _Out_  long *plMediaTypes);
         
         DECLSPEC_XFGVIRT(ITMediaSupport, QueryMediaType)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *QueryMediaType )( 
@@ -2186,7 +2186,7 @@ EXTERN_C const IID IID_ITMediaSupport;
             /* [annotation][in] */ 
             _In_  long lMediaType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSupport);
+            _Out_  VARIANT_BOOL *pfSupport);
         
         END_INTERFACE
     } ITMediaSupportVtbl;
@@ -2258,31 +2258,31 @@ EXTERN_C const IID IID_ITPluggableTerminalClassInfo;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pName) = 0;
+            _Out_  BSTR *pName) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Company( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCompany) = 0;
+            _Out_  BSTR *pCompany) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Version( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVersion) = 0;
+            _Out_  BSTR *pVersion) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_TerminalClass( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pTerminalClass) = 0;
+            _Out_  BSTR *pTerminalClass) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CLSID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCLSID) = 0;
+            _Out_  BSTR *pCLSID) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Direction( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_DIRECTION *pDirection) = 0;
+            _Out_  TERMINAL_DIRECTION *pDirection) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_MediaTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pMediaTypes) = 0;
+            _Out_  long *pMediaTypes) = 0;
         
     };
     
@@ -2362,43 +2362,43 @@ EXTERN_C const IID IID_ITPluggableTerminalClassInfo;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ITPluggableTerminalClassInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pName);
+            _Out_  BSTR *pName);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalClassInfo, get_Company)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Company )( 
             __RPC__in ITPluggableTerminalClassInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCompany);
+            _Out_  BSTR *pCompany);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalClassInfo, get_Version)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Version )( 
             __RPC__in ITPluggableTerminalClassInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVersion);
+            _Out_  BSTR *pVersion);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalClassInfo, get_TerminalClass)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_TerminalClass )( 
             __RPC__in ITPluggableTerminalClassInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pTerminalClass);
+            _Out_  BSTR *pTerminalClass);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalClassInfo, get_CLSID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in ITPluggableTerminalClassInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCLSID);
+            _Out_  BSTR *pCLSID);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalClassInfo, get_Direction)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Direction )( 
             __RPC__in ITPluggableTerminalClassInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_DIRECTION *pDirection);
+            _Out_  TERMINAL_DIRECTION *pDirection);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalClassInfo, get_MediaTypes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MediaTypes )( 
             __RPC__in ITPluggableTerminalClassInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pMediaTypes);
+            _Out_  long *pMediaTypes);
         
         END_INTERFACE
     } ITPluggableTerminalClassInfoVtbl;
@@ -2485,11 +2485,11 @@ EXTERN_C const IID IID_ITPluggableTerminalSuperclassInfo;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pName) = 0;
+            _Out_  BSTR *pName) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CLSID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCLSID) = 0;
+            _Out_  BSTR *pCLSID) = 0;
         
     };
     
@@ -2569,13 +2569,13 @@ EXTERN_C const IID IID_ITPluggableTerminalSuperclassInfo;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ITPluggableTerminalSuperclassInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pName);
+            _Out_  BSTR *pName);
         
         DECLSPEC_XFGVIRT(ITPluggableTerminalSuperclassInfo, get_CLSID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in ITPluggableTerminalSuperclassInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCLSID);
+            _Out_  BSTR *pCLSID);
         
         END_INTERFACE
     } ITPluggableTerminalSuperclassInfoVtbl;
@@ -2647,19 +2647,19 @@ EXTERN_C const IID IID_ITTerminalSupport;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StaticTerminals( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateStaticTerminals( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminal **ppTerminalEnumerator) = 0;
+            _Out_  IEnumTerminal **ppTerminalEnumerator) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DynamicTerminalClasses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateDynamicTerminalClasses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminalClass **ppTerminalClassEnumerator) = 0;
+            _Out_  IEnumTerminalClass **ppTerminalClassEnumerator) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateTerminal( 
             /* [annotation][in] */ 
@@ -2669,7 +2669,7 @@ EXTERN_C const IID IID_ITTerminalSupport;
             /* [annotation][in] */ 
             _In_  TERMINAL_DIRECTION Direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal) = 0;
+            _Out_  ITTerminal **ppTerminal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetDefaultStaticTerminal( 
             /* [annotation][in] */ 
@@ -2677,7 +2677,7 @@ EXTERN_C const IID IID_ITTerminalSupport;
             /* [annotation][in] */ 
             _In_  TERMINAL_DIRECTION Direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal) = 0;
+            _Out_  ITTerminal **ppTerminal) = 0;
         
     };
     
@@ -2757,25 +2757,25 @@ EXTERN_C const IID IID_ITTerminalSupport;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StaticTerminals )( 
             __RPC__in ITTerminalSupport * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport, EnumerateStaticTerminals)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateStaticTerminals )( 
             __RPC__in ITTerminalSupport * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminal **ppTerminalEnumerator);
+            _Out_  IEnumTerminal **ppTerminalEnumerator);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport, get_DynamicTerminalClasses)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DynamicTerminalClasses )( 
             __RPC__in ITTerminalSupport * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport, EnumerateDynamicTerminalClasses)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateDynamicTerminalClasses )( 
             __RPC__in ITTerminalSupport * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminalClass **ppTerminalClassEnumerator);
+            _Out_  IEnumTerminalClass **ppTerminalClassEnumerator);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport, CreateTerminal)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTerminal )( 
@@ -2787,7 +2787,7 @@ EXTERN_C const IID IID_ITTerminalSupport;
             /* [annotation][in] */ 
             _In_  TERMINAL_DIRECTION Direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal);
+            _Out_  ITTerminal **ppTerminal);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport, GetDefaultStaticTerminal)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetDefaultStaticTerminal )( 
@@ -2797,7 +2797,7 @@ EXTERN_C const IID IID_ITTerminalSupport;
             /* [annotation][in] */ 
             _In_  TERMINAL_DIRECTION Direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal);
+            _Out_  ITTerminal **ppTerminal);
         
         END_INTERFACE
     } ITTerminalSupportVtbl;
@@ -2881,11 +2881,11 @@ EXTERN_C const IID IID_ITTerminalSupport2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PluggableSuperclasses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumeratePluggableSuperclasses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPluggableSuperclassInfo **ppSuperclassEnumerator) = 0;
+            _Out_  IEnumPluggableSuperclassInfo **ppSuperclassEnumerator) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PluggableTerminalClasses( 
             /* [annotation][in] */ 
@@ -2893,7 +2893,7 @@ EXTERN_C const IID IID_ITTerminalSupport2;
             /* [annotation][in] */ 
             _In_  long lMediaType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumeratePluggableTerminalClasses( 
             /* [annotation][in] */ 
@@ -2901,7 +2901,7 @@ EXTERN_C const IID IID_ITTerminalSupport2;
             /* [annotation][in] */ 
             _In_  long lMediaType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPluggableTerminalClassInfo **ppClassEnumerator) = 0;
+            _Out_  IEnumPluggableTerminalClassInfo **ppClassEnumerator) = 0;
         
     };
     
@@ -2981,25 +2981,25 @@ EXTERN_C const IID IID_ITTerminalSupport2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StaticTerminals )( 
             __RPC__in ITTerminalSupport2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport, EnumerateStaticTerminals)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateStaticTerminals )( 
             __RPC__in ITTerminalSupport2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminal **ppTerminalEnumerator);
+            _Out_  IEnumTerminal **ppTerminalEnumerator);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport, get_DynamicTerminalClasses)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DynamicTerminalClasses )( 
             __RPC__in ITTerminalSupport2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport, EnumerateDynamicTerminalClasses)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateDynamicTerminalClasses )( 
             __RPC__in ITTerminalSupport2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminalClass **ppTerminalClassEnumerator);
+            _Out_  IEnumTerminalClass **ppTerminalClassEnumerator);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport, CreateTerminal)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTerminal )( 
@@ -3011,7 +3011,7 @@ EXTERN_C const IID IID_ITTerminalSupport2;
             /* [annotation][in] */ 
             _In_  TERMINAL_DIRECTION Direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal);
+            _Out_  ITTerminal **ppTerminal);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport, GetDefaultStaticTerminal)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetDefaultStaticTerminal )( 
@@ -3021,19 +3021,19 @@ EXTERN_C const IID IID_ITTerminalSupport2;
             /* [annotation][in] */ 
             _In_  TERMINAL_DIRECTION Direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal);
+            _Out_  ITTerminal **ppTerminal);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport2, get_PluggableSuperclasses)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PluggableSuperclasses )( 
             __RPC__in ITTerminalSupport2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport2, EnumeratePluggableSuperclasses)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumeratePluggableSuperclasses )( 
             __RPC__in ITTerminalSupport2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPluggableSuperclassInfo **ppSuperclassEnumerator);
+            _Out_  IEnumPluggableSuperclassInfo **ppSuperclassEnumerator);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport2, get_PluggableTerminalClasses)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PluggableTerminalClasses )( 
@@ -3043,7 +3043,7 @@ EXTERN_C const IID IID_ITTerminalSupport2;
             /* [annotation][in] */ 
             _In_  long lMediaType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITTerminalSupport2, EnumeratePluggableTerminalClasses)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumeratePluggableTerminalClasses )( 
@@ -3053,7 +3053,7 @@ EXTERN_C const IID IID_ITTerminalSupport2;
             /* [annotation][in] */ 
             _In_  long lMediaType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPluggableTerminalClassInfo **ppClassEnumerator);
+            _Out_  IEnumPluggableTerminalClassInfo **ppClassEnumerator);
         
         END_INTERFACE
     } ITTerminalSupport2Vtbl;
@@ -3150,19 +3150,19 @@ EXTERN_C const IID IID_ITAddress;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ADDRESS_STATE *pAddressState) = 0;
+            _Out_  ADDRESS_STATE *pAddressState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AddressName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName) = 0;
+            _Out_  BSTR *ppName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ServiceProviderName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName) = 0;
+            _Out_  BSTR *ppName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TAPIObject( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTAPI **ppTapiObject) = 0;
+            _Out_  ITTAPI **ppTapiObject) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateCall( 
             /* [annotation][in] */ 
@@ -3172,23 +3172,23 @@ EXTERN_C const IID IID_ITAddress;
             /* [annotation][in] */ 
             _In_  long lMediaTypes,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITBasicCallControl **ppCall) = 0;
+            _Out_  ITBasicCallControl **ppCall) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Calls( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateCalls( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCall **ppCallEnum) = 0;
+            _Out_  IEnumCall **ppCallEnum) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DialableAddress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pDialableAddress) = 0;
+            _Out_  BSTR *pDialableAddress) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateForwardInfoObject( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITForwardInformation **ppForwardInfo) = 0;
+            _Out_  ITForwardInformation **ppForwardInfo) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Forward( 
             /* [annotation][in] */ 
@@ -3198,7 +3198,7 @@ EXTERN_C const IID IID_ITAddress;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentForwardInfo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITForwardInformation **ppForwardInfo) = 0;
+            _Out_  ITForwardInformation **ppForwardInfo) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MessageWaiting( 
             /* [annotation][in] */ 
@@ -3206,7 +3206,7 @@ EXTERN_C const IID IID_ITAddress;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MessageWaiting( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMessageWaiting) = 0;
+            _Out_  VARIANT_BOOL *pfMessageWaiting) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DoNotDisturb( 
             /* [annotation][in] */ 
@@ -3214,7 +3214,7 @@ EXTERN_C const IID IID_ITAddress;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DoNotDisturb( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfDoNotDisturb) = 0;
+            _Out_  VARIANT_BOOL *pfDoNotDisturb) = 0;
         
     };
     
@@ -3294,25 +3294,25 @@ EXTERN_C const IID IID_ITAddress;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in ITAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ADDRESS_STATE *pAddressState);
+            _Out_  ADDRESS_STATE *pAddressState);
         
         DECLSPEC_XFGVIRT(ITAddress, get_AddressName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AddressName )( 
             __RPC__in ITAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName);
+            _Out_  BSTR *ppName);
         
         DECLSPEC_XFGVIRT(ITAddress, get_ServiceProviderName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceProviderName )( 
             __RPC__in ITAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName);
+            _Out_  BSTR *ppName);
         
         DECLSPEC_XFGVIRT(ITAddress, get_TAPIObject)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TAPIObject )( 
             __RPC__in ITAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTAPI **ppTapiObject);
+            _Out_  ITTAPI **ppTapiObject);
         
         DECLSPEC_XFGVIRT(ITAddress, CreateCall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateCall )( 
@@ -3324,31 +3324,31 @@ EXTERN_C const IID IID_ITAddress;
             /* [annotation][in] */ 
             _In_  long lMediaTypes,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITBasicCallControl **ppCall);
+            _Out_  ITBasicCallControl **ppCall);
         
         DECLSPEC_XFGVIRT(ITAddress, get_Calls)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Calls )( 
             __RPC__in ITAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITAddress, EnumerateCalls)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateCalls )( 
             __RPC__in ITAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCall **ppCallEnum);
+            _Out_  IEnumCall **ppCallEnum);
         
         DECLSPEC_XFGVIRT(ITAddress, get_DialableAddress)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DialableAddress )( 
             __RPC__in ITAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pDialableAddress);
+            _Out_  BSTR *pDialableAddress);
         
         DECLSPEC_XFGVIRT(ITAddress, CreateForwardInfoObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateForwardInfoObject )( 
             __RPC__in ITAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITForwardInformation **ppForwardInfo);
+            _Out_  ITForwardInformation **ppForwardInfo);
         
         DECLSPEC_XFGVIRT(ITAddress, Forward)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Forward )( 
@@ -3362,7 +3362,7 @@ EXTERN_C const IID IID_ITAddress;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentForwardInfo )( 
             __RPC__in ITAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITForwardInformation **ppForwardInfo);
+            _Out_  ITForwardInformation **ppForwardInfo);
         
         DECLSPEC_XFGVIRT(ITAddress, put_MessageWaiting)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MessageWaiting )( 
@@ -3374,7 +3374,7 @@ EXTERN_C const IID IID_ITAddress;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MessageWaiting )( 
             __RPC__in ITAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMessageWaiting);
+            _Out_  VARIANT_BOOL *pfMessageWaiting);
         
         DECLSPEC_XFGVIRT(ITAddress, put_DoNotDisturb)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DoNotDisturb )( 
@@ -3386,7 +3386,7 @@ EXTERN_C const IID IID_ITAddress;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DoNotDisturb )( 
             __RPC__in ITAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfDoNotDisturb);
+            _Out_  VARIANT_BOOL *pfDoNotDisturb);
         
         END_INTERFACE
     } ITAddressVtbl;
@@ -3497,25 +3497,25 @@ EXTERN_C const IID IID_ITAddress2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Phones( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pPhones) = 0;
+            _Out_  VARIANT *pPhones) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumeratePhones( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPhone **ppEnumPhone) = 0;
+            _Out_  IEnumPhone **ppEnumPhone) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetPhoneFromTerminal( 
             /* [annotation][in] */ 
             _In_  ITTerminal *pTerminal,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITPhone **ppPhone) = 0;
+            _Out_  ITPhone **ppPhone) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PreferredPhones( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pPhones) = 0;
+            _Out_  VARIANT *pPhones) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumeratePreferredPhones( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPhone **ppEnumPhone) = 0;
+            _Out_  IEnumPhone **ppEnumPhone) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventFilter( 
             /* [annotation][in] */ 
@@ -3523,7 +3523,7 @@ EXTERN_C const IID IID_ITAddress2;
             /* [annotation][in] */ 
             _In_  long lSubEvent,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pEnable) = 0;
+            _Out_  VARIANT_BOOL *pEnable) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_EventFilter( 
             /* [annotation][in] */ 
@@ -3553,7 +3553,7 @@ EXTERN_C const IID IID_ITAddress2;
             /* [annotation][in] */ 
             _In_  long lHighVersion,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plExtVersion) = 0;
+            _Out_  long *plExtVersion) = 0;
         
     };
     
@@ -3633,25 +3633,25 @@ EXTERN_C const IID IID_ITAddress2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ADDRESS_STATE *pAddressState);
+            _Out_  ADDRESS_STATE *pAddressState);
         
         DECLSPEC_XFGVIRT(ITAddress, get_AddressName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AddressName )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName);
+            _Out_  BSTR *ppName);
         
         DECLSPEC_XFGVIRT(ITAddress, get_ServiceProviderName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceProviderName )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName);
+            _Out_  BSTR *ppName);
         
         DECLSPEC_XFGVIRT(ITAddress, get_TAPIObject)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TAPIObject )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTAPI **ppTapiObject);
+            _Out_  ITTAPI **ppTapiObject);
         
         DECLSPEC_XFGVIRT(ITAddress, CreateCall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateCall )( 
@@ -3663,31 +3663,31 @@ EXTERN_C const IID IID_ITAddress2;
             /* [annotation][in] */ 
             _In_  long lMediaTypes,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITBasicCallControl **ppCall);
+            _Out_  ITBasicCallControl **ppCall);
         
         DECLSPEC_XFGVIRT(ITAddress, get_Calls)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Calls )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITAddress, EnumerateCalls)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateCalls )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCall **ppCallEnum);
+            _Out_  IEnumCall **ppCallEnum);
         
         DECLSPEC_XFGVIRT(ITAddress, get_DialableAddress)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DialableAddress )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pDialableAddress);
+            _Out_  BSTR *pDialableAddress);
         
         DECLSPEC_XFGVIRT(ITAddress, CreateForwardInfoObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateForwardInfoObject )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITForwardInformation **ppForwardInfo);
+            _Out_  ITForwardInformation **ppForwardInfo);
         
         DECLSPEC_XFGVIRT(ITAddress, Forward)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Forward )( 
@@ -3701,7 +3701,7 @@ EXTERN_C const IID IID_ITAddress2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentForwardInfo )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITForwardInformation **ppForwardInfo);
+            _Out_  ITForwardInformation **ppForwardInfo);
         
         DECLSPEC_XFGVIRT(ITAddress, put_MessageWaiting)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MessageWaiting )( 
@@ -3713,7 +3713,7 @@ EXTERN_C const IID IID_ITAddress2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MessageWaiting )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMessageWaiting);
+            _Out_  VARIANT_BOOL *pfMessageWaiting);
         
         DECLSPEC_XFGVIRT(ITAddress, put_DoNotDisturb)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DoNotDisturb )( 
@@ -3725,19 +3725,19 @@ EXTERN_C const IID IID_ITAddress2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DoNotDisturb )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfDoNotDisturb);
+            _Out_  VARIANT_BOOL *pfDoNotDisturb);
         
         DECLSPEC_XFGVIRT(ITAddress2, get_Phones)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Phones )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pPhones);
+            _Out_  VARIANT *pPhones);
         
         DECLSPEC_XFGVIRT(ITAddress2, EnumeratePhones)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumeratePhones )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPhone **ppEnumPhone);
+            _Out_  IEnumPhone **ppEnumPhone);
         
         DECLSPEC_XFGVIRT(ITAddress2, GetPhoneFromTerminal)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetPhoneFromTerminal )( 
@@ -3745,19 +3745,19 @@ EXTERN_C const IID IID_ITAddress2;
             /* [annotation][in] */ 
             _In_  ITTerminal *pTerminal,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITPhone **ppPhone);
+            _Out_  ITPhone **ppPhone);
         
         DECLSPEC_XFGVIRT(ITAddress2, get_PreferredPhones)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredPhones )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pPhones);
+            _Out_  VARIANT *pPhones);
         
         DECLSPEC_XFGVIRT(ITAddress2, EnumeratePreferredPhones)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumeratePreferredPhones )( 
             __RPC__in ITAddress2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPhone **ppEnumPhone);
+            _Out_  IEnumPhone **ppEnumPhone);
         
         DECLSPEC_XFGVIRT(ITAddress2, get_EventFilter)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventFilter )( 
@@ -3767,7 +3767,7 @@ EXTERN_C const IID IID_ITAddress2;
             /* [annotation][in] */ 
             _In_  long lSubEvent,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pEnable);
+            _Out_  VARIANT_BOOL *pEnable);
         
         DECLSPEC_XFGVIRT(ITAddress2, put_EventFilter)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EventFilter )( 
@@ -3805,7 +3805,7 @@ EXTERN_C const IID IID_ITAddress2;
             /* [annotation][in] */ 
             _In_  long lHighVersion,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plExtVersion);
+            _Out_  long *plExtVersion);
         
         END_INTERFACE
     } ITAddress2Vtbl;
@@ -3949,37 +3949,37 @@ EXTERN_C const IID IID_ITAddressCapabilities;
             /* [annotation][in] */ 
             _In_  ADDRESS_CAPABILITY AddressCap,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCapability) = 0;
+            _Out_  long *plCapability) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AddressCapabilityString( 
             /* [annotation][in] */ 
             _In_  ADDRESS_CAPABILITY_STRING AddressCapString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCapabilityString) = 0;
+            _Out_  BSTR *ppCapabilityString) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallTreatments( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateCallTreatments( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumBstr **ppEnumCallTreatment) = 0;
+            _Out_  IEnumBstr **ppEnumCallTreatment) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CompletionMessages( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateCompletionMessages( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumBstr **ppEnumCompletionMessage) = 0;
+            _Out_  IEnumBstr **ppEnumCompletionMessage) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DeviceClasses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateDeviceClasses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumBstr **ppEnumDeviceClass) = 0;
+            _Out_  IEnumBstr **ppEnumDeviceClass) = 0;
         
     };
     
@@ -4061,7 +4061,7 @@ EXTERN_C const IID IID_ITAddressCapabilities;
             /* [annotation][in] */ 
             _In_  ADDRESS_CAPABILITY AddressCap,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCapability);
+            _Out_  long *plCapability);
         
         DECLSPEC_XFGVIRT(ITAddressCapabilities, get_AddressCapabilityString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AddressCapabilityString )( 
@@ -4069,43 +4069,43 @@ EXTERN_C const IID IID_ITAddressCapabilities;
             /* [annotation][in] */ 
             _In_  ADDRESS_CAPABILITY_STRING AddressCapString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCapabilityString);
+            _Out_  BSTR *ppCapabilityString);
         
         DECLSPEC_XFGVIRT(ITAddressCapabilities, get_CallTreatments)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallTreatments )( 
             __RPC__in ITAddressCapabilities * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITAddressCapabilities, EnumerateCallTreatments)
         /* [hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateCallTreatments )( 
             __RPC__in ITAddressCapabilities * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumBstr **ppEnumCallTreatment);
+            _Out_  IEnumBstr **ppEnumCallTreatment);
         
         DECLSPEC_XFGVIRT(ITAddressCapabilities, get_CompletionMessages)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CompletionMessages )( 
             __RPC__in ITAddressCapabilities * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITAddressCapabilities, EnumerateCompletionMessages)
         /* [hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateCompletionMessages )( 
             __RPC__in ITAddressCapabilities * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumBstr **ppEnumCompletionMessage);
+            _Out_  IEnumBstr **ppEnumCompletionMessage);
         
         DECLSPEC_XFGVIRT(ITAddressCapabilities, get_DeviceClasses)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceClasses )( 
             __RPC__in ITAddressCapabilities * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITAddressCapabilities, EnumerateDeviceClasses)
         /* [hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateDeviceClasses )( 
             __RPC__in ITAddressCapabilities * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumBstr **ppEnumDeviceClass);
+            _Out_  IEnumBstr **ppEnumDeviceClass);
         
         END_INTERFACE
     } ITAddressCapabilitiesVtbl;
@@ -4201,41 +4201,41 @@ EXTERN_C const IID IID_ITPhone;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Addresses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pAddresses) = 0;
+            _Out_  VARIANT *pAddresses) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateAddresses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumAddress **ppEnumAddress) = 0;
+            _Out_  IEnumAddress **ppEnumAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PhoneCapsLong( 
             /* [annotation][in] */ 
             _In_  PHONECAPS_LONG pclCap,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCapability) = 0;
+            _Out_  long *plCapability) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PhoneCapsString( 
             /* [annotation][in] */ 
             _In_  PHONECAPS_STRING pcsCap,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCapability) = 0;
+            _Out_  BSTR *ppCapability) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Terminals( 
             /* [annotation][in] */ 
             _In_  ITAddress *pAddress,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pTerminals) = 0;
+            _Out_  VARIANT *pTerminals) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateTerminals( 
             /* [annotation][in] */ 
             _In_  ITAddress *pAddress,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminal **ppEnumTerminal) = 0;
+            _Out_  IEnumTerminal **ppEnumTerminal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ButtonMode( 
             /* [annotation][in] */ 
             _In_  long lButtonID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_BUTTON_MODE *pButtonMode) = 0;
+            _Out_  PHONE_BUTTON_MODE *pButtonMode) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ButtonMode( 
             /* [annotation][in] */ 
@@ -4247,7 +4247,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  long lButtonID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_BUTTON_FUNCTION *pButtonFunction) = 0;
+            _Out_  PHONE_BUTTON_FUNCTION *pButtonFunction) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ButtonFunction( 
             /* [annotation][in] */ 
@@ -4259,7 +4259,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  long lButtonID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppButtonText) = 0;
+            _Out_  BSTR *ppButtonText) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ButtonText( 
             /* [annotation][in] */ 
@@ -4271,13 +4271,13 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  long lButtonID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_BUTTON_STATE *pButtonState) = 0;
+            _Out_  PHONE_BUTTON_STATE *pButtonState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_HookSwitchState( 
             /* [annotation][in] */ 
             _In_  PHONE_HOOK_SWITCH_DEVICE HookSwitchDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_HOOK_SWITCH_STATE *pHookSwitchState) = 0;
+            _Out_  PHONE_HOOK_SWITCH_STATE *pHookSwitchState) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_HookSwitchState( 
             /* [annotation][in] */ 
@@ -4291,7 +4291,7 @@ EXTERN_C const IID IID_ITPhone;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RingMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRingMode) = 0;
+            _Out_  long *plRingMode) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_RingVolume( 
             /* [annotation][in] */ 
@@ -4299,11 +4299,11 @@ EXTERN_C const IID IID_ITPhone;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RingVolume( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRingVolume) = 0;
+            _Out_  long *plRingVolume) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Privilege( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_PRIVILEGE *pPrivilege) = 0;
+            _Out_  PHONE_PRIVILEGE *pPrivilege) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE GetPhoneCapsBuffer( 
             /* [annotation][in] */ 
@@ -4317,13 +4317,13 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  PHONECAPS_BUFFER pcbCaps,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVarBuffer) = 0;
+            _Out_  VARIANT *pVarBuffer) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LampMode( 
             /* [annotation][in] */ 
             _In_  long lLampID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_LAMP_MODE *pLampMode) = 0;
+            _Out_  PHONE_LAMP_MODE *pLampMode) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LampMode( 
             /* [annotation][in] */ 
@@ -4333,7 +4333,7 @@ EXTERN_C const IID IID_ITPhone;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Display( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDisplay) = 0;
+            _Out_  BSTR *pbstrDisplay) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetDisplay( 
             /* [annotation][in] */ 
@@ -4345,11 +4345,11 @@ EXTERN_C const IID IID_ITPhone;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PreferredAddresses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pAddresses) = 0;
+            _Out_  VARIANT *pAddresses) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumeratePreferredAddresses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumAddress **ppEnumAddress) = 0;
+            _Out_  IEnumAddress **ppEnumAddress) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE DeviceSpecific( 
             /* [annotation][in] */ 
@@ -4367,7 +4367,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  long lHighVersion,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plExtVersion) = 0;
+            _Out_  long *plExtVersion) = 0;
         
     };
     
@@ -4457,13 +4457,13 @@ EXTERN_C const IID IID_ITPhone;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Addresses )( 
             __RPC__in ITPhone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pAddresses);
+            _Out_  VARIANT *pAddresses);
         
         DECLSPEC_XFGVIRT(ITPhone, EnumerateAddresses)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateAddresses )( 
             __RPC__in ITPhone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumAddress **ppEnumAddress);
+            _Out_  IEnumAddress **ppEnumAddress);
         
         DECLSPEC_XFGVIRT(ITPhone, get_PhoneCapsLong)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PhoneCapsLong )( 
@@ -4471,7 +4471,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  PHONECAPS_LONG pclCap,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCapability);
+            _Out_  long *plCapability);
         
         DECLSPEC_XFGVIRT(ITPhone, get_PhoneCapsString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PhoneCapsString )( 
@@ -4479,7 +4479,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  PHONECAPS_STRING pcsCap,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCapability);
+            _Out_  BSTR *ppCapability);
         
         DECLSPEC_XFGVIRT(ITPhone, get_Terminals)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Terminals )( 
@@ -4487,7 +4487,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  ITAddress *pAddress,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pTerminals);
+            _Out_  VARIANT *pTerminals);
         
         DECLSPEC_XFGVIRT(ITPhone, EnumerateTerminals)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateTerminals )( 
@@ -4495,7 +4495,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  ITAddress *pAddress,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminal **ppEnumTerminal);
+            _Out_  IEnumTerminal **ppEnumTerminal);
         
         DECLSPEC_XFGVIRT(ITPhone, get_ButtonMode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ButtonMode )( 
@@ -4503,7 +4503,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  long lButtonID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_BUTTON_MODE *pButtonMode);
+            _Out_  PHONE_BUTTON_MODE *pButtonMode);
         
         DECLSPEC_XFGVIRT(ITPhone, put_ButtonMode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ButtonMode )( 
@@ -4519,7 +4519,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  long lButtonID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_BUTTON_FUNCTION *pButtonFunction);
+            _Out_  PHONE_BUTTON_FUNCTION *pButtonFunction);
         
         DECLSPEC_XFGVIRT(ITPhone, put_ButtonFunction)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ButtonFunction )( 
@@ -4535,7 +4535,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  long lButtonID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppButtonText);
+            _Out_  BSTR *ppButtonText);
         
         DECLSPEC_XFGVIRT(ITPhone, put_ButtonText)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ButtonText )( 
@@ -4551,7 +4551,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  long lButtonID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_BUTTON_STATE *pButtonState);
+            _Out_  PHONE_BUTTON_STATE *pButtonState);
         
         DECLSPEC_XFGVIRT(ITPhone, get_HookSwitchState)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_HookSwitchState )( 
@@ -4559,7 +4559,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  PHONE_HOOK_SWITCH_DEVICE HookSwitchDevice,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_HOOK_SWITCH_STATE *pHookSwitchState);
+            _Out_  PHONE_HOOK_SWITCH_STATE *pHookSwitchState);
         
         DECLSPEC_XFGVIRT(ITPhone, put_HookSwitchState)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_HookSwitchState )( 
@@ -4579,7 +4579,7 @@ EXTERN_C const IID IID_ITPhone;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RingMode )( 
             __RPC__in ITPhone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRingMode);
+            _Out_  long *plRingMode);
         
         DECLSPEC_XFGVIRT(ITPhone, put_RingVolume)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_RingVolume )( 
@@ -4591,13 +4591,13 @@ EXTERN_C const IID IID_ITPhone;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RingVolume )( 
             __RPC__in ITPhone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRingVolume);
+            _Out_  long *plRingVolume);
         
         DECLSPEC_XFGVIRT(ITPhone, get_Privilege)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Privilege )( 
             __RPC__in ITPhone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_PRIVILEGE *pPrivilege);
+            _Out_  PHONE_PRIVILEGE *pPrivilege);
         
         DECLSPEC_XFGVIRT(ITPhone, GetPhoneCapsBuffer)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *GetPhoneCapsBuffer )( 
@@ -4615,7 +4615,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  PHONECAPS_BUFFER pcbCaps,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVarBuffer);
+            _Out_  VARIANT *pVarBuffer);
         
         DECLSPEC_XFGVIRT(ITPhone, get_LampMode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LampMode )( 
@@ -4623,7 +4623,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  long lLampID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_LAMP_MODE *pLampMode);
+            _Out_  PHONE_LAMP_MODE *pLampMode);
         
         DECLSPEC_XFGVIRT(ITPhone, put_LampMode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LampMode )( 
@@ -4637,7 +4637,7 @@ EXTERN_C const IID IID_ITPhone;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Display )( 
             __RPC__in ITPhone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDisplay);
+            _Out_  BSTR *pbstrDisplay);
         
         DECLSPEC_XFGVIRT(ITPhone, SetDisplay)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetDisplay )( 
@@ -4653,13 +4653,13 @@ EXTERN_C const IID IID_ITPhone;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredAddresses )( 
             __RPC__in ITPhone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pAddresses);
+            _Out_  VARIANT *pAddresses);
         
         DECLSPEC_XFGVIRT(ITPhone, EnumeratePreferredAddresses)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumeratePreferredAddresses )( 
             __RPC__in ITPhone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumAddress **ppEnumAddress);
+            _Out_  IEnumAddress **ppEnumAddress);
         
         DECLSPEC_XFGVIRT(ITPhone, DeviceSpecific)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *DeviceSpecific )( 
@@ -4683,7 +4683,7 @@ EXTERN_C const IID IID_ITPhone;
             /* [annotation][in] */ 
             _In_  long lHighVersion,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plExtVersion);
+            _Out_  long *plExtVersion);
         
         END_INTERFACE
     } ITPhoneVtbl;
@@ -4856,7 +4856,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Tone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_TONE *pTone) = 0;
+            _Out_  PHONE_TONE *pTone) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE StartRinger( 
             /* [annotation][in] */ 
@@ -4868,7 +4868,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Ringer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfRinging) = 0;
+            _Out_  VARIANT_BOOL *pfRinging) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PhoneHandlingEnabled( 
             /* [annotation][in] */ 
@@ -4876,7 +4876,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PhoneHandlingEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled) = 0;
+            _Out_  VARIANT_BOOL *pfEnabled) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AutoEndOfNumberTimeout( 
             /* [annotation][in] */ 
@@ -4884,7 +4884,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AutoEndOfNumberTimeout( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plTimeout) = 0;
+            _Out_  long *plTimeout) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AutoDialtone( 
             /* [annotation][in] */ 
@@ -4892,7 +4892,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AutoDialtone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled) = 0;
+            _Out_  VARIANT_BOOL *pfEnabled) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AutoStopTonesOnOnHook( 
             /* [annotation][in] */ 
@@ -4900,7 +4900,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AutoStopTonesOnOnHook( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled) = 0;
+            _Out_  VARIANT_BOOL *pfEnabled) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AutoStopRingOnOffHook( 
             /* [annotation][in] */ 
@@ -4908,7 +4908,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AutoStopRingOnOffHook( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled) = 0;
+            _Out_  VARIANT_BOOL *pfEnabled) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AutoKeypadTones( 
             /* [annotation][in] */ 
@@ -4916,7 +4916,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AutoKeypadTones( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled) = 0;
+            _Out_  VARIANT_BOOL *pfEnabled) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AutoKeypadTonesMinimumDuration( 
             /* [annotation][in] */ 
@@ -4924,7 +4924,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AutoKeypadTonesMinimumDuration( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plDuration) = 0;
+            _Out_  long *plDuration) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AutoVolumeControl( 
             /* [annotation][in] */ 
@@ -4932,7 +4932,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AutoVolumeControl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fEnabled) = 0;
+            _Out_  VARIANT_BOOL *fEnabled) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AutoVolumeControlStep( 
             /* [annotation][in] */ 
@@ -4940,7 +4940,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AutoVolumeControlStep( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStepSize) = 0;
+            _Out_  long *plStepSize) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AutoVolumeControlRepeatDelay( 
             /* [annotation][in] */ 
@@ -4948,7 +4948,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AutoVolumeControlRepeatDelay( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plDelay) = 0;
+            _Out_  long *plDelay) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AutoVolumeControlRepeatPeriod( 
             /* [annotation][in] */ 
@@ -4956,7 +4956,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AutoVolumeControlRepeatPeriod( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plPeriod) = 0;
+            _Out_  long *plPeriod) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SelectCall( 
             /* [annotation][in] */ 
@@ -4970,11 +4970,11 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateSelectedCalls( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCall **ppCallEnum) = 0;
+            _Out_  IEnumCall **ppCallEnum) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SelectedCalls( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
     };
     
@@ -5066,7 +5066,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Tone )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_TONE *pTone);
+            _Out_  PHONE_TONE *pTone);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, StartRinger)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *StartRinger )( 
@@ -5084,7 +5084,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Ringer )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfRinging);
+            _Out_  VARIANT_BOOL *pfRinging);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, put_PhoneHandlingEnabled)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PhoneHandlingEnabled )( 
@@ -5096,7 +5096,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PhoneHandlingEnabled )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, put_AutoEndOfNumberTimeout)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoEndOfNumberTimeout )( 
@@ -5108,7 +5108,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoEndOfNumberTimeout )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plTimeout);
+            _Out_  long *plTimeout);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, put_AutoDialtone)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoDialtone )( 
@@ -5120,7 +5120,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoDialtone )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, put_AutoStopTonesOnOnHook)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoStopTonesOnOnHook )( 
@@ -5132,7 +5132,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoStopTonesOnOnHook )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, put_AutoStopRingOnOffHook)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoStopRingOnOffHook )( 
@@ -5144,7 +5144,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoStopRingOnOffHook )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, put_AutoKeypadTones)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoKeypadTones )( 
@@ -5156,7 +5156,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoKeypadTones )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, put_AutoKeypadTonesMinimumDuration)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoKeypadTonesMinimumDuration )( 
@@ -5168,7 +5168,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoKeypadTonesMinimumDuration )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plDuration);
+            _Out_  long *plDuration);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, put_AutoVolumeControl)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoVolumeControl )( 
@@ -5180,7 +5180,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoVolumeControl )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fEnabled);
+            _Out_  VARIANT_BOOL *fEnabled);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, put_AutoVolumeControlStep)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoVolumeControlStep )( 
@@ -5192,7 +5192,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoVolumeControlStep )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStepSize);
+            _Out_  long *plStepSize);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, put_AutoVolumeControlRepeatDelay)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoVolumeControlRepeatDelay )( 
@@ -5204,7 +5204,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoVolumeControlRepeatDelay )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plDelay);
+            _Out_  long *plDelay);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, put_AutoVolumeControlRepeatPeriod)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoVolumeControlRepeatPeriod )( 
@@ -5216,7 +5216,7 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoVolumeControlRepeatPeriod )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plPeriod);
+            _Out_  long *plPeriod);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, SelectCall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SelectCall )( 
@@ -5236,13 +5236,13 @@ EXTERN_C const IID IID_ITAutomatedPhoneControl;
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateSelectedCalls )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCall **ppCallEnum);
+            _Out_  IEnumCall **ppCallEnum);
         
         DECLSPEC_XFGVIRT(ITAutomatedPhoneControl, get_SelectedCalls)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SelectedCalls )( 
             __RPC__in ITAutomatedPhoneControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         END_INTERFACE
     } ITAutomatedPhoneControlVtbl;
@@ -5450,7 +5450,7 @@ EXTERN_C const IID IID_ITBasicCallControl;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ParkIndirect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppNonDirAddress) = 0;
+            _Out_  BSTR *ppNonDirAddress) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Unpark( void) = 0;
         
@@ -5620,7 +5620,7 @@ EXTERN_C const IID IID_ITBasicCallControl;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ParkIndirect )( 
             __RPC__in ITBasicCallControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppNonDirAddress);
+            _Out_  BSTR *ppNonDirAddress);
         
         DECLSPEC_XFGVIRT(ITBasicCallControl, Unpark)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Unpark )( 
@@ -5774,25 +5774,25 @@ EXTERN_C const IID IID_ITCallInfo;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Address( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddress **ppAddress) = 0;
+            _Out_  ITAddress **ppAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_STATE *pCallState) = 0;
+            _Out_  CALL_STATE *pCallState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Privilege( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_PRIVILEGE *pPrivilege) = 0;
+            _Out_  CALL_PRIVILEGE *pPrivilege) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallHub( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallHub **ppCallHub) = 0;
+            _Out_  ITCallHub **ppCallHub) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallInfoLong( 
             /* [annotation][in] */ 
             _In_  CALLINFO_LONG CallInfoLong,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallInfoLongVal) = 0;
+            _Out_  long *plCallInfoLongVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CallInfoLong( 
             /* [annotation][in] */ 
@@ -5804,7 +5804,7 @@ EXTERN_C const IID IID_ITCallInfo;
             /* [annotation][in] */ 
             _In_  CALLINFO_STRING CallInfoString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCallInfoString) = 0;
+            _Out_  BSTR *ppCallInfoString) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CallInfoString( 
             /* [annotation][in] */ 
@@ -5816,7 +5816,7 @@ EXTERN_C const IID IID_ITCallInfo;
             /* [annotation][in] */ 
             _In_  CALLINFO_BUFFER CallInfoBuffer,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *ppCallInfoBuffer) = 0;
+            _Out_  VARIANT *ppCallInfoBuffer) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CallInfoBuffer( 
             /* [annotation][in] */ 
@@ -5920,25 +5920,25 @@ EXTERN_C const IID IID_ITCallInfo;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Address )( 
             __RPC__in ITCallInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddress **ppAddress);
+            _Out_  ITAddress **ppAddress);
         
         DECLSPEC_XFGVIRT(ITCallInfo, get_CallState)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallState )( 
             __RPC__in ITCallInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_STATE *pCallState);
+            _Out_  CALL_STATE *pCallState);
         
         DECLSPEC_XFGVIRT(ITCallInfo, get_Privilege)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Privilege )( 
             __RPC__in ITCallInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_PRIVILEGE *pPrivilege);
+            _Out_  CALL_PRIVILEGE *pPrivilege);
         
         DECLSPEC_XFGVIRT(ITCallInfo, get_CallHub)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallHub )( 
             __RPC__in ITCallInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallHub **ppCallHub);
+            _Out_  ITCallHub **ppCallHub);
         
         DECLSPEC_XFGVIRT(ITCallInfo, get_CallInfoLong)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallInfoLong )( 
@@ -5946,7 +5946,7 @@ EXTERN_C const IID IID_ITCallInfo;
             /* [annotation][in] */ 
             _In_  CALLINFO_LONG CallInfoLong,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallInfoLongVal);
+            _Out_  long *plCallInfoLongVal);
         
         DECLSPEC_XFGVIRT(ITCallInfo, put_CallInfoLong)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CallInfoLong )( 
@@ -5962,7 +5962,7 @@ EXTERN_C const IID IID_ITCallInfo;
             /* [annotation][in] */ 
             _In_  CALLINFO_STRING CallInfoString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCallInfoString);
+            _Out_  BSTR *ppCallInfoString);
         
         DECLSPEC_XFGVIRT(ITCallInfo, put_CallInfoString)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CallInfoString )( 
@@ -5978,7 +5978,7 @@ EXTERN_C const IID IID_ITCallInfo;
             /* [annotation][in] */ 
             _In_  CALLINFO_BUFFER CallInfoBuffer,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *ppCallInfoBuffer);
+            _Out_  VARIANT *ppCallInfoBuffer);
         
         DECLSPEC_XFGVIRT(ITCallInfo, put_CallInfoBuffer)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CallInfoBuffer )( 
@@ -6119,7 +6119,7 @@ EXTERN_C const IID IID_ITCallInfo2;
             /* [annotation][in] */ 
             _In_  long lSubEvent,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pEnable) = 0;
+            _Out_  VARIANT_BOOL *pEnable) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_EventFilter( 
             /* [annotation][in] */ 
@@ -6207,25 +6207,25 @@ EXTERN_C const IID IID_ITCallInfo2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Address )( 
             __RPC__in ITCallInfo2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddress **ppAddress);
+            _Out_  ITAddress **ppAddress);
         
         DECLSPEC_XFGVIRT(ITCallInfo, get_CallState)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallState )( 
             __RPC__in ITCallInfo2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_STATE *pCallState);
+            _Out_  CALL_STATE *pCallState);
         
         DECLSPEC_XFGVIRT(ITCallInfo, get_Privilege)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Privilege )( 
             __RPC__in ITCallInfo2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_PRIVILEGE *pPrivilege);
+            _Out_  CALL_PRIVILEGE *pPrivilege);
         
         DECLSPEC_XFGVIRT(ITCallInfo, get_CallHub)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallHub )( 
             __RPC__in ITCallInfo2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallHub **ppCallHub);
+            _Out_  ITCallHub **ppCallHub);
         
         DECLSPEC_XFGVIRT(ITCallInfo, get_CallInfoLong)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallInfoLong )( 
@@ -6233,7 +6233,7 @@ EXTERN_C const IID IID_ITCallInfo2;
             /* [annotation][in] */ 
             _In_  CALLINFO_LONG CallInfoLong,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallInfoLongVal);
+            _Out_  long *plCallInfoLongVal);
         
         DECLSPEC_XFGVIRT(ITCallInfo, put_CallInfoLong)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CallInfoLong )( 
@@ -6249,7 +6249,7 @@ EXTERN_C const IID IID_ITCallInfo2;
             /* [annotation][in] */ 
             _In_  CALLINFO_STRING CallInfoString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCallInfoString);
+            _Out_  BSTR *ppCallInfoString);
         
         DECLSPEC_XFGVIRT(ITCallInfo, put_CallInfoString)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CallInfoString )( 
@@ -6265,7 +6265,7 @@ EXTERN_C const IID IID_ITCallInfo2;
             /* [annotation][in] */ 
             _In_  CALLINFO_BUFFER CallInfoBuffer,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *ppCallInfoBuffer);
+            _Out_  VARIANT *ppCallInfoBuffer);
         
         DECLSPEC_XFGVIRT(ITCallInfo, put_CallInfoBuffer)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CallInfoBuffer )( 
@@ -6307,7 +6307,7 @@ EXTERN_C const IID IID_ITCallInfo2;
             /* [annotation][in] */ 
             _In_  long lSubEvent,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pEnable);
+            _Out_  VARIANT_BOOL *pEnable);
         
         DECLSPEC_XFGVIRT(ITCallInfo2, put_EventFilter)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EventFilter )( 
@@ -6429,27 +6429,27 @@ EXTERN_C const IID IID_ITTerminal;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName) = 0;
+            _Out_  BSTR *ppName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_STATE *pTerminalState) = 0;
+            _Out_  TERMINAL_STATE *pTerminalState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TerminalType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_TYPE *pType) = 0;
+            _Out_  TERMINAL_TYPE *pType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TerminalClass( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppTerminalClass) = 0;
+            _Out_  BSTR *ppTerminalClass) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaType) = 0;
+            _Out_  long *plMediaType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Direction( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_DIRECTION *pDirection) = 0;
+            _Out_  TERMINAL_DIRECTION *pDirection) = 0;
         
     };
     
@@ -6529,37 +6529,37 @@ EXTERN_C const IID IID_ITTerminal;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ITTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName);
+            _Out_  BSTR *ppName);
         
         DECLSPEC_XFGVIRT(ITTerminal, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in ITTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_STATE *pTerminalState);
+            _Out_  TERMINAL_STATE *pTerminalState);
         
         DECLSPEC_XFGVIRT(ITTerminal, get_TerminalType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TerminalType )( 
             __RPC__in ITTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_TYPE *pType);
+            _Out_  TERMINAL_TYPE *pType);
         
         DECLSPEC_XFGVIRT(ITTerminal, get_TerminalClass)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TerminalClass )( 
             __RPC__in ITTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppTerminalClass);
+            _Out_  BSTR *ppTerminalClass);
         
         DECLSPEC_XFGVIRT(ITTerminal, get_MediaType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaType )( 
             __RPC__in ITTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaType);
+            _Out_  long *plMediaType);
         
         DECLSPEC_XFGVIRT(ITTerminal, get_Direction)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Direction )( 
             __RPC__in ITTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_DIRECTION *pDirection);
+            _Out_  TERMINAL_DIRECTION *pDirection);
         
         END_INTERFACE
     } ITTerminalVtbl;
@@ -6643,11 +6643,11 @@ EXTERN_C const IID IID_ITMultiTrackTerminal;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TrackTerminals( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateTrackTerminals( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminal **ppEnumTerminal) = 0;
+            _Out_  IEnumTerminal **ppEnumTerminal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateTrackTerminal( 
             /* [annotation][in] */ 
@@ -6655,15 +6655,15 @@ EXTERN_C const IID IID_ITMultiTrackTerminal;
             /* [annotation][in] */ 
             _In_  TERMINAL_DIRECTION TerminalDirection,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal) = 0;
+            _Out_  ITTerminal **ppTerminal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaTypesInUse( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypesInUse) = 0;
+            _Out_  long *plMediaTypesInUse) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DirectionsInUse( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_DIRECTION *plDirectionsInUsed) = 0;
+            _Out_  TERMINAL_DIRECTION *plDirectionsInUsed) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RemoveTrackTerminal( 
             /* [annotation][in] */ 
@@ -6747,13 +6747,13 @@ EXTERN_C const IID IID_ITMultiTrackTerminal;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TrackTerminals )( 
             __RPC__in ITMultiTrackTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITMultiTrackTerminal, EnumerateTrackTerminals)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateTrackTerminals )( 
             __RPC__in ITMultiTrackTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminal **ppEnumTerminal);
+            _Out_  IEnumTerminal **ppEnumTerminal);
         
         DECLSPEC_XFGVIRT(ITMultiTrackTerminal, CreateTrackTerminal)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTrackTerminal )( 
@@ -6763,19 +6763,19 @@ EXTERN_C const IID IID_ITMultiTrackTerminal;
             /* [annotation][in] */ 
             _In_  TERMINAL_DIRECTION TerminalDirection,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal);
+            _Out_  ITTerminal **ppTerminal);
         
         DECLSPEC_XFGVIRT(ITMultiTrackTerminal, get_MediaTypesInUse)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaTypesInUse )( 
             __RPC__in ITMultiTrackTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaTypesInUse);
+            _Out_  long *plMediaTypesInUse);
         
         DECLSPEC_XFGVIRT(ITMultiTrackTerminal, get_DirectionsInUse)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DirectionsInUse )( 
             __RPC__in ITMultiTrackTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_DIRECTION *plDirectionsInUsed);
+            _Out_  TERMINAL_DIRECTION *plDirectionsInUsed);
         
         DECLSPEC_XFGVIRT(ITMultiTrackTerminal, RemoveTrackTerminal)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RemoveTrackTerminal )( 
@@ -6891,7 +6891,7 @@ EXTERN_C const IID IID_ITFileTrack;
     public:
         virtual /* [helpstring][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get_Format( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  AM_MEDIA_TYPE **ppmt) = 0;
+            _Out_  AM_MEDIA_TYPE **ppmt) = 0;
         
         virtual /* [helpstring][hidden][id][propput] */ HRESULT STDMETHODCALLTYPE put_Format( 
             /* [annotation][in] */ 
@@ -6899,11 +6899,11 @@ EXTERN_C const IID IID_ITFileTrack;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ControllingTerminal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppControllingTerminal) = 0;
+            _Out_  ITTerminal **ppControllingTerminal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AudioFormatForScripting( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITScriptableAudioFormat **ppAudioFormat) = 0;
+            _Out_  ITScriptableAudioFormat **ppAudioFormat) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AudioFormatForScripting( 
             /* [annotation][in] */ 
@@ -6911,7 +6911,7 @@ EXTERN_C const IID IID_ITFileTrack;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EmptyAudioFormatForScripting( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITScriptableAudioFormat **ppAudioFormat) = 0;
+            _Out_  ITScriptableAudioFormat **ppAudioFormat) = 0;
         
     };
     
@@ -6991,7 +6991,7 @@ EXTERN_C const IID IID_ITFileTrack;
         /* [helpstring][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Format )( 
             __RPC__in ITFileTrack * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AM_MEDIA_TYPE **ppmt);
+            _Out_  AM_MEDIA_TYPE **ppmt);
         
         DECLSPEC_XFGVIRT(ITFileTrack, put_Format)
         /* [helpstring][hidden][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Format )( 
@@ -7003,13 +7003,13 @@ EXTERN_C const IID IID_ITFileTrack;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControllingTerminal )( 
             __RPC__in ITFileTrack * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppControllingTerminal);
+            _Out_  ITTerminal **ppControllingTerminal);
         
         DECLSPEC_XFGVIRT(ITFileTrack, get_AudioFormatForScripting)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AudioFormatForScripting )( 
             __RPC__in ITFileTrack * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITScriptableAudioFormat **ppAudioFormat);
+            _Out_  ITScriptableAudioFormat **ppAudioFormat);
         
         DECLSPEC_XFGVIRT(ITFileTrack, put_AudioFormatForScripting)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AudioFormatForScripting )( 
@@ -7021,7 +7021,7 @@ EXTERN_C const IID IID_ITFileTrack;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EmptyAudioFormatForScripting )( 
             __RPC__in ITFileTrack * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITScriptableAudioFormat **ppAudioFormat);
+            _Out_  ITScriptableAudioFormat **ppAudioFormat);
         
         END_INTERFACE
     } ITFileTrackVtbl;
@@ -7109,7 +7109,7 @@ EXTERN_C const IID IID_ITMediaPlayback;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlayList( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANTARG *pPlayListVariant) = 0;
+            _Out_  VARIANTARG *pPlayListVariant) = 0;
         
     };
     
@@ -7195,7 +7195,7 @@ EXTERN_C const IID IID_ITMediaPlayback;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlayList )( 
             __RPC__in ITMediaPlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANTARG *pPlayListVariant);
+            _Out_  VARIANTARG *pPlayListVariant);
         
         END_INTERFACE
     } ITMediaPlaybackVtbl;
@@ -7271,7 +7271,7 @@ EXTERN_C const IID IID_ITMediaRecord;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FileName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFileName) = 0;
+            _Out_  BSTR *pbstrFileName) = 0;
         
     };
     
@@ -7357,7 +7357,7 @@ EXTERN_C const IID IID_ITMediaRecord;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileName )( 
             __RPC__in ITMediaRecord * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFileName);
+            _Out_  BSTR *pbstrFileName);
         
         END_INTERFACE
     } ITMediaRecordVtbl;
@@ -7435,7 +7435,7 @@ EXTERN_C const IID IID_ITMediaControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_MEDIA_STATE *pTerminalMediaState) = 0;
+            _Out_  TERMINAL_MEDIA_STATE *pTerminalMediaState) = 0;
         
     };
     
@@ -7527,7 +7527,7 @@ EXTERN_C const IID IID_ITMediaControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaState )( 
             __RPC__in ITMediaControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_MEDIA_STATE *pTerminalMediaState);
+            _Out_  TERMINAL_MEDIA_STATE *pTerminalMediaState);
         
         END_INTERFACE
     } ITMediaControlVtbl;
@@ -7609,7 +7609,7 @@ EXTERN_C const IID IID_ITBasicAudioTerminal;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Volume( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVolume) = 0;
+            _Out_  long *plVolume) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Balance( 
             /* [annotation][in] */ 
@@ -7617,7 +7617,7 @@ EXTERN_C const IID IID_ITBasicAudioTerminal;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Balance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plBalance) = 0;
+            _Out_  long *plBalance) = 0;
         
     };
     
@@ -7703,7 +7703,7 @@ EXTERN_C const IID IID_ITBasicAudioTerminal;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Volume )( 
             __RPC__in ITBasicAudioTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVolume);
+            _Out_  long *plVolume);
         
         DECLSPEC_XFGVIRT(ITBasicAudioTerminal, put_Balance)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Balance )( 
@@ -7715,7 +7715,7 @@ EXTERN_C const IID IID_ITBasicAudioTerminal;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Balance )( 
             __RPC__in ITBasicAudioTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plBalance);
+            _Out_  long *plBalance);
         
         END_INTERFACE
     } ITBasicAudioTerminalVtbl;
@@ -7793,7 +7793,7 @@ EXTERN_C const IID IID_ITStaticAudioTerminal;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WaveId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plWaveId) = 0;
+            _Out_  long *plWaveId) = 0;
         
     };
     
@@ -7873,7 +7873,7 @@ EXTERN_C const IID IID_ITStaticAudioTerminal;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WaveId )( 
             __RPC__in ITStaticAudioTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plWaveId);
+            _Out_  long *plWaveId);
         
         END_INTERFACE
     } ITStaticAudioTerminalVtbl;
@@ -7944,19 +7944,19 @@ EXTERN_C const IID IID_ITCallHub;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateCalls( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCall **ppEnumCall) = 0;
+            _Out_  IEnumCall **ppEnumCall) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Calls( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pCalls) = 0;
+            _Out_  VARIANT *pCalls) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NumCalls( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCalls) = 0;
+            _Out_  long *plCalls) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALLHUB_STATE *pState) = 0;
+            _Out_  CALLHUB_STATE *pState) = 0;
         
     };
     
@@ -8040,25 +8040,25 @@ EXTERN_C const IID IID_ITCallHub;
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateCalls )( 
             __RPC__in ITCallHub * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCall **ppEnumCall);
+            _Out_  IEnumCall **ppEnumCall);
         
         DECLSPEC_XFGVIRT(ITCallHub, get_Calls)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Calls )( 
             __RPC__in ITCallHub * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pCalls);
+            _Out_  VARIANT *pCalls);
         
         DECLSPEC_XFGVIRT(ITCallHub, get_NumCalls)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NumCalls )( 
             __RPC__in ITCallHub * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCalls);
+            _Out_  long *plCalls);
         
         DECLSPEC_XFGVIRT(ITCallHub, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in ITCallHub * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALLHUB_STATE *pState);
+            _Out_  CALLHUB_STATE *pState);
         
         END_INTERFACE
     } ITCallHubVtbl;
@@ -8276,23 +8276,23 @@ EXTERN_C const IID IID_ITPrivateEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Address( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddress **ppAddress) = 0;
+            _Out_  ITAddress **ppAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo) = 0;
+            _Out_  ITCallInfo **ppCallInfo) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallHub( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallHub **ppCallHub) = 0;
+            _Out_  ITCallHub **ppCallHub) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plEventCode) = 0;
+            _Out_  long *plEventCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventInterface( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **pEventInterface) = 0;
+            _Out_  IDispatch **pEventInterface) = 0;
         
     };
     
@@ -8372,31 +8372,31 @@ EXTERN_C const IID IID_ITPrivateEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Address )( 
             __RPC__in ITPrivateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddress **ppAddress);
+            _Out_  ITAddress **ppAddress);
         
         DECLSPEC_XFGVIRT(ITPrivateEvent, get_Call)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITPrivateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo);
+            _Out_  ITCallInfo **ppCallInfo);
         
         DECLSPEC_XFGVIRT(ITPrivateEvent, get_CallHub)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallHub )( 
             __RPC__in ITPrivateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallHub **ppCallHub);
+            _Out_  ITCallHub **ppCallHub);
         
         DECLSPEC_XFGVIRT(ITPrivateEvent, get_EventCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventCode )( 
             __RPC__in ITPrivateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plEventCode);
+            _Out_  long *plEventCode);
         
         DECLSPEC_XFGVIRT(ITPrivateEvent, get_EventInterface)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventInterface )( 
             __RPC__in ITPrivateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **pEventInterface);
+            _Out_  IDispatch **pEventInterface);
         
         END_INTERFACE
     } ITPrivateEventVtbl;
@@ -8904,17 +8904,17 @@ EXTERN_C const IID IID_ITLegacyCallMediaControl2;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateDetectToneObject( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITDetectTone **ppDetectTone) = 0;
+            _Out_  ITDetectTone **ppDetectTone) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateCustomToneObject( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCustomTone **ppCustomTone) = 0;
+            _Out_  ITCustomTone **ppCustomTone) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetIDAsVariant( 
             /* [annotation][in] */ 
             _In_  BSTR bstrDeviceClass,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVarDeviceID) = 0;
+            _Out_  VARIANT *pVarDeviceID) = 0;
         
     };
     
@@ -9094,13 +9094,13 @@ EXTERN_C const IID IID_ITLegacyCallMediaControl2;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateDetectToneObject )( 
             __RPC__in ITLegacyCallMediaControl2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITDetectTone **ppDetectTone);
+            _Out_  ITDetectTone **ppDetectTone);
         
         DECLSPEC_XFGVIRT(ITLegacyCallMediaControl2, CreateCustomToneObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateCustomToneObject )( 
             __RPC__in ITLegacyCallMediaControl2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCustomTone **ppCustomTone);
+            _Out_  ITCustomTone **ppCustomTone);
         
         DECLSPEC_XFGVIRT(ITLegacyCallMediaControl2, GetIDAsVariant)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetIDAsVariant )( 
@@ -9108,7 +9108,7 @@ EXTERN_C const IID IID_ITLegacyCallMediaControl2;
             /* [annotation][in] */ 
             _In_  BSTR bstrDeviceClass,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVarDeviceID);
+            _Out_  VARIANT *pVarDeviceID);
         
         END_INTERFACE
     } ITLegacyCallMediaControl2Vtbl;
@@ -9220,7 +9220,7 @@ EXTERN_C const IID IID_ITDetectTone;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AppSpecific( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plAppSpecific) = 0;
+            _Out_  long *plAppSpecific) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AppSpecific( 
             /* [annotation][in] */ 
@@ -9228,7 +9228,7 @@ EXTERN_C const IID IID_ITDetectTone;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Duration( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plDuration) = 0;
+            _Out_  long *plDuration) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Duration( 
             /* [annotation][in] */ 
@@ -9238,7 +9238,7 @@ EXTERN_C const IID IID_ITDetectTone;
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFrequency) = 0;
+            _Out_  long *plFrequency) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Frequency( 
             /* [annotation][in] */ 
@@ -9324,7 +9324,7 @@ EXTERN_C const IID IID_ITDetectTone;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AppSpecific )( 
             __RPC__in ITDetectTone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plAppSpecific);
+            _Out_  long *plAppSpecific);
         
         DECLSPEC_XFGVIRT(ITDetectTone, put_AppSpecific)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AppSpecific )( 
@@ -9336,7 +9336,7 @@ EXTERN_C const IID IID_ITDetectTone;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Duration )( 
             __RPC__in ITDetectTone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plDuration);
+            _Out_  long *plDuration);
         
         DECLSPEC_XFGVIRT(ITDetectTone, put_Duration)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Duration )( 
@@ -9350,7 +9350,7 @@ EXTERN_C const IID IID_ITDetectTone;
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFrequency);
+            _Out_  long *plFrequency);
         
         DECLSPEC_XFGVIRT(ITDetectTone, put_Frequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Frequency )( 
@@ -9442,7 +9442,7 @@ EXTERN_C const IID IID_ITCustomTone;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Frequency( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFrequency) = 0;
+            _Out_  long *plFrequency) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Frequency( 
             /* [annotation][in] */ 
@@ -9450,7 +9450,7 @@ EXTERN_C const IID IID_ITCustomTone;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CadenceOn( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCadenceOn) = 0;
+            _Out_  long *plCadenceOn) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CadenceOn( 
             /* [annotation][in] */ 
@@ -9458,7 +9458,7 @@ EXTERN_C const IID IID_ITCustomTone;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CadenceOff( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCadenceOff) = 0;
+            _Out_  long *plCadenceOff) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CadenceOff( 
             /* [annotation][in] */ 
@@ -9466,7 +9466,7 @@ EXTERN_C const IID IID_ITCustomTone;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Volume( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVolume) = 0;
+            _Out_  long *plVolume) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Volume( 
             /* [annotation][in] */ 
@@ -9550,7 +9550,7 @@ EXTERN_C const IID IID_ITCustomTone;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Frequency )( 
             __RPC__in ITCustomTone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFrequency);
+            _Out_  long *plFrequency);
         
         DECLSPEC_XFGVIRT(ITCustomTone, put_Frequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Frequency )( 
@@ -9562,7 +9562,7 @@ EXTERN_C const IID IID_ITCustomTone;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CadenceOn )( 
             __RPC__in ITCustomTone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCadenceOn);
+            _Out_  long *plCadenceOn);
         
         DECLSPEC_XFGVIRT(ITCustomTone, put_CadenceOn)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CadenceOn )( 
@@ -9574,7 +9574,7 @@ EXTERN_C const IID IID_ITCustomTone;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CadenceOff )( 
             __RPC__in ITCustomTone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCadenceOff);
+            _Out_  long *plCadenceOff);
         
         DECLSPEC_XFGVIRT(ITCustomTone, put_CadenceOff)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CadenceOff )( 
@@ -9586,7 +9586,7 @@ EXTERN_C const IID IID_ITCustomTone;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Volume )( 
             __RPC__in ITCustomTone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVolume);
+            _Out_  long *plVolume);
         
         DECLSPEC_XFGVIRT(ITCustomTone, put_Volume)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Volume )( 
@@ -9695,7 +9695,7 @@ EXTERN_C const IID IID_IEnumPhone;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPhone **ppEnum) = 0;
+            _Out_  IEnumPhone **ppEnum) = 0;
         
     };
     
@@ -9745,7 +9745,7 @@ EXTERN_C const IID IID_IEnumPhone;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumPhone * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPhone **ppEnum);
+            _Out_  IEnumPhone **ppEnum);
         
         END_INTERFACE
     } IEnumPhoneVtbl;
@@ -9823,7 +9823,7 @@ EXTERN_C const IID IID_IEnumTerminal;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminal **ppEnum) = 0;
+            _Out_  IEnumTerminal **ppEnum) = 0;
         
     };
     
@@ -9873,7 +9873,7 @@ EXTERN_C const IID IID_IEnumTerminal;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumTerminal * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminal **ppEnum);
+            _Out_  IEnumTerminal **ppEnum);
         
         END_INTERFACE
     } IEnumTerminalVtbl;
@@ -9951,7 +9951,7 @@ EXTERN_C const IID IID_IEnumTerminalClass;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminalClass **ppEnum) = 0;
+            _Out_  IEnumTerminalClass **ppEnum) = 0;
         
     };
     
@@ -10001,7 +10001,7 @@ EXTERN_C const IID IID_IEnumTerminalClass;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumTerminalClass * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTerminalClass **ppEnum);
+            _Out_  IEnumTerminalClass **ppEnum);
         
         END_INTERFACE
     } IEnumTerminalClassVtbl;
@@ -10079,7 +10079,7 @@ EXTERN_C const IID IID_IEnumCall;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCall **ppEnum) = 0;
+            _Out_  IEnumCall **ppEnum) = 0;
         
     };
     
@@ -10129,7 +10129,7 @@ EXTERN_C const IID IID_IEnumCall;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumCall * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCall **ppEnum);
+            _Out_  IEnumCall **ppEnum);
         
         END_INTERFACE
     } IEnumCallVtbl;
@@ -10207,7 +10207,7 @@ EXTERN_C const IID IID_IEnumAddress;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumAddress **ppEnum) = 0;
+            _Out_  IEnumAddress **ppEnum) = 0;
         
     };
     
@@ -10257,7 +10257,7 @@ EXTERN_C const IID IID_IEnumAddress;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumAddress **ppEnum);
+            _Out_  IEnumAddress **ppEnum);
         
         END_INTERFACE
     } IEnumAddressVtbl;
@@ -10335,7 +10335,7 @@ EXTERN_C const IID IID_IEnumCallHub;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCallHub **ppEnum) = 0;
+            _Out_  IEnumCallHub **ppEnum) = 0;
         
     };
     
@@ -10385,7 +10385,7 @@ EXTERN_C const IID IID_IEnumCallHub;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumCallHub * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCallHub **ppEnum);
+            _Out_  IEnumCallHub **ppEnum);
         
         END_INTERFACE
     } IEnumCallHubVtbl;
@@ -10463,7 +10463,7 @@ EXTERN_C const IID IID_IEnumBstr;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumBstr **ppEnum) = 0;
+            _Out_  IEnumBstr **ppEnum) = 0;
         
     };
     
@@ -10513,7 +10513,7 @@ EXTERN_C const IID IID_IEnumBstr;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumBstr * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumBstr **ppEnum);
+            _Out_  IEnumBstr **ppEnum);
         
         END_INTERFACE
     } IEnumBstrVtbl;
@@ -10591,7 +10591,7 @@ EXTERN_C const IID IID_IEnumPluggableTerminalClassInfo;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPluggableTerminalClassInfo **ppEnum) = 0;
+            _Out_  IEnumPluggableTerminalClassInfo **ppEnum) = 0;
         
     };
     
@@ -10641,7 +10641,7 @@ EXTERN_C const IID IID_IEnumPluggableTerminalClassInfo;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumPluggableTerminalClassInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPluggableTerminalClassInfo **ppEnum);
+            _Out_  IEnumPluggableTerminalClassInfo **ppEnum);
         
         END_INTERFACE
     } IEnumPluggableTerminalClassInfoVtbl;
@@ -10719,7 +10719,7 @@ EXTERN_C const IID IID_IEnumPluggableSuperclassInfo;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPluggableSuperclassInfo **ppEnum) = 0;
+            _Out_  IEnumPluggableSuperclassInfo **ppEnum) = 0;
         
     };
     
@@ -10769,7 +10769,7 @@ EXTERN_C const IID IID_IEnumPluggableSuperclassInfo;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumPluggableSuperclassInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumPluggableSuperclassInfo **ppEnum);
+            _Out_  IEnumPluggableSuperclassInfo **ppEnum);
         
         END_INTERFACE
     } IEnumPluggableSuperclassInfoVtbl;
@@ -10834,39 +10834,39 @@ EXTERN_C const IID IID_ITPhoneEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Phone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITPhone **ppPhone) = 0;
+            _Out_  ITPhone **ppPhone) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Event( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_EVENT *pEvent) = 0;
+            _Out_  PHONE_EVENT *pEvent) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ButtonState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_BUTTON_STATE *pState) = 0;
+            _Out_  PHONE_BUTTON_STATE *pState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_HookSwitchState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_HOOK_SWITCH_STATE *pState) = 0;
+            _Out_  PHONE_HOOK_SWITCH_STATE *pState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_HookSwitchDevice( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_HOOK_SWITCH_DEVICE *pDevice) = 0;
+            _Out_  PHONE_HOOK_SWITCH_DEVICE *pDevice) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RingMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRingMode) = 0;
+            _Out_  long *plRingMode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ButtonLampId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plButtonLampId) = 0;
+            _Out_  long *plButtonLampId) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NumberGathered( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppNumber) = 0;
+            _Out_  BSTR *ppNumber) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo) = 0;
+            _Out_  ITCallInfo **ppCallInfo) = 0;
         
     };
     
@@ -10946,55 +10946,55 @@ EXTERN_C const IID IID_ITPhoneEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Phone )( 
             __RPC__in ITPhoneEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITPhone **ppPhone);
+            _Out_  ITPhone **ppPhone);
         
         DECLSPEC_XFGVIRT(ITPhoneEvent, get_Event)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Event )( 
             __RPC__in ITPhoneEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_EVENT *pEvent);
+            _Out_  PHONE_EVENT *pEvent);
         
         DECLSPEC_XFGVIRT(ITPhoneEvent, get_ButtonState)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ButtonState )( 
             __RPC__in ITPhoneEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_BUTTON_STATE *pState);
+            _Out_  PHONE_BUTTON_STATE *pState);
         
         DECLSPEC_XFGVIRT(ITPhoneEvent, get_HookSwitchState)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_HookSwitchState )( 
             __RPC__in ITPhoneEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_HOOK_SWITCH_STATE *pState);
+            _Out_  PHONE_HOOK_SWITCH_STATE *pState);
         
         DECLSPEC_XFGVIRT(ITPhoneEvent, get_HookSwitchDevice)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_HookSwitchDevice )( 
             __RPC__in ITPhoneEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PHONE_HOOK_SWITCH_DEVICE *pDevice);
+            _Out_  PHONE_HOOK_SWITCH_DEVICE *pDevice);
         
         DECLSPEC_XFGVIRT(ITPhoneEvent, get_RingMode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RingMode )( 
             __RPC__in ITPhoneEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRingMode);
+            _Out_  long *plRingMode);
         
         DECLSPEC_XFGVIRT(ITPhoneEvent, get_ButtonLampId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ButtonLampId )( 
             __RPC__in ITPhoneEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plButtonLampId);
+            _Out_  long *plButtonLampId);
         
         DECLSPEC_XFGVIRT(ITPhoneEvent, get_NumberGathered)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NumberGathered )( 
             __RPC__in ITPhoneEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppNumber);
+            _Out_  BSTR *ppNumber);
         
         DECLSPEC_XFGVIRT(ITPhoneEvent, get_Call)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITPhoneEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo);
+            _Out_  ITCallInfo **ppCallInfo);
         
         END_INTERFACE
     } ITPhoneEventVtbl;
@@ -11087,19 +11087,19 @@ EXTERN_C const IID IID_ITCallStateEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo) = 0;
+            _Out_  ITCallInfo **ppCallInfo) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_STATE *pCallState) = 0;
+            _Out_  CALL_STATE *pCallState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Cause( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_STATE_EVENT_CAUSE *pCEC) = 0;
+            _Out_  CALL_STATE_EVENT_CAUSE *pCEC) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallbackInstance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance) = 0;
+            _Out_  long *plCallbackInstance) = 0;
         
     };
     
@@ -11179,25 +11179,25 @@ EXTERN_C const IID IID_ITCallStateEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITCallStateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo);
+            _Out_  ITCallInfo **ppCallInfo);
         
         DECLSPEC_XFGVIRT(ITCallStateEvent, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in ITCallStateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_STATE *pCallState);
+            _Out_  CALL_STATE *pCallState);
         
         DECLSPEC_XFGVIRT(ITCallStateEvent, get_Cause)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cause )( 
             __RPC__in ITCallStateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_STATE_EVENT_CAUSE *pCEC);
+            _Out_  CALL_STATE_EVENT_CAUSE *pCEC);
         
         DECLSPEC_XFGVIRT(ITCallStateEvent, get_CallbackInstance)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallbackInstance )( 
             __RPC__in ITCallStateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance);
+            _Out_  long *plCallbackInstance);
         
         END_INTERFACE
     } ITCallStateEventVtbl;
@@ -11275,19 +11275,19 @@ EXTERN_C const IID IID_ITPhoneDeviceSpecificEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Phone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITPhone **ppPhone) = 0;
+            _Out_  ITPhone **ppPhone) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_lParam1( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pParam1) = 0;
+            _Out_  long *pParam1) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_lParam2( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pParam2) = 0;
+            _Out_  long *pParam2) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_lParam3( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pParam3) = 0;
+            _Out_  long *pParam3) = 0;
         
     };
     
@@ -11367,25 +11367,25 @@ EXTERN_C const IID IID_ITPhoneDeviceSpecificEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Phone )( 
             __RPC__in ITPhoneDeviceSpecificEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITPhone **ppPhone);
+            _Out_  ITPhone **ppPhone);
         
         DECLSPEC_XFGVIRT(ITPhoneDeviceSpecificEvent, get_lParam1)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lParam1 )( 
             __RPC__in ITPhoneDeviceSpecificEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pParam1);
+            _Out_  long *pParam1);
         
         DECLSPEC_XFGVIRT(ITPhoneDeviceSpecificEvent, get_lParam2)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lParam2 )( 
             __RPC__in ITPhoneDeviceSpecificEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pParam2);
+            _Out_  long *pParam2);
         
         DECLSPEC_XFGVIRT(ITPhoneDeviceSpecificEvent, get_lParam3)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lParam3 )( 
             __RPC__in ITPhoneDeviceSpecificEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pParam3);
+            _Out_  long *pParam3);
         
         END_INTERFACE
     } ITPhoneDeviceSpecificEventVtbl;
@@ -11463,27 +11463,27 @@ EXTERN_C const IID IID_ITCallMediaEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo) = 0;
+            _Out_  ITCallInfo **ppCallInfo) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Event( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_MEDIA_EVENT *pCallMediaEvent) = 0;
+            _Out_  CALL_MEDIA_EVENT *pCallMediaEvent) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Error( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *phrError) = 0;
+            _Out_  HRESULT *phrError) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Terminal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal) = 0;
+            _Out_  ITTerminal **ppTerminal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Stream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITStream **ppStream) = 0;
+            _Out_  ITStream **ppStream) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Cause( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_MEDIA_EVENT_CAUSE *pCause) = 0;
+            _Out_  CALL_MEDIA_EVENT_CAUSE *pCause) = 0;
         
     };
     
@@ -11563,37 +11563,37 @@ EXTERN_C const IID IID_ITCallMediaEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITCallMediaEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo);
+            _Out_  ITCallInfo **ppCallInfo);
         
         DECLSPEC_XFGVIRT(ITCallMediaEvent, get_Event)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Event )( 
             __RPC__in ITCallMediaEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_MEDIA_EVENT *pCallMediaEvent);
+            _Out_  CALL_MEDIA_EVENT *pCallMediaEvent);
         
         DECLSPEC_XFGVIRT(ITCallMediaEvent, get_Error)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Error )( 
             __RPC__in ITCallMediaEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *phrError);
+            _Out_  HRESULT *phrError);
         
         DECLSPEC_XFGVIRT(ITCallMediaEvent, get_Terminal)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Terminal )( 
             __RPC__in ITCallMediaEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal);
+            _Out_  ITTerminal **ppTerminal);
         
         DECLSPEC_XFGVIRT(ITCallMediaEvent, get_Stream)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Stream )( 
             __RPC__in ITCallMediaEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITStream **ppStream);
+            _Out_  ITStream **ppStream);
         
         DECLSPEC_XFGVIRT(ITCallMediaEvent, get_Cause)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cause )( 
             __RPC__in ITCallMediaEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_MEDIA_EVENT_CAUSE *pCause);
+            _Out_  CALL_MEDIA_EVENT_CAUSE *pCause);
         
         END_INTERFACE
     } ITCallMediaEventVtbl;
@@ -11677,23 +11677,23 @@ EXTERN_C const IID IID_ITDigitDetectionEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo) = 0;
+            _Out_  ITCallInfo **ppCallInfo) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Digit( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned char *pucDigit) = 0;
+            _Out_  unsigned char *pucDigit) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DigitMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TAPI_DIGITMODE *pDigitMode) = 0;
+            _Out_  TAPI_DIGITMODE *pDigitMode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TickCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plTickCount) = 0;
+            _Out_  long *plTickCount) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallbackInstance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance) = 0;
+            _Out_  long *plCallbackInstance) = 0;
         
     };
     
@@ -11773,31 +11773,31 @@ EXTERN_C const IID IID_ITDigitDetectionEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITDigitDetectionEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo);
+            _Out_  ITCallInfo **ppCallInfo);
         
         DECLSPEC_XFGVIRT(ITDigitDetectionEvent, get_Digit)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Digit )( 
             __RPC__in ITDigitDetectionEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned char *pucDigit);
+            _Out_  unsigned char *pucDigit);
         
         DECLSPEC_XFGVIRT(ITDigitDetectionEvent, get_DigitMode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DigitMode )( 
             __RPC__in ITDigitDetectionEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TAPI_DIGITMODE *pDigitMode);
+            _Out_  TAPI_DIGITMODE *pDigitMode);
         
         DECLSPEC_XFGVIRT(ITDigitDetectionEvent, get_TickCount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TickCount )( 
             __RPC__in ITDigitDetectionEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plTickCount);
+            _Out_  long *plTickCount);
         
         DECLSPEC_XFGVIRT(ITDigitDetectionEvent, get_CallbackInstance)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallbackInstance )( 
             __RPC__in ITDigitDetectionEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance);
+            _Out_  long *plCallbackInstance);
         
         END_INTERFACE
     } ITDigitDetectionEventVtbl;
@@ -11878,19 +11878,19 @@ EXTERN_C const IID IID_ITDigitGenerationEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo) = 0;
+            _Out_  ITCallInfo **ppCallInfo) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_GenerationTermination( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plGenerationTermination) = 0;
+            _Out_  long *plGenerationTermination) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TickCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plTickCount) = 0;
+            _Out_  long *plTickCount) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallbackInstance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance) = 0;
+            _Out_  long *plCallbackInstance) = 0;
         
     };
     
@@ -11970,25 +11970,25 @@ EXTERN_C const IID IID_ITDigitGenerationEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITDigitGenerationEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo);
+            _Out_  ITCallInfo **ppCallInfo);
         
         DECLSPEC_XFGVIRT(ITDigitGenerationEvent, get_GenerationTermination)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_GenerationTermination )( 
             __RPC__in ITDigitGenerationEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plGenerationTermination);
+            _Out_  long *plGenerationTermination);
         
         DECLSPEC_XFGVIRT(ITDigitGenerationEvent, get_TickCount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TickCount )( 
             __RPC__in ITDigitGenerationEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plTickCount);
+            _Out_  long *plTickCount);
         
         DECLSPEC_XFGVIRT(ITDigitGenerationEvent, get_CallbackInstance)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallbackInstance )( 
             __RPC__in ITDigitGenerationEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance);
+            _Out_  long *plCallbackInstance);
         
         END_INTERFACE
     } ITDigitGenerationEventVtbl;
@@ -12066,23 +12066,23 @@ EXTERN_C const IID IID_ITDigitsGatheredEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo) = 0;
+            _Out_  ITCallInfo **ppCallInfo) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Digits( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppDigits) = 0;
+            _Out_  BSTR *ppDigits) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_GatherTermination( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TAPI_GATHERTERM *pGatherTermination) = 0;
+            _Out_  TAPI_GATHERTERM *pGatherTermination) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TickCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plTickCount) = 0;
+            _Out_  long *plTickCount) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallbackInstance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance) = 0;
+            _Out_  long *plCallbackInstance) = 0;
         
     };
     
@@ -12162,31 +12162,31 @@ EXTERN_C const IID IID_ITDigitsGatheredEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITDigitsGatheredEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo);
+            _Out_  ITCallInfo **ppCallInfo);
         
         DECLSPEC_XFGVIRT(ITDigitsGatheredEvent, get_Digits)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Digits )( 
             __RPC__in ITDigitsGatheredEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppDigits);
+            _Out_  BSTR *ppDigits);
         
         DECLSPEC_XFGVIRT(ITDigitsGatheredEvent, get_GatherTermination)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_GatherTermination )( 
             __RPC__in ITDigitsGatheredEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TAPI_GATHERTERM *pGatherTermination);
+            _Out_  TAPI_GATHERTERM *pGatherTermination);
         
         DECLSPEC_XFGVIRT(ITDigitsGatheredEvent, get_TickCount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TickCount )( 
             __RPC__in ITDigitsGatheredEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plTickCount);
+            _Out_  long *plTickCount);
         
         DECLSPEC_XFGVIRT(ITDigitsGatheredEvent, get_CallbackInstance)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallbackInstance )( 
             __RPC__in ITDigitsGatheredEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance);
+            _Out_  long *plCallbackInstance);
         
         END_INTERFACE
     } ITDigitsGatheredEventVtbl;
@@ -12267,19 +12267,19 @@ EXTERN_C const IID IID_ITToneDetectionEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo) = 0;
+            _Out_  ITCallInfo **ppCallInfo) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AppSpecific( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plAppSpecific) = 0;
+            _Out_  long *plAppSpecific) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TickCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plTickCount) = 0;
+            _Out_  long *plTickCount) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallbackInstance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance) = 0;
+            _Out_  long *plCallbackInstance) = 0;
         
     };
     
@@ -12359,25 +12359,25 @@ EXTERN_C const IID IID_ITToneDetectionEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITToneDetectionEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCallInfo);
+            _Out_  ITCallInfo **ppCallInfo);
         
         DECLSPEC_XFGVIRT(ITToneDetectionEvent, get_AppSpecific)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AppSpecific )( 
             __RPC__in ITToneDetectionEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plAppSpecific);
+            _Out_  long *plAppSpecific);
         
         DECLSPEC_XFGVIRT(ITToneDetectionEvent, get_TickCount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TickCount )( 
             __RPC__in ITToneDetectionEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plTickCount);
+            _Out_  long *plTickCount);
         
         DECLSPEC_XFGVIRT(ITToneDetectionEvent, get_CallbackInstance)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallbackInstance )( 
             __RPC__in ITToneDetectionEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance);
+            _Out_  long *plCallbackInstance);
         
         END_INTERFACE
     } ITToneDetectionEventVtbl;
@@ -12455,19 +12455,19 @@ EXTERN_C const IID IID_ITTAPIObjectEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TAPIObject( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTAPI **ppTAPIObject) = 0;
+            _Out_  ITTAPI **ppTAPIObject) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Event( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TAPIOBJECT_EVENT *pEvent) = 0;
+            _Out_  TAPIOBJECT_EVENT *pEvent) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Address( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddress **ppAddress) = 0;
+            _Out_  ITAddress **ppAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallbackInstance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance) = 0;
+            _Out_  long *plCallbackInstance) = 0;
         
     };
     
@@ -12547,25 +12547,25 @@ EXTERN_C const IID IID_ITTAPIObjectEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TAPIObject )( 
             __RPC__in ITTAPIObjectEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTAPI **ppTAPIObject);
+            _Out_  ITTAPI **ppTAPIObject);
         
         DECLSPEC_XFGVIRT(ITTAPIObjectEvent, get_Event)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Event )( 
             __RPC__in ITTAPIObjectEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TAPIOBJECT_EVENT *pEvent);
+            _Out_  TAPIOBJECT_EVENT *pEvent);
         
         DECLSPEC_XFGVIRT(ITTAPIObjectEvent, get_Address)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Address )( 
             __RPC__in ITTAPIObjectEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddress **ppAddress);
+            _Out_  ITAddress **ppAddress);
         
         DECLSPEC_XFGVIRT(ITTAPIObjectEvent, get_CallbackInstance)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallbackInstance )( 
             __RPC__in ITTAPIObjectEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance);
+            _Out_  long *plCallbackInstance);
         
         END_INTERFACE
     } ITTAPIObjectEventVtbl;
@@ -12643,7 +12643,7 @@ EXTERN_C const IID IID_ITTAPIObjectEvent2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Phone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITPhone **ppPhone) = 0;
+            _Out_  ITPhone **ppPhone) = 0;
         
     };
     
@@ -12723,31 +12723,31 @@ EXTERN_C const IID IID_ITTAPIObjectEvent2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TAPIObject )( 
             __RPC__in ITTAPIObjectEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTAPI **ppTAPIObject);
+            _Out_  ITTAPI **ppTAPIObject);
         
         DECLSPEC_XFGVIRT(ITTAPIObjectEvent, get_Event)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Event )( 
             __RPC__in ITTAPIObjectEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TAPIOBJECT_EVENT *pEvent);
+            _Out_  TAPIOBJECT_EVENT *pEvent);
         
         DECLSPEC_XFGVIRT(ITTAPIObjectEvent, get_Address)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Address )( 
             __RPC__in ITTAPIObjectEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddress **ppAddress);
+            _Out_  ITAddress **ppAddress);
         
         DECLSPEC_XFGVIRT(ITTAPIObjectEvent, get_CallbackInstance)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallbackInstance )( 
             __RPC__in ITTAPIObjectEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance);
+            _Out_  long *plCallbackInstance);
         
         DECLSPEC_XFGVIRT(ITTAPIObjectEvent2, get_Phone)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Phone )( 
             __RPC__in ITTAPIObjectEvent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITPhone **ppPhone);
+            _Out_  ITPhone **ppPhone);
         
         END_INTERFACE
     } ITTAPIObjectEvent2Vtbl;
@@ -12920,15 +12920,15 @@ EXTERN_C const IID IID_ITCallHubEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Event( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALLHUB_EVENT *pEvent) = 0;
+            _Out_  CALLHUB_EVENT *pEvent) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallHub( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallHub **ppCallHub) = 0;
+            _Out_  ITCallHub **ppCallHub) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall) = 0;
+            _Out_  ITCallInfo **ppCall) = 0;
         
     };
     
@@ -13008,19 +13008,19 @@ EXTERN_C const IID IID_ITCallHubEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Event )( 
             __RPC__in ITCallHubEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALLHUB_EVENT *pEvent);
+            _Out_  CALLHUB_EVENT *pEvent);
         
         DECLSPEC_XFGVIRT(ITCallHubEvent, get_CallHub)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallHub )( 
             __RPC__in ITCallHubEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallHub **ppCallHub);
+            _Out_  ITCallHub **ppCallHub);
         
         DECLSPEC_XFGVIRT(ITCallHubEvent, get_Call)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITCallHubEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall);
+            _Out_  ITCallInfo **ppCall);
         
         END_INTERFACE
     } ITCallHubEventVtbl;
@@ -13095,15 +13095,15 @@ EXTERN_C const IID IID_ITAddressEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Address( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddress **ppAddress) = 0;
+            _Out_  ITAddress **ppAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Event( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ADDRESS_EVENT *pEvent) = 0;
+            _Out_  ADDRESS_EVENT *pEvent) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Terminal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal) = 0;
+            _Out_  ITTerminal **ppTerminal) = 0;
         
     };
     
@@ -13183,19 +13183,19 @@ EXTERN_C const IID IID_ITAddressEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Address )( 
             __RPC__in ITAddressEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddress **ppAddress);
+            _Out_  ITAddress **ppAddress);
         
         DECLSPEC_XFGVIRT(ITAddressEvent, get_Event)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Event )( 
             __RPC__in ITAddressEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ADDRESS_EVENT *pEvent);
+            _Out_  ADDRESS_EVENT *pEvent);
         
         DECLSPEC_XFGVIRT(ITAddressEvent, get_Terminal)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Terminal )( 
             __RPC__in ITAddressEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal);
+            _Out_  ITTerminal **ppTerminal);
         
         END_INTERFACE
     } ITAddressEventVtbl;
@@ -13270,23 +13270,23 @@ EXTERN_C const IID IID_ITAddressDeviceSpecificEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Address( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddress **ppAddress) = 0;
+            _Out_  ITAddress **ppAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall) = 0;
+            _Out_  ITCallInfo **ppCall) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_lParam1( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pParam1) = 0;
+            _Out_  long *pParam1) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_lParam2( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pParam2) = 0;
+            _Out_  long *pParam2) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_lParam3( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pParam3) = 0;
+            _Out_  long *pParam3) = 0;
         
     };
     
@@ -13366,31 +13366,31 @@ EXTERN_C const IID IID_ITAddressDeviceSpecificEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Address )( 
             __RPC__in ITAddressDeviceSpecificEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddress **ppAddress);
+            _Out_  ITAddress **ppAddress);
         
         DECLSPEC_XFGVIRT(ITAddressDeviceSpecificEvent, get_Call)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITAddressDeviceSpecificEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall);
+            _Out_  ITCallInfo **ppCall);
         
         DECLSPEC_XFGVIRT(ITAddressDeviceSpecificEvent, get_lParam1)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lParam1 )( 
             __RPC__in ITAddressDeviceSpecificEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pParam1);
+            _Out_  long *pParam1);
         
         DECLSPEC_XFGVIRT(ITAddressDeviceSpecificEvent, get_lParam2)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lParam2 )( 
             __RPC__in ITAddressDeviceSpecificEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pParam2);
+            _Out_  long *pParam2);
         
         DECLSPEC_XFGVIRT(ITAddressDeviceSpecificEvent, get_lParam3)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lParam3 )( 
             __RPC__in ITAddressDeviceSpecificEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pParam3);
+            _Out_  long *pParam3);
         
         END_INTERFACE
     } ITAddressDeviceSpecificEventVtbl;
@@ -13471,27 +13471,27 @@ EXTERN_C const IID IID_ITFileTerminalEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Terminal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal) = 0;
+            _Out_  ITTerminal **ppTerminal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Track( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITFileTrack **ppTrackTerminal) = 0;
+            _Out_  ITFileTrack **ppTrackTerminal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall) = 0;
+            _Out_  ITCallInfo **ppCall) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_MEDIA_STATE *pState) = 0;
+            _Out_  TERMINAL_MEDIA_STATE *pState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Cause( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FT_STATE_EVENT_CAUSE *pCause) = 0;
+            _Out_  FT_STATE_EVENT_CAUSE *pCause) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Error( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *phrErrorCode) = 0;
+            _Out_  HRESULT *phrErrorCode) = 0;
         
     };
     
@@ -13571,37 +13571,37 @@ EXTERN_C const IID IID_ITFileTerminalEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Terminal )( 
             __RPC__in ITFileTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal);
+            _Out_  ITTerminal **ppTerminal);
         
         DECLSPEC_XFGVIRT(ITFileTerminalEvent, get_Track)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Track )( 
             __RPC__in ITFileTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITFileTrack **ppTrackTerminal);
+            _Out_  ITFileTrack **ppTrackTerminal);
         
         DECLSPEC_XFGVIRT(ITFileTerminalEvent, get_Call)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITFileTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall);
+            _Out_  ITCallInfo **ppCall);
         
         DECLSPEC_XFGVIRT(ITFileTerminalEvent, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in ITFileTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_MEDIA_STATE *pState);
+            _Out_  TERMINAL_MEDIA_STATE *pState);
         
         DECLSPEC_XFGVIRT(ITFileTerminalEvent, get_Cause)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cause )( 
             __RPC__in ITFileTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FT_STATE_EVENT_CAUSE *pCause);
+            _Out_  FT_STATE_EVENT_CAUSE *pCause);
         
         DECLSPEC_XFGVIRT(ITFileTerminalEvent, get_Error)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Error )( 
             __RPC__in ITFileTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *phrErrorCode);
+            _Out_  HRESULT *phrErrorCode);
         
         END_INTERFACE
     } ITFileTerminalEventVtbl;
@@ -13685,15 +13685,15 @@ EXTERN_C const IID IID_ITTTSTerminalEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Terminal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal) = 0;
+            _Out_  ITTerminal **ppTerminal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall) = 0;
+            _Out_  ITCallInfo **ppCall) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Error( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *phrErrorCode) = 0;
+            _Out_  HRESULT *phrErrorCode) = 0;
         
     };
     
@@ -13773,19 +13773,19 @@ EXTERN_C const IID IID_ITTTSTerminalEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Terminal )( 
             __RPC__in ITTTSTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal);
+            _Out_  ITTerminal **ppTerminal);
         
         DECLSPEC_XFGVIRT(ITTTSTerminalEvent, get_Call)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITTTSTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall);
+            _Out_  ITCallInfo **ppCall);
         
         DECLSPEC_XFGVIRT(ITTTSTerminalEvent, get_Error)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Error )( 
             __RPC__in ITTTSTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *phrErrorCode);
+            _Out_  HRESULT *phrErrorCode);
         
         END_INTERFACE
     } ITTTSTerminalEventVtbl;
@@ -13860,15 +13860,15 @@ EXTERN_C const IID IID_ITASRTerminalEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Terminal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal) = 0;
+            _Out_  ITTerminal **ppTerminal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall) = 0;
+            _Out_  ITCallInfo **ppCall) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Error( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *phrErrorCode) = 0;
+            _Out_  HRESULT *phrErrorCode) = 0;
         
     };
     
@@ -13948,19 +13948,19 @@ EXTERN_C const IID IID_ITASRTerminalEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Terminal )( 
             __RPC__in ITASRTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal);
+            _Out_  ITTerminal **ppTerminal);
         
         DECLSPEC_XFGVIRT(ITASRTerminalEvent, get_Call)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITASRTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall);
+            _Out_  ITCallInfo **ppCall);
         
         DECLSPEC_XFGVIRT(ITASRTerminalEvent, get_Error)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Error )( 
             __RPC__in ITASRTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *phrErrorCode);
+            _Out_  HRESULT *phrErrorCode);
         
         END_INTERFACE
     } ITASRTerminalEventVtbl;
@@ -14035,15 +14035,15 @@ EXTERN_C const IID IID_ITToneTerminalEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Terminal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal) = 0;
+            _Out_  ITTerminal **ppTerminal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall) = 0;
+            _Out_  ITCallInfo **ppCall) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Error( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *phrErrorCode) = 0;
+            _Out_  HRESULT *phrErrorCode) = 0;
         
     };
     
@@ -14123,19 +14123,19 @@ EXTERN_C const IID IID_ITToneTerminalEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Terminal )( 
             __RPC__in ITToneTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal);
+            _Out_  ITTerminal **ppTerminal);
         
         DECLSPEC_XFGVIRT(ITToneTerminalEvent, get_Call)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITToneTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall);
+            _Out_  ITCallInfo **ppCall);
         
         DECLSPEC_XFGVIRT(ITToneTerminalEvent, get_Error)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Error )( 
             __RPC__in ITToneTerminalEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *phrErrorCode);
+            _Out_  HRESULT *phrErrorCode);
         
         END_INTERFACE
     } ITToneTerminalEventVtbl;
@@ -14210,15 +14210,15 @@ EXTERN_C const IID IID_ITQOSEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall) = 0;
+            _Out_  ITCallInfo **ppCall) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Event( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  QOS_EVENT *pQosEvent) = 0;
+            _Out_  QOS_EVENT *pQosEvent) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaType) = 0;
+            _Out_  long *plMediaType) = 0;
         
     };
     
@@ -14298,19 +14298,19 @@ EXTERN_C const IID IID_ITQOSEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITQOSEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall);
+            _Out_  ITCallInfo **ppCall);
         
         DECLSPEC_XFGVIRT(ITQOSEvent, get_Event)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Event )( 
             __RPC__in ITQOSEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  QOS_EVENT *pQosEvent);
+            _Out_  QOS_EVENT *pQosEvent);
         
         DECLSPEC_XFGVIRT(ITQOSEvent, get_MediaType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaType )( 
             __RPC__in ITQOSEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaType);
+            _Out_  long *plMediaType);
         
         END_INTERFACE
     } ITQOSEventVtbl;
@@ -14385,15 +14385,15 @@ EXTERN_C const IID IID_ITCallInfoChangeEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall) = 0;
+            _Out_  ITCallInfo **ppCall) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Cause( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALLINFOCHANGE_CAUSE *pCIC) = 0;
+            _Out_  CALLINFOCHANGE_CAUSE *pCIC) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallbackInstance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance) = 0;
+            _Out_  long *plCallbackInstance) = 0;
         
     };
     
@@ -14473,19 +14473,19 @@ EXTERN_C const IID IID_ITCallInfoChangeEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITCallInfoChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall);
+            _Out_  ITCallInfo **ppCall);
         
         DECLSPEC_XFGVIRT(ITCallInfoChangeEvent, get_Cause)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cause )( 
             __RPC__in ITCallInfoChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALLINFOCHANGE_CAUSE *pCIC);
+            _Out_  CALLINFOCHANGE_CAUSE *pCIC);
         
         DECLSPEC_XFGVIRT(ITCallInfoChangeEvent, get_CallbackInstance)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallbackInstance )( 
             __RPC__in ITCallInfoChangeEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance);
+            _Out_  long *plCallbackInstance);
         
         END_INTERFACE
     } ITCallInfoChangeEventVtbl;
@@ -14721,27 +14721,27 @@ EXTERN_C const IID IID_ITRequestEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RegistrationInstance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRegistrationInstance) = 0;
+            _Out_  long *plRegistrationInstance) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RequestMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRequestMode) = 0;
+            _Out_  long *plRequestMode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DestAddress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppDestAddress) = 0;
+            _Out_  BSTR *ppDestAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AppName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppAppName) = 0;
+            _Out_  BSTR *ppAppName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CalledParty( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCalledParty) = 0;
+            _Out_  BSTR *ppCalledParty) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Comment( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppComment) = 0;
+            _Out_  BSTR *ppComment) = 0;
         
     };
     
@@ -14821,37 +14821,37 @@ EXTERN_C const IID IID_ITRequestEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RegistrationInstance )( 
             __RPC__in ITRequestEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRegistrationInstance);
+            _Out_  long *plRegistrationInstance);
         
         DECLSPEC_XFGVIRT(ITRequestEvent, get_RequestMode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RequestMode )( 
             __RPC__in ITRequestEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRequestMode);
+            _Out_  long *plRequestMode);
         
         DECLSPEC_XFGVIRT(ITRequestEvent, get_DestAddress)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DestAddress )( 
             __RPC__in ITRequestEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppDestAddress);
+            _Out_  BSTR *ppDestAddress);
         
         DECLSPEC_XFGVIRT(ITRequestEvent, get_AppName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AppName )( 
             __RPC__in ITRequestEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppAppName);
+            _Out_  BSTR *ppAppName);
         
         DECLSPEC_XFGVIRT(ITRequestEvent, get_CalledParty)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CalledParty )( 
             __RPC__in ITRequestEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCalledParty);
+            _Out_  BSTR *ppCalledParty);
         
         DECLSPEC_XFGVIRT(ITRequestEvent, get_Comment)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Comment )( 
             __RPC__in ITRequestEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppComment);
+            _Out_  BSTR *ppComment);
         
         END_INTERFACE
     } ITRequestEventVtbl;
@@ -14935,17 +14935,17 @@ EXTERN_C const IID IID_ITCollection;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount) = 0;
+            _Out_  long *lCount) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppNewEnum) = 0;
+            _Out_  IUnknown **ppNewEnum) = 0;
         
     };
     
@@ -15025,7 +15025,7 @@ EXTERN_C const IID IID_ITCollection;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ITCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount);
+            _Out_  long *lCount);
         
         DECLSPEC_XFGVIRT(ITCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -15033,13 +15033,13 @@ EXTERN_C const IID IID_ITCollection;
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITCollection, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ITCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppNewEnum);
+            _Out_  IUnknown **ppNewEnum);
         
         END_INTERFACE
     } ITCollectionVtbl;
@@ -15200,7 +15200,7 @@ EXTERN_C const IID IID_ITCollection2;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ITCollection2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount);
+            _Out_  long *lCount);
         
         DECLSPEC_XFGVIRT(ITCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -15208,13 +15208,13 @@ EXTERN_C const IID IID_ITCollection2;
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITCollection, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ITCollection2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppNewEnum);
+            _Out_  IUnknown **ppNewEnum);
         
         DECLSPEC_XFGVIRT(ITCollection2, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -15314,7 +15314,7 @@ EXTERN_C const IID IID_ITForwardInformation;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NumRingsNoAnswer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plNumRings) = 0;
+            _Out_  long *plNumRings) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetForwardType( 
             /* [annotation][in] */ 
@@ -15328,13 +15328,13 @@ EXTERN_C const IID IID_ITForwardInformation;
             /* [annotation][in] */ 
             _In_  long ForwardType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppDestAddress) = 0;
+            _Out_  BSTR *ppDestAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ForwardTypeCaller( 
             /* [annotation][in] */ 
             _In_  long Forwardtype,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCallerAddress) = 0;
+            _Out_  BSTR *ppCallerAddress) = 0;
         
         virtual /* [hidden][id] */ HRESULT STDMETHODCALLTYPE GetForwardType( 
             /* [annotation][in] */ 
@@ -15430,7 +15430,7 @@ EXTERN_C const IID IID_ITForwardInformation;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NumRingsNoAnswer )( 
             __RPC__in ITForwardInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plNumRings);
+            _Out_  long *plNumRings);
         
         DECLSPEC_XFGVIRT(ITForwardInformation, SetForwardType)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetForwardType )( 
@@ -15448,7 +15448,7 @@ EXTERN_C const IID IID_ITForwardInformation;
             /* [annotation][in] */ 
             _In_  long ForwardType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppDestAddress);
+            _Out_  BSTR *ppDestAddress);
         
         DECLSPEC_XFGVIRT(ITForwardInformation, get_ForwardTypeCaller)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ForwardTypeCaller )( 
@@ -15456,7 +15456,7 @@ EXTERN_C const IID IID_ITForwardInformation;
             /* [annotation][in] */ 
             _In_  long Forwardtype,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCallerAddress);
+            _Out_  BSTR *ppCallerAddress);
         
         DECLSPEC_XFGVIRT(ITForwardInformation, GetForwardType)
         /* [hidden][id] */ HRESULT ( STDMETHODCALLTYPE *GetForwardType )( 
@@ -15583,13 +15583,13 @@ EXTERN_C const IID IID_ITForwardInformation2;
             /* [annotation][in] */ 
             _In_  long ForwardType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pDestAddressType) = 0;
+            _Out_  long *pDestAddressType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ForwardTypeCallerAddressType( 
             /* [annotation][in] */ 
             _In_  long Forwardtype,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pCallerAddressType) = 0;
+            _Out_  long *pCallerAddressType) = 0;
         
     };
     
@@ -15675,7 +15675,7 @@ EXTERN_C const IID IID_ITForwardInformation2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NumRingsNoAnswer )( 
             __RPC__in ITForwardInformation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plNumRings);
+            _Out_  long *plNumRings);
         
         DECLSPEC_XFGVIRT(ITForwardInformation, SetForwardType)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetForwardType )( 
@@ -15693,7 +15693,7 @@ EXTERN_C const IID IID_ITForwardInformation2;
             /* [annotation][in] */ 
             _In_  long ForwardType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppDestAddress);
+            _Out_  BSTR *ppDestAddress);
         
         DECLSPEC_XFGVIRT(ITForwardInformation, get_ForwardTypeCaller)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ForwardTypeCaller )( 
@@ -15701,7 +15701,7 @@ EXTERN_C const IID IID_ITForwardInformation2;
             /* [annotation][in] */ 
             _In_  long Forwardtype,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCallerAddress);
+            _Out_  BSTR *ppCallerAddress);
         
         DECLSPEC_XFGVIRT(ITForwardInformation, GetForwardType)
         /* [hidden][id] */ HRESULT ( STDMETHODCALLTYPE *GetForwardType )( 
@@ -15751,7 +15751,7 @@ EXTERN_C const IID IID_ITForwardInformation2;
             /* [annotation][in] */ 
             _In_  long ForwardType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pDestAddressType);
+            _Out_  long *pDestAddressType);
         
         DECLSPEC_XFGVIRT(ITForwardInformation2, get_ForwardTypeCallerAddressType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ForwardTypeCallerAddressType )( 
@@ -15759,7 +15759,7 @@ EXTERN_C const IID IID_ITForwardInformation2;
             /* [annotation][in] */ 
             _In_  long Forwardtype,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pCallerAddressType);
+            _Out_  long *pCallerAddressType);
         
         END_INTERFACE
     } ITForwardInformation2Vtbl;
@@ -15865,7 +15865,7 @@ EXTERN_C const IID IID_ITAddressTranslation;
             /* [annotation][in] */ 
             _In_  long lTranslateOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddressTranslationInfo **ppTranslated) = 0;
+            _Out_  ITAddressTranslationInfo **ppTranslated) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE TranslateDialog( 
             /* [annotation][in] */ 
@@ -15875,19 +15875,19 @@ EXTERN_C const IID IID_ITAddressTranslation;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateLocations( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumLocation **ppEnumLocation) = 0;
+            _Out_  IEnumLocation **ppEnumLocation) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Locations( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateCallingCards( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCallingCard **ppEnumCallingCard) = 0;
+            _Out_  IEnumCallingCard **ppEnumCallingCard) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallingCards( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
     };
     
@@ -15973,7 +15973,7 @@ EXTERN_C const IID IID_ITAddressTranslation;
             /* [annotation][in] */ 
             _In_  long lTranslateOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITAddressTranslationInfo **ppTranslated);
+            _Out_  ITAddressTranslationInfo **ppTranslated);
         
         DECLSPEC_XFGVIRT(ITAddressTranslation, TranslateDialog)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *TranslateDialog )( 
@@ -15987,25 +15987,25 @@ EXTERN_C const IID IID_ITAddressTranslation;
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateLocations )( 
             __RPC__in ITAddressTranslation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumLocation **ppEnumLocation);
+            _Out_  IEnumLocation **ppEnumLocation);
         
         DECLSPEC_XFGVIRT(ITAddressTranslation, get_Locations)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Locations )( 
             __RPC__in ITAddressTranslation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITAddressTranslation, EnumerateCallingCards)
         /* [helpstring][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateCallingCards )( 
             __RPC__in ITAddressTranslation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCallingCard **ppEnumCallingCard);
+            _Out_  IEnumCallingCard **ppEnumCallingCard);
         
         DECLSPEC_XFGVIRT(ITAddressTranslation, get_CallingCards)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallingCards )( 
             __RPC__in ITAddressTranslation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         END_INTERFACE
     } ITAddressTranslationVtbl;
@@ -16089,23 +16089,23 @@ EXTERN_C const IID IID_ITAddressTranslationInfo;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DialableString( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppDialableString) = 0;
+            _Out_  BSTR *ppDialableString) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DisplayableString( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppDisplayableString) = 0;
+            _Out_  BSTR *ppDisplayableString) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentCountryCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *CountryCode) = 0;
+            _Out_  long *CountryCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DestinationCountryCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *CountryCode) = 0;
+            _Out_  long *CountryCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TranslationResults( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plResults) = 0;
+            _Out_  long *plResults) = 0;
         
     };
     
@@ -16185,31 +16185,31 @@ EXTERN_C const IID IID_ITAddressTranslationInfo;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DialableString )( 
             __RPC__in ITAddressTranslationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppDialableString);
+            _Out_  BSTR *ppDialableString);
         
         DECLSPEC_XFGVIRT(ITAddressTranslationInfo, get_DisplayableString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayableString )( 
             __RPC__in ITAddressTranslationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppDisplayableString);
+            _Out_  BSTR *ppDisplayableString);
         
         DECLSPEC_XFGVIRT(ITAddressTranslationInfo, get_CurrentCountryCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCountryCode )( 
             __RPC__in ITAddressTranslationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *CountryCode);
+            _Out_  long *CountryCode);
         
         DECLSPEC_XFGVIRT(ITAddressTranslationInfo, get_DestinationCountryCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DestinationCountryCode )( 
             __RPC__in ITAddressTranslationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *CountryCode);
+            _Out_  long *CountryCode);
         
         DECLSPEC_XFGVIRT(ITAddressTranslationInfo, get_TranslationResults)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TranslationResults )( 
             __RPC__in ITAddressTranslationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plResults);
+            _Out_  long *plResults);
         
         END_INTERFACE
     } ITAddressTranslationInfoVtbl;
@@ -16290,47 +16290,47 @@ EXTERN_C const IID IID_ITLocationInfo;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermanentLocationID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plLocationID) = 0;
+            _Out_  long *plLocationID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CountryCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCountryCode) = 0;
+            _Out_  long *plCountryCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CountryID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCountryID) = 0;
+            _Out_  long *plCountryID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Options( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plOptions) = 0;
+            _Out_  long *plOptions) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PreferredCardID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCardID) = 0;
+            _Out_  long *plCardID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LocationName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppLocationName) = 0;
+            _Out_  BSTR *ppLocationName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CityCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCode) = 0;
+            _Out_  BSTR *ppCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LocalAccessCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCode) = 0;
+            _Out_  BSTR *ppCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LongDistanceAccessCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCode) = 0;
+            _Out_  BSTR *ppCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TollPrefixList( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppTollList) = 0;
+            _Out_  BSTR *ppTollList) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CancelCallWaitingCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCode) = 0;
+            _Out_  BSTR *ppCode) = 0;
         
     };
     
@@ -16410,67 +16410,67 @@ EXTERN_C const IID IID_ITLocationInfo;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermanentLocationID )( 
             __RPC__in ITLocationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plLocationID);
+            _Out_  long *plLocationID);
         
         DECLSPEC_XFGVIRT(ITLocationInfo, get_CountryCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CountryCode )( 
             __RPC__in ITLocationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCountryCode);
+            _Out_  long *plCountryCode);
         
         DECLSPEC_XFGVIRT(ITLocationInfo, get_CountryID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CountryID )( 
             __RPC__in ITLocationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCountryID);
+            _Out_  long *plCountryID);
         
         DECLSPEC_XFGVIRT(ITLocationInfo, get_Options)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Options )( 
             __RPC__in ITLocationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plOptions);
+            _Out_  long *plOptions);
         
         DECLSPEC_XFGVIRT(ITLocationInfo, get_PreferredCardID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredCardID )( 
             __RPC__in ITLocationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCardID);
+            _Out_  long *plCardID);
         
         DECLSPEC_XFGVIRT(ITLocationInfo, get_LocationName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocationName )( 
             __RPC__in ITLocationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppLocationName);
+            _Out_  BSTR *ppLocationName);
         
         DECLSPEC_XFGVIRT(ITLocationInfo, get_CityCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CityCode )( 
             __RPC__in ITLocationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCode);
+            _Out_  BSTR *ppCode);
         
         DECLSPEC_XFGVIRT(ITLocationInfo, get_LocalAccessCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalAccessCode )( 
             __RPC__in ITLocationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCode);
+            _Out_  BSTR *ppCode);
         
         DECLSPEC_XFGVIRT(ITLocationInfo, get_LongDistanceAccessCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LongDistanceAccessCode )( 
             __RPC__in ITLocationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCode);
+            _Out_  BSTR *ppCode);
         
         DECLSPEC_XFGVIRT(ITLocationInfo, get_TollPrefixList)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TollPrefixList )( 
             __RPC__in ITLocationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppTollList);
+            _Out_  BSTR *ppTollList);
         
         DECLSPEC_XFGVIRT(ITLocationInfo, get_CancelCallWaitingCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CancelCallWaitingCode )( 
             __RPC__in ITLocationInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCode);
+            _Out_  BSTR *ppCode);
         
         END_INTERFACE
     } ITLocationInfoVtbl;
@@ -16582,7 +16582,7 @@ EXTERN_C const IID IID_IEnumLocation;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumLocation **ppEnum) = 0;
+            _Out_  IEnumLocation **ppEnum) = 0;
         
     };
     
@@ -16632,7 +16632,7 @@ EXTERN_C const IID IID_IEnumLocation;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumLocation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumLocation **ppEnum);
+            _Out_  IEnumLocation **ppEnum);
         
         END_INTERFACE
     } IEnumLocationVtbl;
@@ -16697,31 +16697,31 @@ EXTERN_C const IID IID_ITCallingCard;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermanentCardID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCardID) = 0;
+            _Out_  long *plCardID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NumberOfDigits( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plDigits) = 0;
+            _Out_  long *plDigits) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Options( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plOptions) = 0;
+            _Out_  long *plOptions) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CardName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCardName) = 0;
+            _Out_  BSTR *ppCardName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SameAreaDialingRule( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppRule) = 0;
+            _Out_  BSTR *ppRule) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LongDistanceDialingRule( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppRule) = 0;
+            _Out_  BSTR *ppRule) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InternationalDialingRule( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppRule) = 0;
+            _Out_  BSTR *ppRule) = 0;
         
     };
     
@@ -16801,43 +16801,43 @@ EXTERN_C const IID IID_ITCallingCard;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermanentCardID )( 
             __RPC__in ITCallingCard * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCardID);
+            _Out_  long *plCardID);
         
         DECLSPEC_XFGVIRT(ITCallingCard, get_NumberOfDigits)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NumberOfDigits )( 
             __RPC__in ITCallingCard * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plDigits);
+            _Out_  long *plDigits);
         
         DECLSPEC_XFGVIRT(ITCallingCard, get_Options)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Options )( 
             __RPC__in ITCallingCard * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plOptions);
+            _Out_  long *plOptions);
         
         DECLSPEC_XFGVIRT(ITCallingCard, get_CardName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CardName )( 
             __RPC__in ITCallingCard * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppCardName);
+            _Out_  BSTR *ppCardName);
         
         DECLSPEC_XFGVIRT(ITCallingCard, get_SameAreaDialingRule)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SameAreaDialingRule )( 
             __RPC__in ITCallingCard * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppRule);
+            _Out_  BSTR *ppRule);
         
         DECLSPEC_XFGVIRT(ITCallingCard, get_LongDistanceDialingRule)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LongDistanceDialingRule )( 
             __RPC__in ITCallingCard * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppRule);
+            _Out_  BSTR *ppRule);
         
         DECLSPEC_XFGVIRT(ITCallingCard, get_InternationalDialingRule)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InternationalDialingRule )( 
             __RPC__in ITCallingCard * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppRule);
+            _Out_  BSTR *ppRule);
         
         END_INTERFACE
     } ITCallingCardVtbl;
@@ -16937,7 +16937,7 @@ EXTERN_C const IID IID_IEnumCallingCard;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCallingCard **ppEnum) = 0;
+            _Out_  IEnumCallingCard **ppEnum) = 0;
         
     };
     
@@ -16987,7 +16987,7 @@ EXTERN_C const IID IID_IEnumCallingCard;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumCallingCard * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumCallingCard **ppEnum);
+            _Out_  IEnumCallingCard **ppEnum);
         
         END_INTERFACE
     } IEnumCallingCardVtbl;
@@ -17052,15 +17052,15 @@ EXTERN_C const IID IID_ITCallNotificationEvent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Call( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall) = 0;
+            _Out_  ITCallInfo **ppCall) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Event( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_NOTIFICATION_EVENT *pCallNotificationEvent) = 0;
+            _Out_  CALL_NOTIFICATION_EVENT *pCallNotificationEvent) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CallbackInstance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance) = 0;
+            _Out_  long *plCallbackInstance) = 0;
         
     };
     
@@ -17140,19 +17140,19 @@ EXTERN_C const IID IID_ITCallNotificationEvent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Call )( 
             __RPC__in ITCallNotificationEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITCallInfo **ppCall);
+            _Out_  ITCallInfo **ppCall);
         
         DECLSPEC_XFGVIRT(ITCallNotificationEvent, get_Event)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Event )( 
             __RPC__in ITCallNotificationEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CALL_NOTIFICATION_EVENT *pCallNotificationEvent);
+            _Out_  CALL_NOTIFICATION_EVENT *pCallNotificationEvent);
         
         DECLSPEC_XFGVIRT(ITCallNotificationEvent, get_CallbackInstance)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CallbackInstance )( 
             __RPC__in ITCallNotificationEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCallbackInstance);
+            _Out_  long *plCallbackInstance);
         
         END_INTERFACE
     } ITCallNotificationEventVtbl;
@@ -17231,7 +17231,7 @@ EXTERN_C const IID IID_ITDispatchMapper;
             /* [annotation][in] */ 
             _In_  IDispatch *pInterfaceToMap,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppReturnedInterface) = 0;
+            _Out_  IDispatch **ppReturnedInterface) = 0;
         
     };
     
@@ -17315,7 +17315,7 @@ EXTERN_C const IID IID_ITDispatchMapper;
             /* [annotation][in] */ 
             _In_  IDispatch *pInterfaceToMap,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppReturnedInterface);
+            _Out_  IDispatch **ppReturnedInterface);
         
         END_INTERFACE
     } ITDispatchMapperVtbl;
@@ -17388,7 +17388,7 @@ EXTERN_C const IID IID_ITStreamControl;
             /* [annotation][in] */ 
             _In_  TERMINAL_DIRECTION td,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITStream **ppStream) = 0;
+            _Out_  ITStream **ppStream) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RemoveStream( 
             /* [annotation][in] */ 
@@ -17400,7 +17400,7 @@ EXTERN_C const IID IID_ITStreamControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Streams( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
     };
     
@@ -17484,7 +17484,7 @@ EXTERN_C const IID IID_ITStreamControl;
             /* [annotation][in] */ 
             _In_  TERMINAL_DIRECTION td,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITStream **ppStream);
+            _Out_  ITStream **ppStream);
         
         DECLSPEC_XFGVIRT(ITStreamControl, RemoveStream)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RemoveStream )( 
@@ -17502,7 +17502,7 @@ EXTERN_C const IID IID_ITStreamControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Streams )( 
             __RPC__in ITStreamControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         END_INTERFACE
     } ITStreamControlVtbl;
@@ -17580,15 +17580,15 @@ EXTERN_C const IID IID_ITStream;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaType) = 0;
+            _Out_  long *plMediaType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Direction( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_DIRECTION *pTD) = 0;
+            _Out_  TERMINAL_DIRECTION *pTD) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName) = 0;
+            _Out_  BSTR *ppName) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE StartStream( void) = 0;
         
@@ -17610,7 +17610,7 @@ EXTERN_C const IID IID_ITStream;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Terminals( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pTerminals) = 0;
+            _Out_  VARIANT *pTerminals) = 0;
         
     };
     
@@ -17690,19 +17690,19 @@ EXTERN_C const IID IID_ITStream;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaType )( 
             __RPC__in ITStream * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMediaType);
+            _Out_  long *plMediaType);
         
         DECLSPEC_XFGVIRT(ITStream, get_Direction)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Direction )( 
             __RPC__in ITStream * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TERMINAL_DIRECTION *pTD);
+            _Out_  TERMINAL_DIRECTION *pTD);
         
         DECLSPEC_XFGVIRT(ITStream, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ITStream * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName);
+            _Out_  BSTR *ppName);
         
         DECLSPEC_XFGVIRT(ITStream, StartStream)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *StartStream )( 
@@ -17738,7 +17738,7 @@ EXTERN_C const IID IID_ITStream;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Terminals )( 
             __RPC__in ITStream * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pTerminals);
+            _Out_  VARIANT *pTerminals);
         
         END_INTERFACE
     } ITStreamVtbl;
@@ -17847,7 +17847,7 @@ EXTERN_C const IID IID_IEnumStream;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumStream **ppEnum) = 0;
+            _Out_  IEnumStream **ppEnum) = 0;
         
     };
     
@@ -17897,7 +17897,7 @@ EXTERN_C const IID IID_IEnumStream;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumStream * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumStream **ppEnum);
+            _Out_  IEnumStream **ppEnum);
         
         END_INTERFACE
     } IEnumStreamVtbl;
@@ -17962,7 +17962,7 @@ EXTERN_C const IID IID_ITSubStreamControl;
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateSubStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITSubStream **ppSubStream) = 0;
+            _Out_  ITSubStream **ppSubStream) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RemoveSubStream( 
             /* [annotation][in] */ 
@@ -17974,7 +17974,7 @@ EXTERN_C const IID IID_ITSubStreamControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SubStreams( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
     };
     
@@ -18054,7 +18054,7 @@ EXTERN_C const IID IID_ITSubStreamControl;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateSubStream )( 
             __RPC__in ITSubStreamControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITSubStream **ppSubStream);
+            _Out_  ITSubStream **ppSubStream);
         
         DECLSPEC_XFGVIRT(ITSubStreamControl, RemoveSubStream)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RemoveSubStream )( 
@@ -18072,7 +18072,7 @@ EXTERN_C const IID IID_ITSubStreamControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SubStreams )( 
             __RPC__in ITSubStreamControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         END_INTERFACE
     } ITSubStreamControlVtbl;
@@ -18168,11 +18168,11 @@ EXTERN_C const IID IID_ITSubStream;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Terminals( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pTerminals) = 0;
+            _Out_  VARIANT *pTerminals) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Stream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITStream **ppITStream) = 0;
+            _Out_  ITStream **ppITStream) = 0;
         
     };
     
@@ -18282,13 +18282,13 @@ EXTERN_C const IID IID_ITSubStream;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Terminals )( 
             __RPC__in ITSubStream * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pTerminals);
+            _Out_  VARIANT *pTerminals);
         
         DECLSPEC_XFGVIRT(ITSubStream, get_Stream)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Stream )( 
             __RPC__in ITSubStream * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITStream **ppITStream);
+            _Out_  ITStream **ppITStream);
         
         END_INTERFACE
     } ITSubStreamVtbl;
@@ -18391,7 +18391,7 @@ EXTERN_C const IID IID_IEnumSubStream;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSubStream **ppEnum) = 0;
+            _Out_  IEnumSubStream **ppEnum) = 0;
         
     };
     
@@ -18441,7 +18441,7 @@ EXTERN_C const IID IID_IEnumSubStream;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumSubStream * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSubStream **ppEnum);
+            _Out_  IEnumSubStream **ppEnum);
         
         END_INTERFACE
     } IEnumSubStreamVtbl;
@@ -18661,7 +18661,7 @@ EXTERN_C const IID IID_ITBasicCallControl2;
             /* [annotation][in] */ 
             _In_  TERMINAL_DIRECTION Direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal) = 0;
+            _Out_  ITTerminal **ppTerminal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SelectTerminalOnCall( 
             /* [annotation][in] */ 
@@ -18817,7 +18817,7 @@ EXTERN_C const IID IID_ITBasicCallControl2;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ParkIndirect )( 
             __RPC__in ITBasicCallControl2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppNonDirAddress);
+            _Out_  BSTR *ppNonDirAddress);
         
         DECLSPEC_XFGVIRT(ITBasicCallControl, Unpark)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Unpark )( 
@@ -18863,7 +18863,7 @@ EXTERN_C const IID IID_ITBasicCallControl2;
             /* [annotation][in] */ 
             _In_  TERMINAL_DIRECTION Direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITTerminal **ppTerminal);
+            _Out_  ITTerminal **ppTerminal);
         
         DECLSPEC_XFGVIRT(ITBasicCallControl2, SelectTerminalOnCall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SelectTerminalOnCall )( 
@@ -19005,7 +19005,7 @@ EXTERN_C const IID IID_ITScriptableAudioFormat;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Channels( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Channels( 
             /* [annotation][in] */ 
@@ -19013,7 +19013,7 @@ EXTERN_C const IID IID_ITScriptableAudioFormat;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SamplesPerSec( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SamplesPerSec( 
             /* [annotation][in] */ 
@@ -19021,7 +19021,7 @@ EXTERN_C const IID IID_ITScriptableAudioFormat;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AvgBytesPerSec( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AvgBytesPerSec( 
             /* [annotation][in] */ 
@@ -19029,7 +19029,7 @@ EXTERN_C const IID IID_ITScriptableAudioFormat;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BlockAlign( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_BlockAlign( 
             /* [annotation][in] */ 
@@ -19037,7 +19037,7 @@ EXTERN_C const IID IID_ITScriptableAudioFormat;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BitsPerSample( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_BitsPerSample( 
             /* [annotation][in] */ 
@@ -19045,7 +19045,7 @@ EXTERN_C const IID IID_ITScriptableAudioFormat;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FormatTag( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_FormatTag( 
             /* [annotation][in] */ 
@@ -19129,7 +19129,7 @@ EXTERN_C const IID IID_ITScriptableAudioFormat;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Channels )( 
             __RPC__in ITScriptableAudioFormat * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(ITScriptableAudioFormat, put_Channels)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Channels )( 
@@ -19141,7 +19141,7 @@ EXTERN_C const IID IID_ITScriptableAudioFormat;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SamplesPerSec )( 
             __RPC__in ITScriptableAudioFormat * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(ITScriptableAudioFormat, put_SamplesPerSec)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SamplesPerSec )( 
@@ -19153,7 +19153,7 @@ EXTERN_C const IID IID_ITScriptableAudioFormat;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AvgBytesPerSec )( 
             __RPC__in ITScriptableAudioFormat * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(ITScriptableAudioFormat, put_AvgBytesPerSec)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AvgBytesPerSec )( 
@@ -19165,7 +19165,7 @@ EXTERN_C const IID IID_ITScriptableAudioFormat;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockAlign )( 
             __RPC__in ITScriptableAudioFormat * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(ITScriptableAudioFormat, put_BlockAlign)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockAlign )( 
@@ -19177,7 +19177,7 @@ EXTERN_C const IID IID_ITScriptableAudioFormat;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BitsPerSample )( 
             __RPC__in ITScriptableAudioFormat * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(ITScriptableAudioFormat, put_BitsPerSample)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BitsPerSample )( 
@@ -19189,7 +19189,7 @@ EXTERN_C const IID IID_ITScriptableAudioFormat;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FormatTag )( 
             __RPC__in ITScriptableAudioFormat * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(ITScriptableAudioFormat, put_FormatTag)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FormatTag )( 

@@ -129,15 +129,15 @@ EXTERN_C const IID IID_IWMIExtension;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_WMIObjectPath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strWMIObjectPath) = 0;
+            _Out_  BSTR *strWMIObjectPath) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetWMIObject( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWMIObject) = 0;
+            _Out_  ISWbemObject **objWMIObject) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetWMIServices( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemServices **objWMIServices) = 0;
+            _Out_  ISWbemServices **objWMIServices) = 0;
         
     };
     
@@ -217,19 +217,19 @@ EXTERN_C const IID IID_IWMIExtension;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_WMIObjectPath )( 
             __RPC__in IWMIExtension * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strWMIObjectPath);
+            _Out_  BSTR *strWMIObjectPath);
         
         DECLSPEC_XFGVIRT(IWMIExtension, GetWMIObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetWMIObject )( 
             __RPC__in IWMIExtension * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWMIObject);
+            _Out_  ISWbemObject **objWMIObject);
         
         DECLSPEC_XFGVIRT(IWMIExtension, GetWMIServices)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetWMIServices )( 
             __RPC__in IWMIExtension * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemServices **objWMIServices);
+            _Out_  ISWbemServices **objWMIServices);
         
         END_INTERFACE
     } IWMIExtensionVtbl;

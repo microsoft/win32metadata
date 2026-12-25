@@ -2280,7 +2280,7 @@ EXTERN_C const IID IID_IContextMenuProvider;
             /* [annotation][in] */ 
             _In_  long yPos,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSelected) = 0;
+            _Out_  long *plSelected) = 0;
         
     };
     
@@ -2341,7 +2341,7 @@ EXTERN_C const IID IID_IContextMenuProvider;
             /* [annotation][in] */ 
             _In_  long yPos,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSelected);
+            _Out_  long *plSelected);
         
         END_INTERFACE
     } IContextMenuProviderVtbl;

@@ -94,7 +94,7 @@ EXTERN_C const IID IID_IDisplayInformationStaticsInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **displayInfo) = 0;
+            _COM_Outptr_  void **displayInfo) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetForMonitor( 
             /* [annotation][in] */ 
@@ -102,7 +102,7 @@ EXTERN_C const IID IID_IDisplayInformationStaticsInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **displayInfo) = 0;
+            _COM_Outptr_  void **displayInfo) = 0;
         
     };
     
@@ -153,7 +153,7 @@ EXTERN_C const IID IID_IDisplayInformationStaticsInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **displayInfo);
+            _COM_Outptr_  void **displayInfo);
         
         DECLSPEC_XFGVIRT(IDisplayInformationStaticsInterop, GetForMonitor)
         HRESULT ( STDMETHODCALLTYPE *GetForMonitor )( 
@@ -163,7 +163,7 @@ EXTERN_C const IID IID_IDisplayInformationStaticsInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **displayInfo);
+            _COM_Outptr_  void **displayInfo);
         
         END_INTERFACE
     } IDisplayInformationStaticsInteropVtbl;

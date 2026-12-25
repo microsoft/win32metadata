@@ -224,12 +224,14 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetMasterVolumeLevel( 
             /* [annotation][in] */ 
             _In_  float fLevelDB,
-            /* [unique][in] */ LPCGUID pguidEventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetMasterVolumeLevelScalar( 
             /* [annotation][in] */ 
             _In_  float fLevel,
-            /* [unique][in] */ LPCGUID pguidEventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetMasterVolumeLevel( 
             /* [annotation][out] */ 
@@ -243,13 +245,15 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             float fLevelDB,
-            /* [unique][in] */ LPCGUID pguidEventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetChannelVolumeLevelScalar( 
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             float fLevel,
-            /* [unique][in] */ LPCGUID pguidEventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetChannelVolumeLevel( 
             /* [annotation][in] */ 
@@ -266,7 +270,8 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetMute( 
             /* [annotation][in] */ 
             _In_  BOOL bMute,
-            /* [unique][in] */ LPCGUID pguidEventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetMute( 
             /* [annotation][out] */ 
@@ -346,14 +351,16 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
             IAudioEndpointVolume * This,
             /* [annotation][in] */ 
             _In_  float fLevelDB,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetMasterVolumeLevelScalar)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetMasterVolumeLevelScalar )( 
             IAudioEndpointVolume * This,
             /* [annotation][in] */ 
             _In_  float fLevel,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetMasterVolumeLevel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetMasterVolumeLevel )( 
@@ -373,7 +380,8 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             float fLevelDB,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetChannelVolumeLevelScalar)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetChannelVolumeLevelScalar )( 
@@ -381,7 +389,8 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             float fLevel,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetChannelVolumeLevel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetChannelVolumeLevel )( 
@@ -404,7 +413,8 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
             IAudioEndpointVolume * This,
             /* [annotation][in] */ 
             _In_  BOOL bMute,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetMute)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetMute )( 
@@ -564,7 +574,8 @@ EXTERN_C const IID IID_IAudioEndpointVolumeEx;
     {
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetVolumeRangeChannel( 
-            /* [in] */ UINT iChannel,
+            /* [annotation][in] */ 
+            _In_  UINT iChannel,
             /* [annotation][out] */ 
             _Out_  float *pflVolumeMindB,
             /* [annotation][out] */ 
@@ -620,14 +631,16 @@ EXTERN_C const IID IID_IAudioEndpointVolumeEx;
             IAudioEndpointVolumeEx * This,
             /* [annotation][in] */ 
             _In_  float fLevelDB,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetMasterVolumeLevelScalar)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetMasterVolumeLevelScalar )( 
             IAudioEndpointVolumeEx * This,
             /* [annotation][in] */ 
             _In_  float fLevel,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetMasterVolumeLevel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetMasterVolumeLevel )( 
@@ -647,7 +660,8 @@ EXTERN_C const IID IID_IAudioEndpointVolumeEx;
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             float fLevelDB,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetChannelVolumeLevelScalar)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetChannelVolumeLevelScalar )( 
@@ -655,7 +669,8 @@ EXTERN_C const IID IID_IAudioEndpointVolumeEx;
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             float fLevel,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetChannelVolumeLevel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetChannelVolumeLevel )( 
@@ -678,7 +693,8 @@ EXTERN_C const IID IID_IAudioEndpointVolumeEx;
             IAudioEndpointVolumeEx * This,
             /* [annotation][in] */ 
             _In_  BOOL bMute,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetMute)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetMute )( 
@@ -725,7 +741,8 @@ EXTERN_C const IID IID_IAudioEndpointVolumeEx;
         DECLSPEC_XFGVIRT(IAudioEndpointVolumeEx, GetVolumeRangeChannel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetVolumeRangeChannel )( 
             IAudioEndpointVolumeEx * This,
-            /* [in] */ UINT iChannel,
+            /* [annotation][in] */ 
+            _In_  UINT iChannel,
             /* [annotation][out] */ 
             _Out_  float *pflVolumeMindB,
             /* [annotation][out] */ 

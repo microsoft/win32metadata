@@ -3791,7 +3791,7 @@ EXTERN_C const IID IID_IActiveScriptStringCompare;
             /* [annotation][in] */ 
             _In_  BSTR bszStr2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *iRet) = 0;
+            _Out_  LONG *iRet) = 0;
         
     };
     
@@ -3826,7 +3826,7 @@ EXTERN_C const IID IID_IActiveScriptStringCompare;
             /* [annotation][in] */ 
             _In_  BSTR bszStr2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *iRet);
+            _Out_  LONG *iRet);
         
         END_INTERFACE
     } IActiveScriptStringCompareVtbl;

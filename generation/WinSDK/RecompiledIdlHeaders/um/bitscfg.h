@@ -115,13 +115,13 @@ EXTERN_C const IID IID_IBITSExtensionSetup;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetCleanupTaskName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pTaskName) = 0;
+            _Out_  BSTR *pTaskName) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetCleanupTask( 
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
     };
     
@@ -209,7 +209,7 @@ EXTERN_C const IID IID_IBITSExtensionSetup;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetCleanupTaskName )( 
             __RPC__in IBITSExtensionSetup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pTaskName);
+            _Out_  BSTR *pTaskName);
         
         DECLSPEC_XFGVIRT(IBITSExtensionSetup, GetCleanupTask)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetCleanupTask )( 
@@ -217,7 +217,7 @@ EXTERN_C const IID IID_IBITSExtensionSetup;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         END_INTERFACE
     } IBITSExtensionSetupVtbl;
@@ -296,7 +296,7 @@ EXTERN_C const IID IID_IBITSExtensionSetupFactory;
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetObject( 
             /* [in] */ __RPC__in BSTR Path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IBITSExtensionSetup **ppExtensionSetup) = 0;
+            _Out_  IBITSExtensionSetup **ppExtensionSetup) = 0;
         
     };
     
@@ -377,7 +377,7 @@ EXTERN_C const IID IID_IBITSExtensionSetupFactory;
             __RPC__in IBITSExtensionSetupFactory * This,
             /* [in] */ __RPC__in BSTR Path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IBITSExtensionSetup **ppExtensionSetup);
+            _Out_  IBITSExtensionSetup **ppExtensionSetup);
         
         END_INTERFACE
     } IBITSExtensionSetupFactoryVtbl;

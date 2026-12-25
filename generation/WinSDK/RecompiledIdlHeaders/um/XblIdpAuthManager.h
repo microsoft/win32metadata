@@ -485,75 +485,75 @@ EXTERN_C const IID IID_IXblIdpAuthTokenResult;
         
         virtual HRESULT STDMETHODCALLTYPE GetToken( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *token) = 0;
+            _Out_  LPWSTR *token) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignature( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *signature) = 0;
+            _Out_  LPWSTR *signature) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSandbox( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *sandbox) = 0;
+            _Out_  LPWSTR *sandbox) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEnvironment( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *environment) = 0;
+            _Out_  LPWSTR *environment) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMsaAccountId( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *msaAccountId) = 0;
+            _Out_  LPWSTR *msaAccountId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetXuid( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *xuid) = 0;
+            _Out_  LPWSTR *xuid) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetGamertag( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *gamertag) = 0;
+            _Out_  LPWSTR *gamertag) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAgeGroup( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ageGroup) = 0;
+            _Out_  LPWSTR *ageGroup) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPrivileges( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *privileges) = 0;
+            _Out_  LPWSTR *privileges) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMsaTarget( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *msaTarget) = 0;
+            _Out_  LPWSTR *msaTarget) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMsaPolicy( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *msaPolicy) = 0;
+            _Out_  LPWSTR *msaPolicy) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMsaAppId( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *msaAppId) = 0;
+            _Out_  LPWSTR *msaAppId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRedirect( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *redirect) = 0;
+            _Out_  LPWSTR *redirect) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMessage( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *message) = 0;
+            _Out_  LPWSTR *message) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHelpId( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *helpId) = 0;
+            _Out_  LPWSTR *helpId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEnforcementBans( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *enforcementBans) = 0;
+            _Out_  LPWSTR *enforcementBans) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRestrictions( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *restrictions) = 0;
+            _Out_  LPWSTR *restrictions) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetTitleRestrictions( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *titleRestrictions) = 0;
+            _Out_  LPWSTR *titleRestrictions) = 0;
         
     };
     
@@ -596,109 +596,109 @@ EXTERN_C const IID IID_IXblIdpAuthTokenResult;
         HRESULT ( STDMETHODCALLTYPE *GetToken )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *token);
+            _Out_  LPWSTR *token);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetSignature)
         HRESULT ( STDMETHODCALLTYPE *GetSignature )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *signature);
+            _Out_  LPWSTR *signature);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetSandbox)
         HRESULT ( STDMETHODCALLTYPE *GetSandbox )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *sandbox);
+            _Out_  LPWSTR *sandbox);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetEnvironment)
         HRESULT ( STDMETHODCALLTYPE *GetEnvironment )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *environment);
+            _Out_  LPWSTR *environment);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetMsaAccountId)
         HRESULT ( STDMETHODCALLTYPE *GetMsaAccountId )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *msaAccountId);
+            _Out_  LPWSTR *msaAccountId);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetXuid)
         HRESULT ( STDMETHODCALLTYPE *GetXuid )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *xuid);
+            _Out_  LPWSTR *xuid);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetGamertag)
         HRESULT ( STDMETHODCALLTYPE *GetGamertag )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *gamertag);
+            _Out_  LPWSTR *gamertag);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetAgeGroup)
         HRESULT ( STDMETHODCALLTYPE *GetAgeGroup )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ageGroup);
+            _Out_  LPWSTR *ageGroup);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetPrivileges)
         HRESULT ( STDMETHODCALLTYPE *GetPrivileges )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *privileges);
+            _Out_  LPWSTR *privileges);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetMsaTarget)
         HRESULT ( STDMETHODCALLTYPE *GetMsaTarget )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *msaTarget);
+            _Out_  LPWSTR *msaTarget);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetMsaPolicy)
         HRESULT ( STDMETHODCALLTYPE *GetMsaPolicy )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *msaPolicy);
+            _Out_  LPWSTR *msaPolicy);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetMsaAppId)
         HRESULT ( STDMETHODCALLTYPE *GetMsaAppId )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *msaAppId);
+            _Out_  LPWSTR *msaAppId);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetRedirect)
         HRESULT ( STDMETHODCALLTYPE *GetRedirect )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *redirect);
+            _Out_  LPWSTR *redirect);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetMessage)
         HRESULT ( STDMETHODCALLTYPE *GetMessage )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *message);
+            _Out_  LPWSTR *message);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetHelpId)
         HRESULT ( STDMETHODCALLTYPE *GetHelpId )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *helpId);
+            _Out_  LPWSTR *helpId);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetEnforcementBans)
         HRESULT ( STDMETHODCALLTYPE *GetEnforcementBans )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *enforcementBans);
+            _Out_  LPWSTR *enforcementBans);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetRestrictions)
         HRESULT ( STDMETHODCALLTYPE *GetRestrictions )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *restrictions);
+            _Out_  LPWSTR *restrictions);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult, GetTitleRestrictions)
         HRESULT ( STDMETHODCALLTYPE *GetTitleRestrictions )( 
             __RPC__in IXblIdpAuthTokenResult * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *titleRestrictions);
+            _Out_  LPWSTR *titleRestrictions);
         
         END_INTERFACE
     } IXblIdpAuthTokenResultVtbl;
@@ -811,15 +811,15 @@ EXTERN_C const IID IID_IXblIdpAuthTokenResult2;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetModernGamertag( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetModernGamertagSuffix( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetUniqueModernGamertag( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
     };
     
@@ -850,19 +850,19 @@ EXTERN_C const IID IID_IXblIdpAuthTokenResult2;
         HRESULT ( STDMETHODCALLTYPE *GetModernGamertag )( 
             __RPC__in IXblIdpAuthTokenResult2 * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult2, GetModernGamertagSuffix)
         HRESULT ( STDMETHODCALLTYPE *GetModernGamertagSuffix )( 
             __RPC__in IXblIdpAuthTokenResult2 * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(IXblIdpAuthTokenResult2, GetUniqueModernGamertag)
         HRESULT ( STDMETHODCALLTYPE *GetUniqueModernGamertag )( 
             __RPC__in IXblIdpAuthTokenResult2 * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         END_INTERFACE
     } IXblIdpAuthTokenResult2Vtbl;

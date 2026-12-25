@@ -67,8 +67,8 @@ typedef LPCWSTR PCWSTR;
 typedef DWORD ACCESS_MASK;
 
 #pragma warning(push)
-#pragma warning(disable:4668) 
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4668)
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 typedef PVOID PSECURITY_DESCRIPTOR;
@@ -81,7 +81,7 @@ typedef HANDLE *PHANDLE;
 
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4668) 
+#pragma warning(disable: 4668)
 #pragma once
 #pragma region Input Buffer SAL 1 compatibility macros
 #pragma endregion Input Buffer SAL 1 compatibility macros
@@ -89,18 +89,18 @@ typedef HANDLE *PHANDLE;
 #pragma once
 #pragma warning(pop)
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)
 #pragma region Desktop Family or VHD Package
 #pragma warning(push)
-#pragma warning(disable:4820) 
-#pragma warning(disable:4200) 
-#pragma warning(disable:4201) 
+#pragma warning(disable: 4820)
+#pragma warning(disable: 4200)
+#pragma warning(disable: 4201)
 typedef struct _VIRTUAL_STORAGE_TYPE
     {
     ULONG DeviceId;

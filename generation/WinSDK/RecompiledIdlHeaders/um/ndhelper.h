@@ -197,7 +197,7 @@ EXTERN_C const IID IID_INetDiagHelper;
         
         virtual HRESULT STDMETHODCALLTYPE GetDiagnosticsInfo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DiagnosticsInfo **ppInfo) = 0;
+            _Out_  DiagnosticsInfo **ppInfo) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetKeyAttributes( 
             /* [annotation][out] */ 
@@ -332,7 +332,7 @@ EXTERN_C const IID IID_INetDiagHelper;
         HRESULT ( STDMETHODCALLTYPE *GetDiagnosticsInfo )( 
             __RPC__in INetDiagHelper * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DiagnosticsInfo **ppInfo);
+            _Out_  DiagnosticsInfo **ppInfo);
         
         DECLSPEC_XFGVIRT(INetDiagHelper, GetKeyAttributes)
         HRESULT ( STDMETHODCALLTYPE *GetKeyAttributes )( 

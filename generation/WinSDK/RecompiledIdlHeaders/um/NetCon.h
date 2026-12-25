@@ -985,35 +985,35 @@ EXTERN_C const IID IID_INetSharingPortMappingProps;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_IPProtocol( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UCHAR *pucIPProt) = 0;
+            _Out_  UCHAR *pucIPProt) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ExternalPort( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pusPort) = 0;
+            _Out_  long *pusPort) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InternalPort( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pusPort) = 0;
+            _Out_  long *pusPort) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Options( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pdwOptions) = 0;
+            _Out_  long *pdwOptions) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TargetName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrTargetName) = 0;
+            _Out_  BSTR *pbstrTargetName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TargetIPAddress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrTargetIPAddress) = 0;
+            _Out_  BSTR *pbstrTargetIPAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbool) = 0;
+            _Out_  VARIANT_BOOL *pbool) = 0;
         
     };
     
@@ -1093,49 +1093,49 @@ EXTERN_C const IID IID_INetSharingPortMappingProps;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in INetSharingPortMappingProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(INetSharingPortMappingProps, get_IPProtocol)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IPProtocol )( 
             __RPC__in INetSharingPortMappingProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UCHAR *pucIPProt);
+            _Out_  UCHAR *pucIPProt);
         
         DECLSPEC_XFGVIRT(INetSharingPortMappingProps, get_ExternalPort)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExternalPort )( 
             __RPC__in INetSharingPortMappingProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pusPort);
+            _Out_  long *pusPort);
         
         DECLSPEC_XFGVIRT(INetSharingPortMappingProps, get_InternalPort)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InternalPort )( 
             __RPC__in INetSharingPortMappingProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pusPort);
+            _Out_  long *pusPort);
         
         DECLSPEC_XFGVIRT(INetSharingPortMappingProps, get_Options)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Options )( 
             __RPC__in INetSharingPortMappingProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pdwOptions);
+            _Out_  long *pdwOptions);
         
         DECLSPEC_XFGVIRT(INetSharingPortMappingProps, get_TargetName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TargetName )( 
             __RPC__in INetSharingPortMappingProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrTargetName);
+            _Out_  BSTR *pbstrTargetName);
         
         DECLSPEC_XFGVIRT(INetSharingPortMappingProps, get_TargetIPAddress)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TargetIPAddress )( 
             __RPC__in INetSharingPortMappingProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrTargetIPAddress);
+            _Out_  BSTR *pbstrTargetIPAddress);
         
         DECLSPEC_XFGVIRT(INetSharingPortMappingProps, get_Enabled)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in INetSharingPortMappingProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbool);
+            _Out_  VARIANT_BOOL *pbool);
         
         END_INTERFACE
     } INetSharingPortMappingPropsVtbl;
@@ -1229,7 +1229,7 @@ EXTERN_C const IID IID_INetSharingPortMapping;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Properties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingPortMappingProps **ppNSPMP) = 0;
+            _Out_  INetSharingPortMappingProps **ppNSPMP) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Delete( void) = 0;
         
@@ -1319,7 +1319,7 @@ EXTERN_C const IID IID_INetSharingPortMapping;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Properties )( 
             __RPC__in INetSharingPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingPortMappingProps **ppNSPMP);
+            _Out_  INetSharingPortMappingProps **ppNSPMP);
         
         DECLSPEC_XFGVIRT(INetSharingPortMapping, Delete)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -1791,11 +1791,11 @@ EXTERN_C const IID IID_INetSharingPortMappingCollection;
     public:
         virtual /* [helpstring][restricted][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pVal) = 0;
+            _Out_  IUnknown **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
     };
     
@@ -1875,13 +1875,13 @@ EXTERN_C const IID IID_INetSharingPortMappingCollection;
         /* [helpstring][restricted][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in INetSharingPortMappingCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pVal);
+            _Out_  IUnknown **pVal);
         
         DECLSPEC_XFGVIRT(INetSharingPortMappingCollection, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in INetSharingPortMappingCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         END_INTERFACE
     } INetSharingPortMappingCollectionVtbl;
@@ -1962,27 +1962,27 @@ EXTERN_C const IID IID_INetConnectionProps;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Guid( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrGuid) = 0;
+            _Out_  BSTR *pbstrGuid) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DeviceName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceName) = 0;
+            _Out_  BSTR *pbstrDeviceName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Status( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NETCON_STATUS *pStatus) = 0;
+            _Out_  NETCON_STATUS *pStatus) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NETCON_MEDIATYPE *pMediaType) = 0;
+            _Out_  NETCON_MEDIATYPE *pMediaType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Characteristics( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwFlags) = 0;
+            _Out_  DWORD *pdwFlags) = 0;
         
     };
     
@@ -2062,37 +2062,37 @@ EXTERN_C const IID IID_INetConnectionProps;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Guid )( 
             __RPC__in INetConnectionProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrGuid);
+            _Out_  BSTR *pbstrGuid);
         
         DECLSPEC_XFGVIRT(INetConnectionProps, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in INetConnectionProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(INetConnectionProps, get_DeviceName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceName )( 
             __RPC__in INetConnectionProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceName);
+            _Out_  BSTR *pbstrDeviceName);
         
         DECLSPEC_XFGVIRT(INetConnectionProps, get_Status)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in INetConnectionProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NETCON_STATUS *pStatus);
+            _Out_  NETCON_STATUS *pStatus);
         
         DECLSPEC_XFGVIRT(INetConnectionProps, get_MediaType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaType )( 
             __RPC__in INetConnectionProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NETCON_MEDIATYPE *pMediaType);
+            _Out_  NETCON_MEDIATYPE *pMediaType);
         
         DECLSPEC_XFGVIRT(INetConnectionProps, get_Characteristics)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Characteristics )( 
             __RPC__in INetConnectionProps * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwFlags);
+            _Out_  DWORD *pdwFlags);
         
         END_INTERFACE
     } INetConnectionPropsVtbl;
@@ -2199,11 +2199,11 @@ EXTERN_C const IID IID_INetSharingConfiguration;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SharingEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEnabled) = 0;
+            _Out_  VARIANT_BOOL *pbEnabled) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SharingConnectionType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SHARINGCONNECTIONTYPE *pType) = 0;
+            _Out_  SHARINGCONNECTIONTYPE *pType) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DisableSharing( void) = 0;
         
@@ -2213,7 +2213,7 @@ EXTERN_C const IID IID_INetSharingConfiguration;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InternetFirewallEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEnabled) = 0;
+            _Out_  VARIANT_BOOL *pbEnabled) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DisableInternetFirewall( void) = 0;
         
@@ -2223,7 +2223,7 @@ EXTERN_C const IID IID_INetSharingConfiguration;
             /* [annotation][in] */ 
             _In_  SHARINGCONNECTION_ENUM_FLAGS Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingPortMappingCollection **ppColl) = 0;
+            _Out_  INetSharingPortMappingCollection **ppColl) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddPortMapping( 
             /* [annotation][in] */ 
@@ -2241,7 +2241,7 @@ EXTERN_C const IID IID_INetSharingConfiguration;
             /* [annotation][in] */ 
             _In_  ICS_TARGETTYPE eTargetType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingPortMapping **ppMapping) = 0;
+            _Out_  INetSharingPortMapping **ppMapping) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RemovePortMapping( 
             /* [annotation][in] */ 
@@ -2325,13 +2325,13 @@ EXTERN_C const IID IID_INetSharingConfiguration;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SharingEnabled )( 
             __RPC__in INetSharingConfiguration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEnabled);
+            _Out_  VARIANT_BOOL *pbEnabled);
         
         DECLSPEC_XFGVIRT(INetSharingConfiguration, get_SharingConnectionType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SharingConnectionType )( 
             __RPC__in INetSharingConfiguration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SHARINGCONNECTIONTYPE *pType);
+            _Out_  SHARINGCONNECTIONTYPE *pType);
         
         DECLSPEC_XFGVIRT(INetSharingConfiguration, DisableSharing)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DisableSharing )( 
@@ -2347,7 +2347,7 @@ EXTERN_C const IID IID_INetSharingConfiguration;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InternetFirewallEnabled )( 
             __RPC__in INetSharingConfiguration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEnabled);
+            _Out_  VARIANT_BOOL *pbEnabled);
         
         DECLSPEC_XFGVIRT(INetSharingConfiguration, DisableInternetFirewall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DisableInternetFirewall )( 
@@ -2363,7 +2363,7 @@ EXTERN_C const IID IID_INetSharingConfiguration;
             /* [annotation][in] */ 
             _In_  SHARINGCONNECTION_ENUM_FLAGS Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingPortMappingCollection **ppColl);
+            _Out_  INetSharingPortMappingCollection **ppColl);
         
         DECLSPEC_XFGVIRT(INetSharingConfiguration, AddPortMapping)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddPortMapping )( 
@@ -2383,7 +2383,7 @@ EXTERN_C const IID IID_INetSharingConfiguration;
             /* [annotation][in] */ 
             _In_  ICS_TARGETTYPE eTargetType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingPortMapping **ppMapping);
+            _Out_  INetSharingPortMapping **ppMapping);
         
         DECLSPEC_XFGVIRT(INetSharingConfiguration, RemovePortMapping)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RemovePortMapping )( 
@@ -2485,11 +2485,11 @@ EXTERN_C const IID IID_INetSharingEveryConnectionCollection;
     public:
         virtual /* [helpstring][restricted][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pVal) = 0;
+            _Out_  IUnknown **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
     };
     
@@ -2569,13 +2569,13 @@ EXTERN_C const IID IID_INetSharingEveryConnectionCollection;
         /* [helpstring][restricted][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in INetSharingEveryConnectionCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pVal);
+            _Out_  IUnknown **pVal);
         
         DECLSPEC_XFGVIRT(INetSharingEveryConnectionCollection, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in INetSharingEveryConnectionCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         END_INTERFACE
     } INetSharingEveryConnectionCollectionVtbl;
@@ -2647,11 +2647,11 @@ EXTERN_C const IID IID_INetSharingPublicConnectionCollection;
     public:
         virtual /* [helpstring][restricted][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pVal) = 0;
+            _Out_  IUnknown **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
     };
     
@@ -2731,13 +2731,13 @@ EXTERN_C const IID IID_INetSharingPublicConnectionCollection;
         /* [helpstring][restricted][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in INetSharingPublicConnectionCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pVal);
+            _Out_  IUnknown **pVal);
         
         DECLSPEC_XFGVIRT(INetSharingPublicConnectionCollection, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in INetSharingPublicConnectionCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         END_INTERFACE
     } INetSharingPublicConnectionCollectionVtbl;
@@ -2809,11 +2809,11 @@ EXTERN_C const IID IID_INetSharingPrivateConnectionCollection;
     public:
         virtual /* [helpstring][restricted][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pVal) = 0;
+            _Out_  IUnknown **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
     };
     
@@ -2893,13 +2893,13 @@ EXTERN_C const IID IID_INetSharingPrivateConnectionCollection;
         /* [helpstring][restricted][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in INetSharingPrivateConnectionCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pVal);
+            _Out_  IUnknown **pVal);
         
         DECLSPEC_XFGVIRT(INetSharingPrivateConnectionCollection, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in INetSharingPrivateConnectionCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         END_INTERFACE
     } INetSharingPrivateConnectionCollectionVtbl;
@@ -2971,35 +2971,35 @@ EXTERN_C const IID IID_INetSharingManager;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SharingInstalled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbInstalled) = 0;
+            _Out_  VARIANT_BOOL *pbInstalled) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EnumPublicConnections( 
             /* [annotation][in] */ 
             _In_  SHARINGCONNECTION_ENUM_FLAGS Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingPublicConnectionCollection **ppColl) = 0;
+            _Out_  INetSharingPublicConnectionCollection **ppColl) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EnumPrivateConnections( 
             /* [annotation][in] */ 
             _In_  SHARINGCONNECTION_ENUM_FLAGS Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingPrivateConnectionCollection **ppColl) = 0;
+            _Out_  INetSharingPrivateConnectionCollection **ppColl) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_INetSharingConfigurationForINetConnection( 
             /* [annotation][in] */ 
             _In_  INetConnection *pNetConnection,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingConfiguration **ppNetSharingConfiguration) = 0;
+            _Out_  INetSharingConfiguration **ppNetSharingConfiguration) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EnumEveryConnection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingEveryConnectionCollection **ppColl) = 0;
+            _Out_  INetSharingEveryConnectionCollection **ppColl) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NetConnectionProps( 
             /* [annotation][in] */ 
             _In_  INetConnection *pNetConnection,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetConnectionProps **ppProps) = 0;
+            _Out_  INetConnectionProps **ppProps) = 0;
         
     };
     
@@ -3079,7 +3079,7 @@ EXTERN_C const IID IID_INetSharingManager;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SharingInstalled )( 
             __RPC__in INetSharingManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbInstalled);
+            _Out_  VARIANT_BOOL *pbInstalled);
         
         DECLSPEC_XFGVIRT(INetSharingManager, get_EnumPublicConnections)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnumPublicConnections )( 
@@ -3087,7 +3087,7 @@ EXTERN_C const IID IID_INetSharingManager;
             /* [annotation][in] */ 
             _In_  SHARINGCONNECTION_ENUM_FLAGS Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingPublicConnectionCollection **ppColl);
+            _Out_  INetSharingPublicConnectionCollection **ppColl);
         
         DECLSPEC_XFGVIRT(INetSharingManager, get_EnumPrivateConnections)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnumPrivateConnections )( 
@@ -3095,7 +3095,7 @@ EXTERN_C const IID IID_INetSharingManager;
             /* [annotation][in] */ 
             _In_  SHARINGCONNECTION_ENUM_FLAGS Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingPrivateConnectionCollection **ppColl);
+            _Out_  INetSharingPrivateConnectionCollection **ppColl);
         
         DECLSPEC_XFGVIRT(INetSharingManager, get_INetSharingConfigurationForINetConnection)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_INetSharingConfigurationForINetConnection )( 
@@ -3103,13 +3103,13 @@ EXTERN_C const IID IID_INetSharingManager;
             /* [annotation][in] */ 
             _In_  INetConnection *pNetConnection,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingConfiguration **ppNetSharingConfiguration);
+            _Out_  INetSharingConfiguration **ppNetSharingConfiguration);
         
         DECLSPEC_XFGVIRT(INetSharingManager, get_EnumEveryConnection)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnumEveryConnection )( 
             __RPC__in INetSharingManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetSharingEveryConnectionCollection **ppColl);
+            _Out_  INetSharingEveryConnectionCollection **ppColl);
         
         DECLSPEC_XFGVIRT(INetSharingManager, get_NetConnectionProps)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetConnectionProps )( 
@@ -3117,7 +3117,7 @@ EXTERN_C const IID IID_INetSharingManager;
             /* [annotation][in] */ 
             _In_  INetConnection *pNetConnection,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetConnectionProps **ppProps);
+            _Out_  INetConnectionProps **ppProps);
         
         END_INTERFACE
     } INetSharingManagerVtbl;

@@ -2321,7 +2321,7 @@ EXTERN_C const IID IID_IWICComponentFactory;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateDecoderFromStream)
         HRESULT ( STDMETHODCALLTYPE *CreateDecoderFromStream )( 
@@ -2333,7 +2333,7 @@ EXTERN_C const IID IID_IWICComponentFactory;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateDecoderFromFileHandle)
         HRESULT ( STDMETHODCALLTYPE *CreateDecoderFromFileHandle )( 
@@ -2345,7 +2345,7 @@ EXTERN_C const IID IID_IWICComponentFactory;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateComponentInfo)
         HRESULT ( STDMETHODCALLTYPE *CreateComponentInfo )( 
@@ -2363,7 +2363,7 @@ EXTERN_C const IID IID_IWICComponentFactory;
             /* [annotation][unique][in] */ 
             _In_  const GUID *pguidVendor,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateEncoder)
         HRESULT ( STDMETHODCALLTYPE *CreateEncoder )( 
@@ -2373,7 +2373,7 @@ EXTERN_C const IID IID_IWICComponentFactory;
             /* [annotation][unique][in] */ 
             _In_  const GUID *pguidVendor,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapEncoder **ppIEncoder);
+            _Out_  IWICBitmapEncoder **ppIEncoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreatePalette)
         HRESULT ( STDMETHODCALLTYPE *CreatePalette )( 

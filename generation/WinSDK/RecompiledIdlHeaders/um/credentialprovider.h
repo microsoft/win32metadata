@@ -497,42 +497,49 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
             _Out_  CREDENTIAL_PROVIDER_FIELD_INTERACTIVE_STATE *pcpfis) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStringValue( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppsz) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetBitmapValue( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Outptr_result_nullonfailure_  HBITMAP *phbmp) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCheckboxValue( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  BOOL *pbChecked,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppszLabel) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSubmitButtonValue( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwAdjacentTo) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetComboBoxValueCount( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pcItems,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwSelectedItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetComboBoxValueAt( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             DWORD dwItem,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppszItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStringValue( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR psz) = 0;
         
@@ -630,21 +637,24 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetStringValue)
         HRESULT ( STDMETHODCALLTYPE *GetStringValue )( 
             ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppsz);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetBitmapValue)
         HRESULT ( STDMETHODCALLTYPE *GetBitmapValue )( 
             ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Outptr_result_nullonfailure_  HBITMAP *phbmp);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetCheckboxValue)
         HRESULT ( STDMETHODCALLTYPE *GetCheckboxValue )( 
             ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  BOOL *pbChecked,
             /* [annotation][string][out] */ 
@@ -653,14 +663,16 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetSubmitButtonValue)
         HRESULT ( STDMETHODCALLTYPE *GetSubmitButtonValue )( 
             ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwAdjacentTo);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetComboBoxValueCount)
         HRESULT ( STDMETHODCALLTYPE *GetComboBoxValueCount )( 
             ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pcItems,
             /* [annotation][out] */ 
@@ -669,7 +681,8 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetComboBoxValueAt)
         HRESULT ( STDMETHODCALLTYPE *GetComboBoxValueAt )( 
             ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             DWORD dwItem,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppszItem);
@@ -677,7 +690,8 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetStringValue)
         HRESULT ( STDMETHODCALLTYPE *SetStringValue )( 
             ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR psz);
         
@@ -986,21 +1000,24 @@ EXTERN_C const IID IID_IConnectableCredentialProviderCredential;
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetStringValue)
         HRESULT ( STDMETHODCALLTYPE *GetStringValue )( 
             IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppsz);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetBitmapValue)
         HRESULT ( STDMETHODCALLTYPE *GetBitmapValue )( 
             IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Outptr_result_nullonfailure_  HBITMAP *phbmp);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetCheckboxValue)
         HRESULT ( STDMETHODCALLTYPE *GetCheckboxValue )( 
             IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  BOOL *pbChecked,
             /* [annotation][string][out] */ 
@@ -1009,14 +1026,16 @@ EXTERN_C const IID IID_IConnectableCredentialProviderCredential;
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetSubmitButtonValue)
         HRESULT ( STDMETHODCALLTYPE *GetSubmitButtonValue )( 
             IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwAdjacentTo);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetComboBoxValueCount)
         HRESULT ( STDMETHODCALLTYPE *GetComboBoxValueCount )( 
             IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pcItems,
             /* [annotation][out] */ 
@@ -1025,7 +1044,8 @@ EXTERN_C const IID IID_IConnectableCredentialProviderCredential;
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetComboBoxValueAt)
         HRESULT ( STDMETHODCALLTYPE *GetComboBoxValueAt )( 
             IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             DWORD dwItem,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppszItem);
@@ -1033,7 +1053,8 @@ EXTERN_C const IID IID_IConnectableCredentialProviderCredential;
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetStringValue)
         HRESULT ( STDMETHODCALLTYPE *SetStringValue )( 
             IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR psz);
         
@@ -1965,21 +1986,24 @@ EXTERN_C const IID IID_ICredentialProviderCredential2;
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetStringValue)
         HRESULT ( STDMETHODCALLTYPE *GetStringValue )( 
             ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppsz);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetBitmapValue)
         HRESULT ( STDMETHODCALLTYPE *GetBitmapValue )( 
             ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Outptr_result_nullonfailure_  HBITMAP *phbmp);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetCheckboxValue)
         HRESULT ( STDMETHODCALLTYPE *GetCheckboxValue )( 
             ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  BOOL *pbChecked,
             /* [annotation][string][out] */ 
@@ -1988,14 +2012,16 @@ EXTERN_C const IID IID_ICredentialProviderCredential2;
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetSubmitButtonValue)
         HRESULT ( STDMETHODCALLTYPE *GetSubmitButtonValue )( 
             ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwAdjacentTo);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetComboBoxValueCount)
         HRESULT ( STDMETHODCALLTYPE *GetComboBoxValueCount )( 
             ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pcItems,
             /* [annotation][out] */ 
@@ -2004,7 +2030,8 @@ EXTERN_C const IID IID_ICredentialProviderCredential2;
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetComboBoxValueAt)
         HRESULT ( STDMETHODCALLTYPE *GetComboBoxValueAt )( 
             ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             DWORD dwItem,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppszItem);
@@ -2012,7 +2039,8 @@ EXTERN_C const IID IID_ICredentialProviderCredential2;
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetStringValue)
         HRESULT ( STDMETHODCALLTYPE *SetStringValue )( 
             ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR psz);
         
@@ -2661,7 +2689,8 @@ EXTERN_C const IID IID_ICredentialProviderUserArray;
             _Out_  DWORD *userCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
-            /* [in] */ DWORD userIndex,
+            /* [annotation][in] */ 
+            _In_  DWORD userIndex,
             /* [annotation][out] */ 
             _COM_Outptr_  ICredentialProviderUser **user) = 0;
         
@@ -2711,7 +2740,8 @@ EXTERN_C const IID IID_ICredentialProviderUserArray;
         DECLSPEC_XFGVIRT(ICredentialProviderUserArray, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
             ICredentialProviderUserArray * This,
-            /* [in] */ DWORD userIndex,
+            /* [annotation][in] */ 
+            _In_  DWORD userIndex,
             /* [annotation][out] */ 
             _COM_Outptr_  ICredentialProviderUser **user);
         

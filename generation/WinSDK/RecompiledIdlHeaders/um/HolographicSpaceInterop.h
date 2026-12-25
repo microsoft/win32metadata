@@ -95,7 +95,7 @@ EXTERN_C const IID IID_IHolographicSpaceInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **holographicSpace) = 0;
+            _COM_Outptr_  void **holographicSpace) = 0;
         
     };
     
@@ -146,7 +146,7 @@ EXTERN_C const IID IID_IHolographicSpaceInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **holographicSpace);
+            _COM_Outptr_  void **holographicSpace);
         
         END_INTERFACE
     } IHolographicSpaceInteropVtbl;

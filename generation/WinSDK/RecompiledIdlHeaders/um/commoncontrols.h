@@ -734,8 +734,10 @@ EXTERN_C const IID IID_IImageList2;
             int cyNewIconSize) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetOriginalSize( 
-            /* [in] */ int iImage,
-            /* [in] */ DWORD dwFlags,
+            /* [annotation][in] */ 
+            _In_  int iImage,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFlags,
             /* [annotation][out] */ 
             _Out_  int *pcx,
             /* [annotation][out] */ 
@@ -754,7 +756,8 @@ EXTERN_C const IID IID_IImageList2;
             _In_opt_  IUnknown *punk) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCallback( 
-            /* [in] */ REFIID riid,
+            /* [annotation][in] */ 
+            _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
             _Outptr_  void **ppv) = 0;
         
@@ -792,23 +795,28 @@ EXTERN_C const IID IID_IImageList2;
             _In_  int cGrow) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Replace2( 
-            /* [in] */ int i,
+            /* [annotation][in] */ 
+            _In_  int i,
             /* [annotation][in] */ 
             _In_  HBITMAP hbmImage,
             /* [annotation][unique][in] */ 
             _In_opt_  HBITMAP hbmMask,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *punk,
-            /* [in] */ DWORD dwFlags) = 0;
+            /* [annotation][in] */ 
+            _In_  DWORD dwFlags) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ReplaceFromImageList( 
-            /* [in] */ int i,
+            /* [annotation][in] */ 
+            _In_  int i,
             /* [annotation][in] */ 
             _In_  IImageList *pil,
-            /* [in] */ int iSrc,
+            /* [annotation][in] */ 
+            _In_  int iSrc,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *punk,
-            /* [in] */ DWORD dwFlags) = 0;
+            /* [annotation][in] */ 
+            _In_  DWORD dwFlags) = 0;
         
     };
     
@@ -1057,8 +1065,10 @@ EXTERN_C const IID IID_IImageList2;
         DECLSPEC_XFGVIRT(IImageList2, GetOriginalSize)
         HRESULT ( STDMETHODCALLTYPE *GetOriginalSize )( 
             IImageList2 * This,
-            /* [in] */ int iImage,
-            /* [in] */ DWORD dwFlags,
+            /* [annotation][in] */ 
+            _In_  int iImage,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFlags,
             /* [annotation][out] */ 
             _Out_  int *pcx,
             /* [annotation][out] */ 
@@ -1083,7 +1093,8 @@ EXTERN_C const IID IID_IImageList2;
         DECLSPEC_XFGVIRT(IImageList2, GetCallback)
         HRESULT ( STDMETHODCALLTYPE *GetCallback )( 
             IImageList2 * This,
-            /* [in] */ REFIID riid,
+            /* [annotation][in] */ 
+            _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
             _Outptr_  void **ppv);
         
@@ -1133,25 +1144,30 @@ EXTERN_C const IID IID_IImageList2;
         DECLSPEC_XFGVIRT(IImageList2, Replace2)
         HRESULT ( STDMETHODCALLTYPE *Replace2 )( 
             IImageList2 * This,
-            /* [in] */ int i,
+            /* [annotation][in] */ 
+            _In_  int i,
             /* [annotation][in] */ 
             _In_  HBITMAP hbmImage,
             /* [annotation][unique][in] */ 
             _In_opt_  HBITMAP hbmMask,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *punk,
-            /* [in] */ DWORD dwFlags);
+            /* [annotation][in] */ 
+            _In_  DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IImageList2, ReplaceFromImageList)
         HRESULT ( STDMETHODCALLTYPE *ReplaceFromImageList )( 
             IImageList2 * This,
-            /* [in] */ int i,
+            /* [annotation][in] */ 
+            _In_  int i,
             /* [annotation][in] */ 
             _In_  IImageList *pil,
-            /* [in] */ int iSrc,
+            /* [annotation][in] */ 
+            _In_  int iSrc,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *punk,
-            /* [in] */ DWORD dwFlags);
+            /* [annotation][in] */ 
+            _In_  DWORD dwFlags);
         
         END_INTERFACE
     } IImageList2Vtbl;

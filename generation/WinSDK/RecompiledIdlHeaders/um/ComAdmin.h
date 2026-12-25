@@ -144,7 +144,7 @@ extern "C"{
 #endif
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4668) 
+#pragma warning(disable: 4668)
 #pragma once
 #pragma region Input Buffer SAL 1 compatibility macros
 #pragma endregion Input Buffer SAL 1 compatibility macros
@@ -177,21 +177,21 @@ EXTERN_C const IID IID_ICOMAdminCatalog;
             /* [annotation][in] */ 
             _In_  BSTR bstrCollName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogCollection) = 0;
+            _Out_  IDispatch **ppCatalogCollection) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Connect( 
             /* [annotation][in] */ 
             _In_  BSTR bstrCatalogServerName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogCollection) = 0;
+            _Out_  IDispatch **ppCatalogCollection) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MajorVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMajorVersion) = 0;
+            _Out_  long *plMajorVersion) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MinorVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMinorVersion) = 0;
+            _Out_  long *plMinorVersion) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetCollectionByQuery( 
             /* [annotation][in] */ 
@@ -199,7 +199,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * *ppsaVarQuery,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogCollection) = 0;
+            _Out_  IDispatch **ppCatalogCollection) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ImportComponent( 
             /* [annotation][in] */ 
@@ -302,7 +302,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog;
             /* [annotation][in] */ 
             _In_  long lService,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatus) = 0;
+            _Out_  long *plStatus) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE InstallMultipleEventClasses( 
             /* [annotation][in] */ 
@@ -412,7 +412,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog;
             /* [annotation][in] */ 
             _In_  BSTR bstrCollName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogCollection);
+            _Out_  IDispatch **ppCatalogCollection);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog, Connect)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Connect )( 
@@ -420,19 +420,19 @@ EXTERN_C const IID IID_ICOMAdminCatalog;
             /* [annotation][in] */ 
             _In_  BSTR bstrCatalogServerName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogCollection);
+            _Out_  IDispatch **ppCatalogCollection);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog, get_MajorVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MajorVersion )( 
             __RPC__in ICOMAdminCatalog * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMajorVersion);
+            _Out_  long *plMajorVersion);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog, get_MinorVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinorVersion )( 
             __RPC__in ICOMAdminCatalog * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMinorVersion);
+            _Out_  long *plMinorVersion);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog, GetCollectionByQuery)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetCollectionByQuery )( 
@@ -442,7 +442,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * *ppsaVarQuery,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogCollection);
+            _Out_  IDispatch **ppCatalogCollection);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog, ImportComponent)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ImportComponent )( 
@@ -581,7 +581,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog;
             /* [annotation][in] */ 
             _In_  long lService,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatus);
+            _Out_  long *plStatus);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog, InstallMultipleEventClasses)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *InstallMultipleEventClasses )( 
@@ -782,13 +782,13 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  VARIANT *pVarQueryStrings,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogCollection) = 0;
+            _Out_  IDispatch **ppCatalogCollection) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetApplicationInstanceIDFromProcessID( 
             /* [annotation][in] */ 
             _In_  long lProcessID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrApplicationInstanceID) = 0;
+            _Out_  BSTR *pbstrApplicationInstanceID) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ShutdownApplicationInstances( 
             /* [annotation][in] */ 
@@ -812,7 +812,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  VARIANT *pVarApplicationInstanceID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVarBoolPaused) = 0;
+            _Out_  VARIANT_BOOL *pVarBoolPaused) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DumpApplicationInstance( 
             /* [annotation][in] */ 
@@ -822,11 +822,11 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  long lMaxImages,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDumpFile) = 0;
+            _Out_  BSTR *pbstrDumpFile) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_IsApplicationInstanceDumpSupported( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVarBoolDumpSupported) = 0;
+            _Out_  VARIANT_BOOL *pVarBoolDumpSupported) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateServiceForApplication( 
             /* [annotation][in] */ 
@@ -854,13 +854,13 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  BSTR bstrApplicationIDOrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPartitionID) = 0;
+            _Out_  BSTR *pbstrPartitionID) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetPartitionName( 
             /* [annotation][in] */ 
             _In_  BSTR bstrApplicationIDOrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPartitionName) = 0;
+            _Out_  BSTR *pbstrPartitionName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CurrentPartition( 
             /* [annotation][in] */ 
@@ -868,15 +868,15 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentPartitionID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPartitionID) = 0;
+            _Out_  BSTR *pbstrPartitionID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentPartitionName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPartitionName) = 0;
+            _Out_  BSTR *pbstrPartitionName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_GlobalPartitionID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrGlobalPartitionID) = 0;
+            _Out_  BSTR *pbstrGlobalPartitionID) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE FlushPartitionCache( void) = 0;
         
@@ -920,7 +920,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  BSTR bstrDllName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  COMAdminInUse *pCOMAdminInUse) = 0;
+            _Out_  COMAdminInUse *pCOMAdminInUse) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ImportUnconfiguredComponents( 
             /* [annotation][in] */ 
@@ -945,7 +945,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Is64BitCatalogServer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIs64Bit) = 0;
+            _Out_  VARIANT_BOOL *pbIs64Bit) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExportPartition( 
             /* [annotation][in] */ 
@@ -973,13 +973,13 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  BSTR bstrApplicationFile,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppFilesForImport) = 0;
+            _Out_  IDispatch **ppFilesForImport) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetComponentVersionCount( 
             /* [annotation][in] */ 
             _In_  BSTR bstrCLSIDOrProgID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVersionCount) = 0;
+            _Out_  long *plVersionCount) = 0;
         
     };
     
@@ -1061,7 +1061,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  BSTR bstrCollName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogCollection);
+            _Out_  IDispatch **ppCatalogCollection);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog, Connect)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Connect )( 
@@ -1069,19 +1069,19 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  BSTR bstrCatalogServerName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogCollection);
+            _Out_  IDispatch **ppCatalogCollection);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog, get_MajorVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MajorVersion )( 
             __RPC__in ICOMAdminCatalog2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMajorVersion);
+            _Out_  long *plMajorVersion);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog, get_MinorVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinorVersion )( 
             __RPC__in ICOMAdminCatalog2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMinorVersion);
+            _Out_  long *plMinorVersion);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog, GetCollectionByQuery)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetCollectionByQuery )( 
@@ -1091,7 +1091,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * *ppsaVarQuery,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogCollection);
+            _Out_  IDispatch **ppCatalogCollection);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog, ImportComponent)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ImportComponent )( 
@@ -1230,7 +1230,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  long lService,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatus);
+            _Out_  long *plStatus);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog, InstallMultipleEventClasses)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *InstallMultipleEventClasses )( 
@@ -1274,7 +1274,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  VARIANT *pVarQueryStrings,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogCollection);
+            _Out_  IDispatch **ppCatalogCollection);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog2, GetApplicationInstanceIDFromProcessID)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetApplicationInstanceIDFromProcessID )( 
@@ -1282,7 +1282,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  long lProcessID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrApplicationInstanceID);
+            _Out_  BSTR *pbstrApplicationInstanceID);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog2, ShutdownApplicationInstances)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ShutdownApplicationInstances )( 
@@ -1316,7 +1316,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  VARIANT *pVarApplicationInstanceID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVarBoolPaused);
+            _Out_  VARIANT_BOOL *pVarBoolPaused);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog2, DumpApplicationInstance)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DumpApplicationInstance )( 
@@ -1328,13 +1328,13 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  long lMaxImages,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDumpFile);
+            _Out_  BSTR *pbstrDumpFile);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog2, get_IsApplicationInstanceDumpSupported)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsApplicationInstanceDumpSupported )( 
             __RPC__in ICOMAdminCatalog2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVarBoolDumpSupported);
+            _Out_  VARIANT_BOOL *pVarBoolDumpSupported);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog2, CreateServiceForApplication)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateServiceForApplication )( 
@@ -1368,7 +1368,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  BSTR bstrApplicationIDOrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPartitionID);
+            _Out_  BSTR *pbstrPartitionID);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog2, GetPartitionName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetPartitionName )( 
@@ -1376,7 +1376,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  BSTR bstrApplicationIDOrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPartitionName);
+            _Out_  BSTR *pbstrPartitionName);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog2, put_CurrentPartition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentPartition )( 
@@ -1388,19 +1388,19 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPartitionID )( 
             __RPC__in ICOMAdminCatalog2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPartitionID);
+            _Out_  BSTR *pbstrPartitionID);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog2, get_CurrentPartitionName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPartitionName )( 
             __RPC__in ICOMAdminCatalog2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPartitionName);
+            _Out_  BSTR *pbstrPartitionName);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog2, get_GlobalPartitionID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_GlobalPartitionID )( 
             __RPC__in ICOMAdminCatalog2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrGlobalPartitionID);
+            _Out_  BSTR *pbstrGlobalPartitionID);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog2, FlushPartitionCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *FlushPartitionCache )( 
@@ -1456,7 +1456,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  BSTR bstrDllName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  COMAdminInUse *pCOMAdminInUse);
+            _Out_  COMAdminInUse *pCOMAdminInUse);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog2, ImportUnconfiguredComponents)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ImportUnconfiguredComponents )( 
@@ -1489,7 +1489,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Is64BitCatalogServer )( 
             __RPC__in ICOMAdminCatalog2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbIs64Bit);
+            _Out_  VARIANT_BOOL *pbIs64Bit);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog2, ExportPartition)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExportPartition )( 
@@ -1523,7 +1523,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  BSTR bstrApplicationFile,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppFilesForImport);
+            _Out_  IDispatch **ppFilesForImport);
         
         DECLSPEC_XFGVIRT(ICOMAdminCatalog2, GetComponentVersionCount)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetComponentVersionCount )( 
@@ -1531,7 +1531,7 @@ EXTERN_C const IID IID_ICOMAdminCatalog2;
             /* [annotation][in] */ 
             _In_  BSTR bstrCLSIDOrProgID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plVersionCount);
+            _Out_  long *plVersionCount);
         
         END_INTERFACE
     } ICOMAdminCatalog2Vtbl;
@@ -1771,7 +1771,7 @@ EXTERN_C const IID IID_ICatalogObject;
             /* [annotation][in] */ 
             _In_  BSTR bstrPropName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarRetVal) = 0;
+            _Out_  VARIANT *pvarRetVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Value( 
             /* [annotation][in] */ 
@@ -1781,27 +1781,27 @@ EXTERN_C const IID IID_ICatalogObject;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Key( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarRetVal) = 0;
+            _Out_  VARIANT *pvarRetVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarRetVal) = 0;
+            _Out_  VARIANT *pvarRetVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsPropertyReadOnly( 
             /* [annotation][in] */ 
             _In_  BSTR bstrPropName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRetVal) = 0;
+            _Out_  VARIANT_BOOL *pbRetVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Valid( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRetVal) = 0;
+            _Out_  VARIANT_BOOL *pbRetVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsPropertyWriteOnly( 
             /* [annotation][in] */ 
             _In_  BSTR bstrPropName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRetVal) = 0;
+            _Out_  VARIANT_BOOL *pbRetVal) = 0;
         
     };
     
@@ -1883,7 +1883,7 @@ EXTERN_C const IID IID_ICatalogObject;
             /* [annotation][in] */ 
             _In_  BSTR bstrPropName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarRetVal);
+            _Out_  VARIANT *pvarRetVal);
         
         DECLSPEC_XFGVIRT(ICatalogObject, put_Value)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Value )( 
@@ -1897,13 +1897,13 @@ EXTERN_C const IID IID_ICatalogObject;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Key )( 
             __RPC__in ICatalogObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarRetVal);
+            _Out_  VARIANT *pvarRetVal);
         
         DECLSPEC_XFGVIRT(ICatalogObject, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ICatalogObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarRetVal);
+            _Out_  VARIANT *pvarRetVal);
         
         DECLSPEC_XFGVIRT(ICatalogObject, IsPropertyReadOnly)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsPropertyReadOnly )( 
@@ -1911,13 +1911,13 @@ EXTERN_C const IID IID_ICatalogObject;
             /* [annotation][in] */ 
             _In_  BSTR bstrPropName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRetVal);
+            _Out_  VARIANT_BOOL *pbRetVal);
         
         DECLSPEC_XFGVIRT(ICatalogObject, get_Valid)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Valid )( 
             __RPC__in ICatalogObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRetVal);
+            _Out_  VARIANT_BOOL *pbRetVal);
         
         DECLSPEC_XFGVIRT(ICatalogObject, IsPropertyWriteOnly)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsPropertyWriteOnly )( 
@@ -1925,7 +1925,7 @@ EXTERN_C const IID IID_ICatalogObject;
             /* [annotation][in] */ 
             _In_  BSTR bstrPropName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRetVal);
+            _Out_  VARIANT_BOOL *pbRetVal);
         
         END_INTERFACE
     } ICatalogObjectVtbl;
@@ -2012,17 +2012,17 @@ EXTERN_C const IID IID_ICatalogCollection;
     public:
         virtual /* [id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppEnumVariant) = 0;
+            _Out_  IUnknown **ppEnumVariant) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogObject) = 0;
+            _Out_  IDispatch **ppCatalogObject) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plObjectCount) = 0;
+            _Out_  long *plObjectCount) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -2030,13 +2030,13 @@ EXTERN_C const IID IID_ICatalogCollection;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogObject) = 0;
+            _Out_  IDispatch **ppCatalogObject) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Populate( void) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SaveChanges( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pcChanges) = 0;
+            _Out_  long *pcChanges) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetCollection( 
             /* [annotation][in] */ 
@@ -2044,31 +2044,31 @@ EXTERN_C const IID IID_ICatalogCollection;
             /* [annotation][in] */ 
             _In_  VARIANT varObjectKey,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogCollection) = 0;
+            _Out_  IDispatch **ppCatalogCollection) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVarNamel) = 0;
+            _Out_  VARIANT *pVarNamel) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AddEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVarBool) = 0;
+            _Out_  VARIANT_BOOL *pVarBool) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RemoveEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVarBool) = 0;
+            _Out_  VARIANT_BOOL *pVarBool) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetUtilInterface( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppIDispatch) = 0;
+            _Out_  IDispatch **ppIDispatch) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DataStoreMajorVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMajorVersion) = 0;
+            _Out_  long *plMajorVersion) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DataStoreMinorVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMinorVersionl) = 0;
+            _Out_  long *plMinorVersionl) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE PopulateByKey( 
             /* [annotation][in] */ 
@@ -2158,7 +2158,7 @@ EXTERN_C const IID IID_ICatalogCollection;
         /* [id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ICatalogCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppEnumVariant);
+            _Out_  IUnknown **ppEnumVariant);
         
         DECLSPEC_XFGVIRT(ICatalogCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -2166,13 +2166,13 @@ EXTERN_C const IID IID_ICatalogCollection;
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogObject);
+            _Out_  IDispatch **ppCatalogObject);
         
         DECLSPEC_XFGVIRT(ICatalogCollection, get_Count)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ICatalogCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plObjectCount);
+            _Out_  long *plObjectCount);
         
         DECLSPEC_XFGVIRT(ICatalogCollection, Remove)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -2184,7 +2184,7 @@ EXTERN_C const IID IID_ICatalogCollection;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
             __RPC__in ICatalogCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogObject);
+            _Out_  IDispatch **ppCatalogObject);
         
         DECLSPEC_XFGVIRT(ICatalogCollection, Populate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Populate )( 
@@ -2194,7 +2194,7 @@ EXTERN_C const IID IID_ICatalogCollection;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SaveChanges )( 
             __RPC__in ICatalogCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pcChanges);
+            _Out_  long *pcChanges);
         
         DECLSPEC_XFGVIRT(ICatalogCollection, GetCollection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetCollection )( 
@@ -2204,43 +2204,43 @@ EXTERN_C const IID IID_ICatalogCollection;
             /* [annotation][in] */ 
             _In_  VARIANT varObjectKey,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppCatalogCollection);
+            _Out_  IDispatch **ppCatalogCollection);
         
         DECLSPEC_XFGVIRT(ICatalogCollection, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ICatalogCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVarNamel);
+            _Out_  VARIANT *pVarNamel);
         
         DECLSPEC_XFGVIRT(ICatalogCollection, get_AddEnabled)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AddEnabled )( 
             __RPC__in ICatalogCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVarBool);
+            _Out_  VARIANT_BOOL *pVarBool);
         
         DECLSPEC_XFGVIRT(ICatalogCollection, get_RemoveEnabled)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RemoveEnabled )( 
             __RPC__in ICatalogCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVarBool);
+            _Out_  VARIANT_BOOL *pVarBool);
         
         DECLSPEC_XFGVIRT(ICatalogCollection, GetUtilInterface)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetUtilInterface )( 
             __RPC__in ICatalogCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppIDispatch);
+            _Out_  IDispatch **ppIDispatch);
         
         DECLSPEC_XFGVIRT(ICatalogCollection, get_DataStoreMajorVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataStoreMajorVersion )( 
             __RPC__in ICatalogCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMajorVersion);
+            _Out_  long *plMajorVersion);
         
         DECLSPEC_XFGVIRT(ICatalogCollection, get_DataStoreMinorVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataStoreMinorVersion )( 
             __RPC__in ICatalogCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMinorVersionl);
+            _Out_  long *plMinorVersionl);
         
         DECLSPEC_XFGVIRT(ICatalogCollection, PopulateByKey)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *PopulateByKey )( 

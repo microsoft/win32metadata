@@ -5854,11 +5854,11 @@ EXTERN_C const IID IID_IWICProgressiveLevelControl;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetLevelCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *pcLevels) = 0;
+            _Out_  UINT *pcLevels) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *pnLevel) = 0;
+            _Out_  UINT *pnLevel) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetCurrentLevel( 
             /* [annotation][in] */ 
@@ -5893,13 +5893,13 @@ EXTERN_C const IID IID_IWICProgressiveLevelControl;
         HRESULT ( STDMETHODCALLTYPE *GetLevelCount )( 
             __RPC__in IWICProgressiveLevelControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *pcLevels);
+            _Out_  UINT *pcLevels);
         
         DECLSPEC_XFGVIRT(IWICProgressiveLevelControl, GetCurrentLevel)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentLevel )( 
             __RPC__in IWICProgressiveLevelControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *pnLevel);
+            _Out_  UINT *pnLevel);
         
         DECLSPEC_XFGVIRT(IWICProgressiveLevelControl, SetCurrentLevel)
         HRESULT ( STDMETHODCALLTYPE *SetCurrentLevel )( 
@@ -5977,7 +5977,7 @@ EXTERN_C const IID IID_IWICDisplayAdaptationControl;
         
         virtual HRESULT STDMETHODCALLTYPE GetDisplayMaxLuminance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *pfLuminanceInNits) = 0;
+            _Out_  FLOAT *pfLuminanceInNits) = 0;
         
     };
     
@@ -6022,7 +6022,7 @@ EXTERN_C const IID IID_IWICDisplayAdaptationControl;
         HRESULT ( STDMETHODCALLTYPE *GetDisplayMaxLuminance )( 
             __RPC__in IWICDisplayAdaptationControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *pfLuminanceInNits);
+            _Out_  FLOAT *pfLuminanceInNits);
         
         END_INTERFACE
     } IWICDisplayAdaptationControlVtbl;
@@ -6088,7 +6088,7 @@ EXTERN_C const IID IID_IWICDisplayAdaptationControl2;
         
         virtual HRESULT STDMETHODCALLTYPE GetSdrWhiteLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *pfWhiteLevelInNits) = 0;
+            _Out_  FLOAT *pfWhiteLevelInNits) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetToneMappingMode( 
             /* [annotation][in] */ 
@@ -6096,7 +6096,7 @@ EXTERN_C const IID IID_IWICDisplayAdaptationControl2;
         
         virtual HRESULT STDMETHODCALLTYPE GetToneMappingMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WICBitmapToneMappingMode *mode) = 0;
+            _Out_  WICBitmapToneMappingMode *mode) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DoesSupportToneMappingMode( 
             /* [annotation][in] */ 
@@ -6147,7 +6147,7 @@ EXTERN_C const IID IID_IWICDisplayAdaptationControl2;
         HRESULT ( STDMETHODCALLTYPE *GetDisplayMaxLuminance )( 
             __RPC__in IWICDisplayAdaptationControl2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *pfLuminanceInNits);
+            _Out_  FLOAT *pfLuminanceInNits);
         
         DECLSPEC_XFGVIRT(IWICDisplayAdaptationControl2, SetSdrWhiteLevel)
         HRESULT ( STDMETHODCALLTYPE *SetSdrWhiteLevel )( 
@@ -6159,7 +6159,7 @@ EXTERN_C const IID IID_IWICDisplayAdaptationControl2;
         HRESULT ( STDMETHODCALLTYPE *GetSdrWhiteLevel )( 
             __RPC__in IWICDisplayAdaptationControl2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *pfWhiteLevelInNits);
+            _Out_  FLOAT *pfWhiteLevelInNits);
         
         DECLSPEC_XFGVIRT(IWICDisplayAdaptationControl2, SetToneMappingMode)
         HRESULT ( STDMETHODCALLTYPE *SetToneMappingMode )( 
@@ -6171,7 +6171,7 @@ EXTERN_C const IID IID_IWICDisplayAdaptationControl2;
         HRESULT ( STDMETHODCALLTYPE *GetToneMappingMode )( 
             __RPC__in IWICDisplayAdaptationControl2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WICBitmapToneMappingMode *mode);
+            _Out_  WICBitmapToneMappingMode *mode);
         
         DECLSPEC_XFGVIRT(IWICDisplayAdaptationControl2, DoesSupportToneMappingMode)
         HRESULT ( STDMETHODCALLTYPE *DoesSupportToneMappingMode )( 
@@ -8576,7 +8576,7 @@ EXTERN_C const IID IID_IWICImagingFactory;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder) = 0;
+            _Out_  IWICBitmapDecoder **ppIDecoder) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateDecoderFromStream( 
             /* [annotation][in] */ 
@@ -8586,7 +8586,7 @@ EXTERN_C const IID IID_IWICImagingFactory;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder) = 0;
+            _Out_  IWICBitmapDecoder **ppIDecoder) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateDecoderFromFileHandle( 
             /* [annotation][in] */ 
@@ -8596,7 +8596,7 @@ EXTERN_C const IID IID_IWICImagingFactory;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder) = 0;
+            _Out_  IWICBitmapDecoder **ppIDecoder) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateComponentInfo( 
             /* [annotation][in] */ 
@@ -8610,7 +8610,7 @@ EXTERN_C const IID IID_IWICImagingFactory;
             /* [annotation][unique][in] */ 
             _In_  const GUID *pguidVendor,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder) = 0;
+            _Out_  IWICBitmapDecoder **ppIDecoder) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateEncoder( 
             /* [annotation][in] */ 
@@ -8618,7 +8618,7 @@ EXTERN_C const IID IID_IWICImagingFactory;
             /* [annotation][unique][in] */ 
             _In_  const GUID *pguidVendor,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapEncoder **ppIEncoder) = 0;
+            _Out_  IWICBitmapEncoder **ppIEncoder) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePalette( 
             /* [annotation][out] */ 
@@ -8791,7 +8791,7 @@ EXTERN_C const IID IID_IWICImagingFactory;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateDecoderFromStream)
         HRESULT ( STDMETHODCALLTYPE *CreateDecoderFromStream )( 
@@ -8803,7 +8803,7 @@ EXTERN_C const IID IID_IWICImagingFactory;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateDecoderFromFileHandle)
         HRESULT ( STDMETHODCALLTYPE *CreateDecoderFromFileHandle )( 
@@ -8815,7 +8815,7 @@ EXTERN_C const IID IID_IWICImagingFactory;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateComponentInfo)
         HRESULT ( STDMETHODCALLTYPE *CreateComponentInfo )( 
@@ -8833,7 +8833,7 @@ EXTERN_C const IID IID_IWICImagingFactory;
             /* [annotation][unique][in] */ 
             _In_  const GUID *pguidVendor,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateEncoder)
         HRESULT ( STDMETHODCALLTYPE *CreateEncoder )( 
@@ -8843,7 +8843,7 @@ EXTERN_C const IID IID_IWICImagingFactory;
             /* [annotation][unique][in] */ 
             _In_  const GUID *pguidVendor,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapEncoder **ppIEncoder);
+            _Out_  IWICBitmapEncoder **ppIEncoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreatePalette)
         HRESULT ( STDMETHODCALLTYPE *CreatePalette )( 
@@ -9193,7 +9193,7 @@ EXTERN_C const IID IID_IWICImagingFactory2;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateDecoderFromStream)
         HRESULT ( STDMETHODCALLTYPE *CreateDecoderFromStream )( 
@@ -9205,7 +9205,7 @@ EXTERN_C const IID IID_IWICImagingFactory2;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateDecoderFromFileHandle)
         HRESULT ( STDMETHODCALLTYPE *CreateDecoderFromFileHandle )( 
@@ -9217,7 +9217,7 @@ EXTERN_C const IID IID_IWICImagingFactory2;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateComponentInfo)
         HRESULT ( STDMETHODCALLTYPE *CreateComponentInfo )( 
@@ -9235,7 +9235,7 @@ EXTERN_C const IID IID_IWICImagingFactory2;
             /* [annotation][unique][in] */ 
             _In_  const GUID *pguidVendor,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateEncoder)
         HRESULT ( STDMETHODCALLTYPE *CreateEncoder )( 
@@ -9245,7 +9245,7 @@ EXTERN_C const IID IID_IWICImagingFactory2;
             /* [annotation][unique][in] */ 
             _In_  const GUID *pguidVendor,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapEncoder **ppIEncoder);
+            _Out_  IWICBitmapEncoder **ppIEncoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreatePalette)
         HRESULT ( STDMETHODCALLTYPE *CreatePalette )( 
@@ -9596,7 +9596,7 @@ EXTERN_C const IID IID_IWICImagingFactory3;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateDecoderFromStream)
         HRESULT ( STDMETHODCALLTYPE *CreateDecoderFromStream )( 
@@ -9608,7 +9608,7 @@ EXTERN_C const IID IID_IWICImagingFactory3;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateDecoderFromFileHandle)
         HRESULT ( STDMETHODCALLTYPE *CreateDecoderFromFileHandle )( 
@@ -9620,7 +9620,7 @@ EXTERN_C const IID IID_IWICImagingFactory3;
             /* [annotation][in] */ 
             _In_  WICDecodeOptions metadataOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateComponentInfo)
         HRESULT ( STDMETHODCALLTYPE *CreateComponentInfo )( 
@@ -9638,7 +9638,7 @@ EXTERN_C const IID IID_IWICImagingFactory3;
             /* [annotation][unique][in] */ 
             _In_  const GUID *pguidVendor,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapDecoder **ppIDecoder);
+            _Out_  IWICBitmapDecoder **ppIDecoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreateEncoder)
         HRESULT ( STDMETHODCALLTYPE *CreateEncoder )( 
@@ -9648,7 +9648,7 @@ EXTERN_C const IID IID_IWICImagingFactory3;
             /* [annotation][unique][in] */ 
             _In_  const GUID *pguidVendor,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapEncoder **ppIEncoder);
+            _Out_  IWICBitmapEncoder **ppIEncoder);
         
         DECLSPEC_XFGVIRT(IWICImagingFactory, CreatePalette)
         HRESULT ( STDMETHODCALLTYPE *CreatePalette )( 
@@ -10979,7 +10979,7 @@ EXTERN_C const IID IID_IWICDdsDecoder;
             /* [annotation][in] */ 
             _In_  UINT sliceIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapFrameDecode **ppIBitmapFrame) = 0;
+            _Out_  IWICBitmapFrameDecode **ppIBitmapFrame) = 0;
         
     };
     
@@ -11022,7 +11022,7 @@ EXTERN_C const IID IID_IWICDdsDecoder;
             /* [annotation][in] */ 
             _In_  UINT sliceIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWICBitmapFrameDecode **ppIBitmapFrame);
+            _Out_  IWICBitmapFrameDecode **ppIBitmapFrame);
         
         END_INTERFACE
     } IWICDdsDecoderVtbl;

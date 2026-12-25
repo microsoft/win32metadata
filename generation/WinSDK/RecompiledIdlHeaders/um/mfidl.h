@@ -16495,7 +16495,8 @@ EXTERN_C const IID IID_IMFSecureChannel;
         virtual HRESULT STDMETHODCALLTYPE SetupSession( 
             /* [annotation][in] */ 
             _In_reads_bytes_(cbSessionKey)  BYTE *pbEncryptedSessionKey,
-            /* [in] */ DWORD cbSessionKey) = 0;
+            /* [annotation][in] */ 
+            _In_  DWORD cbSessionKey) = 0;
         
     };
     
@@ -16535,7 +16536,8 @@ EXTERN_C const IID IID_IMFSecureChannel;
             IMFSecureChannel * This,
             /* [annotation][in] */ 
             _In_reads_bytes_(cbSessionKey)  BYTE *pbEncryptedSessionKey,
-            /* [in] */ DWORD cbSessionKey);
+            /* [annotation][in] */ 
+            _In_  DWORD cbSessionKey);
         
         END_INTERFACE
     } IMFSecureChannelVtbl;

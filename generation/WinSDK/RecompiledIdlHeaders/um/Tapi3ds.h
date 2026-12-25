@@ -99,7 +99,7 @@ EXTERN_C const IID IID_ITAMMediaFormat;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaFormat( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  AM_MEDIA_TYPE **ppmt) = 0;
+            _Out_  AM_MEDIA_TYPE **ppmt) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MediaFormat( 
             /* [annotation][in] */ 
@@ -134,7 +134,7 @@ EXTERN_C const IID IID_ITAMMediaFormat;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaFormat )( 
             __RPC__in ITAMMediaFormat * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AM_MEDIA_TYPE **ppmt);
+            _Out_  AM_MEDIA_TYPE **ppmt);
         
         DECLSPEC_XFGVIRT(ITAMMediaFormat, put_MediaFormat)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaFormat )( 

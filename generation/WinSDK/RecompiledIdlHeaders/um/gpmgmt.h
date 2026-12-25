@@ -941,13 +941,13 @@ EXTERN_C const IID IID_IGPM;
             /* [annotation][in] */ 
             _In_  long lDCFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMDomain **pIGPMDomain) = 0;
+            _Out_  IGPMDomain **pIGPMDomain) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetBackupDir( 
             /* [annotation][in] */ 
             _In_  BSTR bstrBackupDir,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMBackupDir **pIGPMBackupDir) = 0;
+            _Out_  IGPMBackupDir **pIGPMBackupDir) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetSitesContainer( 
             /* [annotation][in] */ 
@@ -959,7 +959,7 @@ EXTERN_C const IID IID_IGPM;
             /* [annotation][in] */ 
             _In_  long lDCFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSitesContainer **ppIGPMSitesContainer) = 0;
+            _Out_  IGPMSitesContainer **ppIGPMSitesContainer) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetRSOP( 
             /* [annotation][in] */ 
@@ -969,7 +969,7 @@ EXTERN_C const IID IID_IGPM;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMRSOP **ppIGPMRSOP) = 0;
+            _Out_  IGPMRSOP **ppIGPMRSOP) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreatePermission( 
             /* [annotation][in] */ 
@@ -979,35 +979,35 @@ EXTERN_C const IID IID_IGPM;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bInheritable,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMPermission **ppPerm) = 0;
+            _Out_  IGPMPermission **ppPerm) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateSearchCriteria( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSearchCriteria **ppIGPMSearchCriteria) = 0;
+            _Out_  IGPMSearchCriteria **ppIGPMSearchCriteria) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateTrustee( 
             /* [annotation][in] */ 
             _In_  BSTR bstrTrustee,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMTrustee **ppIGPMTrustee) = 0;
+            _Out_  IGPMTrustee **ppIGPMTrustee) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetClientSideExtensions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMCSECollection **ppIGPMCSECollection) = 0;
+            _Out_  IGPMCSECollection **ppIGPMCSECollection) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetConstants( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMConstants **ppIGPMConstants) = 0;
+            _Out_  IGPMConstants **ppIGPMConstants) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetMigrationTable( 
             /* [annotation][in] */ 
             _In_  BSTR bstrMigrationTablePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMigrationTable **ppMigrationTable) = 0;
+            _Out_  IGPMMigrationTable **ppMigrationTable) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateMigrationTable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMigrationTable **ppMigrationTable) = 0;
+            _Out_  IGPMMigrationTable **ppMigrationTable) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE InitializeReporting( 
             /* [annotation][unique][in] */ 
@@ -1097,7 +1097,7 @@ EXTERN_C const IID IID_IGPM;
             /* [annotation][in] */ 
             _In_  long lDCFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMDomain **pIGPMDomain);
+            _Out_  IGPMDomain **pIGPMDomain);
         
         DECLSPEC_XFGVIRT(IGPM, GetBackupDir)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetBackupDir )( 
@@ -1105,7 +1105,7 @@ EXTERN_C const IID IID_IGPM;
             /* [annotation][in] */ 
             _In_  BSTR bstrBackupDir,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMBackupDir **pIGPMBackupDir);
+            _Out_  IGPMBackupDir **pIGPMBackupDir);
         
         DECLSPEC_XFGVIRT(IGPM, GetSitesContainer)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSitesContainer )( 
@@ -1119,7 +1119,7 @@ EXTERN_C const IID IID_IGPM;
             /* [annotation][in] */ 
             _In_  long lDCFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSitesContainer **ppIGPMSitesContainer);
+            _Out_  IGPMSitesContainer **ppIGPMSitesContainer);
         
         DECLSPEC_XFGVIRT(IGPM, GetRSOP)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetRSOP )( 
@@ -1131,7 +1131,7 @@ EXTERN_C const IID IID_IGPM;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMRSOP **ppIGPMRSOP);
+            _Out_  IGPMRSOP **ppIGPMRSOP);
         
         DECLSPEC_XFGVIRT(IGPM, CreatePermission)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreatePermission )( 
@@ -1143,13 +1143,13 @@ EXTERN_C const IID IID_IGPM;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bInheritable,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMPermission **ppPerm);
+            _Out_  IGPMPermission **ppPerm);
         
         DECLSPEC_XFGVIRT(IGPM, CreateSearchCriteria)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateSearchCriteria )( 
             __RPC__in IGPM * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSearchCriteria **ppIGPMSearchCriteria);
+            _Out_  IGPMSearchCriteria **ppIGPMSearchCriteria);
         
         DECLSPEC_XFGVIRT(IGPM, CreateTrustee)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTrustee )( 
@@ -1157,19 +1157,19 @@ EXTERN_C const IID IID_IGPM;
             /* [annotation][in] */ 
             _In_  BSTR bstrTrustee,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMTrustee **ppIGPMTrustee);
+            _Out_  IGPMTrustee **ppIGPMTrustee);
         
         DECLSPEC_XFGVIRT(IGPM, GetClientSideExtensions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetClientSideExtensions )( 
             __RPC__in IGPM * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMCSECollection **ppIGPMCSECollection);
+            _Out_  IGPMCSECollection **ppIGPMCSECollection);
         
         DECLSPEC_XFGVIRT(IGPM, GetConstants)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetConstants )( 
             __RPC__in IGPM * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMConstants **ppIGPMConstants);
+            _Out_  IGPMConstants **ppIGPMConstants);
         
         DECLSPEC_XFGVIRT(IGPM, GetMigrationTable)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetMigrationTable )( 
@@ -1177,13 +1177,13 @@ EXTERN_C const IID IID_IGPM;
             /* [annotation][in] */ 
             _In_  BSTR bstrMigrationTablePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMigrationTable **ppMigrationTable);
+            _Out_  IGPMMigrationTable **ppMigrationTable);
         
         DECLSPEC_XFGVIRT(IGPM, CreateMigrationTable)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateMigrationTable )( 
             __RPC__in IGPM * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMigrationTable **ppMigrationTable);
+            _Out_  IGPMMigrationTable **ppMigrationTable);
         
         DECLSPEC_XFGVIRT(IGPM, InitializeReporting)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *InitializeReporting )( 
@@ -1291,27 +1291,27 @@ EXTERN_C const IID IID_IGPMDomain;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DomainController( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Domain( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateGPO( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPO **ppNewGPO) = 0;
+            _Out_  IGPMGPO **ppNewGPO) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetGPO( 
             /* [annotation][in] */ 
             _In_  BSTR bstrGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPO **ppGPO) = 0;
+            _Out_  IGPMGPO **ppGPO) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SearchGPOs( 
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPOCollection **ppIGPMGPOCollection) = 0;
+            _Out_  IGPMGPOCollection **ppIGPMGPOCollection) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RestoreGPO( 
             /* [annotation][in] */ 
@@ -1321,31 +1321,31 @@ EXTERN_C const IID IID_IGPMDomain;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetSOM( 
             /* [annotation][unique][in] */ 
             _In_  BSTR bstrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOM **ppSOM) = 0;
+            _Out_  IGPMSOM **ppSOM) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SearchSOMs( 
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOMCollection **ppIGPMSOMCollection) = 0;
+            _Out_  IGPMSOMCollection **ppIGPMSOMCollection) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetWMIFilter( 
             /* [annotation][in] */ 
             _In_  BSTR bstrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMWMIFilter **ppWMIFilter) = 0;
+            _Out_  IGPMWMIFilter **ppWMIFilter) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SearchWMIFilters( 
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMWMIFilterCollection **ppIGPMWMIFilterCollection) = 0;
+            _Out_  IGPMWMIFilterCollection **ppIGPMWMIFilterCollection) = 0;
         
     };
     
@@ -1425,19 +1425,19 @@ EXTERN_C const IID IID_IGPMDomain;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DomainController )( 
             __RPC__in IGPMDomain * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMDomain, get_Domain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Domain )( 
             __RPC__in IGPMDomain * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMDomain, CreateGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateGPO )( 
             __RPC__in IGPMDomain * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPO **ppNewGPO);
+            _Out_  IGPMGPO **ppNewGPO);
         
         DECLSPEC_XFGVIRT(IGPMDomain, GetGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetGPO )( 
@@ -1445,7 +1445,7 @@ EXTERN_C const IID IID_IGPMDomain;
             /* [annotation][in] */ 
             _In_  BSTR bstrGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPO **ppGPO);
+            _Out_  IGPMGPO **ppGPO);
         
         DECLSPEC_XFGVIRT(IGPMDomain, SearchGPOs)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchGPOs )( 
@@ -1453,7 +1453,7 @@ EXTERN_C const IID IID_IGPMDomain;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPOCollection **ppIGPMGPOCollection);
+            _Out_  IGPMGPOCollection **ppIGPMGPOCollection);
         
         DECLSPEC_XFGVIRT(IGPMDomain, RestoreGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RestoreGPO )( 
@@ -1465,7 +1465,7 @@ EXTERN_C const IID IID_IGPMDomain;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMDomain, GetSOM)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSOM )( 
@@ -1473,7 +1473,7 @@ EXTERN_C const IID IID_IGPMDomain;
             /* [annotation][unique][in] */ 
             _In_  BSTR bstrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOM **ppSOM);
+            _Out_  IGPMSOM **ppSOM);
         
         DECLSPEC_XFGVIRT(IGPMDomain, SearchSOMs)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchSOMs )( 
@@ -1481,7 +1481,7 @@ EXTERN_C const IID IID_IGPMDomain;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOMCollection **ppIGPMSOMCollection);
+            _Out_  IGPMSOMCollection **ppIGPMSOMCollection);
         
         DECLSPEC_XFGVIRT(IGPMDomain, GetWMIFilter)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetWMIFilter )( 
@@ -1489,7 +1489,7 @@ EXTERN_C const IID IID_IGPMDomain;
             /* [annotation][in] */ 
             _In_  BSTR bstrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMWMIFilter **ppWMIFilter);
+            _Out_  IGPMWMIFilter **ppWMIFilter);
         
         DECLSPEC_XFGVIRT(IGPMDomain, SearchWMIFilters)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchWMIFilters )( 
@@ -1497,7 +1497,7 @@ EXTERN_C const IID IID_IGPMDomain;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMWMIFilterCollection **ppIGPMWMIFilterCollection);
+            _Out_  IGPMWMIFilterCollection **ppIGPMWMIFilterCollection);
         
         END_INTERFACE
     } IGPMDomainVtbl;
@@ -1593,19 +1593,19 @@ EXTERN_C const IID IID_IGPMBackupDir;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BackupDirectory( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetBackup( 
             /* [annotation][in] */ 
             _In_  BSTR bstrID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMBackup **ppBackup) = 0;
+            _Out_  IGPMBackup **ppBackup) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SearchBackups( 
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMBackupCollection **ppIGPMBackupCollection) = 0;
+            _Out_  IGPMBackupCollection **ppIGPMBackupCollection) = 0;
         
     };
     
@@ -1685,7 +1685,7 @@ EXTERN_C const IID IID_IGPMBackupDir;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BackupDirectory )( 
             __RPC__in IGPMBackupDir * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMBackupDir, GetBackup)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetBackup )( 
@@ -1693,7 +1693,7 @@ EXTERN_C const IID IID_IGPMBackupDir;
             /* [annotation][in] */ 
             _In_  BSTR bstrID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMBackup **ppBackup);
+            _Out_  IGPMBackup **ppBackup);
         
         DECLSPEC_XFGVIRT(IGPMBackupDir, SearchBackups)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchBackups )( 
@@ -1701,7 +1701,7 @@ EXTERN_C const IID IID_IGPMBackupDir;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMBackupCollection **ppIGPMBackupCollection);
+            _Out_  IGPMBackupCollection **ppIGPMBackupCollection);
         
         END_INTERFACE
     } IGPMBackupDirVtbl;
@@ -1776,27 +1776,27 @@ EXTERN_C const IID IID_IGPMSitesContainer;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DomainController( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Domain( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Forest( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetSite( 
             /* [annotation][in] */ 
             _In_  BSTR bstrSiteName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOM **ppSOM) = 0;
+            _Out_  IGPMSOM **ppSOM) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SearchSites( 
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOMCollection **ppIGPMSOMCollection) = 0;
+            _Out_  IGPMSOMCollection **ppIGPMSOMCollection) = 0;
         
     };
     
@@ -1876,19 +1876,19 @@ EXTERN_C const IID IID_IGPMSitesContainer;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DomainController )( 
             __RPC__in IGPMSitesContainer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMSitesContainer, get_Domain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Domain )( 
             __RPC__in IGPMSitesContainer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMSitesContainer, get_Forest)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Forest )( 
             __RPC__in IGPMSitesContainer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMSitesContainer, GetSite)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSite )( 
@@ -1896,7 +1896,7 @@ EXTERN_C const IID IID_IGPMSitesContainer;
             /* [annotation][in] */ 
             _In_  BSTR bstrSiteName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOM **ppSOM);
+            _Out_  IGPMSOM **ppSOM);
         
         DECLSPEC_XFGVIRT(IGPMSitesContainer, SearchSites)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchSites )( 
@@ -1904,7 +1904,7 @@ EXTERN_C const IID IID_IGPMSitesContainer;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOMCollection **ppIGPMSOMCollection);
+            _Out_  IGPMSOMCollection **ppIGPMSOMCollection);
         
         END_INTERFACE
     } IGPMSitesContainerVtbl;
@@ -2142,23 +2142,23 @@ EXTERN_C const IID IID_IGPMTrustee;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TrusteeSid( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal) = 0;
+            _Out_  BSTR *bstrVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TrusteeName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal) = 0;
+            _Out_  BSTR *bstrVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TrusteeDomain( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal) = 0;
+            _Out_  BSTR *bstrVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TrusteeDSPath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TrusteeType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lVal) = 0;
+            _Out_  long *lVal) = 0;
         
     };
     
@@ -2238,31 +2238,31 @@ EXTERN_C const IID IID_IGPMTrustee;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TrusteeSid )( 
             __RPC__in IGPMTrustee * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal);
+            _Out_  BSTR *bstrVal);
         
         DECLSPEC_XFGVIRT(IGPMTrustee, get_TrusteeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TrusteeName )( 
             __RPC__in IGPMTrustee * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal);
+            _Out_  BSTR *bstrVal);
         
         DECLSPEC_XFGVIRT(IGPMTrustee, get_TrusteeDomain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TrusteeDomain )( 
             __RPC__in IGPMTrustee * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal);
+            _Out_  BSTR *bstrVal);
         
         DECLSPEC_XFGVIRT(IGPMTrustee, get_TrusteeDSPath)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TrusteeDSPath )( 
             __RPC__in IGPMTrustee * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMTrustee, get_TrusteeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TrusteeType )( 
             __RPC__in IGPMTrustee * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lVal);
+            _Out_  long *lVal);
         
         END_INTERFACE
     } IGPMTrusteeVtbl;
@@ -2343,23 +2343,23 @@ EXTERN_C const IID IID_IGPMPermission;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Inherited( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Inheritable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Denied( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Permission( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Trustee( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMTrustee **ppIGPMTrustee) = 0;
+            _Out_  IGPMTrustee **ppIGPMTrustee) = 0;
         
     };
     
@@ -2439,31 +2439,31 @@ EXTERN_C const IID IID_IGPMPermission;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Inherited )( 
             __RPC__in IGPMPermission * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IGPMPermission, get_Inheritable)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Inheritable )( 
             __RPC__in IGPMPermission * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IGPMPermission, get_Denied)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Denied )( 
             __RPC__in IGPMPermission * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IGPMPermission, get_Permission)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Permission )( 
             __RPC__in IGPMPermission * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMPermission, get_Trustee)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Trustee )( 
             __RPC__in IGPMPermission * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMTrustee **ppIGPMTrustee);
+            _Out_  IGPMTrustee **ppIGPMTrustee);
         
         END_INTERFACE
     } IGPMPermissionVtbl;
@@ -2544,16 +2544,16 @@ EXTERN_C const IID IID_IGPMSecurityInfo;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppEnum) = 0;
+            _Out_  IEnumVARIANT **ppEnum) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -2645,20 +2645,20 @@ EXTERN_C const IID IID_IGPMSecurityInfo;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IGPMSecurityInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMSecurityInfo, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
             __RPC__in IGPMSecurityInfo * This,
             long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IGPMSecurityInfo, get__NewEnum)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IGPMSecurityInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppEnum);
+            _Out_  IEnumVARIANT **ppEnum);
         
         DECLSPEC_XFGVIRT(IGPMSecurityInfo, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -2760,31 +2760,31 @@ EXTERN_C const IID IID_IGPMBackup;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_GPOID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_GPODomain( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_GPODisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Timestamp( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal) = 0;
+            _Out_  DATE *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Comment( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BackupDir( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Delete( void) = 0;
         
@@ -2794,7 +2794,7 @@ EXTERN_C const IID IID_IGPMBackup;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GenerateReportToFile( 
             /* [annotation][in] */ 
@@ -2802,7 +2802,7 @@ EXTERN_C const IID IID_IGPMBackup;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
     };
     
@@ -2882,43 +2882,43 @@ EXTERN_C const IID IID_IGPMBackup;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ID )( 
             __RPC__in IGPMBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMBackup, get_GPOID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_GPOID )( 
             __RPC__in IGPMBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMBackup, get_GPODomain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_GPODomain )( 
             __RPC__in IGPMBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMBackup, get_GPODisplayName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_GPODisplayName )( 
             __RPC__in IGPMBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMBackup, get_Timestamp)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Timestamp )( 
             __RPC__in IGPMBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IGPMBackup, get_Comment)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Comment )( 
             __RPC__in IGPMBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMBackup, get_BackupDir)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BackupDir )( 
             __RPC__in IGPMBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMBackup, Delete)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -2932,7 +2932,7 @@ EXTERN_C const IID IID_IGPMBackup;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMBackup, GenerateReportToFile)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GenerateReportToFile )( 
@@ -2942,7 +2942,7 @@ EXTERN_C const IID IID_IGPMBackup;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         END_INTERFACE
     } IGPMBackupVtbl;
@@ -3038,16 +3038,16 @@ EXTERN_C const IID IID_IGPMBackupCollection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMBackup) = 0;
+            _Out_  IEnumVARIANT **ppIGPMBackup) = 0;
         
     };
     
@@ -3127,20 +3127,20 @@ EXTERN_C const IID IID_IGPMBackupCollection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IGPMBackupCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMBackupCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
             __RPC__in IGPMBackupCollection * This,
             long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IGPMBackupCollection, get__NewEnum)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IGPMBackupCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMBackup);
+            _Out_  IEnumVARIANT **ppIGPMBackup);
         
         END_INTERFACE
     } IGPMBackupCollectionVtbl;
@@ -3223,7 +3223,7 @@ EXTERN_C const IID IID_IGPMSOM;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_GPOInheritanceBlocked( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_GPOInheritanceBlocked( 
             /* [annotation][in] */ 
@@ -3231,11 +3231,11 @@ EXTERN_C const IID IID_IGPMSOM;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Path( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateGPOLink( 
             /* [annotation][in] */ 
@@ -3243,23 +3243,23 @@ EXTERN_C const IID IID_IGPMSOM;
             /* [annotation][in] */ 
             _In_  IGPMGPO *pGPO,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPOLink **ppNewGPOLink) = 0;
+            _Out_  IGPMGPOLink **ppNewGPOLink) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSOMType *pVal) = 0;
+            _Out_  GPMSOMType *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetGPOLinks( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPOLinksCollection **ppGPOLinks) = 0;
+            _Out_  IGPMGPOLinksCollection **ppGPOLinks) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetInheritedGPOLinks( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPOLinksCollection **ppGPOLinks) = 0;
+            _Out_  IGPMGPOLinksCollection **ppGPOLinks) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetSecurityInfo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSecurityInfo **ppSecurityInfo) = 0;
+            _Out_  IGPMSecurityInfo **ppSecurityInfo) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetSecurityInfo( 
             /* [annotation][in] */ 
@@ -3343,7 +3343,7 @@ EXTERN_C const IID IID_IGPMSOM;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_GPOInheritanceBlocked )( 
             __RPC__in IGPMSOM * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IGPMSOM, put_GPOInheritanceBlocked)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_GPOInheritanceBlocked )( 
@@ -3355,13 +3355,13 @@ EXTERN_C const IID IID_IGPMSOM;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IGPMSOM * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMSOM, get_Path)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IGPMSOM * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMSOM, CreateGPOLink)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateGPOLink )( 
@@ -3371,31 +3371,31 @@ EXTERN_C const IID IID_IGPMSOM;
             /* [annotation][in] */ 
             _In_  IGPMGPO *pGPO,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPOLink **ppNewGPOLink);
+            _Out_  IGPMGPOLink **ppNewGPOLink);
         
         DECLSPEC_XFGVIRT(IGPMSOM, get_Type)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IGPMSOM * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSOMType *pVal);
+            _Out_  GPMSOMType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMSOM, GetGPOLinks)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetGPOLinks )( 
             __RPC__in IGPMSOM * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPOLinksCollection **ppGPOLinks);
+            _Out_  IGPMGPOLinksCollection **ppGPOLinks);
         
         DECLSPEC_XFGVIRT(IGPMSOM, GetInheritedGPOLinks)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetInheritedGPOLinks )( 
             __RPC__in IGPMSOM * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPOLinksCollection **ppGPOLinks);
+            _Out_  IGPMGPOLinksCollection **ppGPOLinks);
         
         DECLSPEC_XFGVIRT(IGPMSOM, GetSecurityInfo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSecurityInfo )( 
             __RPC__in IGPMSOM * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSecurityInfo **ppSecurityInfo);
+            _Out_  IGPMSecurityInfo **ppSecurityInfo);
         
         DECLSPEC_XFGVIRT(IGPMSOM, SetSecurityInfo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetSecurityInfo )( 
@@ -3497,16 +3497,16 @@ EXTERN_C const IID IID_IGPMSOMCollection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMSOM) = 0;
+            _Out_  IEnumVARIANT **ppIGPMSOM) = 0;
         
     };
     
@@ -3586,20 +3586,20 @@ EXTERN_C const IID IID_IGPMSOMCollection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IGPMSOMCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMSOMCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
             __RPC__in IGPMSOMCollection * This,
             long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IGPMSOMCollection, get__NewEnum)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IGPMSOMCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMSOM);
+            _Out_  IEnumVARIANT **ppIGPMSOM);
         
         END_INTERFACE
     } IGPMSOMCollectionVtbl;
@@ -3674,7 +3674,7 @@ EXTERN_C const IID IID_IGPMWMIFilter;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Path( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -3682,7 +3682,7 @@ EXTERN_C const IID IID_IGPMWMIFilter;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Description( 
             /* [annotation][in] */ 
@@ -3690,15 +3690,15 @@ EXTERN_C const IID IID_IGPMWMIFilter;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetQueryList( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pQryList) = 0;
+            _Out_  VARIANT *pQryList) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetSecurityInfo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSecurityInfo **ppSecurityInfo) = 0;
+            _Out_  IGPMSecurityInfo **ppSecurityInfo) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetSecurityInfo( 
             /* [annotation][in] */ 
@@ -3782,7 +3782,7 @@ EXTERN_C const IID IID_IGPMWMIFilter;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IGPMWMIFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMWMIFilter, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -3794,7 +3794,7 @@ EXTERN_C const IID IID_IGPMWMIFilter;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IGPMWMIFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMWMIFilter, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -3806,19 +3806,19 @@ EXTERN_C const IID IID_IGPMWMIFilter;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IGPMWMIFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMWMIFilter, GetQueryList)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetQueryList )( 
             __RPC__in IGPMWMIFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pQryList);
+            _Out_  VARIANT *pQryList);
         
         DECLSPEC_XFGVIRT(IGPMWMIFilter, GetSecurityInfo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSecurityInfo )( 
             __RPC__in IGPMWMIFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSecurityInfo **ppSecurityInfo);
+            _Out_  IGPMSecurityInfo **ppSecurityInfo);
         
         DECLSPEC_XFGVIRT(IGPMWMIFilter, SetSecurityInfo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetSecurityInfo )( 
@@ -3914,16 +3914,16 @@ EXTERN_C const IID IID_IGPMWMIFilterCollection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pVal) = 0;
+            _Out_  IEnumVARIANT **pVal) = 0;
         
     };
     
@@ -4003,20 +4003,20 @@ EXTERN_C const IID IID_IGPMWMIFilterCollection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IGPMWMIFilterCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMWMIFilterCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
             __RPC__in IGPMWMIFilterCollection * This,
             long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IGPMWMIFilterCollection, get__NewEnum)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IGPMWMIFilterCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pVal);
+            _Out_  IEnumVARIANT **pVal);
         
         END_INTERFACE
     } IGPMWMIFilterCollectionVtbl;
@@ -4091,11 +4091,11 @@ EXTERN_C const IID IID_IGPMRSOP;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Mode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMRSOPMode *pVal) = 0;
+            _Out_  GPMRSOPMode *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Namespace( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal) = 0;
+            _Out_  BSTR *bstrVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LoggingComputer( 
             /* [annotation][in] */ 
@@ -4103,7 +4103,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LoggingComputer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal) = 0;
+            _Out_  BSTR *bstrVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LoggingUser( 
             /* [annotation][in] */ 
@@ -4111,7 +4111,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LoggingUser( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal) = 0;
+            _Out_  BSTR *bstrVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LoggingFlags( 
             /* [annotation][in] */ 
@@ -4119,7 +4119,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LoggingFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lVal) = 0;
+            _Out_  long *lVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PlanningFlags( 
             /* [annotation][in] */ 
@@ -4127,7 +4127,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlanningFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lVal) = 0;
+            _Out_  long *lVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PlanningDomainController( 
             /* [annotation][in] */ 
@@ -4135,7 +4135,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlanningDomainController( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal) = 0;
+            _Out_  BSTR *bstrVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PlanningSiteName( 
             /* [annotation][in] */ 
@@ -4143,7 +4143,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlanningSiteName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal) = 0;
+            _Out_  BSTR *bstrVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PlanningUser( 
             /* [annotation][in] */ 
@@ -4151,7 +4151,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlanningUser( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal) = 0;
+            _Out_  BSTR *bstrVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PlanningUserSOM( 
             /* [annotation][in] */ 
@@ -4159,7 +4159,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlanningUserSOM( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal) = 0;
+            _Out_  BSTR *bstrVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PlanningUserWMIFilters( 
             /* [annotation][in] */ 
@@ -4167,7 +4167,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlanningUserWMIFilters( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varVal) = 0;
+            _Out_  VARIANT *varVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PlanningUserSecurityGroups( 
             /* [annotation][in] */ 
@@ -4175,7 +4175,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlanningUserSecurityGroups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varVal) = 0;
+            _Out_  VARIANT *varVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PlanningComputer( 
             /* [annotation][in] */ 
@@ -4183,7 +4183,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlanningComputer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal) = 0;
+            _Out_  BSTR *bstrVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PlanningComputerSOM( 
             /* [annotation][in] */ 
@@ -4191,7 +4191,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlanningComputerSOM( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal) = 0;
+            _Out_  BSTR *bstrVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PlanningComputerWMIFilters( 
             /* [annotation][in] */ 
@@ -4199,7 +4199,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlanningComputerWMIFilters( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varVal) = 0;
+            _Out_  VARIANT *varVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PlanningComputerSecurityGroups( 
             /* [annotation][in] */ 
@@ -4207,11 +4207,11 @@ EXTERN_C const IID IID_IGPMRSOP;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlanningComputerSecurityGroups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varVal) = 0;
+            _Out_  VARIANT *varVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE LoggingEnumerateUsers( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varVal) = 0;
+            _Out_  VARIANT *varVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateQueryResults( void) = 0;
         
@@ -4223,7 +4223,7 @@ EXTERN_C const IID IID_IGPMRSOP;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GenerateReportToFile( 
             /* [annotation][in] */ 
@@ -4231,7 +4231,7 @@ EXTERN_C const IID IID_IGPMRSOP;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
     };
     
@@ -4311,13 +4311,13 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Mode )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMRSOPMode *pVal);
+            _Out_  GPMRSOPMode *pVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, get_Namespace)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Namespace )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal);
+            _Out_  BSTR *bstrVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_LoggingComputer)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LoggingComputer )( 
@@ -4329,7 +4329,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LoggingComputer )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal);
+            _Out_  BSTR *bstrVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_LoggingUser)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LoggingUser )( 
@@ -4341,7 +4341,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LoggingUser )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal);
+            _Out_  BSTR *bstrVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_LoggingFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LoggingFlags )( 
@@ -4353,7 +4353,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LoggingFlags )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lVal);
+            _Out_  long *lVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_PlanningFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PlanningFlags )( 
@@ -4365,7 +4365,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlanningFlags )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lVal);
+            _Out_  long *lVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_PlanningDomainController)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PlanningDomainController )( 
@@ -4377,7 +4377,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlanningDomainController )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal);
+            _Out_  BSTR *bstrVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_PlanningSiteName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PlanningSiteName )( 
@@ -4389,7 +4389,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlanningSiteName )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal);
+            _Out_  BSTR *bstrVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_PlanningUser)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PlanningUser )( 
@@ -4401,7 +4401,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlanningUser )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal);
+            _Out_  BSTR *bstrVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_PlanningUserSOM)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PlanningUserSOM )( 
@@ -4413,7 +4413,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlanningUserSOM )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal);
+            _Out_  BSTR *bstrVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_PlanningUserWMIFilters)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PlanningUserWMIFilters )( 
@@ -4425,7 +4425,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlanningUserWMIFilters )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varVal);
+            _Out_  VARIANT *varVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_PlanningUserSecurityGroups)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PlanningUserSecurityGroups )( 
@@ -4437,7 +4437,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlanningUserSecurityGroups )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varVal);
+            _Out_  VARIANT *varVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_PlanningComputer)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PlanningComputer )( 
@@ -4449,7 +4449,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlanningComputer )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal);
+            _Out_  BSTR *bstrVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_PlanningComputerSOM)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PlanningComputerSOM )( 
@@ -4461,7 +4461,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlanningComputerSOM )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrVal);
+            _Out_  BSTR *bstrVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_PlanningComputerWMIFilters)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PlanningComputerWMIFilters )( 
@@ -4473,7 +4473,7 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlanningComputerWMIFilters )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varVal);
+            _Out_  VARIANT *varVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, put_PlanningComputerSecurityGroups)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PlanningComputerSecurityGroups )( 
@@ -4485,13 +4485,13 @@ EXTERN_C const IID IID_IGPMRSOP;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlanningComputerSecurityGroups )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varVal);
+            _Out_  VARIANT *varVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, LoggingEnumerateUsers)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *LoggingEnumerateUsers )( 
             __RPC__in IGPMRSOP * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varVal);
+            _Out_  VARIANT *varVal);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, CreateQueryResults)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateQueryResults )( 
@@ -4509,7 +4509,7 @@ EXTERN_C const IID IID_IGPMRSOP;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMRSOP, GenerateReportToFile)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GenerateReportToFile )( 
@@ -4519,7 +4519,7 @@ EXTERN_C const IID IID_IGPMRSOP;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         END_INTERFACE
     } IGPMRSOPVtbl;
@@ -4690,7 +4690,7 @@ EXTERN_C const IID IID_IGPMGPO;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DisplayName( 
             /* [annotation][in] */ 
@@ -4698,43 +4698,43 @@ EXTERN_C const IID IID_IGPMGPO;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Path( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DomainName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CreationTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pDate) = 0;
+            _Out_  DATE *pDate) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ModificationTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pDate) = 0;
+            _Out_  DATE *pDate) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UserDSVersionNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ComputerDSVersionNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UserSysvolVersionNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ComputerSysvolVersionNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetWMIFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMWMIFilter **ppIGPMWMIFilter) = 0;
+            _Out_  IGPMWMIFilter **ppIGPMWMIFilter) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetWMIFilter( 
             /* [annotation][in] */ 
@@ -4750,15 +4750,15 @@ EXTERN_C const IID IID_IGPMGPO;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsUserEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbEnabled) = 0;
+            _Out_  VARIANT_BOOL *pvbEnabled) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsComputerEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbEnabled) = 0;
+            _Out_  VARIANT_BOOL *pvbEnabled) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetSecurityInfo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSecurityInfo **ppSecurityInfo) = 0;
+            _Out_  IGPMSecurityInfo **ppSecurityInfo) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetSecurityInfo( 
             /* [annotation][in] */ 
@@ -4774,7 +4774,7 @@ EXTERN_C const IID IID_IGPMGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Import( 
             /* [annotation][in] */ 
@@ -4785,7 +4785,7 @@ EXTERN_C const IID IID_IGPMGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GenerateReport( 
             /* [annotation][in] */ 
@@ -4793,7 +4793,7 @@ EXTERN_C const IID IID_IGPMGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GenerateReportToFile( 
             /* [annotation][in] */ 
@@ -4801,7 +4801,7 @@ EXTERN_C const IID IID_IGPMGPO;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CopyTo( 
             /* [annotation][in] */ 
@@ -4813,7 +4813,7 @@ EXTERN_C const IID IID_IGPMGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetSecurityDescriptor( 
             /* [annotation][in] */ 
@@ -4825,11 +4825,11 @@ EXTERN_C const IID IID_IGPMGPO;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppSD) = 0;
+            _Out_  IDispatch **ppSD) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsACLConsistent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbConsistent) = 0;
+            _Out_  VARIANT_BOOL *pvbConsistent) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE MakeACLConsistent( void) = 0;
         
@@ -4911,7 +4911,7 @@ EXTERN_C const IID IID_IGPMGPO;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, put_DisplayName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DisplayName )( 
@@ -4923,61 +4923,61 @@ EXTERN_C const IID IID_IGPMGPO;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_ID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ID )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_DomainName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DomainName )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_CreationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CreationTime )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pDate);
+            _Out_  DATE *pDate);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_ModificationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModificationTime )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pDate);
+            _Out_  DATE *pDate);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_UserDSVersionNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserDSVersionNumber )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_ComputerDSVersionNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ComputerDSVersionNumber )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_UserSysvolVersionNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserSysvolVersionNumber )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_ComputerSysvolVersionNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ComputerSysvolVersionNumber )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, GetWMIFilter)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetWMIFilter )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMWMIFilter **ppIGPMWMIFilter);
+            _Out_  IGPMWMIFilter **ppIGPMWMIFilter);
         
         DECLSPEC_XFGVIRT(IGPMGPO, SetWMIFilter)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetWMIFilter )( 
@@ -5001,19 +5001,19 @@ EXTERN_C const IID IID_IGPMGPO;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsUserEnabled )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbEnabled);
+            _Out_  VARIANT_BOOL *pvbEnabled);
         
         DECLSPEC_XFGVIRT(IGPMGPO, IsComputerEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsComputerEnabled )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbEnabled);
+            _Out_  VARIANT_BOOL *pvbEnabled);
         
         DECLSPEC_XFGVIRT(IGPMGPO, GetSecurityInfo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSecurityInfo )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSecurityInfo **ppSecurityInfo);
+            _Out_  IGPMSecurityInfo **ppSecurityInfo);
         
         DECLSPEC_XFGVIRT(IGPMGPO, SetSecurityInfo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetSecurityInfo )( 
@@ -5035,7 +5035,7 @@ EXTERN_C const IID IID_IGPMGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, Import)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Import )( 
@@ -5048,7 +5048,7 @@ EXTERN_C const IID IID_IGPMGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, GenerateReport)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GenerateReport )( 
@@ -5058,7 +5058,7 @@ EXTERN_C const IID IID_IGPMGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, GenerateReportToFile)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GenerateReportToFile )( 
@@ -5068,7 +5068,7 @@ EXTERN_C const IID IID_IGPMGPO;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, CopyTo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyTo )( 
@@ -5082,7 +5082,7 @@ EXTERN_C const IID IID_IGPMGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, SetSecurityDescriptor)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetSecurityDescriptor )( 
@@ -5098,13 +5098,13 @@ EXTERN_C const IID IID_IGPMGPO;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppSD);
+            _Out_  IDispatch **ppSD);
         
         DECLSPEC_XFGVIRT(IGPMGPO, IsACLConsistent)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsACLConsistent )( 
             __RPC__in IGPMGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbConsistent);
+            _Out_  VARIANT_BOOL *pvbConsistent);
         
         DECLSPEC_XFGVIRT(IGPMGPO, MakeACLConsistent)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *MakeACLConsistent )( 
@@ -5261,17 +5261,17 @@ EXTERN_C const IID IID_IGPMGPOCollection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMGPOs) = 0;
+            _Out_  IEnumVARIANT **ppIGPMGPOs) = 0;
         
     };
     
@@ -5351,7 +5351,7 @@ EXTERN_C const IID IID_IGPMGPOCollection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IGPMGPOCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPOCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -5359,13 +5359,13 @@ EXTERN_C const IID IID_IGPMGPOCollection;
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPOCollection, get__NewEnum)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IGPMGPOCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMGPOs);
+            _Out_  IEnumVARIANT **ppIGPMGPOs);
         
         END_INTERFACE
     } IGPMGPOCollectionVtbl;
@@ -5440,15 +5440,15 @@ EXTERN_C const IID IID_IGPMGPOLink;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_GPOID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_GPODomain( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Enabled( 
             /* [annotation][in] */ 
@@ -5456,7 +5456,7 @@ EXTERN_C const IID IID_IGPMGPOLink;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Enforced( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Enforced( 
             /* [annotation][in] */ 
@@ -5464,11 +5464,11 @@ EXTERN_C const IID IID_IGPMGPOLink;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SOMLinkOrder( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lVal) = 0;
+            _Out_  long *lVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SOM( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOM **ppIGPMSOM) = 0;
+            _Out_  IGPMSOM **ppIGPMSOM) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Delete( void) = 0;
         
@@ -5550,19 +5550,19 @@ EXTERN_C const IID IID_IGPMGPOLink;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_GPOID )( 
             __RPC__in IGPMGPOLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPOLink, get_GPODomain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_GPODomain )( 
             __RPC__in IGPMGPOLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPOLink, get_Enabled)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in IGPMGPOLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPOLink, put_Enabled)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
@@ -5574,7 +5574,7 @@ EXTERN_C const IID IID_IGPMGPOLink;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enforced )( 
             __RPC__in IGPMGPOLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPOLink, put_Enforced)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Enforced )( 
@@ -5586,13 +5586,13 @@ EXTERN_C const IID IID_IGPMGPOLink;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SOMLinkOrder )( 
             __RPC__in IGPMGPOLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lVal);
+            _Out_  long *lVal);
         
         DECLSPEC_XFGVIRT(IGPMGPOLink, get_SOM)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SOM )( 
             __RPC__in IGPMGPOLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOM **ppIGPMSOM);
+            _Out_  IGPMSOM **ppIGPMSOM);
         
         DECLSPEC_XFGVIRT(IGPMGPOLink, Delete)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -5689,17 +5689,17 @@ EXTERN_C const IID IID_IGPMGPOLinksCollection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMLinks) = 0;
+            _Out_  IEnumVARIANT **ppIGPMLinks) = 0;
         
     };
     
@@ -5779,7 +5779,7 @@ EXTERN_C const IID IID_IGPMGPOLinksCollection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IGPMGPOLinksCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPOLinksCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -5787,13 +5787,13 @@ EXTERN_C const IID IID_IGPMGPOLinksCollection;
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPOLinksCollection, get__NewEnum)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IGPMGPOLinksCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMLinks);
+            _Out_  IEnumVARIANT **ppIGPMLinks);
         
         END_INTERFACE
     } IGPMGPOLinksCollectionVtbl;
@@ -5868,17 +5868,17 @@ EXTERN_C const IID IID_IGPMCSECollection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMCSEs) = 0;
+            _Out_  IEnumVARIANT **ppIGPMCSEs) = 0;
         
     };
     
@@ -5958,7 +5958,7 @@ EXTERN_C const IID IID_IGPMCSECollection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IGPMCSECollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMCSECollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -5966,13 +5966,13 @@ EXTERN_C const IID IID_IGPMCSECollection;
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IGPMCSECollection, get__NewEnum)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IGPMCSECollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMCSEs);
+            _Out_  IEnumVARIANT **ppIGPMCSEs);
         
         END_INTERFACE
     } IGPMCSECollectionVtbl;
@@ -6047,19 +6047,19 @@ EXTERN_C const IID IID_IGPMClientSideExtension;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsUserEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbEnabled) = 0;
+            _Out_  VARIANT_BOOL *pvbEnabled) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsComputerEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbEnabled) = 0;
+            _Out_  VARIANT_BOOL *pvbEnabled) = 0;
         
     };
     
@@ -6139,25 +6139,25 @@ EXTERN_C const IID IID_IGPMClientSideExtension;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ID )( 
             __RPC__in IGPMClientSideExtension * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMClientSideExtension, get_DisplayName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IGPMClientSideExtension * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMClientSideExtension, IsUserEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsUserEnabled )( 
             __RPC__in IGPMClientSideExtension * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbEnabled);
+            _Out_  VARIANT_BOOL *pvbEnabled);
         
         DECLSPEC_XFGVIRT(IGPMClientSideExtension, IsComputerEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsComputerEnabled )( 
             __RPC__in IGPMClientSideExtension * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbEnabled);
+            _Out_  VARIANT_BOOL *pvbEnabled);
         
         END_INTERFACE
     } IGPMClientSideExtensionVtbl;
@@ -6545,17 +6545,17 @@ EXTERN_C const IID IID_IGPMStatusMsgCollection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pVal) = 0;
+            _Out_  IEnumVARIANT **pVal) = 0;
         
     };
     
@@ -6635,7 +6635,7 @@ EXTERN_C const IID IID_IGPMStatusMsgCollection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IGPMStatusMsgCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStatusMsgCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -6643,13 +6643,13 @@ EXTERN_C const IID IID_IGPMStatusMsgCollection;
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStatusMsgCollection, get__NewEnum)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IGPMStatusMsgCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pVal);
+            _Out_  IEnumVARIANT **pVal);
         
         END_INTERFACE
     } IGPMStatusMsgCollectionVtbl;
@@ -6724,23 +6724,23 @@ EXTERN_C const IID IID_IGPMStatusMessage;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ObjectPath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ErrorCode( void) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ExtensionName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SettingsName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE OperationCode( void) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Message( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
     };
     
@@ -6820,7 +6820,7 @@ EXTERN_C const IID IID_IGPMStatusMessage;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ObjectPath )( 
             __RPC__in IGPMStatusMessage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStatusMessage, ErrorCode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ErrorCode )( 
@@ -6830,13 +6830,13 @@ EXTERN_C const IID IID_IGPMStatusMessage;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExtensionName )( 
             __RPC__in IGPMStatusMessage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStatusMessage, get_SettingsName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SettingsName )( 
             __RPC__in IGPMStatusMessage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStatusMessage, OperationCode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *OperationCode )( 
@@ -6846,7 +6846,7 @@ EXTERN_C const IID IID_IGPMStatusMessage;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Message )( 
             __RPC__in IGPMStatusMessage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         END_INTERFACE
     } IGPMStatusMessageVtbl;
@@ -6930,139 +6930,139 @@ EXTERN_C const IID IID_IGPMConstants;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermGPOApply( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermGPORead( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermGPOEdit( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermGPOEditSecurityAndDelete( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermGPOCustom( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermWMIFilterEdit( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermWMIFilterFullControl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermWMIFilterCustom( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermSOMLink( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermSOMLogging( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermSOMPlanning( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermSOMGPOCreate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermSOMWMICreate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermSOMWMIFullControl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyGPOPermissions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyGPOEffectivePermissions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyGPODisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyGPOWMIFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyGPOID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyGPOComputerExtensions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyGPOUserExtensions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertySOMLinks( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyGPODomain( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyBackupMostRecent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchOpEquals( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchOperation *pVal) = 0;
+            _Out_  GPMSearchOperation *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchOpContains( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchOperation *pVal) = 0;
+            _Out_  GPMSearchOperation *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchOpNotContains( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchOperation *pVal) = 0;
+            _Out_  GPMSearchOperation *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchOpNotEquals( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchOperation *pVal) = 0;
+            _Out_  GPMSearchOperation *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UsePDC( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UseAnyDC( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DoNotUseW2KDC( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SOMSite( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSOMType *pVal) = 0;
+            _Out_  GPMSOMType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SOMDomain( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSOMType *pVal) = 0;
+            _Out_  GPMSOMType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SOMOU( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSOMType *pVal) = 0;
+            _Out_  GPMSOMType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SecurityFlags( 
             /* [annotation][in] */ 
@@ -7074,109 +7074,109 @@ EXTERN_C const IID IID_IGPMConstants;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL vbSACL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DoNotValidateDC( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ReportHTML( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMReportType *pVal) = 0;
+            _Out_  GPMReportType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ReportXML( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMReportType *pVal) = 0;
+            _Out_  GPMReportType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RSOPModeUnknown( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMRSOPMode *pVal) = 0;
+            _Out_  GPMRSOPMode *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RSOPModePlanning( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMRSOPMode *pVal) = 0;
+            _Out_  GPMRSOPMode *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RSOPModeLogging( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMRSOPMode *pVal) = 0;
+            _Out_  GPMRSOPMode *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EntryTypeUser( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal) = 0;
+            _Out_  GPMEntryType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EntryTypeComputer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal) = 0;
+            _Out_  GPMEntryType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EntryTypeLocalGroup( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal) = 0;
+            _Out_  GPMEntryType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EntryTypeGlobalGroup( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal) = 0;
+            _Out_  GPMEntryType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EntryTypeUniversalGroup( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal) = 0;
+            _Out_  GPMEntryType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EntryTypeUNCPath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal) = 0;
+            _Out_  GPMEntryType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EntryTypeUnknown( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal) = 0;
+            _Out_  GPMEntryType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DestinationOptionSameAsSource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pVal) = 0;
+            _Out_  GPMDestinationOption *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DestinationOptionNone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pVal) = 0;
+            _Out_  GPMDestinationOption *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DestinationOptionByRelativeName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pVal) = 0;
+            _Out_  GPMDestinationOption *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DestinationOptionSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pVal) = 0;
+            _Out_  GPMDestinationOption *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MigrationTableOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ProcessSecurity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RsopLoggingNoComputer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RsopLoggingNoUser( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RsopPlanningAssumeSlowLink( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RsopPlanningLoopbackOption( 
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL vbMerge,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RsopPlanningAssumeUserWQLFilterTrue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RsopPlanningAssumeCompWQLFilterTrue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
     };
     
@@ -7256,205 +7256,205 @@ EXTERN_C const IID IID_IGPMConstants;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermGPOApply )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermGPORead)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermGPORead )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermGPOEdit)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermGPOEdit )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermGPOEditSecurityAndDelete)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermGPOEditSecurityAndDelete )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermGPOCustom)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermGPOCustom )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermWMIFilterEdit)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermWMIFilterEdit )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermWMIFilterFullControl)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermWMIFilterFullControl )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermWMIFilterCustom)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermWMIFilterCustom )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermSOMLink)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermSOMLink )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermSOMLogging)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermSOMLogging )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermSOMPlanning)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermSOMPlanning )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermSOMGPOCreate)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermSOMGPOCreate )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermSOMWMICreate)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermSOMWMICreate )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermSOMWMIFullControl)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermSOMWMIFullControl )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPOPermissions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPOPermissions )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPOEffectivePermissions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPOEffectivePermissions )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPODisplayName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPODisplayName )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPOWMIFilter)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPOWMIFilter )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPOID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPOID )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPOComputerExtensions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPOComputerExtensions )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPOUserExtensions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPOUserExtensions )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertySOMLinks)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertySOMLinks )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPODomain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPODomain )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyBackupMostRecent)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyBackupMostRecent )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchOpEquals)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchOpEquals )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchOperation *pVal);
+            _Out_  GPMSearchOperation *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchOpContains)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchOpContains )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchOperation *pVal);
+            _Out_  GPMSearchOperation *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchOpNotContains)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchOpNotContains )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchOperation *pVal);
+            _Out_  GPMSearchOperation *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchOpNotEquals)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchOpNotEquals )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchOperation *pVal);
+            _Out_  GPMSearchOperation *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_UsePDC)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UsePDC )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_UseAnyDC)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UseAnyDC )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_DoNotUseW2KDC)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DoNotUseW2KDC )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SOMSite)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SOMSite )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSOMType *pVal);
+            _Out_  GPMSOMType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SOMDomain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SOMDomain )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSOMType *pVal);
+            _Out_  GPMSOMType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SOMOU)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SOMOU )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSOMType *pVal);
+            _Out_  GPMSOMType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SecurityFlags)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityFlags )( 
@@ -7468,139 +7468,139 @@ EXTERN_C const IID IID_IGPMConstants;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL vbSACL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_DoNotValidateDC)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DoNotValidateDC )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_ReportHTML)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReportHTML )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMReportType *pVal);
+            _Out_  GPMReportType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_ReportXML)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReportXML )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMReportType *pVal);
+            _Out_  GPMReportType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RSOPModeUnknown)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RSOPModeUnknown )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMRSOPMode *pVal);
+            _Out_  GPMRSOPMode *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RSOPModePlanning)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RSOPModePlanning )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMRSOPMode *pVal);
+            _Out_  GPMRSOPMode *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RSOPModeLogging)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RSOPModeLogging )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMRSOPMode *pVal);
+            _Out_  GPMRSOPMode *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeUser)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeUser )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeComputer)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeComputer )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeLocalGroup)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeLocalGroup )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeGlobalGroup)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeGlobalGroup )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeUniversalGroup)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeUniversalGroup )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeUNCPath)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeUNCPath )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeUnknown)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeUnknown )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_DestinationOptionSameAsSource)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DestinationOptionSameAsSource )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pVal);
+            _Out_  GPMDestinationOption *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_DestinationOptionNone)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DestinationOptionNone )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pVal);
+            _Out_  GPMDestinationOption *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_DestinationOptionByRelativeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DestinationOptionByRelativeName )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pVal);
+            _Out_  GPMDestinationOption *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_DestinationOptionSet)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DestinationOptionSet )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pVal);
+            _Out_  GPMDestinationOption *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_MigrationTableOnly)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MigrationTableOnly )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_ProcessSecurity)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProcessSecurity )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RsopLoggingNoComputer)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RsopLoggingNoComputer )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RsopLoggingNoUser)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RsopLoggingNoUser )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RsopPlanningAssumeSlowLink)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RsopPlanningAssumeSlowLink )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RsopPlanningLoopbackOption)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RsopPlanningLoopbackOption )( 
@@ -7608,19 +7608,19 @@ EXTERN_C const IID IID_IGPMConstants;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL vbMerge,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RsopPlanningAssumeUserWQLFilterTrue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RsopPlanningAssumeUserWQLFilterTrue )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RsopPlanningAssumeCompWQLFilterTrue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RsopPlanningAssumeCompWQLFilterTrue )( 
             __RPC__in IGPMConstants * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         END_INTERFACE
     } IGPMConstantsVtbl;
@@ -7866,11 +7866,11 @@ EXTERN_C const IID IID_IGPMResult;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Status( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMStatusMsgCollection **ppIGPMStatusMsgCollection) = 0;
+            _Out_  IGPMStatusMsgCollection **ppIGPMStatusMsgCollection) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Result( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarResult) = 0;
+            _Out_  VARIANT *pvarResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE OverallStatus( void) = 0;
         
@@ -7952,13 +7952,13 @@ EXTERN_C const IID IID_IGPMResult;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IGPMResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMStatusMsgCollection **ppIGPMStatusMsgCollection);
+            _Out_  IGPMStatusMsgCollection **ppIGPMStatusMsgCollection);
         
         DECLSPEC_XFGVIRT(IGPMResult, get_Result)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Result )( 
             __RPC__in IGPMResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarResult);
+            _Out_  VARIANT *pvarResult);
         
         DECLSPEC_XFGVIRT(IGPMResult, OverallStatus)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *OverallStatus )( 
@@ -8037,17 +8037,17 @@ EXTERN_C const IID IID_IGPMMapEntryCollection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pVal) = 0;
+            _Out_  IEnumVARIANT **pVal) = 0;
         
     };
     
@@ -8127,7 +8127,7 @@ EXTERN_C const IID IID_IGPMMapEntryCollection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IGPMMapEntryCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMMapEntryCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -8135,13 +8135,13 @@ EXTERN_C const IID IID_IGPMMapEntryCollection;
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IGPMMapEntryCollection, get__NewEnum)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IGPMMapEntryCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pVal);
+            _Out_  IEnumVARIANT **pVal);
         
         END_INTERFACE
     } IGPMMapEntryCollectionVtbl;
@@ -8216,19 +8216,19 @@ EXTERN_C const IID IID_IGPMMapEntry;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Source( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrSource) = 0;
+            _Out_  BSTR *pbstrSource) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Destination( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDestination) = 0;
+            _Out_  BSTR *pbstrDestination) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DestinationOption( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pgpmDestOption) = 0;
+            _Out_  GPMDestinationOption *pgpmDestOption) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EntryType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pgpmEntryType) = 0;
+            _Out_  GPMEntryType *pgpmEntryType) = 0;
         
     };
     
@@ -8308,25 +8308,25 @@ EXTERN_C const IID IID_IGPMMapEntry;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Source )( 
             __RPC__in IGPMMapEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrSource);
+            _Out_  BSTR *pbstrSource);
         
         DECLSPEC_XFGVIRT(IGPMMapEntry, get_Destination)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Destination )( 
             __RPC__in IGPMMapEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDestination);
+            _Out_  BSTR *pbstrDestination);
         
         DECLSPEC_XFGVIRT(IGPMMapEntry, get_DestinationOption)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DestinationOption )( 
             __RPC__in IGPMMapEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pgpmDestOption);
+            _Out_  GPMDestinationOption *pgpmDestOption);
         
         DECLSPEC_XFGVIRT(IGPMMapEntry, get_EntryType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryType )( 
             __RPC__in IGPMMapEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pgpmEntryType);
+            _Out_  GPMEntryType *pgpmEntryType);
         
         END_INTERFACE
     } IGPMMapEntryVtbl;
@@ -8419,13 +8419,13 @@ EXTERN_C const IID IID_IGPMMigrationTable;
             _In_  GPMEntryType gpmEntryType,
             /* [optional][in] */ __RPC__in VARIANT *pvarDestination,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMapEntry **ppEntry) = 0;
+            _Out_  IGPMMapEntry **ppEntry) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetEntry( 
             /* [annotation][in] */ 
             _In_  BSTR bstrSource,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMapEntry **ppEntry) = 0;
+            _Out_  IGPMMapEntry **ppEntry) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeleteEntry( 
             /* [annotation][in] */ 
@@ -8436,15 +8436,15 @@ EXTERN_C const IID IID_IGPMMigrationTable;
             _In_  BSTR bstrSource,
             /* [optional][in] */ __RPC__in VARIANT *pvarDestination,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMapEntry **ppEntry) = 0;
+            _Out_  IGPMMapEntry **ppEntry) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Validate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppResult) = 0;
+            _Out_  IGPMResult **ppResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetEntries( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMapEntryCollection **ppEntries) = 0;
+            _Out_  IGPMMapEntryCollection **ppEntries) = 0;
         
     };
     
@@ -8543,7 +8543,7 @@ EXTERN_C const IID IID_IGPMMigrationTable;
             _In_  GPMEntryType gpmEntryType,
             /* [optional][in] */ __RPC__in VARIANT *pvarDestination,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMapEntry **ppEntry);
+            _Out_  IGPMMapEntry **ppEntry);
         
         DECLSPEC_XFGVIRT(IGPMMigrationTable, GetEntry)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetEntry )( 
@@ -8551,7 +8551,7 @@ EXTERN_C const IID IID_IGPMMigrationTable;
             /* [annotation][in] */ 
             _In_  BSTR bstrSource,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMapEntry **ppEntry);
+            _Out_  IGPMMapEntry **ppEntry);
         
         DECLSPEC_XFGVIRT(IGPMMigrationTable, DeleteEntry)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteEntry )( 
@@ -8566,19 +8566,19 @@ EXTERN_C const IID IID_IGPMMigrationTable;
             _In_  BSTR bstrSource,
             /* [optional][in] */ __RPC__in VARIANT *pvarDestination,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMapEntry **ppEntry);
+            _Out_  IGPMMapEntry **ppEntry);
         
         DECLSPEC_XFGVIRT(IGPMMigrationTable, Validate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Validate )( 
             __RPC__in IGPMMigrationTable * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppResult);
+            _Out_  IGPMResult **ppResult);
         
         DECLSPEC_XFGVIRT(IGPMMigrationTable, GetEntries)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetEntries )( 
             __RPC__in IGPMMigrationTable * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMapEntryCollection **ppEntries);
+            _Out_  IGPMMapEntryCollection **ppEntries);
         
         END_INTERFACE
     } IGPMMigrationTableVtbl;
@@ -8690,23 +8690,23 @@ EXTERN_C const IID IID_IGPMBackupDirEx;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BackupDir( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrBackupDir) = 0;
+            _Out_  BSTR *pbstrBackupDir) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BackupType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMBackupType *pgpmBackupType) = 0;
+            _Out_  GPMBackupType *pgpmBackupType) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetBackup( 
             /* [annotation][in] */ 
             _In_  BSTR bstrID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarBackup) = 0;
+            _Out_  VARIANT *pvarBackup) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SearchBackups( 
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarBackupCollection) = 0;
+            _Out_  VARIANT *pvarBackupCollection) = 0;
         
     };
     
@@ -8786,13 +8786,13 @@ EXTERN_C const IID IID_IGPMBackupDirEx;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BackupDir )( 
             __RPC__in IGPMBackupDirEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrBackupDir);
+            _Out_  BSTR *pbstrBackupDir);
         
         DECLSPEC_XFGVIRT(IGPMBackupDirEx, get_BackupType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BackupType )( 
             __RPC__in IGPMBackupDirEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMBackupType *pgpmBackupType);
+            _Out_  GPMBackupType *pgpmBackupType);
         
         DECLSPEC_XFGVIRT(IGPMBackupDirEx, GetBackup)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetBackup )( 
@@ -8800,7 +8800,7 @@ EXTERN_C const IID IID_IGPMBackupDirEx;
             /* [annotation][in] */ 
             _In_  BSTR bstrID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarBackup);
+            _Out_  VARIANT *pvarBackup);
         
         DECLSPEC_XFGVIRT(IGPMBackupDirEx, SearchBackups)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchBackups )( 
@@ -8808,7 +8808,7 @@ EXTERN_C const IID IID_IGPMBackupDirEx;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarBackupCollection);
+            _Out_  VARIANT *pvarBackupCollection);
         
         END_INTERFACE
     } IGPMBackupDirExVtbl;
@@ -8886,16 +8886,16 @@ EXTERN_C const IID IID_IGPMStarterGPOBackupCollection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMTmplBackup) = 0;
+            _Out_  IEnumVARIANT **ppIGPMTmplBackup) = 0;
         
     };
     
@@ -8975,20 +8975,20 @@ EXTERN_C const IID IID_IGPMStarterGPOBackupCollection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IGPMStarterGPOBackupCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPOBackupCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
             __RPC__in IGPMStarterGPOBackupCollection * This,
             long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPOBackupCollection, get__NewEnum)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IGPMStarterGPOBackupCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMTmplBackup);
+            _Out_  IEnumVARIANT **ppIGPMTmplBackup);
         
         END_INTERFACE
     } IGPMStarterGPOBackupCollectionVtbl;
@@ -9063,35 +9063,35 @@ EXTERN_C const IID IID_IGPMStarterGPOBackup;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BackupDir( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrBackupDir) = 0;
+            _Out_  BSTR *pbstrBackupDir) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Comment( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrComment) = 0;
+            _Out_  BSTR *pbstrComment) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDisplayName) = 0;
+            _Out_  BSTR *pbstrDisplayName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Domain( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrTemplateDomain) = 0;
+            _Out_  BSTR *pbstrTemplateDomain) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StarterGPOID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrTemplateID) = 0;
+            _Out_  BSTR *pbstrTemplateID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrID) = 0;
+            _Out_  BSTR *pbstrID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Timestamp( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pTimestamp) = 0;
+            _Out_  DATE *pTimestamp) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMStarterGPOType *pType) = 0;
+            _Out_  GPMStarterGPOType *pType) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Delete( void) = 0;
         
@@ -9101,7 +9101,7 @@ EXTERN_C const IID IID_IGPMStarterGPOBackup;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GenerateReportToFile( 
             /* [annotation][in] */ 
@@ -9109,7 +9109,7 @@ EXTERN_C const IID IID_IGPMStarterGPOBackup;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
     };
     
@@ -9189,49 +9189,49 @@ EXTERN_C const IID IID_IGPMStarterGPOBackup;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BackupDir )( 
             __RPC__in IGPMStarterGPOBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrBackupDir);
+            _Out_  BSTR *pbstrBackupDir);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPOBackup, get_Comment)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Comment )( 
             __RPC__in IGPMStarterGPOBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrComment);
+            _Out_  BSTR *pbstrComment);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPOBackup, get_DisplayName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IGPMStarterGPOBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDisplayName);
+            _Out_  BSTR *pbstrDisplayName);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPOBackup, get_Domain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Domain )( 
             __RPC__in IGPMStarterGPOBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrTemplateDomain);
+            _Out_  BSTR *pbstrTemplateDomain);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPOBackup, get_StarterGPOID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StarterGPOID )( 
             __RPC__in IGPMStarterGPOBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrTemplateID);
+            _Out_  BSTR *pbstrTemplateID);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPOBackup, get_ID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ID )( 
             __RPC__in IGPMStarterGPOBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrID);
+            _Out_  BSTR *pbstrID);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPOBackup, get_Timestamp)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Timestamp )( 
             __RPC__in IGPMStarterGPOBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pTimestamp);
+            _Out_  DATE *pTimestamp);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPOBackup, get_Type)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IGPMStarterGPOBackup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMStarterGPOType *pType);
+            _Out_  GPMStarterGPOType *pType);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPOBackup, Delete)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -9245,7 +9245,7 @@ EXTERN_C const IID IID_IGPMStarterGPOBackup;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPOBackup, GenerateReportToFile)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GenerateReportToFile )( 
@@ -9255,7 +9255,7 @@ EXTERN_C const IID IID_IGPMStarterGPOBackup;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         END_INTERFACE
     } IGPMStarterGPOBackupVtbl;
@@ -9358,7 +9358,7 @@ EXTERN_C const IID IID_IGPM2;
             /* [annotation][in] */ 
             _In_  GPMBackupType backupDirType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMBackupDirEx **ppIGPMBackupDirEx) = 0;
+            _Out_  IGPMBackupDirEx **ppIGPMBackupDirEx) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE InitializeReportingEx( 
             /* [annotation][in] */ 
@@ -9450,7 +9450,7 @@ EXTERN_C const IID IID_IGPM2;
             /* [annotation][in] */ 
             _In_  long lDCFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMDomain **pIGPMDomain);
+            _Out_  IGPMDomain **pIGPMDomain);
         
         DECLSPEC_XFGVIRT(IGPM, GetBackupDir)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetBackupDir )( 
@@ -9458,7 +9458,7 @@ EXTERN_C const IID IID_IGPM2;
             /* [annotation][in] */ 
             _In_  BSTR bstrBackupDir,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMBackupDir **pIGPMBackupDir);
+            _Out_  IGPMBackupDir **pIGPMBackupDir);
         
         DECLSPEC_XFGVIRT(IGPM, GetSitesContainer)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSitesContainer )( 
@@ -9472,7 +9472,7 @@ EXTERN_C const IID IID_IGPM2;
             /* [annotation][in] */ 
             _In_  long lDCFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSitesContainer **ppIGPMSitesContainer);
+            _Out_  IGPMSitesContainer **ppIGPMSitesContainer);
         
         DECLSPEC_XFGVIRT(IGPM, GetRSOP)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetRSOP )( 
@@ -9484,7 +9484,7 @@ EXTERN_C const IID IID_IGPM2;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMRSOP **ppIGPMRSOP);
+            _Out_  IGPMRSOP **ppIGPMRSOP);
         
         DECLSPEC_XFGVIRT(IGPM, CreatePermission)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreatePermission )( 
@@ -9496,13 +9496,13 @@ EXTERN_C const IID IID_IGPM2;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bInheritable,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMPermission **ppPerm);
+            _Out_  IGPMPermission **ppPerm);
         
         DECLSPEC_XFGVIRT(IGPM, CreateSearchCriteria)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateSearchCriteria )( 
             __RPC__in IGPM2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSearchCriteria **ppIGPMSearchCriteria);
+            _Out_  IGPMSearchCriteria **ppIGPMSearchCriteria);
         
         DECLSPEC_XFGVIRT(IGPM, CreateTrustee)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTrustee )( 
@@ -9510,19 +9510,19 @@ EXTERN_C const IID IID_IGPM2;
             /* [annotation][in] */ 
             _In_  BSTR bstrTrustee,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMTrustee **ppIGPMTrustee);
+            _Out_  IGPMTrustee **ppIGPMTrustee);
         
         DECLSPEC_XFGVIRT(IGPM, GetClientSideExtensions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetClientSideExtensions )( 
             __RPC__in IGPM2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMCSECollection **ppIGPMCSECollection);
+            _Out_  IGPMCSECollection **ppIGPMCSECollection);
         
         DECLSPEC_XFGVIRT(IGPM, GetConstants)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetConstants )( 
             __RPC__in IGPM2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMConstants **ppIGPMConstants);
+            _Out_  IGPMConstants **ppIGPMConstants);
         
         DECLSPEC_XFGVIRT(IGPM, GetMigrationTable)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetMigrationTable )( 
@@ -9530,13 +9530,13 @@ EXTERN_C const IID IID_IGPM2;
             /* [annotation][in] */ 
             _In_  BSTR bstrMigrationTablePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMigrationTable **ppMigrationTable);
+            _Out_  IGPMMigrationTable **ppMigrationTable);
         
         DECLSPEC_XFGVIRT(IGPM, CreateMigrationTable)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateMigrationTable )( 
             __RPC__in IGPM2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMMigrationTable **ppMigrationTable);
+            _Out_  IGPMMigrationTable **ppMigrationTable);
         
         DECLSPEC_XFGVIRT(IGPM, InitializeReporting)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *InitializeReporting )( 
@@ -9552,7 +9552,7 @@ EXTERN_C const IID IID_IGPM2;
             /* [annotation][in] */ 
             _In_  GPMBackupType backupDirType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMBackupDirEx **ppIGPMBackupDirEx);
+            _Out_  IGPMBackupDirEx **ppIGPMBackupDirEx);
         
         DECLSPEC_XFGVIRT(IGPM2, InitializeReportingEx)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *InitializeReportingEx )( 
@@ -9669,7 +9669,7 @@ EXTERN_C const IID IID_IGPMStarterGPO;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DisplayName( 
             /* [annotation][in] */ 
@@ -9677,7 +9677,7 @@ EXTERN_C const IID IID_IGPMStarterGPO;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Description( 
             /* [annotation][in] */ 
@@ -9685,39 +9685,39 @@ EXTERN_C const IID IID_IGPMStarterGPO;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Author( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Product( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CreationTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal) = 0;
+            _Out_  DATE *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ModifiedTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal) = 0;
+            _Out_  DATE *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMStarterGPOType *pVal) = 0;
+            _Out_  GPMStarterGPOType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ComputerVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  USHORT *pVal) = 0;
+            _Out_  USHORT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UserVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  USHORT *pVal) = 0;
+            _Out_  USHORT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StarterGPOVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Delete( void) = 0;
         
@@ -9736,7 +9736,7 @@ EXTERN_C const IID IID_IGPMStarterGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Backup( 
             /* [annotation][in] */ 
@@ -9746,14 +9746,14 @@ EXTERN_C const IID IID_IGPMStarterGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CopyTo( 
             /* [optional][in] */ __RPC__in VARIANT *pvarNewDisplayName,
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GenerateReport( 
             /* [annotation][in] */ 
@@ -9761,7 +9761,7 @@ EXTERN_C const IID IID_IGPMStarterGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GenerateReportToFile( 
             /* [annotation][in] */ 
@@ -9769,11 +9769,11 @@ EXTERN_C const IID IID_IGPMStarterGPO;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetSecurityInfo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSecurityInfo **ppSecurityInfo) = 0;
+            _Out_  IGPMSecurityInfo **ppSecurityInfo) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetSecurityInfo( 
             /* [annotation][in] */ 
@@ -9857,7 +9857,7 @@ EXTERN_C const IID IID_IGPMStarterGPO;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IGPMStarterGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, put_DisplayName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DisplayName )( 
@@ -9869,7 +9869,7 @@ EXTERN_C const IID IID_IGPMStarterGPO;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IGPMStarterGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -9881,55 +9881,55 @@ EXTERN_C const IID IID_IGPMStarterGPO;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Author )( 
             __RPC__in IGPMStarterGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, get_Product)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Product )( 
             __RPC__in IGPMStarterGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, get_CreationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CreationTime )( 
             __RPC__in IGPMStarterGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, get_ID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ID )( 
             __RPC__in IGPMStarterGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, get_ModifiedTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModifiedTime )( 
             __RPC__in IGPMStarterGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, get_Type)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IGPMStarterGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMStarterGPOType *pVal);
+            _Out_  GPMStarterGPOType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, get_ComputerVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ComputerVersion )( 
             __RPC__in IGPMStarterGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  USHORT *pVal);
+            _Out_  USHORT *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, get_UserVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserVersion )( 
             __RPC__in IGPMStarterGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  USHORT *pVal);
+            _Out_  USHORT *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, get_StarterGPOVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StarterGPOVersion )( 
             __RPC__in IGPMStarterGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, Delete)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -9952,7 +9952,7 @@ EXTERN_C const IID IID_IGPMStarterGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, Backup)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Backup )( 
@@ -9964,7 +9964,7 @@ EXTERN_C const IID IID_IGPMStarterGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, CopyTo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyTo )( 
@@ -9973,7 +9973,7 @@ EXTERN_C const IID IID_IGPMStarterGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, GenerateReport)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GenerateReport )( 
@@ -9983,7 +9983,7 @@ EXTERN_C const IID IID_IGPMStarterGPO;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, GenerateReportToFile)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GenerateReportToFile )( 
@@ -9993,13 +9993,13 @@ EXTERN_C const IID IID_IGPMStarterGPO;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, GetSecurityInfo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSecurityInfo )( 
             __RPC__in IGPMStarterGPO * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSecurityInfo **ppSecurityInfo);
+            _Out_  IGPMSecurityInfo **ppSecurityInfo);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPO, SetSecurityInfo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetSecurityInfo )( 
@@ -10134,16 +10134,16 @@ EXTERN_C const IID IID_IGPMStarterGPOCollection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMTemplates) = 0;
+            _Out_  IEnumVARIANT **ppIGPMTemplates) = 0;
         
     };
     
@@ -10223,20 +10223,20 @@ EXTERN_C const IID IID_IGPMStarterGPOCollection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IGPMStarterGPOCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPOCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
             __RPC__in IGPMStarterGPOCollection * This,
             long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IGPMStarterGPOCollection, get__NewEnum)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IGPMStarterGPOCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppIGPMTemplates);
+            _Out_  IEnumVARIANT **ppIGPMTemplates);
         
         END_INTERFACE
     } IGPMStarterGPOCollectionVtbl;
@@ -10311,25 +10311,25 @@ EXTERN_C const IID IID_IGPMDomain2;
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateStarterGPO( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMStarterGPO **ppnewTemplate) = 0;
+            _Out_  IGPMStarterGPO **ppnewTemplate) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateGPOFromStarterGPO( 
             /* [annotation][in] */ 
             _In_  IGPMStarterGPO *pGPOTemplate,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPO **ppnewGPO) = 0;
+            _Out_  IGPMGPO **ppnewGPO) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetStarterGPO( 
             /* [annotation][in] */ 
             _In_  BSTR bstrGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMStarterGPO **ppTemplate) = 0;
+            _Out_  IGPMStarterGPO **ppTemplate) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SearchStarterGPOs( 
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMStarterGPOCollection **ppIGPMTemplateCollection) = 0;
+            _Out_  IGPMStarterGPOCollection **ppIGPMTemplateCollection) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE LoadStarterGPO( 
             /* [annotation][in] */ 
@@ -10339,7 +10339,7 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RestoreStarterGPO( 
             /* [annotation][in] */ 
@@ -10347,7 +10347,7 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
     };
     
@@ -10427,19 +10427,19 @@ EXTERN_C const IID IID_IGPMDomain2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DomainController )( 
             __RPC__in IGPMDomain2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMDomain, get_Domain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Domain )( 
             __RPC__in IGPMDomain2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMDomain, CreateGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateGPO )( 
             __RPC__in IGPMDomain2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPO **ppNewGPO);
+            _Out_  IGPMGPO **ppNewGPO);
         
         DECLSPEC_XFGVIRT(IGPMDomain, GetGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetGPO )( 
@@ -10447,7 +10447,7 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [annotation][in] */ 
             _In_  BSTR bstrGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPO **ppGPO);
+            _Out_  IGPMGPO **ppGPO);
         
         DECLSPEC_XFGVIRT(IGPMDomain, SearchGPOs)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchGPOs )( 
@@ -10455,7 +10455,7 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPOCollection **ppIGPMGPOCollection);
+            _Out_  IGPMGPOCollection **ppIGPMGPOCollection);
         
         DECLSPEC_XFGVIRT(IGPMDomain, RestoreGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RestoreGPO )( 
@@ -10467,7 +10467,7 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMDomain, GetSOM)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSOM )( 
@@ -10475,7 +10475,7 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [annotation][unique][in] */ 
             _In_  BSTR bstrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOM **ppSOM);
+            _Out_  IGPMSOM **ppSOM);
         
         DECLSPEC_XFGVIRT(IGPMDomain, SearchSOMs)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchSOMs )( 
@@ -10483,7 +10483,7 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOMCollection **ppIGPMSOMCollection);
+            _Out_  IGPMSOMCollection **ppIGPMSOMCollection);
         
         DECLSPEC_XFGVIRT(IGPMDomain, GetWMIFilter)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetWMIFilter )( 
@@ -10491,7 +10491,7 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [annotation][in] */ 
             _In_  BSTR bstrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMWMIFilter **ppWMIFilter);
+            _Out_  IGPMWMIFilter **ppWMIFilter);
         
         DECLSPEC_XFGVIRT(IGPMDomain, SearchWMIFilters)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchWMIFilters )( 
@@ -10499,13 +10499,13 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMWMIFilterCollection **ppIGPMWMIFilterCollection);
+            _Out_  IGPMWMIFilterCollection **ppIGPMWMIFilterCollection);
         
         DECLSPEC_XFGVIRT(IGPMDomain2, CreateStarterGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateStarterGPO )( 
             __RPC__in IGPMDomain2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMStarterGPO **ppnewTemplate);
+            _Out_  IGPMStarterGPO **ppnewTemplate);
         
         DECLSPEC_XFGVIRT(IGPMDomain2, CreateGPOFromStarterGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateGPOFromStarterGPO )( 
@@ -10513,7 +10513,7 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [annotation][in] */ 
             _In_  IGPMStarterGPO *pGPOTemplate,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPO **ppnewGPO);
+            _Out_  IGPMGPO **ppnewGPO);
         
         DECLSPEC_XFGVIRT(IGPMDomain2, GetStarterGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetStarterGPO )( 
@@ -10521,7 +10521,7 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [annotation][in] */ 
             _In_  BSTR bstrGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMStarterGPO **ppTemplate);
+            _Out_  IGPMStarterGPO **ppTemplate);
         
         DECLSPEC_XFGVIRT(IGPMDomain2, SearchStarterGPOs)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchStarterGPOs )( 
@@ -10529,7 +10529,7 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMStarterGPOCollection **ppIGPMTemplateCollection);
+            _Out_  IGPMStarterGPOCollection **ppIGPMTemplateCollection);
         
         DECLSPEC_XFGVIRT(IGPMDomain2, LoadStarterGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *LoadStarterGPO )( 
@@ -10541,7 +10541,7 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMDomain2, RestoreStarterGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RestoreStarterGPO )( 
@@ -10551,7 +10551,7 @@ EXTERN_C const IID IID_IGPMDomain2;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         END_INTERFACE
     } IGPMDomain2Vtbl;
@@ -10666,63 +10666,63 @@ EXTERN_C const IID IID_IGPMConstants2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BackupTypeGPO( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMBackupType *pVal) = 0;
+            _Out_  GPMBackupType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BackupTypeStarterGPO( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMBackupType *pVal) = 0;
+            _Out_  GPMBackupType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StarterGPOTypeSystem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMStarterGPOType *pVal) = 0;
+            _Out_  GPMStarterGPOType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StarterGPOTypeCustom( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMStarterGPOType *pVal) = 0;
+            _Out_  GPMStarterGPOType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyStarterGPOPermissions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyStarterGPOEffectivePermissions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyStarterGPODisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyStarterGPOID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SearchPropertyStarterGPODomain( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal) = 0;
+            _Out_  GPMSearchProperty *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermStarterGPORead( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermStarterGPOEdit( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermStarterGPOFullControl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PermStarterGPOCustom( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal) = 0;
+            _Out_  GPMPermissionType *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ReportLegacy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMReportingOptions *pVal) = 0;
+            _Out_  GPMReportingOptions *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ReportComments( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMReportingOptions *pVal) = 0;
+            _Out_  GPMReportingOptions *pVal) = 0;
         
     };
     
@@ -10802,205 +10802,205 @@ EXTERN_C const IID IID_IGPMConstants2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermGPOApply )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermGPORead)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermGPORead )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermGPOEdit)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermGPOEdit )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermGPOEditSecurityAndDelete)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermGPOEditSecurityAndDelete )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermGPOCustom)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermGPOCustom )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermWMIFilterEdit)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermWMIFilterEdit )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermWMIFilterFullControl)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermWMIFilterFullControl )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermWMIFilterCustom)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermWMIFilterCustom )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermSOMLink)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermSOMLink )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermSOMLogging)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermSOMLogging )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermSOMPlanning)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermSOMPlanning )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermSOMGPOCreate)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermSOMGPOCreate )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermSOMWMICreate)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermSOMWMICreate )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_PermSOMWMIFullControl)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermSOMWMIFullControl )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPOPermissions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPOPermissions )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPOEffectivePermissions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPOEffectivePermissions )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPODisplayName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPODisplayName )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPOWMIFilter)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPOWMIFilter )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPOID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPOID )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPOComputerExtensions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPOComputerExtensions )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPOUserExtensions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPOUserExtensions )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertySOMLinks)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertySOMLinks )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyGPODomain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyGPODomain )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchPropertyBackupMostRecent)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyBackupMostRecent )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchOpEquals)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchOpEquals )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchOperation *pVal);
+            _Out_  GPMSearchOperation *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchOpContains)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchOpContains )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchOperation *pVal);
+            _Out_  GPMSearchOperation *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchOpNotContains)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchOpNotContains )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchOperation *pVal);
+            _Out_  GPMSearchOperation *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SearchOpNotEquals)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchOpNotEquals )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchOperation *pVal);
+            _Out_  GPMSearchOperation *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_UsePDC)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UsePDC )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_UseAnyDC)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UseAnyDC )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_DoNotUseW2KDC)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DoNotUseW2KDC )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SOMSite)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SOMSite )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSOMType *pVal);
+            _Out_  GPMSOMType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SOMDomain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SOMDomain )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSOMType *pVal);
+            _Out_  GPMSOMType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SOMOU)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SOMOU )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSOMType *pVal);
+            _Out_  GPMSOMType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_SecurityFlags)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityFlags )( 
@@ -11014,139 +11014,139 @@ EXTERN_C const IID IID_IGPMConstants2;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL vbSACL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_DoNotValidateDC)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DoNotValidateDC )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_ReportHTML)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReportHTML )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMReportType *pVal);
+            _Out_  GPMReportType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_ReportXML)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReportXML )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMReportType *pVal);
+            _Out_  GPMReportType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RSOPModeUnknown)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RSOPModeUnknown )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMRSOPMode *pVal);
+            _Out_  GPMRSOPMode *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RSOPModePlanning)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RSOPModePlanning )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMRSOPMode *pVal);
+            _Out_  GPMRSOPMode *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RSOPModeLogging)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RSOPModeLogging )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMRSOPMode *pVal);
+            _Out_  GPMRSOPMode *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeUser)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeUser )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeComputer)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeComputer )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeLocalGroup)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeLocalGroup )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeGlobalGroup)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeGlobalGroup )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeUniversalGroup)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeUniversalGroup )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeUNCPath)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeUNCPath )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_EntryTypeUnknown)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EntryTypeUnknown )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMEntryType *pVal);
+            _Out_  GPMEntryType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_DestinationOptionSameAsSource)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DestinationOptionSameAsSource )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pVal);
+            _Out_  GPMDestinationOption *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_DestinationOptionNone)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DestinationOptionNone )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pVal);
+            _Out_  GPMDestinationOption *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_DestinationOptionByRelativeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DestinationOptionByRelativeName )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pVal);
+            _Out_  GPMDestinationOption *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_DestinationOptionSet)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DestinationOptionSet )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMDestinationOption *pVal);
+            _Out_  GPMDestinationOption *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_MigrationTableOnly)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MigrationTableOnly )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_ProcessSecurity)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProcessSecurity )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RsopLoggingNoComputer)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RsopLoggingNoComputer )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RsopLoggingNoUser)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RsopLoggingNoUser )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RsopPlanningAssumeSlowLink)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RsopPlanningAssumeSlowLink )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RsopPlanningLoopbackOption)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RsopPlanningLoopbackOption )( 
@@ -11154,109 +11154,109 @@ EXTERN_C const IID IID_IGPMConstants2;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL vbMerge,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RsopPlanningAssumeUserWQLFilterTrue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RsopPlanningAssumeUserWQLFilterTrue )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants, get_RsopPlanningAssumeCompWQLFilterTrue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RsopPlanningAssumeCompWQLFilterTrue )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_BackupTypeGPO)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BackupTypeGPO )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMBackupType *pVal);
+            _Out_  GPMBackupType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_BackupTypeStarterGPO)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BackupTypeStarterGPO )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMBackupType *pVal);
+            _Out_  GPMBackupType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_StarterGPOTypeSystem)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StarterGPOTypeSystem )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMStarterGPOType *pVal);
+            _Out_  GPMStarterGPOType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_StarterGPOTypeCustom)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StarterGPOTypeCustom )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMStarterGPOType *pVal);
+            _Out_  GPMStarterGPOType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_SearchPropertyStarterGPOPermissions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyStarterGPOPermissions )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_SearchPropertyStarterGPOEffectivePermissions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyStarterGPOEffectivePermissions )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_SearchPropertyStarterGPODisplayName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyStarterGPODisplayName )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_SearchPropertyStarterGPOID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyStarterGPOID )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_SearchPropertyStarterGPODomain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SearchPropertyStarterGPODomain )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMSearchProperty *pVal);
+            _Out_  GPMSearchProperty *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_PermStarterGPORead)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermStarterGPORead )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_PermStarterGPOEdit)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermStarterGPOEdit )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_PermStarterGPOFullControl)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermStarterGPOFullControl )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_PermStarterGPOCustom)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PermStarterGPOCustom )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMPermissionType *pVal);
+            _Out_  GPMPermissionType *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_ReportLegacy)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReportLegacy )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMReportingOptions *pVal);
+            _Out_  GPMReportingOptions *pVal);
         
         DECLSPEC_XFGVIRT(IGPMConstants2, get_ReportComments)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReportComments )( 
             __RPC__in IGPMConstants2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GPMReportingOptions *pVal);
+            _Out_  GPMReportingOptions *pVal);
         
         END_INTERFACE
     } IGPMConstants2Vtbl;
@@ -11548,7 +11548,7 @@ EXTERN_C const IID IID_IGPMGPO2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Description( 
             /* [annotation][in] */ 
@@ -11632,7 +11632,7 @@ EXTERN_C const IID IID_IGPMGPO2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, put_DisplayName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DisplayName )( 
@@ -11644,61 +11644,61 @@ EXTERN_C const IID IID_IGPMGPO2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_ID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ID )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_DomainName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DomainName )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_CreationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CreationTime )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pDate);
+            _Out_  DATE *pDate);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_ModificationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModificationTime )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pDate);
+            _Out_  DATE *pDate);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_UserDSVersionNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserDSVersionNumber )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_ComputerDSVersionNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ComputerDSVersionNumber )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_UserSysvolVersionNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserSysvolVersionNumber )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_ComputerSysvolVersionNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ComputerSysvolVersionNumber )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, GetWMIFilter)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetWMIFilter )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMWMIFilter **ppIGPMWMIFilter);
+            _Out_  IGPMWMIFilter **ppIGPMWMIFilter);
         
         DECLSPEC_XFGVIRT(IGPMGPO, SetWMIFilter)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetWMIFilter )( 
@@ -11722,19 +11722,19 @@ EXTERN_C const IID IID_IGPMGPO2;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsUserEnabled )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbEnabled);
+            _Out_  VARIANT_BOOL *pvbEnabled);
         
         DECLSPEC_XFGVIRT(IGPMGPO, IsComputerEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsComputerEnabled )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbEnabled);
+            _Out_  VARIANT_BOOL *pvbEnabled);
         
         DECLSPEC_XFGVIRT(IGPMGPO, GetSecurityInfo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSecurityInfo )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSecurityInfo **ppSecurityInfo);
+            _Out_  IGPMSecurityInfo **ppSecurityInfo);
         
         DECLSPEC_XFGVIRT(IGPMGPO, SetSecurityInfo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetSecurityInfo )( 
@@ -11756,7 +11756,7 @@ EXTERN_C const IID IID_IGPMGPO2;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, Import)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Import )( 
@@ -11769,7 +11769,7 @@ EXTERN_C const IID IID_IGPMGPO2;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, GenerateReport)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GenerateReport )( 
@@ -11779,7 +11779,7 @@ EXTERN_C const IID IID_IGPMGPO2;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, GenerateReportToFile)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GenerateReportToFile )( 
@@ -11789,7 +11789,7 @@ EXTERN_C const IID IID_IGPMGPO2;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, CopyTo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyTo )( 
@@ -11803,7 +11803,7 @@ EXTERN_C const IID IID_IGPMGPO2;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, SetSecurityDescriptor)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetSecurityDescriptor )( 
@@ -11819,13 +11819,13 @@ EXTERN_C const IID IID_IGPMGPO2;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppSD);
+            _Out_  IDispatch **ppSD);
         
         DECLSPEC_XFGVIRT(IGPMGPO, IsACLConsistent)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsACLConsistent )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbConsistent);
+            _Out_  VARIANT_BOOL *pvbConsistent);
         
         DECLSPEC_XFGVIRT(IGPMGPO, MakeACLConsistent)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *MakeACLConsistent )( 
@@ -11835,7 +11835,7 @@ EXTERN_C const IID IID_IGPMGPO2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IGPMGPO2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO2, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -12005,11 +12005,11 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult) = 0;
+            _Out_  IGPMResult **ppIGPMResult) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InfrastructureDC( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_InfrastructureDC( 
             /* [annotation][in] */ 
@@ -12097,19 +12097,19 @@ EXTERN_C const IID IID_IGPMDomain3;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DomainController )( 
             __RPC__in IGPMDomain3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMDomain, get_Domain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Domain )( 
             __RPC__in IGPMDomain3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMDomain, CreateGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateGPO )( 
             __RPC__in IGPMDomain3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPO **ppNewGPO);
+            _Out_  IGPMGPO **ppNewGPO);
         
         DECLSPEC_XFGVIRT(IGPMDomain, GetGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetGPO )( 
@@ -12117,7 +12117,7 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [annotation][in] */ 
             _In_  BSTR bstrGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPO **ppGPO);
+            _Out_  IGPMGPO **ppGPO);
         
         DECLSPEC_XFGVIRT(IGPMDomain, SearchGPOs)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchGPOs )( 
@@ -12125,7 +12125,7 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPOCollection **ppIGPMGPOCollection);
+            _Out_  IGPMGPOCollection **ppIGPMGPOCollection);
         
         DECLSPEC_XFGVIRT(IGPMDomain, RestoreGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RestoreGPO )( 
@@ -12137,7 +12137,7 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMDomain, GetSOM)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSOM )( 
@@ -12145,7 +12145,7 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [annotation][unique][in] */ 
             _In_  BSTR bstrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOM **ppSOM);
+            _Out_  IGPMSOM **ppSOM);
         
         DECLSPEC_XFGVIRT(IGPMDomain, SearchSOMs)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchSOMs )( 
@@ -12153,7 +12153,7 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSOMCollection **ppIGPMSOMCollection);
+            _Out_  IGPMSOMCollection **ppIGPMSOMCollection);
         
         DECLSPEC_XFGVIRT(IGPMDomain, GetWMIFilter)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetWMIFilter )( 
@@ -12161,7 +12161,7 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [annotation][in] */ 
             _In_  BSTR bstrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMWMIFilter **ppWMIFilter);
+            _Out_  IGPMWMIFilter **ppWMIFilter);
         
         DECLSPEC_XFGVIRT(IGPMDomain, SearchWMIFilters)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchWMIFilters )( 
@@ -12169,13 +12169,13 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMWMIFilterCollection **ppIGPMWMIFilterCollection);
+            _Out_  IGPMWMIFilterCollection **ppIGPMWMIFilterCollection);
         
         DECLSPEC_XFGVIRT(IGPMDomain2, CreateStarterGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateStarterGPO )( 
             __RPC__in IGPMDomain3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMStarterGPO **ppnewTemplate);
+            _Out_  IGPMStarterGPO **ppnewTemplate);
         
         DECLSPEC_XFGVIRT(IGPMDomain2, CreateGPOFromStarterGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateGPOFromStarterGPO )( 
@@ -12183,7 +12183,7 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [annotation][in] */ 
             _In_  IGPMStarterGPO *pGPOTemplate,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMGPO **ppnewGPO);
+            _Out_  IGPMGPO **ppnewGPO);
         
         DECLSPEC_XFGVIRT(IGPMDomain2, GetStarterGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetStarterGPO )( 
@@ -12191,7 +12191,7 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [annotation][in] */ 
             _In_  BSTR bstrGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMStarterGPO **ppTemplate);
+            _Out_  IGPMStarterGPO **ppTemplate);
         
         DECLSPEC_XFGVIRT(IGPMDomain2, SearchStarterGPOs)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SearchStarterGPOs )( 
@@ -12199,7 +12199,7 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [annotation][in] */ 
             _In_  IGPMSearchCriteria *pIGPMSearchCriteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMStarterGPOCollection **ppIGPMTemplateCollection);
+            _Out_  IGPMStarterGPOCollection **ppIGPMTemplateCollection);
         
         DECLSPEC_XFGVIRT(IGPMDomain2, LoadStarterGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *LoadStarterGPO )( 
@@ -12211,7 +12211,7 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMDomain2, RestoreStarterGPO)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RestoreStarterGPO )( 
@@ -12221,7 +12221,7 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMDomain3, GenerateReport)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GenerateReport )( 
@@ -12231,13 +12231,13 @@ EXTERN_C const IID IID_IGPMDomain3;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMDomain3, get_InfrastructureDC)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InfrastructureDC )( 
             __RPC__in IGPMDomain3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMDomain3, put_InfrastructureDC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InfrastructureDC )( 
@@ -12377,7 +12377,7 @@ EXTERN_C const IID IID_IGPMGPO3;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InfrastructureDC( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_InfrastructureDC( 
             /* [annotation][in] */ 
@@ -12465,7 +12465,7 @@ EXTERN_C const IID IID_IGPMGPO3;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, put_DisplayName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DisplayName )( 
@@ -12477,61 +12477,61 @@ EXTERN_C const IID IID_IGPMGPO3;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_ID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ID )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_DomainName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DomainName )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_CreationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CreationTime )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pDate);
+            _Out_  DATE *pDate);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_ModificationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModificationTime )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pDate);
+            _Out_  DATE *pDate);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_UserDSVersionNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserDSVersionNumber )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_ComputerDSVersionNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ComputerDSVersionNumber )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_UserSysvolVersionNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserSysvolVersionNumber )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, get_ComputerSysvolVersionNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ComputerSysvolVersionNumber )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO, GetWMIFilter)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetWMIFilter )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMWMIFilter **ppIGPMWMIFilter);
+            _Out_  IGPMWMIFilter **ppIGPMWMIFilter);
         
         DECLSPEC_XFGVIRT(IGPMGPO, SetWMIFilter)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetWMIFilter )( 
@@ -12555,19 +12555,19 @@ EXTERN_C const IID IID_IGPMGPO3;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsUserEnabled )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbEnabled);
+            _Out_  VARIANT_BOOL *pvbEnabled);
         
         DECLSPEC_XFGVIRT(IGPMGPO, IsComputerEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsComputerEnabled )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbEnabled);
+            _Out_  VARIANT_BOOL *pvbEnabled);
         
         DECLSPEC_XFGVIRT(IGPMGPO, GetSecurityInfo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSecurityInfo )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMSecurityInfo **ppSecurityInfo);
+            _Out_  IGPMSecurityInfo **ppSecurityInfo);
         
         DECLSPEC_XFGVIRT(IGPMGPO, SetSecurityInfo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetSecurityInfo )( 
@@ -12589,7 +12589,7 @@ EXTERN_C const IID IID_IGPMGPO3;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, Import)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Import )( 
@@ -12602,7 +12602,7 @@ EXTERN_C const IID IID_IGPMGPO3;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, GenerateReport)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GenerateReport )( 
@@ -12612,7 +12612,7 @@ EXTERN_C const IID IID_IGPMGPO3;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, GenerateReportToFile)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GenerateReportToFile )( 
@@ -12622,7 +12622,7 @@ EXTERN_C const IID IID_IGPMGPO3;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, CopyTo)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyTo )( 
@@ -12636,7 +12636,7 @@ EXTERN_C const IID IID_IGPMGPO3;
             /* [optional][in] */ __RPC__in VARIANT *pvarGPMProgress,
             /* [optional][out] */ __RPC__out VARIANT *pvarGPMCancel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IGPMResult **ppIGPMResult);
+            _Out_  IGPMResult **ppIGPMResult);
         
         DECLSPEC_XFGVIRT(IGPMGPO, SetSecurityDescriptor)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetSecurityDescriptor )( 
@@ -12652,13 +12652,13 @@ EXTERN_C const IID IID_IGPMGPO3;
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppSD);
+            _Out_  IDispatch **ppSD);
         
         DECLSPEC_XFGVIRT(IGPMGPO, IsACLConsistent)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsACLConsistent )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbConsistent);
+            _Out_  VARIANT_BOOL *pvbConsistent);
         
         DECLSPEC_XFGVIRT(IGPMGPO, MakeACLConsistent)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *MakeACLConsistent )( 
@@ -12668,7 +12668,7 @@ EXTERN_C const IID IID_IGPMGPO3;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO2, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -12680,7 +12680,7 @@ EXTERN_C const IID IID_IGPMGPO3;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InfrastructureDC )( 
             __RPC__in IGPMGPO3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IGPMGPO3, put_InfrastructureDC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InfrastructureDC )( 

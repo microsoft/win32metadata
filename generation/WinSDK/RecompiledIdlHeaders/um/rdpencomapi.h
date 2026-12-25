@@ -848,7 +848,7 @@ EXTERN_C const IID IID_IRDPSRAPIDebug;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_CLXCmdLine( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCLXCmdLine) = 0;
+            _Out_  BSTR *pCLXCmdLine) = 0;
         
     };
     
@@ -885,7 +885,7 @@ EXTERN_C const IID IID_IRDPSRAPIDebug;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CLXCmdLine )( 
             __RPC__in IRDPSRAPIDebug * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pCLXCmdLine);
+            _Out_  BSTR *pCLXCmdLine);
         
         END_INTERFACE
     } IRDPSRAPIDebugVtbl;
@@ -1261,7 +1261,7 @@ EXTERN_C const IID IID_IRDPSRAPIClipboardUseEvents;
             /* [annotation][in] */ 
             _In_  IDispatch *pAttendee,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pRetVal) = 0;
+            _Out_  VARIANT_BOOL *pRetVal) = 0;
         
     };
     
@@ -1296,7 +1296,7 @@ EXTERN_C const IID IID_IRDPSRAPIClipboardUseEvents;
             /* [annotation][in] */ 
             _In_  IDispatch *pAttendee,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pRetVal);
+            _Out_  VARIANT_BOOL *pRetVal);
         
         END_INTERFACE
     } IRDPSRAPIClipboardUseEventsVtbl;
@@ -1361,15 +1361,15 @@ EXTERN_C const IID IID_IRDPSRAPIWindow;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pRetVal) = 0;
+            _Out_  long *pRetVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Application( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIApplication **pApplication) = 0;
+            _Out_  IRDPSRAPIApplication **pApplication) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Shared( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pRetVal) = 0;
+            _Out_  VARIANT_BOOL *pRetVal) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Shared( 
             /* [annotation][in] */ 
@@ -1377,13 +1377,13 @@ EXTERN_C const IID IID_IRDPSRAPIWindow;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal) = 0;
+            _Out_  BSTR *pRetVal) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Show( void) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Flags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *pdwFlags) = 0;
+            _Out_  unsigned long *pdwFlags) = 0;
         
     };
     
@@ -1463,19 +1463,19 @@ EXTERN_C const IID IID_IRDPSRAPIWindow;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IRDPSRAPIWindow * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pRetVal);
+            _Out_  long *pRetVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIWindow, get_Application)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Application )( 
             __RPC__in IRDPSRAPIWindow * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIApplication **pApplication);
+            _Out_  IRDPSRAPIApplication **pApplication);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIWindow, get_Shared)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Shared )( 
             __RPC__in IRDPSRAPIWindow * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pRetVal);
+            _Out_  VARIANT_BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIWindow, put_Shared)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Shared )( 
@@ -1487,7 +1487,7 @@ EXTERN_C const IID IID_IRDPSRAPIWindow;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IRDPSRAPIWindow * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal);
+            _Out_  BSTR *pRetVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIWindow, Show)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Show )( 
@@ -1497,7 +1497,7 @@ EXTERN_C const IID IID_IRDPSRAPIWindow;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Flags )( 
             __RPC__in IRDPSRAPIWindow * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *pdwFlags);
+            _Out_  unsigned long *pdwFlags);
         
         END_INTERFACE
     } IRDPSRAPIWindowVtbl;
@@ -1584,13 +1584,13 @@ EXTERN_C const IID IID_IRDPSRAPIWindowList;
     public:
         virtual /* [id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  long item,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIWindow **pWindow) = 0;
+            _Out_  IRDPSRAPIWindow **pWindow) = 0;
         
     };
     
@@ -1670,7 +1670,7 @@ EXTERN_C const IID IID_IRDPSRAPIWindowList;
         /* [id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IRDPSRAPIWindowList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIWindowList, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -1678,7 +1678,7 @@ EXTERN_C const IID IID_IRDPSRAPIWindowList;
             /* [annotation][in] */ 
             _In_  long item,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIWindow **pWindow);
+            _Out_  IRDPSRAPIWindow **pWindow);
         
         END_INTERFACE
     } IRDPSRAPIWindowListVtbl;
@@ -1750,15 +1750,15 @@ EXTERN_C const IID IID_IRDPSRAPIApplication;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Windows( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIWindowList **pWindowList) = 0;
+            _Out_  IRDPSRAPIWindowList **pWindowList) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pRetVal) = 0;
+            _Out_  long *pRetVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Shared( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pRetVal) = 0;
+            _Out_  VARIANT_BOOL *pRetVal) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Shared( 
             /* [annotation][in] */ 
@@ -1766,11 +1766,11 @@ EXTERN_C const IID IID_IRDPSRAPIApplication;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal) = 0;
+            _Out_  BSTR *pRetVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Flags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *pdwFlags) = 0;
+            _Out_  unsigned long *pdwFlags) = 0;
         
     };
     
@@ -1850,19 +1850,19 @@ EXTERN_C const IID IID_IRDPSRAPIApplication;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Windows )( 
             __RPC__in IRDPSRAPIApplication * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIWindowList **pWindowList);
+            _Out_  IRDPSRAPIWindowList **pWindowList);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIApplication, get_Id)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IRDPSRAPIApplication * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pRetVal);
+            _Out_  long *pRetVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIApplication, get_Shared)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Shared )( 
             __RPC__in IRDPSRAPIApplication * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pRetVal);
+            _Out_  VARIANT_BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIApplication, put_Shared)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Shared )( 
@@ -1874,13 +1874,13 @@ EXTERN_C const IID IID_IRDPSRAPIApplication;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IRDPSRAPIApplication * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal);
+            _Out_  BSTR *pRetVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIApplication, get_Flags)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Flags )( 
             __RPC__in IRDPSRAPIApplication * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *pdwFlags);
+            _Out_  unsigned long *pdwFlags);
         
         END_INTERFACE
     } IRDPSRAPIApplicationVtbl;
@@ -1964,13 +1964,13 @@ EXTERN_C const IID IID_IRDPSRAPIApplicationList;
     public:
         virtual /* [id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  long item,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIApplication **pApplication) = 0;
+            _Out_  IRDPSRAPIApplication **pApplication) = 0;
         
     };
     
@@ -2050,7 +2050,7 @@ EXTERN_C const IID IID_IRDPSRAPIApplicationList;
         /* [id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IRDPSRAPIApplicationList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIApplicationList, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -2058,7 +2058,7 @@ EXTERN_C const IID IID_IRDPSRAPIApplicationList;
             /* [annotation][in] */ 
             _In_  long item,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIApplication **pApplication);
+            _Out_  IRDPSRAPIApplication **pApplication);
         
         END_INTERFACE
     } IRDPSRAPIApplicationListVtbl;
@@ -2130,15 +2130,15 @@ EXTERN_C const IID IID_IRDPSRAPIApplicationFilter;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Applications( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIApplicationList **pApplications) = 0;
+            _Out_  IRDPSRAPIApplicationList **pApplications) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Windows( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIWindowList **pWindows) = 0;
+            _Out_  IRDPSRAPIWindowList **pWindows) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pRetVal) = 0;
+            _Out_  VARIANT_BOOL *pRetVal) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Enabled( 
             /* [annotation][in] */ 
@@ -2222,19 +2222,19 @@ EXTERN_C const IID IID_IRDPSRAPIApplicationFilter;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Applications )( 
             __RPC__in IRDPSRAPIApplicationFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIApplicationList **pApplications);
+            _Out_  IRDPSRAPIApplicationList **pApplications);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIApplicationFilter, get_Windows)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Windows )( 
             __RPC__in IRDPSRAPIApplicationFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIWindowList **pWindows);
+            _Out_  IRDPSRAPIWindowList **pWindows);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIApplicationFilter, get_Enabled)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in IRDPSRAPIApplicationFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pRetVal);
+            _Out_  VARIANT_BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIApplicationFilter, put_Enabled)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
@@ -2320,7 +2320,7 @@ EXTERN_C const IID IID_IRDPSRAPISessionProperties;
             /* [annotation][in] */ 
             _In_  BSTR PropertyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Property( 
             /* [annotation][in] */ 
@@ -2408,7 +2408,7 @@ EXTERN_C const IID IID_IRDPSRAPISessionProperties;
             /* [annotation][in] */ 
             _In_  BSTR PropertyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISessionProperties, put_Property)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Property )( 
@@ -2488,19 +2488,19 @@ EXTERN_C const IID IID_IRDPSRAPIInvitation;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ConnectionString( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrVal) = 0;
+            _Out_  BSTR *pbstrVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_GroupName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrVal) = 0;
+            _Out_  BSTR *pbstrVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Password( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrVal) = 0;
+            _Out_  BSTR *pbstrVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_AttendeeLimit( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pRetVal) = 0;
+            _Out_  long *pRetVal) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_AttendeeLimit( 
             /* [annotation][in] */ 
@@ -2508,7 +2508,7 @@ EXTERN_C const IID IID_IRDPSRAPIInvitation;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Revoked( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pRetVal) = 0;
+            _Out_  VARIANT_BOOL *pRetVal) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Revoked( 
             /* [annotation][in] */ 
@@ -2592,25 +2592,25 @@ EXTERN_C const IID IID_IRDPSRAPIInvitation;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConnectionString )( 
             __RPC__in IRDPSRAPIInvitation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrVal);
+            _Out_  BSTR *pbstrVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIInvitation, get_GroupName)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_GroupName )( 
             __RPC__in IRDPSRAPIInvitation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrVal);
+            _Out_  BSTR *pbstrVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIInvitation, get_Password)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Password )( 
             __RPC__in IRDPSRAPIInvitation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrVal);
+            _Out_  BSTR *pbstrVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIInvitation, get_AttendeeLimit)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AttendeeLimit )( 
             __RPC__in IRDPSRAPIInvitation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pRetVal);
+            _Out_  long *pRetVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIInvitation, put_AttendeeLimit)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AttendeeLimit )( 
@@ -2622,7 +2622,7 @@ EXTERN_C const IID IID_IRDPSRAPIInvitation;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Revoked )( 
             __RPC__in IRDPSRAPIInvitation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pRetVal);
+            _Out_  VARIANT_BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIInvitation, put_Revoked)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Revoked )( 
@@ -2715,17 +2715,17 @@ EXTERN_C const IID IID_IRDPSRAPIInvitationManager;
     public:
         virtual /* [id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT item,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIInvitation **ppInvitation) = 0;
+            _Out_  IRDPSRAPIInvitation **ppInvitation) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pRetVal) = 0;
+            _Out_  long *pRetVal) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE CreateInvitation( 
             /* [annotation][in] */ 
@@ -2737,7 +2737,7 @@ EXTERN_C const IID IID_IRDPSRAPIInvitationManager;
             /* [annotation][in] */ 
             _In_  long AttendeeLimit,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIInvitation **ppInvitation) = 0;
+            _Out_  IRDPSRAPIInvitation **ppInvitation) = 0;
         
     };
     
@@ -2817,7 +2817,7 @@ EXTERN_C const IID IID_IRDPSRAPIInvitationManager;
         /* [id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IRDPSRAPIInvitationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIInvitationManager, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -2825,13 +2825,13 @@ EXTERN_C const IID IID_IRDPSRAPIInvitationManager;
             /* [annotation][in] */ 
             _In_  VARIANT item,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIInvitation **ppInvitation);
+            _Out_  IRDPSRAPIInvitation **ppInvitation);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIInvitationManager, get_Count)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IRDPSRAPIInvitationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pRetVal);
+            _Out_  long *pRetVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIInvitationManager, CreateInvitation)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *CreateInvitation )( 
@@ -2845,7 +2845,7 @@ EXTERN_C const IID IID_IRDPSRAPIInvitationManager;
             /* [annotation][in] */ 
             _In_  long AttendeeLimit,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIInvitation **ppInvitation);
+            _Out_  IRDPSRAPIInvitation **ppInvitation);
         
         END_INTERFACE
     } IRDPSRAPIInvitationManagerVtbl;
@@ -2923,23 +2923,23 @@ EXTERN_C const IID IID_IRDPSRAPITcpConnectionInfo;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Protocol( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plProtocol) = 0;
+            _Out_  long *plProtocol) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_LocalPort( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plPort) = 0;
+            _Out_  long *plPort) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_LocalIP( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbsrLocalIP) = 0;
+            _Out_  BSTR *pbsrLocalIP) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_PeerPort( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plPort) = 0;
+            _Out_  long *plPort) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_PeerIP( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrIP) = 0;
+            _Out_  BSTR *pbstrIP) = 0;
         
     };
     
@@ -3019,31 +3019,31 @@ EXTERN_C const IID IID_IRDPSRAPITcpConnectionInfo;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Protocol )( 
             __RPC__in IRDPSRAPITcpConnectionInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plProtocol);
+            _Out_  long *plProtocol);
         
         DECLSPEC_XFGVIRT(IRDPSRAPITcpConnectionInfo, get_LocalPort)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalPort )( 
             __RPC__in IRDPSRAPITcpConnectionInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plPort);
+            _Out_  long *plPort);
         
         DECLSPEC_XFGVIRT(IRDPSRAPITcpConnectionInfo, get_LocalIP)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalIP )( 
             __RPC__in IRDPSRAPITcpConnectionInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbsrLocalIP);
+            _Out_  BSTR *pbsrLocalIP);
         
         DECLSPEC_XFGVIRT(IRDPSRAPITcpConnectionInfo, get_PeerPort)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PeerPort )( 
             __RPC__in IRDPSRAPITcpConnectionInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plPort);
+            _Out_  long *plPort);
         
         DECLSPEC_XFGVIRT(IRDPSRAPITcpConnectionInfo, get_PeerIP)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PeerIP )( 
             __RPC__in IRDPSRAPITcpConnectionInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrIP);
+            _Out_  BSTR *pbstrIP);
         
         END_INTERFACE
     } IRDPSRAPITcpConnectionInfoVtbl;
@@ -3124,15 +3124,15 @@ EXTERN_C const IID IID_IRDPSRAPIAttendee;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pId) = 0;
+            _Out_  long *pId) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_RemoteName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ControlLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CTRL_LEVEL *pVal) = 0;
+            _Out_  CTRL_LEVEL *pVal) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_ControlLevel( 
             /* [annotation][in] */ 
@@ -3140,17 +3140,17 @@ EXTERN_C const IID IID_IRDPSRAPIAttendee;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Invitation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIInvitation **ppVal) = 0;
+            _Out_  IRDPSRAPIInvitation **ppVal) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE TerminateConnection( void) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Flags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFlags) = 0;
+            _Out_  long *plFlags) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ConnectivityInfo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppVal) = 0;
+            _Out_  IUnknown **ppVal) = 0;
         
     };
     
@@ -3230,19 +3230,19 @@ EXTERN_C const IID IID_IRDPSRAPIAttendee;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IRDPSRAPIAttendee * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pId);
+            _Out_  long *pId);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIAttendee, get_RemoteName)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteName )( 
             __RPC__in IRDPSRAPIAttendee * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIAttendee, get_ControlLevel)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControlLevel )( 
             __RPC__in IRDPSRAPIAttendee * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CTRL_LEVEL *pVal);
+            _Out_  CTRL_LEVEL *pVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIAttendee, put_ControlLevel)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ControlLevel )( 
@@ -3254,7 +3254,7 @@ EXTERN_C const IID IID_IRDPSRAPIAttendee;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Invitation )( 
             __RPC__in IRDPSRAPIAttendee * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIInvitation **ppVal);
+            _Out_  IRDPSRAPIInvitation **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIAttendee, TerminateConnection)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *TerminateConnection )( 
@@ -3264,13 +3264,13 @@ EXTERN_C const IID IID_IRDPSRAPIAttendee;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Flags )( 
             __RPC__in IRDPSRAPIAttendee * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFlags);
+            _Out_  long *plFlags);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIAttendee, get_ConnectivityInfo)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConnectivityInfo )( 
             __RPC__in IRDPSRAPIAttendee * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppVal);
+            _Out_  IUnknown **ppVal);
         
         END_INTERFACE
     } IRDPSRAPIAttendeeVtbl;
@@ -3360,13 +3360,13 @@ EXTERN_C const IID IID_IRDPSRAPIAttendeeManager;
     public:
         virtual /* [id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  long id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIAttendee **ppItem) = 0;
+            _Out_  IRDPSRAPIAttendee **ppItem) = 0;
         
     };
     
@@ -3446,7 +3446,7 @@ EXTERN_C const IID IID_IRDPSRAPIAttendeeManager;
         /* [id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IRDPSRAPIAttendeeManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIAttendeeManager, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -3454,7 +3454,7 @@ EXTERN_C const IID IID_IRDPSRAPIAttendeeManager;
             /* [annotation][in] */ 
             _In_  long id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIAttendee **ppItem);
+            _Out_  IRDPSRAPIAttendee **ppItem);
         
         END_INTERFACE
     } IRDPSRAPIAttendeeManagerVtbl;
@@ -3526,15 +3526,15 @@ EXTERN_C const IID IID_IRDPSRAPIAttendeeDisconnectInfo;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Attendee( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIAttendee **retval) = 0;
+            _Out_  IRDPSRAPIAttendee **retval) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Reason( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ATTENDEE_DISCONNECT_REASON *pReason) = 0;
+            _Out_  ATTENDEE_DISCONNECT_REASON *pReason) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Code( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
     };
     
@@ -3614,19 +3614,19 @@ EXTERN_C const IID IID_IRDPSRAPIAttendeeDisconnectInfo;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Attendee )( 
             __RPC__in IRDPSRAPIAttendeeDisconnectInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIAttendee **retval);
+            _Out_  IRDPSRAPIAttendee **retval);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIAttendeeDisconnectInfo, get_Reason)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Reason )( 
             __RPC__in IRDPSRAPIAttendeeDisconnectInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ATTENDEE_DISCONNECT_REASON *pReason);
+            _Out_  ATTENDEE_DISCONNECT_REASON *pReason);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIAttendeeDisconnectInfo, get_Code)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Code )( 
             __RPC__in IRDPSRAPIAttendeeDisconnectInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         END_INTERFACE
     } IRDPSRAPIAttendeeDisconnectInfoVtbl;
@@ -3715,15 +3715,15 @@ EXTERN_C const IID IID_IRDPSRAPIVirtualChannel;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Flags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFlags) = 0;
+            _Out_  long *plFlags) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Priority( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CHANNEL_PRIORITY *pPriority) = 0;
+            _Out_  CHANNEL_PRIORITY *pPriority) = 0;
         
     };
     
@@ -3821,19 +3821,19 @@ EXTERN_C const IID IID_IRDPSRAPIVirtualChannel;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IRDPSRAPIVirtualChannel * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIVirtualChannel, get_Flags)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Flags )( 
             __RPC__in IRDPSRAPIVirtualChannel * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFlags);
+            _Out_  long *plFlags);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIVirtualChannel, get_Priority)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Priority )( 
             __RPC__in IRDPSRAPIVirtualChannel * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CHANNEL_PRIORITY *pPriority);
+            _Out_  CHANNEL_PRIORITY *pPriority);
         
         END_INTERFACE
     } IRDPSRAPIVirtualChannelVtbl;
@@ -3914,13 +3914,13 @@ EXTERN_C const IID IID_IRDPSRAPIVirtualChannelManager;
     public:
         virtual /* [id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT item,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIVirtualChannel **pChannel) = 0;
+            _Out_  IRDPSRAPIVirtualChannel **pChannel) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE CreateVirtualChannel( 
             /* [annotation][in] */ 
@@ -3930,7 +3930,7 @@ EXTERN_C const IID IID_IRDPSRAPIVirtualChannelManager;
             /* [annotation][in] */ 
             _In_  unsigned long ChannelFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIVirtualChannel **ppChannel) = 0;
+            _Out_  IRDPSRAPIVirtualChannel **ppChannel) = 0;
         
     };
     
@@ -4010,7 +4010,7 @@ EXTERN_C const IID IID_IRDPSRAPIVirtualChannelManager;
         /* [id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IRDPSRAPIVirtualChannelManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIVirtualChannelManager, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -4018,7 +4018,7 @@ EXTERN_C const IID IID_IRDPSRAPIVirtualChannelManager;
             /* [annotation][in] */ 
             _In_  VARIANT item,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIVirtualChannel **pChannel);
+            _Out_  IRDPSRAPIVirtualChannel **pChannel);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIVirtualChannelManager, CreateVirtualChannel)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *CreateVirtualChannel )( 
@@ -4030,7 +4030,7 @@ EXTERN_C const IID IID_IRDPSRAPIVirtualChannelManager;
             /* [annotation][in] */ 
             _In_  unsigned long ChannelFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIVirtualChannel **ppChannel);
+            _Out_  IRDPSRAPIVirtualChannel **ppChannel);
         
         END_INTERFACE
     } IRDPSRAPIVirtualChannelManagerVtbl;
@@ -4115,19 +4115,19 @@ EXTERN_C const IID IID_IRDPSRAPIViewer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Attendees( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIAttendeeManager **ppVal) = 0;
+            _Out_  IRDPSRAPIAttendeeManager **ppVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Invitations( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIInvitationManager **ppVal) = 0;
+            _Out_  IRDPSRAPIInvitationManager **ppVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ApplicationFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIApplicationFilter **ppVal) = 0;
+            _Out_  IRDPSRAPIApplicationFilter **ppVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_VirtualChannelManager( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIVirtualChannelManager **ppVal) = 0;
+            _Out_  IRDPSRAPIVirtualChannelManager **ppVal) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_SmartSizing( 
             /* [annotation][in] */ 
@@ -4135,7 +4135,7 @@ EXTERN_C const IID IID_IRDPSRAPIViewer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_SmartSizing( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbSmartSizing) = 0;
+            _Out_  VARIANT_BOOL *pvbSmartSizing) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE RequestControl( 
             /* [annotation][in] */ 
@@ -4147,7 +4147,7 @@ EXTERN_C const IID IID_IRDPSRAPIViewer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_DisconnectedText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDisconnectedText) = 0;
+            _Out_  BSTR *pbstrDisconnectedText) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE RequestColorDepthChange( 
             /* [annotation][in] */ 
@@ -4155,7 +4155,7 @@ EXTERN_C const IID IID_IRDPSRAPIViewer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Properties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPISessionProperties **ppVal) = 0;
+            _Out_  IRDPSRAPISessionProperties **ppVal) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE StartReverseConnectListener( 
             /* [annotation][in] */ 
@@ -4165,7 +4165,7 @@ EXTERN_C const IID IID_IRDPSRAPIViewer;
             /* [annotation][in] */ 
             _In_  BSTR bstrPassword,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrReverseConnectString) = 0;
+            _Out_  BSTR *pbstrReverseConnectString) = 0;
         
     };
     
@@ -4259,25 +4259,25 @@ EXTERN_C const IID IID_IRDPSRAPIViewer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Attendees )( 
             __RPC__in IRDPSRAPIViewer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIAttendeeManager **ppVal);
+            _Out_  IRDPSRAPIAttendeeManager **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIViewer, get_Invitations)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Invitations )( 
             __RPC__in IRDPSRAPIViewer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIInvitationManager **ppVal);
+            _Out_  IRDPSRAPIInvitationManager **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIViewer, get_ApplicationFilter)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ApplicationFilter )( 
             __RPC__in IRDPSRAPIViewer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIApplicationFilter **ppVal);
+            _Out_  IRDPSRAPIApplicationFilter **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIViewer, get_VirtualChannelManager)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VirtualChannelManager )( 
             __RPC__in IRDPSRAPIViewer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIVirtualChannelManager **ppVal);
+            _Out_  IRDPSRAPIVirtualChannelManager **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIViewer, put_SmartSizing)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SmartSizing )( 
@@ -4289,7 +4289,7 @@ EXTERN_C const IID IID_IRDPSRAPIViewer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SmartSizing )( 
             __RPC__in IRDPSRAPIViewer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvbSmartSizing);
+            _Out_  VARIANT_BOOL *pvbSmartSizing);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIViewer, RequestControl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RequestControl )( 
@@ -4307,7 +4307,7 @@ EXTERN_C const IID IID_IRDPSRAPIViewer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisconnectedText )( 
             __RPC__in IRDPSRAPIViewer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDisconnectedText);
+            _Out_  BSTR *pbstrDisconnectedText);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIViewer, RequestColorDepthChange)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RequestColorDepthChange )( 
@@ -4319,7 +4319,7 @@ EXTERN_C const IID IID_IRDPSRAPIViewer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Properties )( 
             __RPC__in IRDPSRAPIViewer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPISessionProperties **ppVal);
+            _Out_  IRDPSRAPISessionProperties **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIViewer, StartReverseConnectListener)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *StartReverseConnectListener )( 
@@ -4331,7 +4331,7 @@ EXTERN_C const IID IID_IRDPSRAPIViewer;
             /* [annotation][in] */ 
             _In_  BSTR bstrPassword,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrReverseConnectString);
+            _Out_  BSTR *pbstrReverseConnectString);
         
         END_INTERFACE
     } IRDPSRAPIViewerVtbl;
@@ -4653,15 +4653,15 @@ EXTERN_C const IID IID_IRDPSRAPIFrameBuffer;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Width( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plWidth) = 0;
+            _Out_  long *plWidth) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Height( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plHeight) = 0;
+            _Out_  long *plHeight) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Bpp( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plBpp) = 0;
+            _Out_  long *plBpp) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetFrameBufferBits( 
             /* [annotation][in] */ 
@@ -4673,7 +4673,7 @@ EXTERN_C const IID IID_IRDPSRAPIFrameBuffer;
             /* [annotation][in] */ 
             _In_  long Heigth,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *ppBits) = 0;
+            _Out_  SAFEARRAY * *ppBits) = 0;
         
     };
     
@@ -4753,19 +4753,19 @@ EXTERN_C const IID IID_IRDPSRAPIFrameBuffer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Width )( 
             __RPC__in IRDPSRAPIFrameBuffer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plWidth);
+            _Out_  long *plWidth);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIFrameBuffer, get_Height)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Height )( 
             __RPC__in IRDPSRAPIFrameBuffer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plHeight);
+            _Out_  long *plHeight);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIFrameBuffer, get_Bpp)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Bpp )( 
             __RPC__in IRDPSRAPIFrameBuffer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plBpp);
+            _Out_  long *plBpp);
         
         DECLSPEC_XFGVIRT(IRDPSRAPIFrameBuffer, GetFrameBufferBits)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetFrameBufferBits )( 
@@ -4779,7 +4779,7 @@ EXTERN_C const IID IID_IRDPSRAPIFrameBuffer;
             /* [annotation][in] */ 
             _In_  long Heigth,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *ppBits);
+            _Out_  SAFEARRAY * *ppBits);
         
         END_INTERFACE
     } IRDPSRAPIFrameBufferVtbl;
@@ -4857,15 +4857,15 @@ EXTERN_C const IID IID_IRDPSRAPITransportStreamBuffer;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Storage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BYTE **ppbStorage) = 0;
+            _Out_  BYTE **ppbStorage) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_StorageSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMaxStore) = 0;
+            _Out_  long *plMaxStore) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_PayloadSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRetVal) = 0;
+            _Out_  long *plRetVal) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_PayloadSize( 
             /* [annotation][in] */ 
@@ -4873,7 +4873,7 @@ EXTERN_C const IID IID_IRDPSRAPITransportStreamBuffer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_PayloadOffset( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRetVal) = 0;
+            _Out_  long *plRetVal) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_PayloadOffset( 
             /* [annotation][in] */ 
@@ -4881,7 +4881,7 @@ EXTERN_C const IID IID_IRDPSRAPITransportStreamBuffer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Flags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFlags) = 0;
+            _Out_  long *plFlags) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Flags( 
             /* [annotation][in] */ 
@@ -4889,7 +4889,7 @@ EXTERN_C const IID IID_IRDPSRAPITransportStreamBuffer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Context( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppContext) = 0;
+            _Out_  IUnknown **ppContext) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Context( 
             /* [annotation][in] */ 
@@ -4924,19 +4924,19 @@ EXTERN_C const IID IID_IRDPSRAPITransportStreamBuffer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Storage )( 
             __RPC__in IRDPSRAPITransportStreamBuffer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BYTE **ppbStorage);
+            _Out_  BYTE **ppbStorage);
         
         DECLSPEC_XFGVIRT(IRDPSRAPITransportStreamBuffer, get_StorageSize)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StorageSize )( 
             __RPC__in IRDPSRAPITransportStreamBuffer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMaxStore);
+            _Out_  long *plMaxStore);
         
         DECLSPEC_XFGVIRT(IRDPSRAPITransportStreamBuffer, get_PayloadSize)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PayloadSize )( 
             __RPC__in IRDPSRAPITransportStreamBuffer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRetVal);
+            _Out_  long *plRetVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPITransportStreamBuffer, put_PayloadSize)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PayloadSize )( 
@@ -4948,7 +4948,7 @@ EXTERN_C const IID IID_IRDPSRAPITransportStreamBuffer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PayloadOffset )( 
             __RPC__in IRDPSRAPITransportStreamBuffer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plRetVal);
+            _Out_  long *plRetVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPITransportStreamBuffer, put_PayloadOffset)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PayloadOffset )( 
@@ -4960,7 +4960,7 @@ EXTERN_C const IID IID_IRDPSRAPITransportStreamBuffer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Flags )( 
             __RPC__in IRDPSRAPITransportStreamBuffer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFlags);
+            _Out_  long *plFlags);
         
         DECLSPEC_XFGVIRT(IRDPSRAPITransportStreamBuffer, put_Flags)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Flags )( 
@@ -4972,7 +4972,7 @@ EXTERN_C const IID IID_IRDPSRAPITransportStreamBuffer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Context )( 
             __RPC__in IRDPSRAPITransportStreamBuffer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppContext);
+            _Out_  IUnknown **ppContext);
         
         DECLSPEC_XFGVIRT(IRDPSRAPITransportStreamBuffer, put_Context)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Context )( 
@@ -5176,7 +5176,7 @@ EXTERN_C const IID IID_IRDPSRAPITransportStream;
             /* [annotation][in] */ 
             _In_  long maxPayload,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPITransportStreamBuffer **ppBuffer) = 0;
+            _Out_  IRDPSRAPITransportStreamBuffer **ppBuffer) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE FreeBuffer( 
             /* [annotation][in] */ 
@@ -5227,7 +5227,7 @@ EXTERN_C const IID IID_IRDPSRAPITransportStream;
             /* [annotation][in] */ 
             _In_  long maxPayload,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPITransportStreamBuffer **ppBuffer);
+            _Out_  IRDPSRAPITransportStreamBuffer **ppBuffer);
         
         DECLSPEC_XFGVIRT(IRDPSRAPITransportStream, FreeBuffer)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *FreeBuffer )( 
@@ -5334,27 +5334,27 @@ EXTERN_C const IID IID_IRDPSRAPISharingSession;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ColorDepth( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pColorDepth) = 0;
+            _Out_  long *pColorDepth) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Properties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPISessionProperties **ppVal) = 0;
+            _Out_  IRDPSRAPISessionProperties **ppVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Attendees( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIAttendeeManager **ppVal) = 0;
+            _Out_  IRDPSRAPIAttendeeManager **ppVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Invitations( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIInvitationManager **ppVal) = 0;
+            _Out_  IRDPSRAPIInvitationManager **ppVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ApplicationFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIApplicationFilter **ppVal) = 0;
+            _Out_  IRDPSRAPIApplicationFilter **ppVal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_VirtualChannelManager( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIVirtualChannelManager **ppVal) = 0;
+            _Out_  IRDPSRAPIVirtualChannelManager **ppVal) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Pause( void) = 0;
         
@@ -5476,37 +5476,37 @@ EXTERN_C const IID IID_IRDPSRAPISharingSession;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ColorDepth )( 
             __RPC__in IRDPSRAPISharingSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pColorDepth);
+            _Out_  long *pColorDepth);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISharingSession, get_Properties)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Properties )( 
             __RPC__in IRDPSRAPISharingSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPISessionProperties **ppVal);
+            _Out_  IRDPSRAPISessionProperties **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISharingSession, get_Attendees)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Attendees )( 
             __RPC__in IRDPSRAPISharingSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIAttendeeManager **ppVal);
+            _Out_  IRDPSRAPIAttendeeManager **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISharingSession, get_Invitations)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Invitations )( 
             __RPC__in IRDPSRAPISharingSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIInvitationManager **ppVal);
+            _Out_  IRDPSRAPIInvitationManager **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISharingSession, get_ApplicationFilter)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ApplicationFilter )( 
             __RPC__in IRDPSRAPISharingSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIApplicationFilter **ppVal);
+            _Out_  IRDPSRAPIApplicationFilter **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISharingSession, get_VirtualChannelManager)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VirtualChannelManager )( 
             __RPC__in IRDPSRAPISharingSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIVirtualChannelManager **ppVal);
+            _Out_  IRDPSRAPIVirtualChannelManager **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISharingSession, Pause)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Pause )( 
@@ -5660,7 +5660,7 @@ EXTERN_C const IID IID_IRDPSRAPISharingSession2;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_FrameBuffer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIFrameBuffer **ppVal) = 0;
+            _Out_  IRDPSRAPIFrameBuffer **ppVal) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SendControlLevelChangeResponse( 
             /* [annotation][in] */ 
@@ -5762,37 +5762,37 @@ EXTERN_C const IID IID_IRDPSRAPISharingSession2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ColorDepth )( 
             __RPC__in IRDPSRAPISharingSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pColorDepth);
+            _Out_  long *pColorDepth);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISharingSession, get_Properties)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Properties )( 
             __RPC__in IRDPSRAPISharingSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPISessionProperties **ppVal);
+            _Out_  IRDPSRAPISessionProperties **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISharingSession, get_Attendees)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Attendees )( 
             __RPC__in IRDPSRAPISharingSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIAttendeeManager **ppVal);
+            _Out_  IRDPSRAPIAttendeeManager **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISharingSession, get_Invitations)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Invitations )( 
             __RPC__in IRDPSRAPISharingSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIInvitationManager **ppVal);
+            _Out_  IRDPSRAPIInvitationManager **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISharingSession, get_ApplicationFilter)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ApplicationFilter )( 
             __RPC__in IRDPSRAPISharingSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIApplicationFilter **ppVal);
+            _Out_  IRDPSRAPIApplicationFilter **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISharingSession, get_VirtualChannelManager)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VirtualChannelManager )( 
             __RPC__in IRDPSRAPISharingSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIVirtualChannelManager **ppVal);
+            _Out_  IRDPSRAPIVirtualChannelManager **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISharingSession, Pause)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Pause )( 
@@ -5846,7 +5846,7 @@ EXTERN_C const IID IID_IRDPSRAPISharingSession2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FrameBuffer )( 
             __RPC__in IRDPSRAPISharingSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRDPSRAPIFrameBuffer **ppVal);
+            _Out_  IRDPSRAPIFrameBuffer **ppVal);
         
         DECLSPEC_XFGVIRT(IRDPSRAPISharingSession2, SendControlLevelChangeResponse)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SendControlLevelChangeResponse )( 

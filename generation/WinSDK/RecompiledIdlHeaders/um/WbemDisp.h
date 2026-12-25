@@ -1054,7 +1054,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject) = 0;
+            _Out_  ISWbemObject **objWbemObject) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetAsync( 
             /* [annotation][in] */ 
@@ -1096,7 +1096,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet) = 0;
+            _Out_  ISWbemObjectSet **objWbemObjectSet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE InstancesOfAsync( 
             /* [annotation][in] */ 
@@ -1118,7 +1118,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet) = 0;
+            _Out_  ISWbemObjectSet **objWbemObjectSet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SubclassesOfAsync( 
             /* [annotation][in] */ 
@@ -1142,7 +1142,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet) = 0;
+            _Out_  ISWbemObjectSet **objWbemObjectSet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExecQueryAsync( 
             /* [annotation][in] */ 
@@ -1182,7 +1182,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet) = 0;
+            _Out_  ISWbemObjectSet **objWbemObjectSet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AssociatorsOfAsync( 
             /* [annotation][in] */ 
@@ -1230,7 +1230,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet) = 0;
+            _Out_  ISWbemObjectSet **objWbemObjectSet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ReferencesToAsync( 
             /* [annotation][in] */ 
@@ -1264,7 +1264,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemEventSource **objWbemEventSource) = 0;
+            _Out_  ISWbemEventSource **objWbemEventSource) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExecNotificationQueryAsync( 
             /* [annotation][in] */ 
@@ -1292,7 +1292,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemOutParameters) = 0;
+            _Out_  ISWbemObject **objWbemOutParameters) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExecMethodAsync( 
             /* [annotation][in] */ 
@@ -1312,7 +1312,7 @@ EXTERN_C const IID IID_ISWbemServices;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Security_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity) = 0;
+            _Out_  ISWbemSecurity **objWbemSecurity) = 0;
         
     };
     
@@ -1398,7 +1398,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemServices, GetAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetAsync )( 
@@ -1448,7 +1448,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemServices, InstancesOfAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *InstancesOfAsync )( 
@@ -1474,7 +1474,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemServices, SubclassesOfAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SubclassesOfAsync )( 
@@ -1502,7 +1502,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemServices, ExecQueryAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExecQueryAsync )( 
@@ -1546,7 +1546,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemServices, AssociatorsOfAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AssociatorsOfAsync )( 
@@ -1598,7 +1598,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemServices, ReferencesToAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ReferencesToAsync )( 
@@ -1636,7 +1636,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemEventSource **objWbemEventSource);
+            _Out_  ISWbemEventSource **objWbemEventSource);
         
         DECLSPEC_XFGVIRT(ISWbemServices, ExecNotificationQueryAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExecNotificationQueryAsync )( 
@@ -1668,7 +1668,7 @@ EXTERN_C const IID IID_ISWbemServices;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemOutParameters);
+            _Out_  ISWbemObject **objWbemOutParameters);
         
         DECLSPEC_XFGVIRT(ISWbemServices, ExecMethodAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExecMethodAsync )( 
@@ -1692,7 +1692,7 @@ EXTERN_C const IID IID_ISWbemServices;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Security_ )( 
             ISWbemServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity);
+            _Out_  ISWbemSecurity **objWbemSecurity);
         
         END_INTERFACE
     } ISWbemServicesVtbl;
@@ -1831,11 +1831,11 @@ EXTERN_C const IID IID_ISWbemLocator;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemServices **objWbemServices) = 0;
+            _Out_  ISWbemServices **objWbemServices) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Security_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity) = 0;
+            _Out_  ISWbemSecurity **objWbemSecurity) = 0;
         
     };
     
@@ -1931,13 +1931,13 @@ EXTERN_C const IID IID_ISWbemLocator;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemServices **objWbemServices);
+            _Out_  ISWbemServices **objWbemServices);
         
         DECLSPEC_XFGVIRT(ISWbemLocator, get_Security_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Security_ )( 
             ISWbemLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity);
+            _Out_  ISWbemSecurity **objWbemSecurity);
         
         END_INTERFACE
     } ISWbemLocatorVtbl;
@@ -2015,7 +2015,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectPath **objWbemObjectPath) = 0;
+            _Out_  ISWbemObjectPath **objWbemObjectPath) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE PutAsync_( 
             /* [annotation][in] */ 
@@ -2049,7 +2049,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet) = 0;
+            _Out_  ISWbemObjectSet **objWbemObjectSet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE InstancesAsync_( 
             /* [annotation][in] */ 
@@ -2067,7 +2067,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet) = 0;
+            _Out_  ISWbemObjectSet **objWbemObjectSet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SubclassesAsync_( 
             /* [annotation][in] */ 
@@ -2101,7 +2101,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet) = 0;
+            _Out_  ISWbemObjectSet **objWbemObjectSet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AssociatorsAsync_( 
             /* [annotation][in] */ 
@@ -2145,7 +2145,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet) = 0;
+            _Out_  ISWbemObjectSet **objWbemObjectSet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ReferencesAsync_( 
             /* [annotation][in] */ 
@@ -2177,7 +2177,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemOutParameters) = 0;
+            _Out_  ISWbemObject **objWbemOutParameters) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExecMethodAsync_( 
             /* [annotation][in] */ 
@@ -2195,25 +2195,25 @@ EXTERN_C const IID IID_ISWbemObject;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Clone_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject) = 0;
+            _Out_  ISWbemObject **objWbemObject) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetObjectText_( 
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strObjectText) = 0;
+            _Out_  BSTR *strObjectText) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SpawnDerivedClass_( 
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject) = 0;
+            _Out_  ISWbemObject **objWbemObject) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SpawnInstance_( 
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject) = 0;
+            _Out_  ISWbemObject **objWbemObject) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CompareTo_( 
             /* [annotation][in] */ 
@@ -2221,31 +2221,31 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bResult) = 0;
+            _Out_  VARIANT_BOOL *bResult) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Qualifiers_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemQualifierSet **objWbemQualifierSet) = 0;
+            _Out_  ISWbemQualifierSet **objWbemQualifierSet) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Properties_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPropertySet **objWbemPropertySet) = 0;
+            _Out_  ISWbemPropertySet **objWbemPropertySet) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Methods_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemMethodSet **objWbemMethodSet) = 0;
+            _Out_  ISWbemMethodSet **objWbemMethodSet) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Derivation_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *strClassNameArray) = 0;
+            _Out_  VARIANT *strClassNameArray) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Path_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectPath **objWbemObjectPath) = 0;
+            _Out_  ISWbemObjectPath **objWbemObjectPath) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Security_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity) = 0;
+            _Out_  ISWbemSecurity **objWbemSecurity) = 0;
         
     };
     
@@ -2329,7 +2329,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectPath **objWbemObjectPath);
+            _Out_  ISWbemObjectPath **objWbemObjectPath);
         
         DECLSPEC_XFGVIRT(ISWbemObject, PutAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *PutAsync_ )( 
@@ -2371,7 +2371,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, InstancesAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *InstancesAsync_ )( 
@@ -2393,7 +2393,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, SubclassesAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SubclassesAsync_ )( 
@@ -2431,7 +2431,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, AssociatorsAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AssociatorsAsync_ )( 
@@ -2479,7 +2479,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, ReferencesAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ReferencesAsync_ )( 
@@ -2515,7 +2515,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemOutParameters);
+            _Out_  ISWbemObject **objWbemOutParameters);
         
         DECLSPEC_XFGVIRT(ISWbemObject, ExecMethodAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExecMethodAsync_ )( 
@@ -2537,7 +2537,7 @@ EXTERN_C const IID IID_ISWbemObject;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone_ )( 
             ISWbemObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemObject, GetObjectText_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetObjectText_ )( 
@@ -2545,7 +2545,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strObjectText);
+            _Out_  BSTR *strObjectText);
         
         DECLSPEC_XFGVIRT(ISWbemObject, SpawnDerivedClass_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SpawnDerivedClass_ )( 
@@ -2553,7 +2553,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemObject, SpawnInstance_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SpawnInstance_ )( 
@@ -2561,7 +2561,7 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemObject, CompareTo_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CompareTo_ )( 
@@ -2571,43 +2571,43 @@ EXTERN_C const IID IID_ISWbemObject;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bResult);
+            _Out_  VARIANT_BOOL *bResult);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Qualifiers_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Qualifiers_ )( 
             ISWbemObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemQualifierSet **objWbemQualifierSet);
+            _Out_  ISWbemQualifierSet **objWbemQualifierSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Properties_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Properties_ )( 
             ISWbemObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPropertySet **objWbemPropertySet);
+            _Out_  ISWbemPropertySet **objWbemPropertySet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Methods_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Methods_ )( 
             ISWbemObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemMethodSet **objWbemMethodSet);
+            _Out_  ISWbemMethodSet **objWbemMethodSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Derivation_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Derivation_ )( 
             ISWbemObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *strClassNameArray);
+            _Out_  VARIANT *strClassNameArray);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Path_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Path_ )( 
             ISWbemObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectPath **objWbemObjectPath);
+            _Out_  ISWbemObjectPath **objWbemObjectPath);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Security_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Security_ )( 
             ISWbemObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity);
+            _Out_  ISWbemSecurity **objWbemSecurity);
         
         END_INTERFACE
     } ISWbemObjectVtbl;
@@ -2748,7 +2748,7 @@ EXTERN_C const IID IID_ISWbemObjectSet;
     public:
         virtual /* [restricted][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk) = 0;
+            _Out_  IUnknown **pUnk) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
@@ -2756,21 +2756,21 @@ EXTERN_C const IID IID_ISWbemObjectSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject) = 0;
+            _Out_  ISWbemObject **objWbemObject) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount) = 0;
+            _Out_  long *iCount) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Security_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity) = 0;
+            _Out_  ISWbemSecurity **objWbemSecurity) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ItemIndex( 
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject) = 0;
+            _Out_  ISWbemObject **objWbemObject) = 0;
         
     };
     
@@ -2850,7 +2850,7 @@ EXTERN_C const IID IID_ISWbemObjectSet;
         /* [restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             ISWbemObjectSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk);
+            _Out_  IUnknown **pUnk);
         
         DECLSPEC_XFGVIRT(ISWbemObjectSet, Item)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -2860,19 +2860,19 @@ EXTERN_C const IID IID_ISWbemObjectSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemObjectSet, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             ISWbemObjectSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount);
+            _Out_  long *iCount);
         
         DECLSPEC_XFGVIRT(ISWbemObjectSet, get_Security_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Security_ )( 
             ISWbemObjectSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity);
+            _Out_  ISWbemSecurity **objWbemSecurity);
         
         DECLSPEC_XFGVIRT(ISWbemObjectSet, ItemIndex)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ItemIndex )( 
@@ -2880,7 +2880,7 @@ EXTERN_C const IID IID_ISWbemObjectSet;
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         END_INTERFACE
     } ISWbemObjectSetVtbl;
@@ -2961,7 +2961,7 @@ EXTERN_C const IID IID_ISWbemNamedValue;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varValue) = 0;
+            _Out_  VARIANT *varValue) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Value( 
             /* [annotation][in] */ 
@@ -2969,7 +2969,7 @@ EXTERN_C const IID IID_ISWbemNamedValue;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strName) = 0;
+            _Out_  BSTR *strName) = 0;
         
     };
     
@@ -3049,7 +3049,7 @@ EXTERN_C const IID IID_ISWbemNamedValue;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             ISWbemNamedValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varValue);
+            _Out_  VARIANT *varValue);
         
         DECLSPEC_XFGVIRT(ISWbemNamedValue, put_Value)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Value )( 
@@ -3061,7 +3061,7 @@ EXTERN_C const IID IID_ISWbemNamedValue;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             ISWbemNamedValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strName);
+            _Out_  BSTR *strName);
         
         END_INTERFACE
     } ISWbemNamedValueVtbl;
@@ -3136,7 +3136,7 @@ EXTERN_C const IID IID_ISWbemNamedValueSet;
     public:
         virtual /* [restricted][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk) = 0;
+            _Out_  IUnknown **pUnk) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
@@ -3144,11 +3144,11 @@ EXTERN_C const IID IID_ISWbemNamedValueSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemNamedValue **objWbemNamedValue) = 0;
+            _Out_  ISWbemNamedValue **objWbemNamedValue) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount) = 0;
+            _Out_  long *iCount) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -3158,7 +3158,7 @@ EXTERN_C const IID IID_ISWbemNamedValueSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemNamedValue **objWbemNamedValue) = 0;
+            _Out_  ISWbemNamedValue **objWbemNamedValue) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -3168,7 +3168,7 @@ EXTERN_C const IID IID_ISWbemNamedValueSet;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemNamedValueSet **objWbemNamedValueSet) = 0;
+            _Out_  ISWbemNamedValueSet **objWbemNamedValueSet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeleteAll( void) = 0;
         
@@ -3250,7 +3250,7 @@ EXTERN_C const IID IID_ISWbemNamedValueSet;
         /* [restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             ISWbemNamedValueSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk);
+            _Out_  IUnknown **pUnk);
         
         DECLSPEC_XFGVIRT(ISWbemNamedValueSet, Item)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -3260,13 +3260,13 @@ EXTERN_C const IID IID_ISWbemNamedValueSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemNamedValue **objWbemNamedValue);
+            _Out_  ISWbemNamedValue **objWbemNamedValue);
         
         DECLSPEC_XFGVIRT(ISWbemNamedValueSet, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             ISWbemNamedValueSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount);
+            _Out_  long *iCount);
         
         DECLSPEC_XFGVIRT(ISWbemNamedValueSet, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -3278,7 +3278,7 @@ EXTERN_C const IID IID_ISWbemNamedValueSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemNamedValue **objWbemNamedValue);
+            _Out_  ISWbemNamedValue **objWbemNamedValue);
         
         DECLSPEC_XFGVIRT(ISWbemNamedValueSet, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -3292,7 +3292,7 @@ EXTERN_C const IID IID_ISWbemNamedValueSet;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             ISWbemNamedValueSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemNamedValueSet **objWbemNamedValueSet);
+            _Out_  ISWbemNamedValueSet **objWbemNamedValueSet);
         
         DECLSPEC_XFGVIRT(ISWbemNamedValueSet, DeleteAll)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteAll )( 
@@ -3383,7 +3383,7 @@ EXTERN_C const IID IID_ISWbemQualifier;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varValue) = 0;
+            _Out_  VARIANT *varValue) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Value( 
             /* [annotation][in] */ 
@@ -3391,15 +3391,15 @@ EXTERN_C const IID IID_ISWbemQualifier;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strName) = 0;
+            _Out_  BSTR *strName) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsLocal) = 0;
+            _Out_  VARIANT_BOOL *bIsLocal) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_PropagatesToSubclass( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bPropagatesToSubclass) = 0;
+            _Out_  VARIANT_BOOL *bPropagatesToSubclass) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_PropagatesToSubclass( 
             /* [annotation][in] */ 
@@ -3407,7 +3407,7 @@ EXTERN_C const IID IID_ISWbemQualifier;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_PropagatesToInstance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bPropagatesToInstance) = 0;
+            _Out_  VARIANT_BOOL *bPropagatesToInstance) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_PropagatesToInstance( 
             /* [annotation][in] */ 
@@ -3415,7 +3415,7 @@ EXTERN_C const IID IID_ISWbemQualifier;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsOverridable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsOverridable) = 0;
+            _Out_  VARIANT_BOOL *bIsOverridable) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_IsOverridable( 
             /* [annotation][in] */ 
@@ -3423,7 +3423,7 @@ EXTERN_C const IID IID_ISWbemQualifier;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsAmended( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsAmended) = 0;
+            _Out_  VARIANT_BOOL *bIsAmended) = 0;
         
     };
     
@@ -3503,7 +3503,7 @@ EXTERN_C const IID IID_ISWbemQualifier;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             ISWbemQualifier * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varValue);
+            _Out_  VARIANT *varValue);
         
         DECLSPEC_XFGVIRT(ISWbemQualifier, put_Value)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Value )( 
@@ -3515,19 +3515,19 @@ EXTERN_C const IID IID_ISWbemQualifier;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             ISWbemQualifier * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strName);
+            _Out_  BSTR *strName);
         
         DECLSPEC_XFGVIRT(ISWbemQualifier, get_IsLocal)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsLocal )( 
             ISWbemQualifier * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsLocal);
+            _Out_  VARIANT_BOOL *bIsLocal);
         
         DECLSPEC_XFGVIRT(ISWbemQualifier, get_PropagatesToSubclass)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PropagatesToSubclass )( 
             ISWbemQualifier * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bPropagatesToSubclass);
+            _Out_  VARIANT_BOOL *bPropagatesToSubclass);
         
         DECLSPEC_XFGVIRT(ISWbemQualifier, put_PropagatesToSubclass)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_PropagatesToSubclass )( 
@@ -3539,7 +3539,7 @@ EXTERN_C const IID IID_ISWbemQualifier;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PropagatesToInstance )( 
             ISWbemQualifier * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bPropagatesToInstance);
+            _Out_  VARIANT_BOOL *bPropagatesToInstance);
         
         DECLSPEC_XFGVIRT(ISWbemQualifier, put_PropagatesToInstance)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_PropagatesToInstance )( 
@@ -3551,7 +3551,7 @@ EXTERN_C const IID IID_ISWbemQualifier;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsOverridable )( 
             ISWbemQualifier * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsOverridable);
+            _Out_  VARIANT_BOOL *bIsOverridable);
         
         DECLSPEC_XFGVIRT(ISWbemQualifier, put_IsOverridable)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsOverridable )( 
@@ -3563,7 +3563,7 @@ EXTERN_C const IID IID_ISWbemQualifier;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsAmended )( 
             ISWbemQualifier * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsAmended);
+            _Out_  VARIANT_BOOL *bIsAmended);
         
         END_INTERFACE
     } ISWbemQualifierVtbl;
@@ -3662,7 +3662,7 @@ EXTERN_C const IID IID_ISWbemQualifierSet;
     public:
         virtual /* [restricted][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk) = 0;
+            _Out_  IUnknown **pUnk) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
@@ -3670,11 +3670,11 @@ EXTERN_C const IID IID_ISWbemQualifierSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemQualifier **objWbemQualifier) = 0;
+            _Out_  ISWbemQualifier **objWbemQualifier) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount) = 0;
+            _Out_  long *iCount) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -3690,7 +3690,7 @@ EXTERN_C const IID IID_ISWbemQualifierSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemQualifier **objWbemQualifier) = 0;
+            _Out_  ISWbemQualifier **objWbemQualifier) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -3776,7 +3776,7 @@ EXTERN_C const IID IID_ISWbemQualifierSet;
         /* [restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             ISWbemQualifierSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk);
+            _Out_  IUnknown **pUnk);
         
         DECLSPEC_XFGVIRT(ISWbemQualifierSet, Item)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -3786,13 +3786,13 @@ EXTERN_C const IID IID_ISWbemQualifierSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemQualifier **objWbemQualifier);
+            _Out_  ISWbemQualifier **objWbemQualifier);
         
         DECLSPEC_XFGVIRT(ISWbemQualifierSet, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             ISWbemQualifierSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount);
+            _Out_  long *iCount);
         
         DECLSPEC_XFGVIRT(ISWbemQualifierSet, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -3810,7 +3810,7 @@ EXTERN_C const IID IID_ISWbemQualifierSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemQualifier **objWbemQualifier);
+            _Out_  ISWbemQualifier **objWbemQualifier);
         
         DECLSPEC_XFGVIRT(ISWbemQualifierSet, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -3899,7 +3899,7 @@ EXTERN_C const IID IID_ISWbemProperty;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varValue) = 0;
+            _Out_  VARIANT *varValue) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Value( 
             /* [annotation][in] */ 
@@ -3907,27 +3907,27 @@ EXTERN_C const IID IID_ISWbemProperty;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strName) = 0;
+            _Out_  BSTR *strName) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsLocal) = 0;
+            _Out_  VARIANT_BOOL *bIsLocal) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Origin( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strOrigin) = 0;
+            _Out_  BSTR *strOrigin) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CIMType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WbemCimtypeEnum *iCimType) = 0;
+            _Out_  WbemCimtypeEnum *iCimType) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Qualifiers_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemQualifierSet **objWbemQualifierSet) = 0;
+            _Out_  ISWbemQualifierSet **objWbemQualifierSet) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsArray( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsArray) = 0;
+            _Out_  VARIANT_BOOL *bIsArray) = 0;
         
     };
     
@@ -4007,7 +4007,7 @@ EXTERN_C const IID IID_ISWbemProperty;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             ISWbemProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varValue);
+            _Out_  VARIANT *varValue);
         
         DECLSPEC_XFGVIRT(ISWbemProperty, put_Value)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Value )( 
@@ -4019,37 +4019,37 @@ EXTERN_C const IID IID_ISWbemProperty;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             ISWbemProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strName);
+            _Out_  BSTR *strName);
         
         DECLSPEC_XFGVIRT(ISWbemProperty, get_IsLocal)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsLocal )( 
             ISWbemProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsLocal);
+            _Out_  VARIANT_BOOL *bIsLocal);
         
         DECLSPEC_XFGVIRT(ISWbemProperty, get_Origin)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Origin )( 
             ISWbemProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strOrigin);
+            _Out_  BSTR *strOrigin);
         
         DECLSPEC_XFGVIRT(ISWbemProperty, get_CIMType)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CIMType )( 
             ISWbemProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WbemCimtypeEnum *iCimType);
+            _Out_  WbemCimtypeEnum *iCimType);
         
         DECLSPEC_XFGVIRT(ISWbemProperty, get_Qualifiers_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Qualifiers_ )( 
             ISWbemProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemQualifierSet **objWbemQualifierSet);
+            _Out_  ISWbemQualifierSet **objWbemQualifierSet);
         
         DECLSPEC_XFGVIRT(ISWbemProperty, get_IsArray)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsArray )( 
             ISWbemProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsArray);
+            _Out_  VARIANT_BOOL *bIsArray);
         
         END_INTERFACE
     } ISWbemPropertyVtbl;
@@ -4139,7 +4139,7 @@ EXTERN_C const IID IID_ISWbemPropertySet;
     public:
         virtual /* [restricted][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk) = 0;
+            _Out_  IUnknown **pUnk) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
@@ -4147,11 +4147,11 @@ EXTERN_C const IID IID_ISWbemPropertySet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemProperty **objWbemProperty) = 0;
+            _Out_  ISWbemProperty **objWbemProperty) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount) = 0;
+            _Out_  long *iCount) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -4163,7 +4163,7 @@ EXTERN_C const IID IID_ISWbemPropertySet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemProperty **objWbemProperty) = 0;
+            _Out_  ISWbemProperty **objWbemProperty) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -4249,7 +4249,7 @@ EXTERN_C const IID IID_ISWbemPropertySet;
         /* [restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             ISWbemPropertySet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk);
+            _Out_  IUnknown **pUnk);
         
         DECLSPEC_XFGVIRT(ISWbemPropertySet, Item)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -4259,13 +4259,13 @@ EXTERN_C const IID IID_ISWbemPropertySet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemProperty **objWbemProperty);
+            _Out_  ISWbemProperty **objWbemProperty);
         
         DECLSPEC_XFGVIRT(ISWbemPropertySet, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             ISWbemPropertySet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount);
+            _Out_  long *iCount);
         
         DECLSPEC_XFGVIRT(ISWbemPropertySet, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -4279,7 +4279,7 @@ EXTERN_C const IID IID_ISWbemPropertySet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemProperty **objWbemProperty);
+            _Out_  ISWbemProperty **objWbemProperty);
         
         DECLSPEC_XFGVIRT(ISWbemPropertySet, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -4368,23 +4368,23 @@ EXTERN_C const IID IID_ISWbemMethod;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strName) = 0;
+            _Out_  BSTR *strName) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Origin( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strOrigin) = 0;
+            _Out_  BSTR *strOrigin) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_InParameters( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemInParameters) = 0;
+            _Out_  ISWbemObject **objWbemInParameters) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_OutParameters( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemOutParameters) = 0;
+            _Out_  ISWbemObject **objWbemOutParameters) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Qualifiers_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemQualifierSet **objWbemQualifierSet) = 0;
+            _Out_  ISWbemQualifierSet **objWbemQualifierSet) = 0;
         
     };
     
@@ -4464,31 +4464,31 @@ EXTERN_C const IID IID_ISWbemMethod;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             ISWbemMethod * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strName);
+            _Out_  BSTR *strName);
         
         DECLSPEC_XFGVIRT(ISWbemMethod, get_Origin)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Origin )( 
             ISWbemMethod * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strOrigin);
+            _Out_  BSTR *strOrigin);
         
         DECLSPEC_XFGVIRT(ISWbemMethod, get_InParameters)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InParameters )( 
             ISWbemMethod * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemInParameters);
+            _Out_  ISWbemObject **objWbemInParameters);
         
         DECLSPEC_XFGVIRT(ISWbemMethod, get_OutParameters)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_OutParameters )( 
             ISWbemMethod * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemOutParameters);
+            _Out_  ISWbemObject **objWbemOutParameters);
         
         DECLSPEC_XFGVIRT(ISWbemMethod, get_Qualifiers_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Qualifiers_ )( 
             ISWbemMethod * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemQualifierSet **objWbemQualifierSet);
+            _Out_  ISWbemQualifierSet **objWbemQualifierSet);
         
         END_INTERFACE
     } ISWbemMethodVtbl;
@@ -4569,7 +4569,7 @@ EXTERN_C const IID IID_ISWbemMethodSet;
     public:
         virtual /* [restricted][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk) = 0;
+            _Out_  IUnknown **pUnk) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
@@ -4577,11 +4577,11 @@ EXTERN_C const IID IID_ISWbemMethodSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemMethod **objWbemMethod) = 0;
+            _Out_  ISWbemMethod **objWbemMethod) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount) = 0;
+            _Out_  long *iCount) = 0;
         
     };
     
@@ -4661,7 +4661,7 @@ EXTERN_C const IID IID_ISWbemMethodSet;
         /* [restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             ISWbemMethodSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk);
+            _Out_  IUnknown **pUnk);
         
         DECLSPEC_XFGVIRT(ISWbemMethodSet, Item)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -4671,13 +4671,13 @@ EXTERN_C const IID IID_ISWbemMethodSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemMethod **objWbemMethod);
+            _Out_  ISWbemMethod **objWbemMethod);
         
         DECLSPEC_XFGVIRT(ISWbemMethodSet, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             ISWbemMethodSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount);
+            _Out_  long *iCount);
         
         END_INTERFACE
     } ISWbemMethodSetVtbl;
@@ -4754,11 +4754,11 @@ EXTERN_C const IID IID_ISWbemEventSource;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iTimeoutMs,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject) = 0;
+            _Out_  ISWbemObject **objWbemObject) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Security_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity) = 0;
+            _Out_  ISWbemSecurity **objWbemSecurity) = 0;
         
     };
     
@@ -4840,13 +4840,13 @@ EXTERN_C const IID IID_ISWbemEventSource;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iTimeoutMs,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemEventSource, get_Security_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Security_ )( 
             ISWbemEventSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity);
+            _Out_  ISWbemSecurity **objWbemSecurity);
         
         END_INTERFACE
     } ISWbemEventSourceVtbl;
@@ -4918,7 +4918,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Path( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strPath) = 0;
+            _Out_  BSTR *strPath) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Path( 
             /* [annotation][in] */ 
@@ -4926,7 +4926,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RelPath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strRelPath) = 0;
+            _Out_  BSTR *strRelPath) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_RelPath( 
             /* [annotation][in] */ 
@@ -4934,7 +4934,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Server( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strServer) = 0;
+            _Out_  BSTR *strServer) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Server( 
             /* [annotation][in] */ 
@@ -4942,7 +4942,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Namespace( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strNamespace) = 0;
+            _Out_  BSTR *strNamespace) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Namespace( 
             /* [annotation][in] */ 
@@ -4950,11 +4950,11 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ParentNamespace( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strParentNamespace) = 0;
+            _Out_  BSTR *strParentNamespace) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strDisplayName) = 0;
+            _Out_  BSTR *strDisplayName) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_DisplayName( 
             /* [annotation][in] */ 
@@ -4962,7 +4962,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Class( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strClass) = 0;
+            _Out_  BSTR *strClass) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Class( 
             /* [annotation][in] */ 
@@ -4970,27 +4970,27 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsClass( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsClass) = 0;
+            _Out_  VARIANT_BOOL *bIsClass) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetAsClass( void) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsSingleton( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsSingleton) = 0;
+            _Out_  VARIANT_BOOL *bIsSingleton) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetAsSingleton( void) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Keys( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemNamedValueSet **objWbemNamedValueSet) = 0;
+            _Out_  ISWbemNamedValueSet **objWbemNamedValueSet) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Security_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity) = 0;
+            _Out_  ISWbemSecurity **objWbemSecurity) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Locale( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strLocale) = 0;
+            _Out_  BSTR *strLocale) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Locale( 
             /* [annotation][in] */ 
@@ -4998,7 +4998,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Authority( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strAuthority) = 0;
+            _Out_  BSTR *strAuthority) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Authority( 
             /* [annotation][in] */ 
@@ -5082,7 +5082,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             ISWbemObjectPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strPath);
+            _Out_  BSTR *strPath);
         
         DECLSPEC_XFGVIRT(ISWbemObjectPath, put_Path)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Path )( 
@@ -5094,7 +5094,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RelPath )( 
             ISWbemObjectPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strRelPath);
+            _Out_  BSTR *strRelPath);
         
         DECLSPEC_XFGVIRT(ISWbemObjectPath, put_RelPath)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RelPath )( 
@@ -5106,7 +5106,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Server )( 
             ISWbemObjectPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strServer);
+            _Out_  BSTR *strServer);
         
         DECLSPEC_XFGVIRT(ISWbemObjectPath, put_Server)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Server )( 
@@ -5118,7 +5118,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Namespace )( 
             ISWbemObjectPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strNamespace);
+            _Out_  BSTR *strNamespace);
         
         DECLSPEC_XFGVIRT(ISWbemObjectPath, put_Namespace)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Namespace )( 
@@ -5130,13 +5130,13 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ParentNamespace )( 
             ISWbemObjectPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strParentNamespace);
+            _Out_  BSTR *strParentNamespace);
         
         DECLSPEC_XFGVIRT(ISWbemObjectPath, get_DisplayName)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             ISWbemObjectPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strDisplayName);
+            _Out_  BSTR *strDisplayName);
         
         DECLSPEC_XFGVIRT(ISWbemObjectPath, put_DisplayName)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_DisplayName )( 
@@ -5148,7 +5148,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Class )( 
             ISWbemObjectPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strClass);
+            _Out_  BSTR *strClass);
         
         DECLSPEC_XFGVIRT(ISWbemObjectPath, put_Class)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Class )( 
@@ -5160,7 +5160,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsClass )( 
             ISWbemObjectPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsClass);
+            _Out_  VARIANT_BOOL *bIsClass);
         
         DECLSPEC_XFGVIRT(ISWbemObjectPath, SetAsClass)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetAsClass )( 
@@ -5170,7 +5170,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsSingleton )( 
             ISWbemObjectPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsSingleton);
+            _Out_  VARIANT_BOOL *bIsSingleton);
         
         DECLSPEC_XFGVIRT(ISWbemObjectPath, SetAsSingleton)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetAsSingleton )( 
@@ -5180,19 +5180,19 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Keys )( 
             ISWbemObjectPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemNamedValueSet **objWbemNamedValueSet);
+            _Out_  ISWbemNamedValueSet **objWbemNamedValueSet);
         
         DECLSPEC_XFGVIRT(ISWbemObjectPath, get_Security_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Security_ )( 
             ISWbemObjectPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity);
+            _Out_  ISWbemSecurity **objWbemSecurity);
         
         DECLSPEC_XFGVIRT(ISWbemObjectPath, get_Locale)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Locale )( 
             ISWbemObjectPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strLocale);
+            _Out_  BSTR *strLocale);
         
         DECLSPEC_XFGVIRT(ISWbemObjectPath, put_Locale)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Locale )( 
@@ -5204,7 +5204,7 @@ EXTERN_C const IID IID_ISWbemObjectPath;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Authority )( 
             ISWbemObjectPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strAuthority);
+            _Out_  BSTR *strAuthority);
         
         DECLSPEC_XFGVIRT(ISWbemObjectPath, put_Authority)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Authority )( 
@@ -5425,7 +5425,7 @@ EXTERN_C const IID IID_ISWbemLastError;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectPath **objWbemObjectPath);
+            _Out_  ISWbemObjectPath **objWbemObjectPath);
         
         DECLSPEC_XFGVIRT(ISWbemObject, PutAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *PutAsync_ )( 
@@ -5467,7 +5467,7 @@ EXTERN_C const IID IID_ISWbemLastError;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, InstancesAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *InstancesAsync_ )( 
@@ -5489,7 +5489,7 @@ EXTERN_C const IID IID_ISWbemLastError;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, SubclassesAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SubclassesAsync_ )( 
@@ -5527,7 +5527,7 @@ EXTERN_C const IID IID_ISWbemLastError;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, AssociatorsAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AssociatorsAsync_ )( 
@@ -5575,7 +5575,7 @@ EXTERN_C const IID IID_ISWbemLastError;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, ReferencesAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ReferencesAsync_ )( 
@@ -5611,7 +5611,7 @@ EXTERN_C const IID IID_ISWbemLastError;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemOutParameters);
+            _Out_  ISWbemObject **objWbemOutParameters);
         
         DECLSPEC_XFGVIRT(ISWbemObject, ExecMethodAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExecMethodAsync_ )( 
@@ -5633,7 +5633,7 @@ EXTERN_C const IID IID_ISWbemLastError;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone_ )( 
             ISWbemLastError * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemObject, GetObjectText_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetObjectText_ )( 
@@ -5641,7 +5641,7 @@ EXTERN_C const IID IID_ISWbemLastError;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strObjectText);
+            _Out_  BSTR *strObjectText);
         
         DECLSPEC_XFGVIRT(ISWbemObject, SpawnDerivedClass_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SpawnDerivedClass_ )( 
@@ -5649,7 +5649,7 @@ EXTERN_C const IID IID_ISWbemLastError;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemObject, SpawnInstance_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SpawnInstance_ )( 
@@ -5657,7 +5657,7 @@ EXTERN_C const IID IID_ISWbemLastError;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemObject, CompareTo_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CompareTo_ )( 
@@ -5667,43 +5667,43 @@ EXTERN_C const IID IID_ISWbemLastError;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bResult);
+            _Out_  VARIANT_BOOL *bResult);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Qualifiers_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Qualifiers_ )( 
             ISWbemLastError * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemQualifierSet **objWbemQualifierSet);
+            _Out_  ISWbemQualifierSet **objWbemQualifierSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Properties_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Properties_ )( 
             ISWbemLastError * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPropertySet **objWbemPropertySet);
+            _Out_  ISWbemPropertySet **objWbemPropertySet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Methods_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Methods_ )( 
             ISWbemLastError * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemMethodSet **objWbemMethodSet);
+            _Out_  ISWbemMethodSet **objWbemMethodSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Derivation_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Derivation_ )( 
             ISWbemLastError * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *strClassNameArray);
+            _Out_  VARIANT *strClassNameArray);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Path_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Path_ )( 
             ISWbemLastError * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectPath **objWbemObjectPath);
+            _Out_  ISWbemObjectPath **objWbemObjectPath);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Security_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Security_ )( 
             ISWbemLastError * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity);
+            _Out_  ISWbemSecurity **objWbemSecurity);
         
         END_INTERFACE
     } ISWbemLastErrorVtbl;
@@ -6121,7 +6121,7 @@ EXTERN_C const IID IID_ISWbemSecurity;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ImpersonationLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WbemImpersonationLevelEnum *iImpersonationLevel) = 0;
+            _Out_  WbemImpersonationLevelEnum *iImpersonationLevel) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_ImpersonationLevel( 
             /* [annotation][in] */ 
@@ -6129,7 +6129,7 @@ EXTERN_C const IID IID_ISWbemSecurity;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AuthenticationLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WbemAuthenticationLevelEnum *iAuthenticationLevel) = 0;
+            _Out_  WbemAuthenticationLevelEnum *iAuthenticationLevel) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_AuthenticationLevel( 
             /* [annotation][in] */ 
@@ -6137,7 +6137,7 @@ EXTERN_C const IID IID_ISWbemSecurity;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Privileges( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPrivilegeSet **objWbemPrivilegeSet) = 0;
+            _Out_  ISWbemPrivilegeSet **objWbemPrivilegeSet) = 0;
         
     };
     
@@ -6217,7 +6217,7 @@ EXTERN_C const IID IID_ISWbemSecurity;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ImpersonationLevel )( 
             ISWbemSecurity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WbemImpersonationLevelEnum *iImpersonationLevel);
+            _Out_  WbemImpersonationLevelEnum *iImpersonationLevel);
         
         DECLSPEC_XFGVIRT(ISWbemSecurity, put_ImpersonationLevel)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ImpersonationLevel )( 
@@ -6229,7 +6229,7 @@ EXTERN_C const IID IID_ISWbemSecurity;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AuthenticationLevel )( 
             ISWbemSecurity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WbemAuthenticationLevelEnum *iAuthenticationLevel);
+            _Out_  WbemAuthenticationLevelEnum *iAuthenticationLevel);
         
         DECLSPEC_XFGVIRT(ISWbemSecurity, put_AuthenticationLevel)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AuthenticationLevel )( 
@@ -6241,7 +6241,7 @@ EXTERN_C const IID IID_ISWbemSecurity;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Privileges )( 
             ISWbemSecurity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPrivilegeSet **objWbemPrivilegeSet);
+            _Out_  ISWbemPrivilegeSet **objWbemPrivilegeSet);
         
         END_INTERFACE
     } ISWbemSecurityVtbl;
@@ -6322,7 +6322,7 @@ EXTERN_C const IID IID_ISWbemPrivilege;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsEnabled) = 0;
+            _Out_  VARIANT_BOOL *bIsEnabled) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_IsEnabled( 
             /* [annotation][in] */ 
@@ -6330,15 +6330,15 @@ EXTERN_C const IID IID_ISWbemPrivilege;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strDisplayName) = 0;
+            _Out_  BSTR *strDisplayName) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strDisplayName) = 0;
+            _Out_  BSTR *strDisplayName) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Identifier( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WbemPrivilegeEnum *iPrivilege) = 0;
+            _Out_  WbemPrivilegeEnum *iPrivilege) = 0;
         
     };
     
@@ -6418,7 +6418,7 @@ EXTERN_C const IID IID_ISWbemPrivilege;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsEnabled )( 
             ISWbemPrivilege * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsEnabled);
+            _Out_  VARIANT_BOOL *bIsEnabled);
         
         DECLSPEC_XFGVIRT(ISWbemPrivilege, put_IsEnabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsEnabled )( 
@@ -6430,19 +6430,19 @@ EXTERN_C const IID IID_ISWbemPrivilege;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             ISWbemPrivilege * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strDisplayName);
+            _Out_  BSTR *strDisplayName);
         
         DECLSPEC_XFGVIRT(ISWbemPrivilege, get_DisplayName)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             ISWbemPrivilege * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strDisplayName);
+            _Out_  BSTR *strDisplayName);
         
         DECLSPEC_XFGVIRT(ISWbemPrivilege, get_Identifier)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Identifier )( 
             ISWbemPrivilege * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WbemPrivilegeEnum *iPrivilege);
+            _Out_  WbemPrivilegeEnum *iPrivilege);
         
         END_INTERFACE
     } ISWbemPrivilegeVtbl;
@@ -6523,17 +6523,17 @@ EXTERN_C const IID IID_ISWbemPrivilegeSet;
     public:
         virtual /* [restricted][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk) = 0;
+            _Out_  IUnknown **pUnk) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
             _In_  WbemPrivilegeEnum iPrivilege,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPrivilege **objWbemPrivilege) = 0;
+            _Out_  ISWbemPrivilege **objWbemPrivilege) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount) = 0;
+            _Out_  long *iCount) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -6541,7 +6541,7 @@ EXTERN_C const IID IID_ISWbemPrivilegeSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT_BOOL bIsEnabled,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPrivilege **objWbemPrivilege) = 0;
+            _Out_  ISWbemPrivilege **objWbemPrivilege) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -6555,7 +6555,7 @@ EXTERN_C const IID IID_ISWbemPrivilegeSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT_BOOL bIsEnabled,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPrivilege **objWbemPrivilege) = 0;
+            _Out_  ISWbemPrivilege **objWbemPrivilege) = 0;
         
     };
     
@@ -6635,7 +6635,7 @@ EXTERN_C const IID IID_ISWbemPrivilegeSet;
         /* [restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             ISWbemPrivilegeSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk);
+            _Out_  IUnknown **pUnk);
         
         DECLSPEC_XFGVIRT(ISWbemPrivilegeSet, Item)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -6643,13 +6643,13 @@ EXTERN_C const IID IID_ISWbemPrivilegeSet;
             /* [annotation][in] */ 
             _In_  WbemPrivilegeEnum iPrivilege,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPrivilege **objWbemPrivilege);
+            _Out_  ISWbemPrivilege **objWbemPrivilege);
         
         DECLSPEC_XFGVIRT(ISWbemPrivilegeSet, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             ISWbemPrivilegeSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount);
+            _Out_  long *iCount);
         
         DECLSPEC_XFGVIRT(ISWbemPrivilegeSet, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -6659,7 +6659,7 @@ EXTERN_C const IID IID_ISWbemPrivilegeSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT_BOOL bIsEnabled,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPrivilege **objWbemPrivilege);
+            _Out_  ISWbemPrivilege **objWbemPrivilege);
         
         DECLSPEC_XFGVIRT(ISWbemPrivilegeSet, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -6679,7 +6679,7 @@ EXTERN_C const IID IID_ISWbemPrivilegeSet;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT_BOOL bIsEnabled,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPrivilege **objWbemPrivilege);
+            _Out_  ISWbemPrivilege **objWbemPrivilege);
         
         END_INTERFACE
     } ISWbemPrivilegeSetVtbl;
@@ -6772,7 +6772,7 @@ EXTERN_C const IID IID_ISWbemServicesEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectPath **objWbemObjectPath) = 0;
+            _Out_  ISWbemObjectPath **objWbemObjectPath) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE PutAsync( 
             /* [annotation][in] */ 
@@ -6870,7 +6870,7 @@ EXTERN_C const IID IID_ISWbemServicesEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemServices, GetAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetAsync )( 
@@ -6920,7 +6920,7 @@ EXTERN_C const IID IID_ISWbemServicesEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemServices, InstancesOfAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *InstancesOfAsync )( 
@@ -6946,7 +6946,7 @@ EXTERN_C const IID IID_ISWbemServicesEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemServices, SubclassesOfAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SubclassesOfAsync )( 
@@ -6974,7 +6974,7 @@ EXTERN_C const IID IID_ISWbemServicesEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemServices, ExecQueryAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExecQueryAsync )( 
@@ -7018,7 +7018,7 @@ EXTERN_C const IID IID_ISWbemServicesEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemServices, AssociatorsOfAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AssociatorsOfAsync )( 
@@ -7070,7 +7070,7 @@ EXTERN_C const IID IID_ISWbemServicesEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemServices, ReferencesToAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ReferencesToAsync )( 
@@ -7108,7 +7108,7 @@ EXTERN_C const IID IID_ISWbemServicesEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemEventSource **objWbemEventSource);
+            _Out_  ISWbemEventSource **objWbemEventSource);
         
         DECLSPEC_XFGVIRT(ISWbemServices, ExecNotificationQueryAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExecNotificationQueryAsync )( 
@@ -7140,7 +7140,7 @@ EXTERN_C const IID IID_ISWbemServicesEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemOutParameters);
+            _Out_  ISWbemObject **objWbemOutParameters);
         
         DECLSPEC_XFGVIRT(ISWbemServices, ExecMethodAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExecMethodAsync )( 
@@ -7164,7 +7164,7 @@ EXTERN_C const IID IID_ISWbemServicesEx;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Security_ )( 
             ISWbemServicesEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity);
+            _Out_  ISWbemSecurity **objWbemSecurity);
         
         DECLSPEC_XFGVIRT(ISWbemServicesEx, Put)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Put )( 
@@ -7176,7 +7176,7 @@ EXTERN_C const IID IID_ISWbemServicesEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectPath **objWbemObjectPath);
+            _Out_  ISWbemObjectPath **objWbemObjectPath);
         
         DECLSPEC_XFGVIRT(ISWbemServicesEx, PutAsync)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *PutAsync )( 
@@ -7326,7 +7326,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_SystemProperties_( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPropertySet **objWbemPropertySet) = 0;
+            _Out_  ISWbemPropertySet **objWbemPropertySet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetText_( 
             /* [annotation][in] */ 
@@ -7336,7 +7336,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bsText) = 0;
+            _Out_  BSTR *bsText) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetFromText_( 
             /* [annotation][in] */ 
@@ -7430,7 +7430,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectPath **objWbemObjectPath);
+            _Out_  ISWbemObjectPath **objWbemObjectPath);
         
         DECLSPEC_XFGVIRT(ISWbemObject, PutAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *PutAsync_ )( 
@@ -7472,7 +7472,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, InstancesAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *InstancesAsync_ )( 
@@ -7494,7 +7494,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, SubclassesAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SubclassesAsync_ )( 
@@ -7532,7 +7532,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, AssociatorsAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AssociatorsAsync_ )( 
@@ -7580,7 +7580,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, ReferencesAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ReferencesAsync_ )( 
@@ -7616,7 +7616,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemOutParameters);
+            _Out_  ISWbemObject **objWbemOutParameters);
         
         DECLSPEC_XFGVIRT(ISWbemObject, ExecMethodAsync_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExecMethodAsync_ )( 
@@ -7638,7 +7638,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone_ )( 
             ISWbemObjectEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemObject, GetObjectText_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetObjectText_ )( 
@@ -7646,7 +7646,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strObjectText);
+            _Out_  BSTR *strObjectText);
         
         DECLSPEC_XFGVIRT(ISWbemObject, SpawnDerivedClass_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SpawnDerivedClass_ )( 
@@ -7654,7 +7654,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemObject, SpawnInstance_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SpawnInstance_ )( 
@@ -7662,7 +7662,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObject **objWbemObject);
+            _Out_  ISWbemObject **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemObject, CompareTo_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CompareTo_ )( 
@@ -7672,43 +7672,43 @@ EXTERN_C const IID IID_ISWbemObjectEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  long iFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bResult);
+            _Out_  VARIANT_BOOL *bResult);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Qualifiers_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Qualifiers_ )( 
             ISWbemObjectEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemQualifierSet **objWbemQualifierSet);
+            _Out_  ISWbemQualifierSet **objWbemQualifierSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Properties_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Properties_ )( 
             ISWbemObjectEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPropertySet **objWbemPropertySet);
+            _Out_  ISWbemPropertySet **objWbemPropertySet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Methods_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Methods_ )( 
             ISWbemObjectEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemMethodSet **objWbemMethodSet);
+            _Out_  ISWbemMethodSet **objWbemMethodSet);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Derivation_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Derivation_ )( 
             ISWbemObjectEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *strClassNameArray);
+            _Out_  VARIANT *strClassNameArray);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Path_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Path_ )( 
             ISWbemObjectEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectPath **objWbemObjectPath);
+            _Out_  ISWbemObjectPath **objWbemObjectPath);
         
         DECLSPEC_XFGVIRT(ISWbemObject, get_Security_)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Security_ )( 
             ISWbemObjectEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemSecurity **objWbemSecurity);
+            _Out_  ISWbemSecurity **objWbemSecurity);
         
         DECLSPEC_XFGVIRT(ISWbemObjectEx, Refresh_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh_ )( 
@@ -7722,7 +7722,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SystemProperties_ )( 
             ISWbemObjectEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemPropertySet **objWbemPropertySet);
+            _Out_  ISWbemPropertySet **objWbemPropertySet);
         
         DECLSPEC_XFGVIRT(ISWbemObjectEx, GetText_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetText_ )( 
@@ -7734,7 +7734,7 @@ EXTERN_C const IID IID_ISWbemObjectEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bsText);
+            _Out_  BSTR *bsText);
         
         DECLSPEC_XFGVIRT(ISWbemObjectEx, SetFromText_)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetFromText_ )( 
@@ -7900,7 +7900,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strValue) = 0;
+            _Out_  BSTR *strValue) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Value( 
             /* [annotation][in] */ 
@@ -7908,7 +7908,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Year( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iYear) = 0;
+            _Out_  long *iYear) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Year( 
             /* [annotation][in] */ 
@@ -7916,7 +7916,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_YearSpecified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bYearSpecified) = 0;
+            _Out_  VARIANT_BOOL *bYearSpecified) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_YearSpecified( 
             /* [annotation][in] */ 
@@ -7924,7 +7924,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Month( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iMonth) = 0;
+            _Out_  long *iMonth) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Month( 
             /* [annotation][in] */ 
@@ -7932,7 +7932,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_MonthSpecified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bMonthSpecified) = 0;
+            _Out_  VARIANT_BOOL *bMonthSpecified) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_MonthSpecified( 
             /* [annotation][in] */ 
@@ -7940,7 +7940,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Day( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iDay) = 0;
+            _Out_  long *iDay) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Day( 
             /* [annotation][in] */ 
@@ -7948,7 +7948,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DaySpecified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bDaySpecified) = 0;
+            _Out_  VARIANT_BOOL *bDaySpecified) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_DaySpecified( 
             /* [annotation][in] */ 
@@ -7956,7 +7956,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Hours( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iHours) = 0;
+            _Out_  long *iHours) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Hours( 
             /* [annotation][in] */ 
@@ -7964,7 +7964,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_HoursSpecified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bHoursSpecified) = 0;
+            _Out_  VARIANT_BOOL *bHoursSpecified) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_HoursSpecified( 
             /* [annotation][in] */ 
@@ -7972,7 +7972,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Minutes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iMinutes) = 0;
+            _Out_  long *iMinutes) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Minutes( 
             /* [annotation][in] */ 
@@ -7980,7 +7980,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_MinutesSpecified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bMinutesSpecified) = 0;
+            _Out_  VARIANT_BOOL *bMinutesSpecified) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_MinutesSpecified( 
             /* [annotation][in] */ 
@@ -7988,7 +7988,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Seconds( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iSeconds) = 0;
+            _Out_  long *iSeconds) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Seconds( 
             /* [annotation][in] */ 
@@ -7996,7 +7996,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_SecondsSpecified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bSecondsSpecified) = 0;
+            _Out_  VARIANT_BOOL *bSecondsSpecified) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_SecondsSpecified( 
             /* [annotation][in] */ 
@@ -8004,7 +8004,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Microseconds( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iMicroseconds) = 0;
+            _Out_  long *iMicroseconds) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Microseconds( 
             /* [annotation][in] */ 
@@ -8012,7 +8012,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_MicrosecondsSpecified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bMicrosecondsSpecified) = 0;
+            _Out_  VARIANT_BOOL *bMicrosecondsSpecified) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_MicrosecondsSpecified( 
             /* [annotation][in] */ 
@@ -8020,7 +8020,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UTC( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iUTC) = 0;
+            _Out_  long *iUTC) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_UTC( 
             /* [annotation][in] */ 
@@ -8028,7 +8028,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UTCSpecified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bUTCSpecified) = 0;
+            _Out_  VARIANT_BOOL *bUTCSpecified) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_UTCSpecified( 
             /* [annotation][in] */ 
@@ -8036,7 +8036,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsInterval( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsInterval) = 0;
+            _Out_  VARIANT_BOOL *bIsInterval) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_IsInterval( 
             /* [annotation][in] */ 
@@ -8046,7 +8046,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT_BOOL bIsLocal,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *dVarDate) = 0;
+            _Out_  DATE *dVarDate) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetVarDate( 
             /* [annotation][in] */ 
@@ -8058,7 +8058,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT_BOOL bIsLocal,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strFileTime) = 0;
+            _Out_  BSTR *strFileTime) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetFileTime( 
             /* [annotation][in] */ 
@@ -8144,7 +8144,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strValue);
+            _Out_  BSTR *strValue);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_Value)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Value )( 
@@ -8156,7 +8156,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Year )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iYear);
+            _Out_  long *iYear);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_Year)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Year )( 
@@ -8168,7 +8168,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_YearSpecified )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bYearSpecified);
+            _Out_  VARIANT_BOOL *bYearSpecified);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_YearSpecified)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_YearSpecified )( 
@@ -8180,7 +8180,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Month )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iMonth);
+            _Out_  long *iMonth);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_Month)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Month )( 
@@ -8192,7 +8192,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MonthSpecified )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bMonthSpecified);
+            _Out_  VARIANT_BOOL *bMonthSpecified);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_MonthSpecified)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_MonthSpecified )( 
@@ -8204,7 +8204,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Day )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iDay);
+            _Out_  long *iDay);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_Day)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Day )( 
@@ -8216,7 +8216,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DaySpecified )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bDaySpecified);
+            _Out_  VARIANT_BOOL *bDaySpecified);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_DaySpecified)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_DaySpecified )( 
@@ -8228,7 +8228,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Hours )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iHours);
+            _Out_  long *iHours);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_Hours)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Hours )( 
@@ -8240,7 +8240,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HoursSpecified )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bHoursSpecified);
+            _Out_  VARIANT_BOOL *bHoursSpecified);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_HoursSpecified)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_HoursSpecified )( 
@@ -8252,7 +8252,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Minutes )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iMinutes);
+            _Out_  long *iMinutes);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_Minutes)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Minutes )( 
@@ -8264,7 +8264,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MinutesSpecified )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bMinutesSpecified);
+            _Out_  VARIANT_BOOL *bMinutesSpecified);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_MinutesSpecified)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_MinutesSpecified )( 
@@ -8276,7 +8276,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Seconds )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iSeconds);
+            _Out_  long *iSeconds);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_Seconds)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Seconds )( 
@@ -8288,7 +8288,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SecondsSpecified )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bSecondsSpecified);
+            _Out_  VARIANT_BOOL *bSecondsSpecified);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_SecondsSpecified)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_SecondsSpecified )( 
@@ -8300,7 +8300,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Microseconds )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iMicroseconds);
+            _Out_  long *iMicroseconds);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_Microseconds)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Microseconds )( 
@@ -8312,7 +8312,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MicrosecondsSpecified )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bMicrosecondsSpecified);
+            _Out_  VARIANT_BOOL *bMicrosecondsSpecified);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_MicrosecondsSpecified)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_MicrosecondsSpecified )( 
@@ -8324,7 +8324,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UTC )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iUTC);
+            _Out_  long *iUTC);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_UTC)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_UTC )( 
@@ -8336,7 +8336,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UTCSpecified )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bUTCSpecified);
+            _Out_  VARIANT_BOOL *bUTCSpecified);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_UTCSpecified)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_UTCSpecified )( 
@@ -8348,7 +8348,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsInterval )( 
             ISWbemDateTime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsInterval);
+            _Out_  VARIANT_BOOL *bIsInterval);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, put_IsInterval)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsInterval )( 
@@ -8362,7 +8362,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT_BOOL bIsLocal,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *dVarDate);
+            _Out_  DATE *dVarDate);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, SetVarDate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetVarDate )( 
@@ -8378,7 +8378,7 @@ EXTERN_C const IID IID_ISWbemDateTime;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT_BOOL bIsLocal,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strFileTime);
+            _Out_  BSTR *strFileTime);
         
         DECLSPEC_XFGVIRT(ISWbemDateTime, SetFileTime)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetFileTime )( 
@@ -8572,17 +8572,17 @@ EXTERN_C const IID IID_ISWbemRefresher;
     public:
         virtual /* [restricted][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk) = 0;
+            _Out_  IUnknown **pUnk) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
             _In_  long iIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemRefreshableItem **objWbemRefreshableItem) = 0;
+            _Out_  ISWbemRefreshableItem **objWbemRefreshableItem) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount) = 0;
+            _Out_  long *iCount) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -8594,7 +8594,7 @@ EXTERN_C const IID IID_ISWbemRefresher;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemRefreshableItem **objWbemRefreshableItem) = 0;
+            _Out_  ISWbemRefreshableItem **objWbemRefreshableItem) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddEnum( 
             /* [annotation][in] */ 
@@ -8606,7 +8606,7 @@ EXTERN_C const IID IID_ISWbemRefresher;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemRefreshableItem **objWbemRefreshableItem) = 0;
+            _Out_  ISWbemRefreshableItem **objWbemRefreshableItem) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -8620,7 +8620,7 @@ EXTERN_C const IID IID_ISWbemRefresher;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AutoReconnect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bCount) = 0;
+            _Out_  VARIANT_BOOL *bCount) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_AutoReconnect( 
             /* [annotation][in] */ 
@@ -8706,7 +8706,7 @@ EXTERN_C const IID IID_ISWbemRefresher;
         /* [restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             ISWbemRefresher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pUnk);
+            _Out_  IUnknown **pUnk);
         
         DECLSPEC_XFGVIRT(ISWbemRefresher, Item)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -8714,13 +8714,13 @@ EXTERN_C const IID IID_ISWbemRefresher;
             /* [annotation][in] */ 
             _In_  long iIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemRefreshableItem **objWbemRefreshableItem);
+            _Out_  ISWbemRefreshableItem **objWbemRefreshableItem);
         
         DECLSPEC_XFGVIRT(ISWbemRefresher, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             ISWbemRefresher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iCount);
+            _Out_  long *iCount);
         
         DECLSPEC_XFGVIRT(ISWbemRefresher, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -8734,7 +8734,7 @@ EXTERN_C const IID IID_ISWbemRefresher;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemRefreshableItem **objWbemRefreshableItem);
+            _Out_  ISWbemRefreshableItem **objWbemRefreshableItem);
         
         DECLSPEC_XFGVIRT(ISWbemRefresher, AddEnum)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddEnum )( 
@@ -8748,7 +8748,7 @@ EXTERN_C const IID IID_ISWbemRefresher;
             /* [annotation][defaultvalue][in] */ 
             _In_  IDispatch *objWbemNamedValueSet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemRefreshableItem **objWbemRefreshableItem);
+            _Out_  ISWbemRefreshableItem **objWbemRefreshableItem);
         
         DECLSPEC_XFGVIRT(ISWbemRefresher, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -8768,7 +8768,7 @@ EXTERN_C const IID IID_ISWbemRefresher;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoReconnect )( 
             ISWbemRefresher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bCount);
+            _Out_  VARIANT_BOOL *bCount);
         
         DECLSPEC_XFGVIRT(ISWbemRefresher, put_AutoReconnect)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AutoReconnect )( 
@@ -8874,23 +8874,23 @@ EXTERN_C const IID IID_ISWbemRefreshableItem;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Index( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iIndex) = 0;
+            _Out_  long *iIndex) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Refresher( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemRefresher **objWbemRefresher) = 0;
+            _Out_  ISWbemRefresher **objWbemRefresher) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsSet) = 0;
+            _Out_  VARIANT_BOOL *bIsSet) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Object( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectEx **objWbemObject) = 0;
+            _Out_  ISWbemObjectEx **objWbemObject) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ObjectSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet) = 0;
+            _Out_  ISWbemObjectSet **objWbemObjectSet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][defaultvalue][in] */ 
@@ -8974,31 +8974,31 @@ EXTERN_C const IID IID_ISWbemRefreshableItem;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Index )( 
             ISWbemRefreshableItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *iIndex);
+            _Out_  long *iIndex);
         
         DECLSPEC_XFGVIRT(ISWbemRefreshableItem, get_Refresher)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Refresher )( 
             ISWbemRefreshableItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemRefresher **objWbemRefresher);
+            _Out_  ISWbemRefresher **objWbemRefresher);
         
         DECLSPEC_XFGVIRT(ISWbemRefreshableItem, get_IsSet)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsSet )( 
             ISWbemRefreshableItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bIsSet);
+            _Out_  VARIANT_BOOL *bIsSet);
         
         DECLSPEC_XFGVIRT(ISWbemRefreshableItem, get_Object)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Object )( 
             ISWbemRefreshableItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectEx **objWbemObject);
+            _Out_  ISWbemObjectEx **objWbemObject);
         
         DECLSPEC_XFGVIRT(ISWbemRefreshableItem, get_ObjectSet)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ObjectSet )( 
             ISWbemRefreshableItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISWbemObjectSet **objWbemObjectSet);
+            _Out_  ISWbemObjectSet **objWbemObjectSet);
         
         DECLSPEC_XFGVIRT(ISWbemRefreshableItem, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 

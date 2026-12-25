@@ -103,8 +103,8 @@ extern "C"{
 //
 //--------------------------------------------------------------------------
 #pragma warning(push)
-#pragma warning(disable:4668) 
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4668)
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 
@@ -429,7 +429,7 @@ EXTERN_C const IID IID_IPrintWorkflowObjectModelSourceFileContentNative;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ObjectFactory( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMObjectFactory1 **value) = 0;
+            _Out_  IXpsOMObjectFactory1 **value) = 0;
         
     };
     
@@ -466,7 +466,7 @@ EXTERN_C const IID IID_IPrintWorkflowObjectModelSourceFileContentNative;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ObjectFactory )( 
             __RPC__in IPrintWorkflowObjectModelSourceFileContentNative * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMObjectFactory1 **value);
+            _Out_  IXpsOMObjectFactory1 **value);
         
         END_INTERFACE
     } IPrintWorkflowObjectModelSourceFileContentNativeVtbl;
@@ -525,7 +525,7 @@ EXTERN_C const IID IID_IPrintWorkflowXpsObjectModelTargetPackageNative;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DocumentPackageTarget( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsDocumentPackageTarget **value) = 0;
+            _Out_  IXpsDocumentPackageTarget **value) = 0;
         
     };
     
@@ -556,7 +556,7 @@ EXTERN_C const IID IID_IPrintWorkflowXpsObjectModelTargetPackageNative;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DocumentPackageTarget )( 
             __RPC__in IPrintWorkflowXpsObjectModelTargetPackageNative * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsDocumentPackageTarget **value);
+            _Out_  IXpsDocumentPackageTarget **value);
         
         END_INTERFACE
     } IPrintWorkflowXpsObjectModelTargetPackageNativeVtbl;
@@ -612,15 +612,15 @@ EXTERN_C const IID IID_IPrintWorkflowConfigurationNative;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_PrinterQueue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterQueue **value) = 0;
+            _Out_  IPrinterQueue **value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DriverProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterPropertyBag **value) = 0;
+            _Out_  IPrinterPropertyBag **value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_UserProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterPropertyBag **value) = 0;
+            _Out_  IPrinterPropertyBag **value) = 0;
         
     };
     
@@ -651,19 +651,19 @@ EXTERN_C const IID IID_IPrintWorkflowConfigurationNative;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrinterQueue )( 
             __RPC__in IPrintWorkflowConfigurationNative * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterQueue **value);
+            _Out_  IPrinterQueue **value);
         
         DECLSPEC_XFGVIRT(IPrintWorkflowConfigurationNative, get_DriverProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DriverProperties )( 
             __RPC__in IPrintWorkflowConfigurationNative * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterPropertyBag **value);
+            _Out_  IPrinterPropertyBag **value);
         
         DECLSPEC_XFGVIRT(IPrintWorkflowConfigurationNative, get_UserProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserProperties )( 
             __RPC__in IPrintWorkflowConfigurationNative * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterPropertyBag **value);
+            _Out_  IPrinterPropertyBag **value);
         
         END_INTERFACE
     } IPrintWorkflowConfigurationNativeVtbl;
