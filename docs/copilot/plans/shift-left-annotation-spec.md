@@ -47,7 +47,15 @@ which preserves explicit `annotation(...)` on local methods. Adding
 `/sal_local` would also infer input direction for unannotated COM outputs
 such as `IDirectDrawMediaSampleAllocator::GetDirectDraw`'s `ppDirectDraw`.
 
-`.\scripts\UpdateSDK.ps1 -Version <version>` uses that default. Adding
+MIDL `[unique]` lets RPC marshal a null pointer. The converter preserves it
+without inferring that the API accepts `NULL`. If the API accepts `NULL`,
+write the complete SAL contract on the parameter in the owning IDL, for example
+`[in, unique, annotation("_In_opt_")] IFoo *pFoo`. For an optional counted
+input, use `[in, unique, size_is(count), annotation("_In_reads_opt_(count)")]`
+to preserve the element count as well. MIDL `[optional]` describes an omitted
+Automation argument and does not express pointer nullability.
+
+`.\scripts\UpdateSDK.ps1 -Version <version>` selects both patch directories by default. Adding
 `-SelectedPatches 'post-midl/combaseapi.h.patch'` replaces it with just the
 listed paths; `-SelectedPatches @()` applies none. On SDK upgrades, a version
 mismatch or stale hunk fails ingestion. Delete patches for fixes now shipped,

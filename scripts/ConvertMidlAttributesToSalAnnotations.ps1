@@ -56,14 +56,12 @@ function Get-SalAnnotation([string]$attributeList) {
         $in = $false
         $out = $false
         $isComPtr = $false
-        $optional = $false
         $size_is = $null
         $length_is = $null
-        $parameters = $null
 
         Write-Verbose "Found attribute: $attributeList"
 
-        # Process each attribute.
+        # [unique] allows RPC to marshal NULL. Only authored SAL establishes API optionality.
         foreach ($match in $attributePattern.Matches($attributeList)) {
             $attribute = $match.Groups[1].Value
             if ($attribute -eq "in") {
@@ -72,8 +70,6 @@ function Get-SalAnnotation([string]$attributeList) {
                 $out = $true
             } elseif ($attribute.StartsWith("iid_is")) {
                 $isComPtr = $true
-            } elseif ($attribute -eq "unique") {
-                $optional = $true
             } elseif ($attribute.StartsWith("size_is")) {
                 $size_is = SALParseSize $attribute "size_is"
             } elseif ($attribute.StartsWith("length_is")) {
@@ -100,25 +96,15 @@ function Get-SalAnnotation([string]$attributeList) {
         }
 
         if ($size_is) {
-            $annotation += $pointerOperation
-            $parameters = "($size_is"
             if ($length_is -and $out) {
-                $annotation += "to_"
-                $parameters += ",$length_is"
+                $annotation += "${pointerOperation}to_($size_is,$length_is)"
+            } else {
+                $annotation += "$pointerOperation($size_is)"
             }
-            $parameters += ")"
-        }
-
-        if ($optional) {
-            $annotation += "opt_"
-        }
-
-        if ($parameters) {
-            $annotation += $parameters
         }
 
         if ($out -and $isComPtr) {
-            $annotation = if ($optional) { "_COM_Outptr_opt_" } else { "_COM_Outptr_" }
+            $annotation = "_COM_Outptr_"
         }
 
         return $annotation
