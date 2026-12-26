@@ -333,10 +333,10 @@ extern "C"{
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)
@@ -427,7 +427,7 @@ EXTERN_C const IID IID_IUPnPDeviceFinder;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevices **pDevices) = 0;
+            _Out_  IUPnPDevices **pDevices) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateAsyncFind( 
             /* [annotation][in] */ 
@@ -437,7 +437,7 @@ EXTERN_C const IID IID_IUPnPDeviceFinder;
             /* [annotation][in] */ 
             _In_  IUnknown *punkDeviceFinderCallback,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plFindData) = 0;
+            _Out_  LONG *plFindData) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE StartAsyncFind( 
             /* [annotation][in] */ 
@@ -451,7 +451,7 @@ EXTERN_C const IID IID_IUPnPDeviceFinder;
             /* [annotation][in] */ 
             _In_  BSTR bstrUDN,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevice **pDevice) = 0;
+            _Out_  IUPnPDevice **pDevice) = 0;
         
     };
     
@@ -535,7 +535,7 @@ EXTERN_C const IID IID_IUPnPDeviceFinder;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevices **pDevices);
+            _Out_  IUPnPDevices **pDevices);
         
         DECLSPEC_XFGVIRT(IUPnPDeviceFinder, CreateAsyncFind)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateAsyncFind )( 
@@ -547,7 +547,7 @@ EXTERN_C const IID IID_IUPnPDeviceFinder;
             /* [annotation][in] */ 
             _In_  IUnknown *punkDeviceFinderCallback,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plFindData);
+            _Out_  LONG *plFindData);
         
         DECLSPEC_XFGVIRT(IUPnPDeviceFinder, StartAsyncFind)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *StartAsyncFind )( 
@@ -567,7 +567,7 @@ EXTERN_C const IID IID_IUPnPDeviceFinder;
             /* [annotation][in] */ 
             _In_  BSTR bstrUDN,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevice **pDevice);
+            _Out_  IUPnPDevice **pDevice);
         
         END_INTERFACE
     } IUPnPDeviceFinderVtbl;
@@ -956,17 +956,17 @@ EXTERN_C const IID IID_IUPnPServices;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][hidden][restricted][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPUNKNOWN *ppunk) = 0;
+            _Out_  LPUNKNOWN *ppunk) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  BSTR bstrServiceId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPService **ppService) = 0;
+            _Out_  IUPnPService **ppService) = 0;
         
     };
     
@@ -1046,13 +1046,13 @@ EXTERN_C const IID IID_IUPnPServices;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IUPnPServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(IUPnPServices, get__NewEnum)
         /* [helpstring][hidden][restricted][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IUPnPServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPUNKNOWN *ppunk);
+            _Out_  LPUNKNOWN *ppunk);
         
         DECLSPEC_XFGVIRT(IUPnPServices, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -1060,7 +1060,7 @@ EXTERN_C const IID IID_IUPnPServices;
             /* [annotation][in] */ 
             _In_  BSTR bstrServiceId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPService **ppService);
+            _Out_  IUPnPService **ppService);
         
         END_INTERFACE
     } IUPnPServicesVtbl;
@@ -1137,7 +1137,7 @@ EXTERN_C const IID IID_IUPnPService;
             /* [annotation][in] */ 
             _In_  BSTR bstrVariableName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue) = 0;
+            _Out_  VARIANT *pValue) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE InvokeAction( 
             /* [annotation][in] */ 
@@ -1147,11 +1147,11 @@ EXTERN_C const IID IID_IUPnPService;
             /* [annotation][out][in] */ 
             _Inout_  VARIANT *pvOutActionArgs,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvRetVal) = 0;
+            _Out_  VARIANT *pvRetVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ServiceTypeIdentifier( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddCallback( 
             /* [annotation][in] */ 
@@ -1159,11 +1159,11 @@ EXTERN_C const IID IID_IUPnPService;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrId) = 0;
+            _Out_  BSTR *pbstrId) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LastTransportStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plValue) = 0;
+            _Out_  long *plValue) = 0;
         
     };
     
@@ -1245,7 +1245,7 @@ EXTERN_C const IID IID_IUPnPService;
             /* [annotation][in] */ 
             _In_  BSTR bstrVariableName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IUPnPService, InvokeAction)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *InvokeAction )( 
@@ -1257,13 +1257,13 @@ EXTERN_C const IID IID_IUPnPService;
             /* [annotation][out][in] */ 
             _Inout_  VARIANT *pvOutActionArgs,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvRetVal);
+            _Out_  VARIANT *pvRetVal);
         
         DECLSPEC_XFGVIRT(IUPnPService, get_ServiceTypeIdentifier)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceTypeIdentifier )( 
             __RPC__in IUPnPService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IUPnPService, AddCallback)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddCallback )( 
@@ -1275,13 +1275,13 @@ EXTERN_C const IID IID_IUPnPService;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IUPnPService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrId);
+            _Out_  BSTR *pbstrId);
         
         DECLSPEC_XFGVIRT(IUPnPService, get_LastTransportStatus)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastTransportStatus )( 
             __RPC__in IUPnPService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plValue);
+            _Out_  long *plValue);
         
         END_INTERFACE
     } IUPnPServiceVtbl;
@@ -1986,17 +1986,17 @@ EXTERN_C const IID IID_IUPnPDevices;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][hidden][restricted][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPUNKNOWN *ppunk) = 0;
+            _Out_  LPUNKNOWN *ppunk) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  BSTR bstrUDN,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevice **ppDevice) = 0;
+            _Out_  IUPnPDevice **ppDevice) = 0;
         
     };
     
@@ -2076,13 +2076,13 @@ EXTERN_C const IID IID_IUPnPDevices;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IUPnPDevices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(IUPnPDevices, get__NewEnum)
         /* [helpstring][hidden][restricted][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IUPnPDevices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPUNKNOWN *ppunk);
+            _Out_  LPUNKNOWN *ppunk);
         
         DECLSPEC_XFGVIRT(IUPnPDevices, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -2090,7 +2090,7 @@ EXTERN_C const IID IID_IUPnPDevices;
             /* [annotation][in] */ 
             _In_  BSTR bstrUDN,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevice **ppDevice);
+            _Out_  IUPnPDevice **ppDevice);
         
         END_INTERFACE
     } IUPnPDevicesVtbl;
@@ -2165,71 +2165,71 @@ EXTERN_C const IID IID_IUPnPDevice;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_IsRootDevice( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvarb) = 0;
+            _Out_  VARIANT_BOOL *pvarb) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RootDevice( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevice **ppudRootDevice) = 0;
+            _Out_  IUPnPDevice **ppudRootDevice) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ParentDevice( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevice **ppudDeviceParent) = 0;
+            _Out_  IUPnPDevice **ppudDeviceParent) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_HasChildren( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvarb) = 0;
+            _Out_  VARIANT_BOOL *pvarb) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Children( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevices **ppudChildren) = 0;
+            _Out_  IUPnPDevices **ppudChildren) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UniqueDeviceName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr) = 0;
+            _Out_  BSTR *pbstr) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FriendlyName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr) = 0;
+            _Out_  BSTR *pbstr) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr) = 0;
+            _Out_  BSTR *pbstr) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PresentationURL( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr) = 0;
+            _Out_  BSTR *pbstr) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ManufacturerName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr) = 0;
+            _Out_  BSTR *pbstr) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ManufacturerURL( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr) = 0;
+            _Out_  BSTR *pbstr) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ModelName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr) = 0;
+            _Out_  BSTR *pbstr) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ModelNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr) = 0;
+            _Out_  BSTR *pbstr) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr) = 0;
+            _Out_  BSTR *pbstr) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ModelURL( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr) = 0;
+            _Out_  BSTR *pbstr) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UPC( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr) = 0;
+            _Out_  BSTR *pbstr) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SerialNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr) = 0;
+            _Out_  BSTR *pbstr) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IconURL( 
             /* [annotation][in] */ 
@@ -2241,11 +2241,11 @@ EXTERN_C const IID IID_IUPnPDevice;
             /* [annotation][in] */ 
             _In_  LONG lBitDepth,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrIconURL) = 0;
+            _Out_  BSTR *pbstrIconURL) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Services( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPServices **ppusServices) = 0;
+            _Out_  IUPnPServices **ppusServices) = 0;
         
     };
     
@@ -2325,103 +2325,103 @@ EXTERN_C const IID IID_IUPnPDevice;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsRootDevice )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvarb);
+            _Out_  VARIANT_BOOL *pvarb);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_RootDevice)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RootDevice )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevice **ppudRootDevice);
+            _Out_  IUPnPDevice **ppudRootDevice);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_ParentDevice)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ParentDevice )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevice **ppudDeviceParent);
+            _Out_  IUPnPDevice **ppudDeviceParent);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_HasChildren)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_HasChildren )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvarb);
+            _Out_  VARIANT_BOOL *pvarb);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_Children)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Children )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevices **ppudChildren);
+            _Out_  IUPnPDevices **ppudChildren);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_UniqueDeviceName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UniqueDeviceName )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr);
+            _Out_  BSTR *pbstr);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_FriendlyName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr);
+            _Out_  BSTR *pbstr);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_Type)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr);
+            _Out_  BSTR *pbstr);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_PresentationURL)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PresentationURL )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr);
+            _Out_  BSTR *pbstr);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_ManufacturerName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ManufacturerName )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr);
+            _Out_  BSTR *pbstr);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_ManufacturerURL)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ManufacturerURL )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr);
+            _Out_  BSTR *pbstr);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_ModelName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModelName )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr);
+            _Out_  BSTR *pbstr);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_ModelNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModelNumber )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr);
+            _Out_  BSTR *pbstr);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr);
+            _Out_  BSTR *pbstr);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_ModelURL)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModelURL )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr);
+            _Out_  BSTR *pbstr);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_UPC)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UPC )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr);
+            _Out_  BSTR *pbstr);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_SerialNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SerialNumber )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstr);
+            _Out_  BSTR *pbstr);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, IconURL)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IconURL )( 
@@ -2435,13 +2435,13 @@ EXTERN_C const IID IID_IUPnPDevice;
             /* [annotation][in] */ 
             _In_  LONG lBitDepth,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrIconURL);
+            _Out_  BSTR *pbstrIconURL);
         
         DECLSPEC_XFGVIRT(IUPnPDevice, get_Services)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Services )( 
             __RPC__in IUPnPDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPServices **ppusServices);
+            _Out_  IUPnPServices **ppusServices);
         
         END_INTERFACE
     } IUPnPDeviceVtbl;
@@ -2564,7 +2564,7 @@ EXTERN_C const IID IID_IUPnPDeviceDocumentAccess;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetDocumentURL( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDocument) = 0;
+            _Out_  BSTR *pbstrDocument) = 0;
         
     };
     
@@ -2595,7 +2595,7 @@ EXTERN_C const IID IID_IUPnPDeviceDocumentAccess;
         HRESULT ( STDMETHODCALLTYPE *GetDocumentURL )( 
             __RPC__in IUPnPDeviceDocumentAccess * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDocument);
+            _Out_  BSTR *pbstrDocument);
         
         END_INTERFACE
     } IUPnPDeviceDocumentAccessVtbl;
@@ -2651,7 +2651,7 @@ EXTERN_C const IID IID_IUPnPDeviceDocumentAccessEx;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetDocument( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDocument) = 0;
+            _Out_  BSTR *pbstrDocument) = 0;
         
     };
     
@@ -2682,7 +2682,7 @@ EXTERN_C const IID IID_IUPnPDeviceDocumentAccessEx;
         HRESULT ( STDMETHODCALLTYPE *GetDocument )( 
             __RPC__in IUPnPDeviceDocumentAccessEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDocument);
+            _Out_  BSTR *pbstrDocument);
         
         END_INTERFACE
     } IUPnPDeviceDocumentAccessExVtbl;
@@ -2738,7 +2738,7 @@ EXTERN_C const IID IID_IUPnPDescriptionDocument;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ReadyState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plReadyState) = 0;
+            _Out_  LONG *plReadyState) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Load( 
             /* [annotation][in] */ 
@@ -2752,19 +2752,19 @@ EXTERN_C const IID IID_IUPnPDescriptionDocument;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LoadResult( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *phrError) = 0;
+            _Out_  long *phrError) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Abort( void) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RootDevice( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevice **ppudRootDevice) = 0;
+            _Out_  IUPnPDevice **ppudRootDevice) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeviceByUDN( 
             /* [annotation][in] */ 
             _In_  BSTR bstrUDN,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevice **ppudDevice) = 0;
+            _Out_  IUPnPDevice **ppudDevice) = 0;
         
     };
     
@@ -2844,7 +2844,7 @@ EXTERN_C const IID IID_IUPnPDescriptionDocument;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReadyState )( 
             __RPC__in IUPnPDescriptionDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plReadyState);
+            _Out_  LONG *plReadyState);
         
         DECLSPEC_XFGVIRT(IUPnPDescriptionDocument, Load)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Load )( 
@@ -2864,7 +2864,7 @@ EXTERN_C const IID IID_IUPnPDescriptionDocument;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LoadResult )( 
             __RPC__in IUPnPDescriptionDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *phrError);
+            _Out_  long *phrError);
         
         DECLSPEC_XFGVIRT(IUPnPDescriptionDocument, Abort)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Abort )( 
@@ -2874,7 +2874,7 @@ EXTERN_C const IID IID_IUPnPDescriptionDocument;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RootDevice )( 
             __RPC__in IUPnPDescriptionDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevice **ppudRootDevice);
+            _Out_  IUPnPDevice **ppudRootDevice);
         
         DECLSPEC_XFGVIRT(IUPnPDescriptionDocument, DeviceByUDN)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeviceByUDN )( 
@@ -2882,7 +2882,7 @@ EXTERN_C const IID IID_IUPnPDescriptionDocument;
             /* [annotation][in] */ 
             _In_  BSTR bstrUDN,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUPnPDevice **ppudDevice);
+            _Out_  IUPnPDevice **ppudDevice);
         
         END_INTERFACE
     } IUPnPDescriptionDocumentVtbl;

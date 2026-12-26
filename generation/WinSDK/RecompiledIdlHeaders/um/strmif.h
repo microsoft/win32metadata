@@ -11296,10 +11296,10 @@ EXTERN_C const IID IID_IAMBufferNegotiation;
 /* [local] */ 
 
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)
@@ -19364,7 +19364,8 @@ EXTERN_C const IID IID_IAMDecoderCaps;
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE GetDecoderCaps( 
-            /* [in] */ DWORD dwCapIndex,
+            /* [annotation][in] */ 
+            _In_  DWORD dwCapIndex,
             /* [annotation][out] */ 
             _Out_  DWORD *lpdwCap) = 0;
         
@@ -19396,7 +19397,8 @@ EXTERN_C const IID IID_IAMDecoderCaps;
         DECLSPEC_XFGVIRT(IAMDecoderCaps, GetDecoderCaps)
         HRESULT ( STDMETHODCALLTYPE *GetDecoderCaps )( 
             IAMDecoderCaps * This,
-            /* [in] */ DWORD dwCapIndex,
+            /* [annotation][in] */ 
+            _In_  DWORD dwCapIndex,
             /* [annotation][out] */ 
             _Out_  DWORD *lpdwCap);
         

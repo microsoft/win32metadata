@@ -184,7 +184,7 @@ EXTERN_C const IID IID_IXpsOMPackageWriter3D;
         HRESULT ( STDMETHODCALLTYPE *IsClosed )( 
             IXpsOMPackageWriter3D * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isClosed);
+            _Out_  BOOL *isClosed);
         
         DECLSPEC_XFGVIRT(IXpsOMPackageWriter3D, AddModelTexture)
         HRESULT ( STDMETHODCALLTYPE *AddModelTexture )( 
@@ -283,11 +283,11 @@ EXTERN_C const IID IID_IXpsDocumentPackageTarget3D;
             /* [annotation][in] */ 
             _In_  IStream *modelData,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackageWriter3D **packageWriter) = 0;
+            _Out_  IXpsOMPackageWriter3D **packageWriter) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetXpsOMFactory( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMObjectFactory **xpsFactory) = 0;
+            _Out_  IXpsOMObjectFactory **xpsFactory) = 0;
         
     };
     
@@ -326,13 +326,13 @@ EXTERN_C const IID IID_IXpsDocumentPackageTarget3D;
             /* [annotation][in] */ 
             _In_  IStream *modelData,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackageWriter3D **packageWriter);
+            _Out_  IXpsOMPackageWriter3D **packageWriter);
         
         DECLSPEC_XFGVIRT(IXpsDocumentPackageTarget3D, GetXpsOMFactory)
         HRESULT ( STDMETHODCALLTYPE *GetXpsOMFactory )( 
             IXpsDocumentPackageTarget3D * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMObjectFactory **xpsFactory);
+            _Out_  IXpsOMObjectFactory **xpsFactory);
         
         END_INTERFACE
     } IXpsDocumentPackageTarget3DVtbl;

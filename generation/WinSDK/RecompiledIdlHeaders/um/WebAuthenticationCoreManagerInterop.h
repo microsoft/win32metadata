@@ -98,7 +98,7 @@ EXTERN_C const IID IID_IWebAuthenticationCoreManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncInfo) = 0;
+            _COM_Outptr_  void **asyncInfo) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestTokenWithWebAccountForWindowAsync( 
             /* [annotation][in] */ 
@@ -110,7 +110,7 @@ EXTERN_C const IID IID_IWebAuthenticationCoreManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncInfo) = 0;
+            _COM_Outptr_  void **asyncInfo) = 0;
         
     };
     
@@ -163,7 +163,7 @@ EXTERN_C const IID IID_IWebAuthenticationCoreManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncInfo);
+            _COM_Outptr_  void **asyncInfo);
         
         DECLSPEC_XFGVIRT(IWebAuthenticationCoreManagerInterop, RequestTokenWithWebAccountForWindowAsync)
         HRESULT ( STDMETHODCALLTYPE *RequestTokenWithWebAccountForWindowAsync )( 
@@ -177,7 +177,7 @@ EXTERN_C const IID IID_IWebAuthenticationCoreManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncInfo);
+            _COM_Outptr_  void **asyncInfo);
         
         END_INTERFACE
     } IWebAuthenticationCoreManagerInteropVtbl;

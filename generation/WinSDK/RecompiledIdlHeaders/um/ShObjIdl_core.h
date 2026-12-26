@@ -4198,7 +4198,7 @@ EXTERN_C const IID IID_IFileSyncMergeHandler;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR serverFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  MERGE_UPDATE_STATUS *updateStatus) = 0;
+            _Out_  MERGE_UPDATE_STATUS *updateStatus) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ShowResolveConflictUIAsync( 
             /* [annotation][in] */ 
@@ -4239,7 +4239,7 @@ EXTERN_C const IID IID_IFileSyncMergeHandler;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR serverFilePath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  MERGE_UPDATE_STATUS *updateStatus);
+            _Out_  MERGE_UPDATE_STATUS *updateStatus);
         
         DECLSPEC_XFGVIRT(IFileSyncMergeHandler, ShowResolveConflictUIAsync)
         HRESULT ( STDMETHODCALLTYPE *ShowResolveConflictUIAsync )( 
@@ -32876,7 +32876,7 @@ EXTERN_C const IID IID_IDataTransferManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **dataTransferManager) = 0;
+            _COM_Outptr_  void **dataTransferManager) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ShowShareUIForWindow( 
             /* [annotation][in] */ 
@@ -32915,7 +32915,7 @@ EXTERN_C const IID IID_IDataTransferManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **dataTransferManager);
+            _COM_Outptr_  void **dataTransferManager);
         
         DECLSPEC_XFGVIRT(IDataTransferManagerInterop, ShowShareUIForWindow)
         HRESULT ( STDMETHODCALLTYPE *ShowShareUIForWindow )( 

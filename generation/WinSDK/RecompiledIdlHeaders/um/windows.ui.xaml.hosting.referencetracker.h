@@ -108,8 +108,8 @@ extern "C"{
 /* [local] */ 
 
 #pragma warning(push)
-#pragma warning(disable:4668) 
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4668)
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #if (NTDDI_VERSION >= NTDDI_WIN8)
@@ -851,7 +851,7 @@ EXTERN_C const IID IID_ITrackerOwner;
     public:
         virtual HRESULT STDMETHODCALLTYPE CreateTrackerHandle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TrackerHandle *returnValue) = 0;
+            _Out_  TrackerHandle *returnValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DeleteTrackerHandle( 
             /* [annotation][in] */ 
@@ -867,7 +867,7 @@ EXTERN_C const IID IID_ITrackerOwner;
             /* [annotation][in] */ 
             _In_  TrackerHandle handle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **returnValue) = 0;
+            _Out_  IUnknown **returnValue) = 0;
         
     };
     
@@ -898,7 +898,7 @@ EXTERN_C const IID IID_ITrackerOwner;
         HRESULT ( STDMETHODCALLTYPE *CreateTrackerHandle )( 
             ITrackerOwner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TrackerHandle *returnValue);
+            _Out_  TrackerHandle *returnValue);
         
         DECLSPEC_XFGVIRT(ITrackerOwner, DeleteTrackerHandle)
         HRESULT ( STDMETHODCALLTYPE *DeleteTrackerHandle )( 
@@ -920,7 +920,7 @@ EXTERN_C const IID IID_ITrackerOwner;
             /* [annotation][in] */ 
             _In_  TrackerHandle handle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **returnValue);
+            _Out_  IUnknown **returnValue);
         
         END_INTERFACE
     } ITrackerOwnerVtbl;

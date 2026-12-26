@@ -166,15 +166,15 @@ EXTERN_C const IID IID_IUPnPNAT;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StaticPortMappingCollection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStaticPortMappingCollection **ppSPMs) = 0;
+            _Out_  IStaticPortMappingCollection **ppSPMs) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DynamicPortMappingCollection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDynamicPortMappingCollection **ppDPMs) = 0;
+            _Out_  IDynamicPortMappingCollection **ppDPMs) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NATEventManager( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INATEventManager **ppNEM) = 0;
+            _Out_  INATEventManager **ppNEM) = 0;
         
     };
     
@@ -254,19 +254,19 @@ EXTERN_C const IID IID_IUPnPNAT;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StaticPortMappingCollection )( 
             __RPC__in IUPnPNAT * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStaticPortMappingCollection **ppSPMs);
+            _Out_  IStaticPortMappingCollection **ppSPMs);
         
         DECLSPEC_XFGVIRT(IUPnPNAT, get_DynamicPortMappingCollection)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DynamicPortMappingCollection )( 
             __RPC__in IUPnPNAT * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDynamicPortMappingCollection **ppDPMs);
+            _Out_  IDynamicPortMappingCollection **ppDPMs);
         
         DECLSPEC_XFGVIRT(IUPnPNAT, get_NATEventManager)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NATEventManager )( 
             __RPC__in IUPnPNAT * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INATEventManager **ppNEM);
+            _Out_  INATEventManager **ppNEM);
         
         END_INTERFACE
     } IUPnPNATVtbl;
@@ -677,7 +677,7 @@ EXTERN_C const IID IID_IDynamicPortMappingCollection;
     public:
         virtual /* [restricted][hidden][helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pVal) = 0;
+            _Out_  IUnknown **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
@@ -687,11 +687,11 @@ EXTERN_C const IID IID_IDynamicPortMappingCollection;
             /* [annotation][in] */ 
             _In_  BSTR bstrProtocol,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDynamicPortMapping **ppDPM) = 0;
+            _Out_  IDynamicPortMapping **ppDPM) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -719,7 +719,7 @@ EXTERN_C const IID IID_IDynamicPortMappingCollection;
             /* [annotation][in] */ 
             _In_  long lLeaseDuration,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDynamicPortMapping **ppDPM) = 0;
+            _Out_  IDynamicPortMapping **ppDPM) = 0;
         
     };
     
@@ -799,7 +799,7 @@ EXTERN_C const IID IID_IDynamicPortMappingCollection;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IDynamicPortMappingCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pVal);
+            _Out_  IUnknown **pVal);
         
         DECLSPEC_XFGVIRT(IDynamicPortMappingCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -811,13 +811,13 @@ EXTERN_C const IID IID_IDynamicPortMappingCollection;
             /* [annotation][in] */ 
             _In_  BSTR bstrProtocol,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDynamicPortMapping **ppDPM);
+            _Out_  IDynamicPortMapping **ppDPM);
         
         DECLSPEC_XFGVIRT(IDynamicPortMappingCollection, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IDynamicPortMappingCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IDynamicPortMappingCollection, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -849,7 +849,7 @@ EXTERN_C const IID IID_IDynamicPortMappingCollection;
             /* [annotation][in] */ 
             _In_  long lLeaseDuration,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDynamicPortMapping **ppDPM);
+            _Out_  IDynamicPortMapping **ppDPM);
         
         END_INTERFACE
     } IDynamicPortMappingCollectionVtbl;
@@ -930,45 +930,45 @@ EXTERN_C const IID IID_IDynamicPortMapping;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ExternalIPAddress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RemoteHost( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ExternalPort( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Protocol( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InternalPort( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InternalClient( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LeaseDuration( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RenewLease( 
             /* [annotation][in] */ 
             _In_  long lLeaseDurationDesired,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pLeaseDurationReturned) = 0;
+            _Out_  long *pLeaseDurationReturned) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EditInternalClient( 
             /* [annotation][in] */ 
@@ -1064,55 +1064,55 @@ EXTERN_C const IID IID_IDynamicPortMapping;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExternalIPAddress )( 
             __RPC__in IDynamicPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IDynamicPortMapping, get_RemoteHost)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteHost )( 
             __RPC__in IDynamicPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IDynamicPortMapping, get_ExternalPort)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExternalPort )( 
             __RPC__in IDynamicPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IDynamicPortMapping, get_Protocol)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Protocol )( 
             __RPC__in IDynamicPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IDynamicPortMapping, get_InternalPort)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InternalPort )( 
             __RPC__in IDynamicPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IDynamicPortMapping, get_InternalClient)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InternalClient )( 
             __RPC__in IDynamicPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IDynamicPortMapping, get_Enabled)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in IDynamicPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IDynamicPortMapping, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IDynamicPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IDynamicPortMapping, get_LeaseDuration)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LeaseDuration )( 
             __RPC__in IDynamicPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IDynamicPortMapping, RenewLease)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RenewLease )( 
@@ -1120,7 +1120,7 @@ EXTERN_C const IID IID_IDynamicPortMapping;
             /* [annotation][in] */ 
             _In_  long lLeaseDurationDesired,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pLeaseDurationReturned);
+            _Out_  long *pLeaseDurationReturned);
         
         DECLSPEC_XFGVIRT(IDynamicPortMapping, EditInternalClient)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EditInternalClient )( 
@@ -1252,7 +1252,7 @@ EXTERN_C const IID IID_IStaticPortMappingCollection;
     public:
         virtual /* [restricted][hidden][helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pVal) = 0;
+            _Out_  IUnknown **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
@@ -1260,11 +1260,11 @@ EXTERN_C const IID IID_IStaticPortMappingCollection;
             /* [annotation][in] */ 
             _In_  BSTR bstrProtocol,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStaticPortMapping **ppSPM) = 0;
+            _Out_  IStaticPortMapping **ppSPM) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -1286,7 +1286,7 @@ EXTERN_C const IID IID_IStaticPortMappingCollection;
             /* [annotation][in] */ 
             _In_  BSTR bstrDescription,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStaticPortMapping **ppSPM) = 0;
+            _Out_  IStaticPortMapping **ppSPM) = 0;
         
     };
     
@@ -1366,7 +1366,7 @@ EXTERN_C const IID IID_IStaticPortMappingCollection;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IStaticPortMappingCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pVal);
+            _Out_  IUnknown **pVal);
         
         DECLSPEC_XFGVIRT(IStaticPortMappingCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -1376,13 +1376,13 @@ EXTERN_C const IID IID_IStaticPortMappingCollection;
             /* [annotation][in] */ 
             _In_  BSTR bstrProtocol,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStaticPortMapping **ppSPM);
+            _Out_  IStaticPortMapping **ppSPM);
         
         DECLSPEC_XFGVIRT(IStaticPortMappingCollection, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IStaticPortMappingCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IStaticPortMappingCollection, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -1408,7 +1408,7 @@ EXTERN_C const IID IID_IStaticPortMappingCollection;
             /* [annotation][in] */ 
             _In_  BSTR bstrDescription,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStaticPortMapping **ppSPM);
+            _Out_  IStaticPortMapping **ppSPM);
         
         END_INTERFACE
     } IStaticPortMappingCollectionVtbl;
@@ -1489,31 +1489,31 @@ EXTERN_C const IID IID_IStaticPortMapping;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ExternalIPAddress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ExternalPort( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InternalPort( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Protocol( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InternalClient( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EditInternalClient( 
             /* [annotation][in] */ 
@@ -1609,43 +1609,43 @@ EXTERN_C const IID IID_IStaticPortMapping;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExternalIPAddress )( 
             __RPC__in IStaticPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IStaticPortMapping, get_ExternalPort)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExternalPort )( 
             __RPC__in IStaticPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IStaticPortMapping, get_InternalPort)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InternalPort )( 
             __RPC__in IStaticPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IStaticPortMapping, get_Protocol)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Protocol )( 
             __RPC__in IStaticPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IStaticPortMapping, get_InternalClient)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InternalClient )( 
             __RPC__in IStaticPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IStaticPortMapping, get_Enabled)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in IStaticPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IStaticPortMapping, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IStaticPortMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IStaticPortMapping, EditInternalClient)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EditInternalClient )( 

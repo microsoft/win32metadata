@@ -438,11 +438,11 @@ EXTERN_C const IID IID_IBootOptions;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BootImage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **pVal) = 0;
+            _Out_  IStream **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Manufacturer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Manufacturer( 
             /* [annotation][in] */ 
@@ -450,7 +450,7 @@ EXTERN_C const IID IID_IBootOptions;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlatformId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PlatformId *pVal) = 0;
+            _Out_  PlatformId *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PlatformId( 
             /* [annotation][in] */ 
@@ -458,7 +458,7 @@ EXTERN_C const IID IID_IBootOptions;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Emulation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  EmulationType *pVal) = 0;
+            _Out_  EmulationType *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Emulation( 
             /* [annotation][in] */ 
@@ -466,7 +466,7 @@ EXTERN_C const IID IID_IBootOptions;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ImageSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pVal) = 0;
+            _Out_  ULONG *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AssignBootImage( 
             /* [annotation][in] */ 
@@ -550,13 +550,13 @@ EXTERN_C const IID IID_IBootOptions;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BootImage )( 
             __RPC__in IBootOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **pVal);
+            _Out_  IStream **pVal);
         
         DECLSPEC_XFGVIRT(IBootOptions, get_Manufacturer)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Manufacturer )( 
             __RPC__in IBootOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IBootOptions, put_Manufacturer)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Manufacturer )( 
@@ -568,7 +568,7 @@ EXTERN_C const IID IID_IBootOptions;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlatformId )( 
             __RPC__in IBootOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PlatformId *pVal);
+            _Out_  PlatformId *pVal);
         
         DECLSPEC_XFGVIRT(IBootOptions, put_PlatformId)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PlatformId )( 
@@ -580,7 +580,7 @@ EXTERN_C const IID IID_IBootOptions;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Emulation )( 
             __RPC__in IBootOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  EmulationType *pVal);
+            _Out_  EmulationType *pVal);
         
         DECLSPEC_XFGVIRT(IBootOptions, put_Emulation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Emulation )( 
@@ -592,7 +592,7 @@ EXTERN_C const IID IID_IBootOptions;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ImageSize )( 
             __RPC__in IBootOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pVal);
+            _Out_  ULONG *pVal);
         
         DECLSPEC_XFGVIRT(IBootOptions, AssignBootImage)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AssignBootImage )( 
@@ -691,19 +691,19 @@ EXTERN_C const IID IID_IProgressItem;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *desc) = 0;
+            _Out_  BSTR *desc) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FirstBlock( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *block) = 0;
+            _Out_  ULONG *block) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LastBlock( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *block) = 0;
+            _Out_  ULONG *block) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BlockCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *blocks) = 0;
+            _Out_  ULONG *blocks) = 0;
         
     };
     
@@ -783,25 +783,25 @@ EXTERN_C const IID IID_IProgressItem;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IProgressItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *desc);
+            _Out_  BSTR *desc);
         
         DECLSPEC_XFGVIRT(IProgressItem, get_FirstBlock)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FirstBlock )( 
             __RPC__in IProgressItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *block);
+            _Out_  ULONG *block);
         
         DECLSPEC_XFGVIRT(IProgressItem, get_LastBlock)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastBlock )( 
             __RPC__in IProgressItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *block);
+            _Out_  ULONG *block);
         
         DECLSPEC_XFGVIRT(IProgressItem, get_BlockCount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockCount )( 
             __RPC__in IProgressItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *blocks);
+            _Out_  ULONG *blocks);
         
         END_INTERFACE
     } IProgressItemVtbl;
@@ -1025,33 +1025,33 @@ EXTERN_C const IID IID_IProgressItems;
     public:
         virtual /* [helpstring][restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **NewEnum) = 0;
+            _Out_  IEnumVARIANT **NewEnum) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IProgressItem **item) = 0;
+            _Out_  IProgressItem **item) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count) = 0;
+            _Out_  long *Count) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ProgressItemFromBlock( 
             /* [annotation][in] */ 
             _In_  ULONG block,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IProgressItem **item) = 0;
+            _Out_  IProgressItem **item) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ProgressItemFromDescription( 
             /* [annotation][in] */ 
             _In_  BSTR description,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IProgressItem **item) = 0;
+            _Out_  IProgressItem **item) = 0;
         
         virtual /* [helpstring][restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get_EnumProgressItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumProgressItems **NewEnum) = 0;
+            _Out_  IEnumProgressItems **NewEnum) = 0;
         
     };
     
@@ -1131,7 +1131,7 @@ EXTERN_C const IID IID_IProgressItems;
         /* [helpstring][restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IProgressItems * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **NewEnum);
+            _Out_  IEnumVARIANT **NewEnum);
         
         DECLSPEC_XFGVIRT(IProgressItems, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -1139,13 +1139,13 @@ EXTERN_C const IID IID_IProgressItems;
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IProgressItem **item);
+            _Out_  IProgressItem **item);
         
         DECLSPEC_XFGVIRT(IProgressItems, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IProgressItems * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count);
+            _Out_  long *Count);
         
         DECLSPEC_XFGVIRT(IProgressItems, ProgressItemFromBlock)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ProgressItemFromBlock )( 
@@ -1153,7 +1153,7 @@ EXTERN_C const IID IID_IProgressItems;
             /* [annotation][in] */ 
             _In_  ULONG block,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IProgressItem **item);
+            _Out_  IProgressItem **item);
         
         DECLSPEC_XFGVIRT(IProgressItems, ProgressItemFromDescription)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ProgressItemFromDescription )( 
@@ -1161,13 +1161,13 @@ EXTERN_C const IID IID_IProgressItems;
             /* [annotation][in] */ 
             _In_  BSTR description,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IProgressItem **item);
+            _Out_  IProgressItem **item);
         
         DECLSPEC_XFGVIRT(IProgressItems, get_EnumProgressItems)
         /* [helpstring][restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnumProgressItems )( 
             __RPC__in IProgressItems * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumProgressItems **NewEnum);
+            _Out_  IEnumProgressItems **NewEnum);
         
         END_INTERFACE
     } IProgressItemsVtbl;
@@ -1251,23 +1251,23 @@ EXTERN_C const IID IID_IFileSystemImageResult;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ImageStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **pVal) = 0;
+            _Out_  IStream **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ProgressItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IProgressItems **pVal) = 0;
+            _Out_  IProgressItems **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TotalBlocks( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal) = 0;
+            _Out_  LONG *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BlockSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal) = 0;
+            _Out_  LONG *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DiscId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
     };
     
@@ -1347,31 +1347,31 @@ EXTERN_C const IID IID_IFileSystemImageResult;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ImageStream )( 
             __RPC__in IFileSystemImageResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **pVal);
+            _Out_  IStream **pVal);
         
         DECLSPEC_XFGVIRT(IFileSystemImageResult, get_ProgressItems)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgressItems )( 
             __RPC__in IFileSystemImageResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IProgressItems **pVal);
+            _Out_  IProgressItems **pVal);
         
         DECLSPEC_XFGVIRT(IFileSystemImageResult, get_TotalBlocks)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TotalBlocks )( 
             __RPC__in IFileSystemImageResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IFileSystemImageResult, get_BlockSize)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockSize )( 
             __RPC__in IFileSystemImageResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IFileSystemImageResult, get_DiscId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DiscId )( 
             __RPC__in IFileSystemImageResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         END_INTERFACE
     } IFileSystemImageResultVtbl;
@@ -1531,31 +1531,31 @@ EXTERN_C const IID IID_IFileSystemImageResult2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ImageStream )( 
             __RPC__in IFileSystemImageResult2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **pVal);
+            _Out_  IStream **pVal);
         
         DECLSPEC_XFGVIRT(IFileSystemImageResult, get_ProgressItems)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgressItems )( 
             __RPC__in IFileSystemImageResult2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IProgressItems **pVal);
+            _Out_  IProgressItems **pVal);
         
         DECLSPEC_XFGVIRT(IFileSystemImageResult, get_TotalBlocks)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TotalBlocks )( 
             __RPC__in IFileSystemImageResult2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IFileSystemImageResult, get_BlockSize)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockSize )( 
             __RPC__in IFileSystemImageResult2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IFileSystemImageResult, get_DiscId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DiscId )( 
             __RPC__in IFileSystemImageResult2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFileSystemImageResult2, get_ModifiedBlocks)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModifiedBlocks )( 
@@ -1645,15 +1645,15 @@ EXTERN_C const IID IID_IFsiItem;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FullPath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CreationTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal) = 0;
+            _Out_  DATE *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CreationTime( 
             /* [annotation][in] */ 
@@ -1661,7 +1661,7 @@ EXTERN_C const IID IID_IFsiItem;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LastAccessedTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal) = 0;
+            _Out_  DATE *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LastAccessedTime( 
             /* [annotation][in] */ 
@@ -1669,7 +1669,7 @@ EXTERN_C const IID IID_IFsiItem;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LastModifiedTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal) = 0;
+            _Out_  DATE *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LastModifiedTime( 
             /* [annotation][in] */ 
@@ -1677,7 +1677,7 @@ EXTERN_C const IID IID_IFsiItem;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_IsHidden( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_IsHidden( 
             /* [annotation][in] */ 
@@ -1687,13 +1687,13 @@ EXTERN_C const IID IID_IFsiItem;
             /* [annotation][in] */ 
             _In_  FsiFileSystems fileSystem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE FileSystemPath( 
             /* [annotation][in] */ 
             _In_  FsiFileSystems fileSystem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
     };
     
@@ -1773,19 +1773,19 @@ EXTERN_C const IID IID_IFsiItem;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsiItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, get_FullPath)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FullPath )( 
             __RPC__in IFsiItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, get_CreationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CreationTime )( 
             __RPC__in IFsiItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_CreationTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CreationTime )( 
@@ -1797,7 +1797,7 @@ EXTERN_C const IID IID_IFsiItem;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastAccessedTime )( 
             __RPC__in IFsiItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_LastAccessedTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LastAccessedTime )( 
@@ -1809,7 +1809,7 @@ EXTERN_C const IID IID_IFsiItem;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastModifiedTime )( 
             __RPC__in IFsiItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_LastModifiedTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LastModifiedTime )( 
@@ -1821,7 +1821,7 @@ EXTERN_C const IID IID_IFsiItem;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IFsiItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_IsHidden)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -1835,7 +1835,7 @@ EXTERN_C const IID IID_IFsiItem;
             /* [annotation][in] */ 
             _In_  FsiFileSystems fileSystem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, FileSystemPath)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *FileSystemPath )( 
@@ -1843,7 +1843,7 @@ EXTERN_C const IID IID_IFsiItem;
             /* [annotation][in] */ 
             _In_  FsiFileSystems fileSystem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         END_INTERFACE
     } IFsiItemVtbl;
@@ -2091,19 +2091,19 @@ EXTERN_C const IID IID_IFsiFileItem;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DataSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONGLONG *pVal) = 0;
+            _Out_  LONGLONG *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DataSize32BitLow( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal) = 0;
+            _Out_  LONG *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DataSize32BitHigh( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal) = 0;
+            _Out_  LONG *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Data( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **pVal) = 0;
+            _Out_  IStream **pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Data( 
             /* [annotation][in] */ 
@@ -2187,19 +2187,19 @@ EXTERN_C const IID IID_IFsiFileItem;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsiFileItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, get_FullPath)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FullPath )( 
             __RPC__in IFsiFileItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, get_CreationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CreationTime )( 
             __RPC__in IFsiFileItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_CreationTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CreationTime )( 
@@ -2211,7 +2211,7 @@ EXTERN_C const IID IID_IFsiFileItem;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastAccessedTime )( 
             __RPC__in IFsiFileItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_LastAccessedTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LastAccessedTime )( 
@@ -2223,7 +2223,7 @@ EXTERN_C const IID IID_IFsiFileItem;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastModifiedTime )( 
             __RPC__in IFsiFileItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_LastModifiedTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LastModifiedTime )( 
@@ -2235,7 +2235,7 @@ EXTERN_C const IID IID_IFsiFileItem;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IFsiFileItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_IsHidden)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -2249,7 +2249,7 @@ EXTERN_C const IID IID_IFsiFileItem;
             /* [annotation][in] */ 
             _In_  FsiFileSystems fileSystem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, FileSystemPath)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *FileSystemPath )( 
@@ -2257,31 +2257,31 @@ EXTERN_C const IID IID_IFsiFileItem;
             /* [annotation][in] */ 
             _In_  FsiFileSystems fileSystem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiFileItem, get_DataSize)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataSize )( 
             __RPC__in IFsiFileItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONGLONG *pVal);
+            _Out_  LONGLONG *pVal);
         
         DECLSPEC_XFGVIRT(IFsiFileItem, get_DataSize32BitLow)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataSize32BitLow )( 
             __RPC__in IFsiFileItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IFsiFileItem, get_DataSize32BitHigh)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataSize32BitHigh )( 
             __RPC__in IFsiFileItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IFsiFileItem, get_Data)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Data )( 
             __RPC__in IFsiFileItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **pVal);
+            _Out_  IStream **pVal);
         
         DECLSPEC_XFGVIRT(IFsiFileItem, put_Data)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Data )( 
@@ -2513,19 +2513,19 @@ EXTERN_C const IID IID_IFsiFileItem2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsiFileItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, get_FullPath)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FullPath )( 
             __RPC__in IFsiFileItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, get_CreationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CreationTime )( 
             __RPC__in IFsiFileItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_CreationTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CreationTime )( 
@@ -2537,7 +2537,7 @@ EXTERN_C const IID IID_IFsiFileItem2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastAccessedTime )( 
             __RPC__in IFsiFileItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_LastAccessedTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LastAccessedTime )( 
@@ -2549,7 +2549,7 @@ EXTERN_C const IID IID_IFsiFileItem2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastModifiedTime )( 
             __RPC__in IFsiFileItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_LastModifiedTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LastModifiedTime )( 
@@ -2561,7 +2561,7 @@ EXTERN_C const IID IID_IFsiFileItem2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IFsiFileItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_IsHidden)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -2575,7 +2575,7 @@ EXTERN_C const IID IID_IFsiFileItem2;
             /* [annotation][in] */ 
             _In_  FsiFileSystems fileSystem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, FileSystemPath)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *FileSystemPath )( 
@@ -2583,31 +2583,31 @@ EXTERN_C const IID IID_IFsiFileItem2;
             /* [annotation][in] */ 
             _In_  FsiFileSystems fileSystem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiFileItem, get_DataSize)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataSize )( 
             __RPC__in IFsiFileItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONGLONG *pVal);
+            _Out_  LONGLONG *pVal);
         
         DECLSPEC_XFGVIRT(IFsiFileItem, get_DataSize32BitLow)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataSize32BitLow )( 
             __RPC__in IFsiFileItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IFsiFileItem, get_DataSize32BitHigh)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataSize32BitHigh )( 
             __RPC__in IFsiFileItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IFsiFileItem, get_Data)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Data )( 
             __RPC__in IFsiFileItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **pVal);
+            _Out_  IStream **pVal);
         
         DECLSPEC_XFGVIRT(IFsiFileItem, put_Data)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Data )( 
@@ -2969,21 +2969,21 @@ EXTERN_C const IID IID_IFsiDirectoryItem;
     public:
         virtual /* [helpstring][restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **NewEnum) = 0;
+            _Out_  IEnumVARIANT **NewEnum) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsiItem **item) = 0;
+            _Out_  IFsiItem **item) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *Count) = 0;
+            _Out_  LONG *Count) = 0;
         
         virtual /* [helpstring][restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get_EnumFsiItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumFsiItems **NewEnum) = 0;
+            _Out_  IEnumFsiItems **NewEnum) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddDirectory( 
             /* [annotation][in] */ 
@@ -3091,19 +3091,19 @@ EXTERN_C const IID IID_IFsiDirectoryItem;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsiDirectoryItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, get_FullPath)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FullPath )( 
             __RPC__in IFsiDirectoryItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, get_CreationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CreationTime )( 
             __RPC__in IFsiDirectoryItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_CreationTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CreationTime )( 
@@ -3115,7 +3115,7 @@ EXTERN_C const IID IID_IFsiDirectoryItem;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastAccessedTime )( 
             __RPC__in IFsiDirectoryItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_LastAccessedTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LastAccessedTime )( 
@@ -3127,7 +3127,7 @@ EXTERN_C const IID IID_IFsiDirectoryItem;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastModifiedTime )( 
             __RPC__in IFsiDirectoryItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_LastModifiedTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LastModifiedTime )( 
@@ -3139,7 +3139,7 @@ EXTERN_C const IID IID_IFsiDirectoryItem;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IFsiDirectoryItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_IsHidden)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -3153,7 +3153,7 @@ EXTERN_C const IID IID_IFsiDirectoryItem;
             /* [annotation][in] */ 
             _In_  FsiFileSystems fileSystem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, FileSystemPath)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *FileSystemPath )( 
@@ -3161,13 +3161,13 @@ EXTERN_C const IID IID_IFsiDirectoryItem;
             /* [annotation][in] */ 
             _In_  FsiFileSystems fileSystem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiDirectoryItem, get__NewEnum)
         /* [helpstring][restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IFsiDirectoryItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **NewEnum);
+            _Out_  IEnumVARIANT **NewEnum);
         
         DECLSPEC_XFGVIRT(IFsiDirectoryItem, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -3175,19 +3175,19 @@ EXTERN_C const IID IID_IFsiDirectoryItem;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsiItem **item);
+            _Out_  IFsiItem **item);
         
         DECLSPEC_XFGVIRT(IFsiDirectoryItem, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IFsiDirectoryItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *Count);
+            _Out_  LONG *Count);
         
         DECLSPEC_XFGVIRT(IFsiDirectoryItem, get_EnumFsiItems)
         /* [helpstring][restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnumFsiItems )( 
             __RPC__in IFsiDirectoryItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumFsiItems **NewEnum);
+            _Out_  IEnumFsiItems **NewEnum);
         
         DECLSPEC_XFGVIRT(IFsiDirectoryItem, AddDirectory)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddDirectory )( 
@@ -3442,19 +3442,19 @@ EXTERN_C const IID IID_IFsiDirectoryItem2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsiDirectoryItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, get_FullPath)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FullPath )( 
             __RPC__in IFsiDirectoryItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, get_CreationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CreationTime )( 
             __RPC__in IFsiDirectoryItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_CreationTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CreationTime )( 
@@ -3466,7 +3466,7 @@ EXTERN_C const IID IID_IFsiDirectoryItem2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastAccessedTime )( 
             __RPC__in IFsiDirectoryItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_LastAccessedTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LastAccessedTime )( 
@@ -3478,7 +3478,7 @@ EXTERN_C const IID IID_IFsiDirectoryItem2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastModifiedTime )( 
             __RPC__in IFsiDirectoryItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pVal);
+            _Out_  DATE *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_LastModifiedTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LastModifiedTime )( 
@@ -3490,7 +3490,7 @@ EXTERN_C const IID IID_IFsiDirectoryItem2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IFsiDirectoryItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, put_IsHidden)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -3504,7 +3504,7 @@ EXTERN_C const IID IID_IFsiDirectoryItem2;
             /* [annotation][in] */ 
             _In_  FsiFileSystems fileSystem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiItem, FileSystemPath)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *FileSystemPath )( 
@@ -3512,13 +3512,13 @@ EXTERN_C const IID IID_IFsiDirectoryItem2;
             /* [annotation][in] */ 
             _In_  FsiFileSystems fileSystem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IFsiDirectoryItem, get__NewEnum)
         /* [helpstring][restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IFsiDirectoryItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **NewEnum);
+            _Out_  IEnumVARIANT **NewEnum);
         
         DECLSPEC_XFGVIRT(IFsiDirectoryItem, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -3526,19 +3526,19 @@ EXTERN_C const IID IID_IFsiDirectoryItem2;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsiItem **item);
+            _Out_  IFsiItem **item);
         
         DECLSPEC_XFGVIRT(IFsiDirectoryItem, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IFsiDirectoryItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *Count);
+            _Out_  LONG *Count);
         
         DECLSPEC_XFGVIRT(IFsiDirectoryItem, get_EnumFsiItems)
         /* [helpstring][restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnumFsiItems )( 
             __RPC__in IFsiDirectoryItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumFsiItems **NewEnum);
+            _Out_  IEnumFsiItems **NewEnum);
         
         DECLSPEC_XFGVIRT(IFsiDirectoryItem, AddDirectory)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddDirectory )( 
@@ -6023,7 +6023,7 @@ EXTERN_C const IID IID_IIsoImageManager;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Stream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **data) = 0;
+            _Out_  IStream **data) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetPath( 
             /* [annotation][in] */ 
@@ -6118,7 +6118,7 @@ EXTERN_C const IID IID_IIsoImageManager;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Stream )( 
             __RPC__in IIsoImageManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **data);
+            _Out_  IStream **data);
         
         DECLSPEC_XFGVIRT(IIsoImageManager, SetPath)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetPath )( 

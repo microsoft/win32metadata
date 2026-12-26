@@ -2237,7 +2237,7 @@ EXTERN_C const IID IID_ISearchRoot;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Schedule( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszTaskArg) = 0;
+            _Out_  LPWSTR *ppszTaskArg) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_RootURL( 
             /* [annotation][string][in] */ 
@@ -2245,7 +2245,7 @@ EXTERN_C const IID IID_ISearchRoot;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_RootURL( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszURL) = 0;
+            _Out_  LPWSTR *ppszURL) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_IsHierarchical( 
             /* [annotation][in] */ 
@@ -2253,7 +2253,7 @@ EXTERN_C const IID IID_ISearchRoot;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsHierarchical( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfIsHierarchical) = 0;
+            _Out_  BOOL *pfIsHierarchical) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_ProvidesNotifications( 
             /* [annotation][in] */ 
@@ -2261,7 +2261,7 @@ EXTERN_C const IID IID_ISearchRoot;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProvidesNotifications( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfProvidesNotifications) = 0;
+            _Out_  BOOL *pfProvidesNotifications) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_UseNotificationsOnly( 
             /* [annotation][in] */ 
@@ -2269,7 +2269,7 @@ EXTERN_C const IID IID_ISearchRoot;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_UseNotificationsOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfUseNotificationsOnly) = 0;
+            _Out_  BOOL *pfUseNotificationsOnly) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_EnumerationDepth( 
             /* [annotation][in] */ 
@@ -2277,7 +2277,7 @@ EXTERN_C const IID IID_ISearchRoot;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_EnumerationDepth( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwDepth) = 0;
+            _Out_  DWORD *pdwDepth) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_HostDepth( 
             /* [annotation][in] */ 
@@ -2285,7 +2285,7 @@ EXTERN_C const IID IID_ISearchRoot;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_HostDepth( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwDepth) = 0;
+            _Out_  DWORD *pdwDepth) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_FollowDirectories( 
             /* [annotation][in] */ 
@@ -2293,7 +2293,7 @@ EXTERN_C const IID IID_ISearchRoot;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_FollowDirectories( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfFollowDirectories) = 0;
+            _Out_  BOOL *pfFollowDirectories) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_AuthenticationType( 
             /* [annotation][in] */ 
@@ -2301,7 +2301,7 @@ EXTERN_C const IID IID_ISearchRoot;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AuthenticationType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  AUTH_TYPE *pAuthType) = 0;
+            _Out_  AUTH_TYPE *pAuthType) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_User( 
             /* [annotation][string][in] */ 
@@ -2309,7 +2309,7 @@ EXTERN_C const IID IID_ISearchRoot;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_User( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszUser) = 0;
+            _Out_  LPWSTR *ppszUser) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_Password( 
             /* [annotation][string][in] */ 
@@ -2317,7 +2317,7 @@ EXTERN_C const IID IID_ISearchRoot;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Password( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszPassword) = 0;
+            _Out_  LPWSTR *ppszPassword) = 0;
         
     };
     
@@ -2354,7 +2354,7 @@ EXTERN_C const IID IID_ISearchRoot;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Schedule )( 
             __RPC__in ISearchRoot * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszTaskArg);
+            _Out_  LPWSTR *ppszTaskArg);
         
         DECLSPEC_XFGVIRT(ISearchRoot, put_RootURL)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_RootURL )( 
@@ -2366,7 +2366,7 @@ EXTERN_C const IID IID_ISearchRoot;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RootURL )( 
             __RPC__in ISearchRoot * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszURL);
+            _Out_  LPWSTR *ppszURL);
         
         DECLSPEC_XFGVIRT(ISearchRoot, put_IsHierarchical)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_IsHierarchical )( 
@@ -2378,7 +2378,7 @@ EXTERN_C const IID IID_ISearchRoot;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsHierarchical )( 
             __RPC__in ISearchRoot * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfIsHierarchical);
+            _Out_  BOOL *pfIsHierarchical);
         
         DECLSPEC_XFGVIRT(ISearchRoot, put_ProvidesNotifications)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_ProvidesNotifications )( 
@@ -2390,7 +2390,7 @@ EXTERN_C const IID IID_ISearchRoot;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProvidesNotifications )( 
             __RPC__in ISearchRoot * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfProvidesNotifications);
+            _Out_  BOOL *pfProvidesNotifications);
         
         DECLSPEC_XFGVIRT(ISearchRoot, put_UseNotificationsOnly)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_UseNotificationsOnly )( 
@@ -2402,7 +2402,7 @@ EXTERN_C const IID IID_ISearchRoot;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_UseNotificationsOnly )( 
             __RPC__in ISearchRoot * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfUseNotificationsOnly);
+            _Out_  BOOL *pfUseNotificationsOnly);
         
         DECLSPEC_XFGVIRT(ISearchRoot, put_EnumerationDepth)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_EnumerationDepth )( 
@@ -2414,7 +2414,7 @@ EXTERN_C const IID IID_ISearchRoot;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnumerationDepth )( 
             __RPC__in ISearchRoot * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwDepth);
+            _Out_  DWORD *pdwDepth);
         
         DECLSPEC_XFGVIRT(ISearchRoot, put_HostDepth)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_HostDepth )( 
@@ -2426,7 +2426,7 @@ EXTERN_C const IID IID_ISearchRoot;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_HostDepth )( 
             __RPC__in ISearchRoot * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwDepth);
+            _Out_  DWORD *pdwDepth);
         
         DECLSPEC_XFGVIRT(ISearchRoot, put_FollowDirectories)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_FollowDirectories )( 
@@ -2438,7 +2438,7 @@ EXTERN_C const IID IID_ISearchRoot;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_FollowDirectories )( 
             __RPC__in ISearchRoot * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfFollowDirectories);
+            _Out_  BOOL *pfFollowDirectories);
         
         DECLSPEC_XFGVIRT(ISearchRoot, put_AuthenticationType)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AuthenticationType )( 
@@ -2450,7 +2450,7 @@ EXTERN_C const IID IID_ISearchRoot;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AuthenticationType )( 
             __RPC__in ISearchRoot * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AUTH_TYPE *pAuthType);
+            _Out_  AUTH_TYPE *pAuthType);
         
         DECLSPEC_XFGVIRT(ISearchRoot, put_User)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_User )( 
@@ -2462,7 +2462,7 @@ EXTERN_C const IID IID_ISearchRoot;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_User )( 
             __RPC__in ISearchRoot * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszUser);
+            _Out_  LPWSTR *ppszUser);
         
         DECLSPEC_XFGVIRT(ISearchRoot, put_Password)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_Password )( 
@@ -2474,7 +2474,7 @@ EXTERN_C const IID IID_ISearchRoot;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Password )( 
             __RPC__in ISearchRoot * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszPassword);
+            _Out_  LPWSTR *ppszPassword);
         
         END_INTERFACE
     } ISearchRootVtbl;
@@ -2607,7 +2607,7 @@ EXTERN_C const IID IID_IEnumSearchRoots;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSearchRoots **ppenum) = 0;
+            _Out_  IEnumSearchRoots **ppenum) = 0;
         
     };
     
@@ -2658,7 +2658,7 @@ EXTERN_C const IID IID_IEnumSearchRoots;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumSearchRoots * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSearchRoots **ppenum);
+            _Out_  IEnumSearchRoots **ppenum);
         
         END_INTERFACE
     } IEnumSearchRootsVtbl;
@@ -2738,19 +2738,19 @@ EXTERN_C const IID IID_ISearchScopeRule;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_PatternOrURL( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszPatternOrURL) = 0;
+            _Out_  LPWSTR *ppszPatternOrURL) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsIncluded( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfIsIncluded) = 0;
+            _Out_  BOOL *pfIsIncluded) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsDefault( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfIsDefault) = 0;
+            _Out_  BOOL *pfIsDefault) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_FollowFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pFollowFlags) = 0;
+            _Out_  DWORD *pFollowFlags) = 0;
         
     };
     
@@ -2781,25 +2781,25 @@ EXTERN_C const IID IID_ISearchScopeRule;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PatternOrURL )( 
             __RPC__in ISearchScopeRule * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszPatternOrURL);
+            _Out_  LPWSTR *ppszPatternOrURL);
         
         DECLSPEC_XFGVIRT(ISearchScopeRule, get_IsIncluded)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsIncluded )( 
             __RPC__in ISearchScopeRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfIsIncluded);
+            _Out_  BOOL *pfIsIncluded);
         
         DECLSPEC_XFGVIRT(ISearchScopeRule, get_IsDefault)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsDefault )( 
             __RPC__in ISearchScopeRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfIsDefault);
+            _Out_  BOOL *pfIsDefault);
         
         DECLSPEC_XFGVIRT(ISearchScopeRule, get_FollowFlags)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_FollowFlags )( 
             __RPC__in ISearchScopeRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pFollowFlags);
+            _Out_  DWORD *pFollowFlags);
         
         END_INTERFACE
     } ISearchScopeRuleVtbl;
@@ -2878,7 +2878,7 @@ EXTERN_C const IID IID_IEnumSearchScopeRules;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSearchScopeRules **ppenum) = 0;
+            _Out_  IEnumSearchScopeRules **ppenum) = 0;
         
     };
     
@@ -2929,7 +2929,7 @@ EXTERN_C const IID IID_IEnumSearchScopeRules;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumSearchScopeRules * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSearchScopeRules **ppenum);
+            _Out_  IEnumSearchScopeRules **ppenum);
         
         END_INTERFACE
     } IEnumSearchScopeRulesVtbl;
@@ -3028,7 +3028,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager;
         
         virtual HRESULT STDMETHODCALLTYPE EnumerateRoots( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSearchRoots **ppSearchRoots) = 0;
+            _Out_  IEnumSearchRoots **ppSearchRoots) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AddHierarchicalScope( 
             /* [annotation][string][in] */ 
@@ -3056,25 +3056,25 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager;
         
         virtual HRESULT STDMETHODCALLTYPE EnumerateScopeRules( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSearchScopeRules **ppSearchScopeRules) = 0;
+            _Out_  IEnumSearchScopeRules **ppSearchScopeRules) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE HasParentScopeRule( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfHasParentRule) = 0;
+            _Out_  BOOL *pfHasParentRule) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE HasChildScopeRule( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfHasChildRule) = 0;
+            _Out_  BOOL *pfHasChildRule) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE IncludedInCrawlScope( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfIsIncluded) = 0;
+            _Out_  BOOL *pfIsIncluded) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE IncludedInCrawlScopeEx( 
             /* [annotation][string][in] */ 
@@ -3092,7 +3092,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plScopeId) = 0;
+            _Out_  LONG *plScopeId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RemoveDefaultScopeRule( 
             /* [annotation][string][in] */ 
@@ -3149,7 +3149,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager;
         HRESULT ( STDMETHODCALLTYPE *EnumerateRoots )( 
             __RPC__in ISearchCrawlScopeManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSearchRoots **ppSearchRoots);
+            _Out_  IEnumSearchRoots **ppSearchRoots);
         
         DECLSPEC_XFGVIRT(ISearchCrawlScopeManager, AddHierarchicalScope)
         HRESULT ( STDMETHODCALLTYPE *AddHierarchicalScope )( 
@@ -3185,7 +3185,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager;
         HRESULT ( STDMETHODCALLTYPE *EnumerateScopeRules )( 
             __RPC__in ISearchCrawlScopeManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSearchScopeRules **ppSearchScopeRules);
+            _Out_  IEnumSearchScopeRules **ppSearchScopeRules);
         
         DECLSPEC_XFGVIRT(ISearchCrawlScopeManager, HasParentScopeRule)
         HRESULT ( STDMETHODCALLTYPE *HasParentScopeRule )( 
@@ -3193,7 +3193,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfHasParentRule);
+            _Out_  BOOL *pfHasParentRule);
         
         DECLSPEC_XFGVIRT(ISearchCrawlScopeManager, HasChildScopeRule)
         HRESULT ( STDMETHODCALLTYPE *HasChildScopeRule )( 
@@ -3201,7 +3201,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfHasChildRule);
+            _Out_  BOOL *pfHasChildRule);
         
         DECLSPEC_XFGVIRT(ISearchCrawlScopeManager, IncludedInCrawlScope)
         HRESULT ( STDMETHODCALLTYPE *IncludedInCrawlScope )( 
@@ -3209,7 +3209,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfIsIncluded);
+            _Out_  BOOL *pfIsIncluded);
         
         DECLSPEC_XFGVIRT(ISearchCrawlScopeManager, IncludedInCrawlScopeEx)
         HRESULT ( STDMETHODCALLTYPE *IncludedInCrawlScopeEx )( 
@@ -3235,7 +3235,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plScopeId);
+            _Out_  LONG *plScopeId);
         
         DECLSPEC_XFGVIRT(ISearchCrawlScopeManager, RemoveDefaultScopeRule)
         HRESULT ( STDMETHODCALLTYPE *RemoveDefaultScopeRule )( 
@@ -3397,7 +3397,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager2;
         HRESULT ( STDMETHODCALLTYPE *EnumerateRoots )( 
             __RPC__in ISearchCrawlScopeManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSearchRoots **ppSearchRoots);
+            _Out_  IEnumSearchRoots **ppSearchRoots);
         
         DECLSPEC_XFGVIRT(ISearchCrawlScopeManager, AddHierarchicalScope)
         HRESULT ( STDMETHODCALLTYPE *AddHierarchicalScope )( 
@@ -3433,7 +3433,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager2;
         HRESULT ( STDMETHODCALLTYPE *EnumerateScopeRules )( 
             __RPC__in ISearchCrawlScopeManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSearchScopeRules **ppSearchScopeRules);
+            _Out_  IEnumSearchScopeRules **ppSearchScopeRules);
         
         DECLSPEC_XFGVIRT(ISearchCrawlScopeManager, HasParentScopeRule)
         HRESULT ( STDMETHODCALLTYPE *HasParentScopeRule )( 
@@ -3441,7 +3441,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfHasParentRule);
+            _Out_  BOOL *pfHasParentRule);
         
         DECLSPEC_XFGVIRT(ISearchCrawlScopeManager, HasChildScopeRule)
         HRESULT ( STDMETHODCALLTYPE *HasChildScopeRule )( 
@@ -3449,7 +3449,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfHasChildRule);
+            _Out_  BOOL *pfHasChildRule);
         
         DECLSPEC_XFGVIRT(ISearchCrawlScopeManager, IncludedInCrawlScope)
         HRESULT ( STDMETHODCALLTYPE *IncludedInCrawlScope )( 
@@ -3457,7 +3457,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfIsIncluded);
+            _Out_  BOOL *pfIsIncluded);
         
         DECLSPEC_XFGVIRT(ISearchCrawlScopeManager, IncludedInCrawlScopeEx)
         HRESULT ( STDMETHODCALLTYPE *IncludedInCrawlScopeEx )( 
@@ -3483,7 +3483,7 @@ EXTERN_C const IID IID_ISearchCrawlScopeManager2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plScopeId);
+            _Out_  LONG *plScopeId);
         
         DECLSPEC_XFGVIRT(ISearchCrawlScopeManager, RemoveDefaultScopeRule)
         HRESULT ( STDMETHODCALLTYPE *RemoveDefaultScopeRule )( 
@@ -4190,13 +4190,13 @@ EXTERN_C const IID IID_ISearchCatalogManager;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *pszName) = 0;
+            _Out_  LPWSTR *pszName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetParameter( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROPVARIANT **ppValue) = 0;
+            _Out_  PROPVARIANT **ppValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetParameter( 
             /* [annotation][string][in] */ 
@@ -4228,7 +4228,7 @@ EXTERN_C const IID IID_ISearchCatalogManager;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ConnectTimeout( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwConnectTimeout) = 0;
+            _Out_  DWORD *pdwConnectTimeout) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_DataTimeout( 
             /* [annotation][in] */ 
@@ -4236,11 +4236,11 @@ EXTERN_C const IID IID_ISearchCatalogManager;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DataTimeout( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwDataTimeout) = 0;
+            _Out_  DWORD *pdwDataTimeout) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE NumberOfItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plCount) = 0;
+            _Out_  LONG *plCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE NumberOfItemsToIndex( 
             /* [annotation][out] */ 
@@ -4252,17 +4252,17 @@ EXTERN_C const IID IID_ISearchCatalogManager;
         
         virtual HRESULT STDMETHODCALLTYPE URLBeingIndexed( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *pszUrl) = 0;
+            _Out_  LPWSTR *pszUrl) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetURLIndexingState( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwState) = 0;
+            _Out_  DWORD *pdwState) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPersistentItemsChangedSink( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchPersistentItemsChangedSink **ppISearchPersistentItemsChangedSink) = 0;
+            _Out_  ISearchPersistentItemsChangedSink **ppISearchPersistentItemsChangedSink) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RegisterViewForNotification( 
             /* [annotation][string][in] */ 
@@ -4298,11 +4298,11 @@ EXTERN_C const IID IID_ISearchCatalogManager;
         
         virtual HRESULT STDMETHODCALLTYPE EnumerateExcludedExtensions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumString **ppExtensions) = 0;
+            _Out_  IEnumString **ppExtensions) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetQueryHelper( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchQueryHelper **ppSearchQueryHelper) = 0;
+            _Out_  ISearchQueryHelper **ppSearchQueryHelper) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_DiacriticSensitivity( 
             /* [annotation][in] */ 
@@ -4310,11 +4310,11 @@ EXTERN_C const IID IID_ISearchCatalogManager;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DiacriticSensitivity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfDiacriticSensitive) = 0;
+            _Out_  BOOL *pfDiacriticSensitive) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCrawlScopeManager( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchCrawlScopeManager **ppCrawlScopeManager) = 0;
+            _Out_  ISearchCrawlScopeManager **ppCrawlScopeManager) = 0;
         
     };
     
@@ -4345,7 +4345,7 @@ EXTERN_C const IID IID_ISearchCatalogManager;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ISearchCatalogManager * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *pszName);
+            _Out_  LPWSTR *pszName);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetParameter)
         HRESULT ( STDMETHODCALLTYPE *GetParameter )( 
@@ -4353,7 +4353,7 @@ EXTERN_C const IID IID_ISearchCatalogManager;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROPVARIANT **ppValue);
+            _Out_  PROPVARIANT **ppValue);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, SetParameter)
         HRESULT ( STDMETHODCALLTYPE *SetParameter )( 
@@ -4401,7 +4401,7 @@ EXTERN_C const IID IID_ISearchCatalogManager;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConnectTimeout )( 
             __RPC__in ISearchCatalogManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwConnectTimeout);
+            _Out_  DWORD *pdwConnectTimeout);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, put_DataTimeout)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_DataTimeout )( 
@@ -4413,13 +4413,13 @@ EXTERN_C const IID IID_ISearchCatalogManager;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataTimeout )( 
             __RPC__in ISearchCatalogManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwDataTimeout);
+            _Out_  DWORD *pdwDataTimeout);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, NumberOfItems)
         HRESULT ( STDMETHODCALLTYPE *NumberOfItems )( 
             __RPC__in ISearchCatalogManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plCount);
+            _Out_  LONG *plCount);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, NumberOfItemsToIndex)
         HRESULT ( STDMETHODCALLTYPE *NumberOfItemsToIndex )( 
@@ -4435,7 +4435,7 @@ EXTERN_C const IID IID_ISearchCatalogManager;
         HRESULT ( STDMETHODCALLTYPE *URLBeingIndexed )( 
             __RPC__in ISearchCatalogManager * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *pszUrl);
+            _Out_  LPWSTR *pszUrl);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetURLIndexingState)
         HRESULT ( STDMETHODCALLTYPE *GetURLIndexingState )( 
@@ -4443,13 +4443,13 @@ EXTERN_C const IID IID_ISearchCatalogManager;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwState);
+            _Out_  DWORD *pdwState);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetPersistentItemsChangedSink)
         HRESULT ( STDMETHODCALLTYPE *GetPersistentItemsChangedSink )( 
             __RPC__in ISearchCatalogManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchPersistentItemsChangedSink **ppISearchPersistentItemsChangedSink);
+            _Out_  ISearchPersistentItemsChangedSink **ppISearchPersistentItemsChangedSink);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, RegisterViewForNotification)
         HRESULT ( STDMETHODCALLTYPE *RegisterViewForNotification )( 
@@ -4495,13 +4495,13 @@ EXTERN_C const IID IID_ISearchCatalogManager;
         HRESULT ( STDMETHODCALLTYPE *EnumerateExcludedExtensions )( 
             __RPC__in ISearchCatalogManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumString **ppExtensions);
+            _Out_  IEnumString **ppExtensions);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetQueryHelper)
         HRESULT ( STDMETHODCALLTYPE *GetQueryHelper )( 
             __RPC__in ISearchCatalogManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchQueryHelper **ppSearchQueryHelper);
+            _Out_  ISearchQueryHelper **ppSearchQueryHelper);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, put_DiacriticSensitivity)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_DiacriticSensitivity )( 
@@ -4513,13 +4513,13 @@ EXTERN_C const IID IID_ISearchCatalogManager;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DiacriticSensitivity )( 
             __RPC__in ISearchCatalogManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfDiacriticSensitive);
+            _Out_  BOOL *pfDiacriticSensitive);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetCrawlScopeManager)
         HRESULT ( STDMETHODCALLTYPE *GetCrawlScopeManager )( 
             __RPC__in ISearchCatalogManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchCrawlScopeManager **ppCrawlScopeManager);
+            _Out_  ISearchCrawlScopeManager **ppCrawlScopeManager);
         
         END_INTERFACE
     } ISearchCatalogManagerVtbl;
@@ -4699,7 +4699,7 @@ EXTERN_C const IID IID_ISearchCatalogManager2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ISearchCatalogManager2 * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *pszName);
+            _Out_  LPWSTR *pszName);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetParameter)
         HRESULT ( STDMETHODCALLTYPE *GetParameter )( 
@@ -4707,7 +4707,7 @@ EXTERN_C const IID IID_ISearchCatalogManager2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROPVARIANT **ppValue);
+            _Out_  PROPVARIANT **ppValue);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, SetParameter)
         HRESULT ( STDMETHODCALLTYPE *SetParameter )( 
@@ -4755,7 +4755,7 @@ EXTERN_C const IID IID_ISearchCatalogManager2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConnectTimeout )( 
             __RPC__in ISearchCatalogManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwConnectTimeout);
+            _Out_  DWORD *pdwConnectTimeout);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, put_DataTimeout)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_DataTimeout )( 
@@ -4767,13 +4767,13 @@ EXTERN_C const IID IID_ISearchCatalogManager2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataTimeout )( 
             __RPC__in ISearchCatalogManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwDataTimeout);
+            _Out_  DWORD *pdwDataTimeout);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, NumberOfItems)
         HRESULT ( STDMETHODCALLTYPE *NumberOfItems )( 
             __RPC__in ISearchCatalogManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plCount);
+            _Out_  LONG *plCount);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, NumberOfItemsToIndex)
         HRESULT ( STDMETHODCALLTYPE *NumberOfItemsToIndex )( 
@@ -4789,7 +4789,7 @@ EXTERN_C const IID IID_ISearchCatalogManager2;
         HRESULT ( STDMETHODCALLTYPE *URLBeingIndexed )( 
             __RPC__in ISearchCatalogManager2 * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *pszUrl);
+            _Out_  LPWSTR *pszUrl);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetURLIndexingState)
         HRESULT ( STDMETHODCALLTYPE *GetURLIndexingState )( 
@@ -4797,13 +4797,13 @@ EXTERN_C const IID IID_ISearchCatalogManager2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwState);
+            _Out_  DWORD *pdwState);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetPersistentItemsChangedSink)
         HRESULT ( STDMETHODCALLTYPE *GetPersistentItemsChangedSink )( 
             __RPC__in ISearchCatalogManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchPersistentItemsChangedSink **ppISearchPersistentItemsChangedSink);
+            _Out_  ISearchPersistentItemsChangedSink **ppISearchPersistentItemsChangedSink);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, RegisterViewForNotification)
         HRESULT ( STDMETHODCALLTYPE *RegisterViewForNotification )( 
@@ -4849,13 +4849,13 @@ EXTERN_C const IID IID_ISearchCatalogManager2;
         HRESULT ( STDMETHODCALLTYPE *EnumerateExcludedExtensions )( 
             __RPC__in ISearchCatalogManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumString **ppExtensions);
+            _Out_  IEnumString **ppExtensions);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetQueryHelper)
         HRESULT ( STDMETHODCALLTYPE *GetQueryHelper )( 
             __RPC__in ISearchCatalogManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchQueryHelper **ppSearchQueryHelper);
+            _Out_  ISearchQueryHelper **ppSearchQueryHelper);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, put_DiacriticSensitivity)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_DiacriticSensitivity )( 
@@ -4867,13 +4867,13 @@ EXTERN_C const IID IID_ISearchCatalogManager2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DiacriticSensitivity )( 
             __RPC__in ISearchCatalogManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfDiacriticSensitive);
+            _Out_  BOOL *pfDiacriticSensitive);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetCrawlScopeManager)
         HRESULT ( STDMETHODCALLTYPE *GetCrawlScopeManager )( 
             __RPC__in ISearchCatalogManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchCrawlScopeManager **ppCrawlScopeManager);
+            _Out_  ISearchCrawlScopeManager **ppCrawlScopeManager);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager2, PrioritizeMatchingURLs)
         HRESULT ( STDMETHODCALLTYPE *PrioritizeMatchingURLs )( 
@@ -5016,7 +5016,7 @@ EXTERN_C const IID IID_ISearchCatalogManager3;
     public:
         virtual HRESULT STDMETHODCALLTYPE IsContainsSemanticSupported( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isContainsSemanticSupported) = 0;
+            _Out_  BOOL *isContainsSemanticSupported) = 0;
         
     };
     
@@ -5047,7 +5047,7 @@ EXTERN_C const IID IID_ISearchCatalogManager3;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ISearchCatalogManager3 * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *pszName);
+            _Out_  LPWSTR *pszName);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetParameter)
         HRESULT ( STDMETHODCALLTYPE *GetParameter )( 
@@ -5055,7 +5055,7 @@ EXTERN_C const IID IID_ISearchCatalogManager3;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROPVARIANT **ppValue);
+            _Out_  PROPVARIANT **ppValue);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, SetParameter)
         HRESULT ( STDMETHODCALLTYPE *SetParameter )( 
@@ -5103,7 +5103,7 @@ EXTERN_C const IID IID_ISearchCatalogManager3;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConnectTimeout )( 
             __RPC__in ISearchCatalogManager3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwConnectTimeout);
+            _Out_  DWORD *pdwConnectTimeout);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, put_DataTimeout)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_DataTimeout )( 
@@ -5115,13 +5115,13 @@ EXTERN_C const IID IID_ISearchCatalogManager3;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataTimeout )( 
             __RPC__in ISearchCatalogManager3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwDataTimeout);
+            _Out_  DWORD *pdwDataTimeout);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, NumberOfItems)
         HRESULT ( STDMETHODCALLTYPE *NumberOfItems )( 
             __RPC__in ISearchCatalogManager3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plCount);
+            _Out_  LONG *plCount);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, NumberOfItemsToIndex)
         HRESULT ( STDMETHODCALLTYPE *NumberOfItemsToIndex )( 
@@ -5137,7 +5137,7 @@ EXTERN_C const IID IID_ISearchCatalogManager3;
         HRESULT ( STDMETHODCALLTYPE *URLBeingIndexed )( 
             __RPC__in ISearchCatalogManager3 * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *pszUrl);
+            _Out_  LPWSTR *pszUrl);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetURLIndexingState)
         HRESULT ( STDMETHODCALLTYPE *GetURLIndexingState )( 
@@ -5145,13 +5145,13 @@ EXTERN_C const IID IID_ISearchCatalogManager3;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwState);
+            _Out_  DWORD *pdwState);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetPersistentItemsChangedSink)
         HRESULT ( STDMETHODCALLTYPE *GetPersistentItemsChangedSink )( 
             __RPC__in ISearchCatalogManager3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchPersistentItemsChangedSink **ppISearchPersistentItemsChangedSink);
+            _Out_  ISearchPersistentItemsChangedSink **ppISearchPersistentItemsChangedSink);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, RegisterViewForNotification)
         HRESULT ( STDMETHODCALLTYPE *RegisterViewForNotification )( 
@@ -5197,13 +5197,13 @@ EXTERN_C const IID IID_ISearchCatalogManager3;
         HRESULT ( STDMETHODCALLTYPE *EnumerateExcludedExtensions )( 
             __RPC__in ISearchCatalogManager3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumString **ppExtensions);
+            _Out_  IEnumString **ppExtensions);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetQueryHelper)
         HRESULT ( STDMETHODCALLTYPE *GetQueryHelper )( 
             __RPC__in ISearchCatalogManager3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchQueryHelper **ppSearchQueryHelper);
+            _Out_  ISearchQueryHelper **ppSearchQueryHelper);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, put_DiacriticSensitivity)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_DiacriticSensitivity )( 
@@ -5215,13 +5215,13 @@ EXTERN_C const IID IID_ISearchCatalogManager3;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DiacriticSensitivity )( 
             __RPC__in ISearchCatalogManager3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfDiacriticSensitive);
+            _Out_  BOOL *pfDiacriticSensitive);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager, GetCrawlScopeManager)
         HRESULT ( STDMETHODCALLTYPE *GetCrawlScopeManager )( 
             __RPC__in ISearchCatalogManager3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchCrawlScopeManager **ppCrawlScopeManager);
+            _Out_  ISearchCrawlScopeManager **ppCrawlScopeManager);
         
         DECLSPEC_XFGVIRT(ISearchCatalogManager2, PrioritizeMatchingURLs)
         HRESULT ( STDMETHODCALLTYPE *PrioritizeMatchingURLs )( 
@@ -5235,7 +5235,7 @@ EXTERN_C const IID IID_ISearchCatalogManager3;
         HRESULT ( STDMETHODCALLTYPE *IsContainsSemanticSupported )( 
             __RPC__in ISearchCatalogManager3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isContainsSemanticSupported);
+            _Out_  BOOL *isContainsSemanticSupported);
         
         END_INTERFACE
     } ISearchCatalogManager3Vtbl;
@@ -5409,7 +5409,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ConnectionString( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *pszConnectionString) = 0;
+            _Out_  LPWSTR *pszConnectionString) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_QueryContentLocale( 
             /* [annotation][in] */ 
@@ -5417,7 +5417,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_QueryContentLocale( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LCID *plcid) = 0;
+            _Out_  LCID *plcid) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_QueryKeywordLocale( 
             /* [annotation][in] */ 
@@ -5425,7 +5425,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_QueryKeywordLocale( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LCID *plcid) = 0;
+            _Out_  LCID *plcid) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_QueryTermExpansion( 
             /* [annotation][in] */ 
@@ -5433,7 +5433,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_QueryTermExpansion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SEARCH_TERM_EXPANSION *pExpandTerms) = 0;
+            _Out_  SEARCH_TERM_EXPANSION *pExpandTerms) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_QuerySyntax( 
             /* [annotation][in] */ 
@@ -5441,7 +5441,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_QuerySyntax( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SEARCH_QUERY_SYNTAX *pQuerySyntax) = 0;
+            _Out_  SEARCH_QUERY_SYNTAX *pQuerySyntax) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_QueryContentProperties( 
             /* [annotation][unique][string][in] */ 
@@ -5449,7 +5449,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_QueryContentProperties( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *ppszContentProperties) = 0;
+            _Out_  LPWSTR *ppszContentProperties) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_QuerySelectColumns( 
             /* [annotation][unique][string][in] */ 
@@ -5457,7 +5457,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_QuerySelectColumns( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *ppszSelectColumns) = 0;
+            _Out_  LPWSTR *ppszSelectColumns) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_QueryWhereRestrictions( 
             /* [annotation][unique][string][in] */ 
@@ -5465,7 +5465,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_QueryWhereRestrictions( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *ppszRestrictions) = 0;
+            _Out_  LPWSTR *ppszRestrictions) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_QuerySorting( 
             /* [annotation][unique][string][in] */ 
@@ -5473,13 +5473,13 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_QuerySorting( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *ppszSorting) = 0;
+            _Out_  LPWSTR *ppszSorting) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GenerateSQLFromUserQuery( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszQuery,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszSQL) = 0;
+            _Out_  LPWSTR *ppszSQL) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE WriteProperties( 
             /* [annotation][in] */ 
@@ -5499,7 +5499,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_QueryMaxResults( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pcMaxResults) = 0;
+            _Out_  LONG *pcMaxResults) = 0;
         
     };
     
@@ -5530,7 +5530,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConnectionString )( 
             __RPC__in ISearchQueryHelper * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *pszConnectionString);
+            _Out_  LPWSTR *pszConnectionString);
         
         DECLSPEC_XFGVIRT(ISearchQueryHelper, put_QueryContentLocale)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_QueryContentLocale )( 
@@ -5542,7 +5542,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_QueryContentLocale )( 
             __RPC__in ISearchQueryHelper * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LCID *plcid);
+            _Out_  LCID *plcid);
         
         DECLSPEC_XFGVIRT(ISearchQueryHelper, put_QueryKeywordLocale)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_QueryKeywordLocale )( 
@@ -5554,7 +5554,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_QueryKeywordLocale )( 
             __RPC__in ISearchQueryHelper * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LCID *plcid);
+            _Out_  LCID *plcid);
         
         DECLSPEC_XFGVIRT(ISearchQueryHelper, put_QueryTermExpansion)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_QueryTermExpansion )( 
@@ -5566,7 +5566,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_QueryTermExpansion )( 
             __RPC__in ISearchQueryHelper * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SEARCH_TERM_EXPANSION *pExpandTerms);
+            _Out_  SEARCH_TERM_EXPANSION *pExpandTerms);
         
         DECLSPEC_XFGVIRT(ISearchQueryHelper, put_QuerySyntax)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuerySyntax )( 
@@ -5578,7 +5578,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuerySyntax )( 
             __RPC__in ISearchQueryHelper * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SEARCH_QUERY_SYNTAX *pQuerySyntax);
+            _Out_  SEARCH_QUERY_SYNTAX *pQuerySyntax);
         
         DECLSPEC_XFGVIRT(ISearchQueryHelper, put_QueryContentProperties)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_QueryContentProperties )( 
@@ -5590,7 +5590,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_QueryContentProperties )( 
             __RPC__in ISearchQueryHelper * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *ppszContentProperties);
+            _Out_  LPWSTR *ppszContentProperties);
         
         DECLSPEC_XFGVIRT(ISearchQueryHelper, put_QuerySelectColumns)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuerySelectColumns )( 
@@ -5602,7 +5602,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuerySelectColumns )( 
             __RPC__in ISearchQueryHelper * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *ppszSelectColumns);
+            _Out_  LPWSTR *ppszSelectColumns);
         
         DECLSPEC_XFGVIRT(ISearchQueryHelper, put_QueryWhereRestrictions)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_QueryWhereRestrictions )( 
@@ -5614,7 +5614,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_QueryWhereRestrictions )( 
             __RPC__in ISearchQueryHelper * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *ppszRestrictions);
+            _Out_  LPWSTR *ppszRestrictions);
         
         DECLSPEC_XFGVIRT(ISearchQueryHelper, put_QuerySorting)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuerySorting )( 
@@ -5626,7 +5626,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuerySorting )( 
             __RPC__in ISearchQueryHelper * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *ppszSorting);
+            _Out_  LPWSTR *ppszSorting);
         
         DECLSPEC_XFGVIRT(ISearchQueryHelper, GenerateSQLFromUserQuery)
         HRESULT ( STDMETHODCALLTYPE *GenerateSQLFromUserQuery )( 
@@ -5634,7 +5634,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszQuery,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszSQL);
+            _Out_  LPWSTR *ppszSQL);
         
         DECLSPEC_XFGVIRT(ISearchQueryHelper, WriteProperties)
         HRESULT ( STDMETHODCALLTYPE *WriteProperties )( 
@@ -5660,7 +5660,7 @@ EXTERN_C const IID IID_ISearchQueryHelper;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_QueryMaxResults )( 
             __RPC__in ISearchQueryHelper * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pcMaxResults);
+            _Out_  LONG *pcMaxResults);
         
         END_INTERFACE
     } ISearchQueryHelperVtbl;
@@ -6117,7 +6117,7 @@ EXTERN_C const IID IID_ISearchManager;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROPVARIANT **ppValue) = 0;
+            _Out_  PROPVARIANT **ppValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetParameter( 
             /* [annotation][string][in] */ 
@@ -6127,11 +6127,11 @@ EXTERN_C const IID IID_ISearchManager;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProxyName( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszProxyName) = 0;
+            _Out_  LPWSTR *ppszProxyName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_BypassList( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszBypassList) = 0;
+            _Out_  LPWSTR *ppszBypassList) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetProxy( 
             /* [annotation][in] */ 
@@ -6149,11 +6149,11 @@ EXTERN_C const IID IID_ISearchManager;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszCatalog,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchCatalogManager **ppCatalogManager) = 0;
+            _Out_  ISearchCatalogManager **ppCatalogManager) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_UserAgent( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszUserAgent) = 0;
+            _Out_  LPWSTR *ppszUserAgent) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_UserAgent( 
             /* [annotation][string][in] */ 
@@ -6161,15 +6161,15 @@ EXTERN_C const IID IID_ISearchManager;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_UseProxy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROXY_ACCESS *pUseProxy) = 0;
+            _Out_  PROXY_ACCESS *pUseProxy) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_LocalBypass( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfLocalBypass) = 0;
+            _Out_  BOOL *pfLocalBypass) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_PortNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwPortNumber) = 0;
+            _Out_  DWORD *pdwPortNumber) = 0;
         
     };
     
@@ -6216,7 +6216,7 @@ EXTERN_C const IID IID_ISearchManager;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROPVARIANT **ppValue);
+            _Out_  PROPVARIANT **ppValue);
         
         DECLSPEC_XFGVIRT(ISearchManager, SetParameter)
         HRESULT ( STDMETHODCALLTYPE *SetParameter )( 
@@ -6230,13 +6230,13 @@ EXTERN_C const IID IID_ISearchManager;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProxyName )( 
             __RPC__in ISearchManager * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszProxyName);
+            _Out_  LPWSTR *ppszProxyName);
         
         DECLSPEC_XFGVIRT(ISearchManager, get_BypassList)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_BypassList )( 
             __RPC__in ISearchManager * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszBypassList);
+            _Out_  LPWSTR *ppszBypassList);
         
         DECLSPEC_XFGVIRT(ISearchManager, SetProxy)
         HRESULT ( STDMETHODCALLTYPE *SetProxy )( 
@@ -6258,13 +6258,13 @@ EXTERN_C const IID IID_ISearchManager;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszCatalog,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchCatalogManager **ppCatalogManager);
+            _Out_  ISearchCatalogManager **ppCatalogManager);
         
         DECLSPEC_XFGVIRT(ISearchManager, get_UserAgent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserAgent )( 
             __RPC__in ISearchManager * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszUserAgent);
+            _Out_  LPWSTR *ppszUserAgent);
         
         DECLSPEC_XFGVIRT(ISearchManager, put_UserAgent)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_UserAgent )( 
@@ -6276,19 +6276,19 @@ EXTERN_C const IID IID_ISearchManager;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_UseProxy )( 
             __RPC__in ISearchManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROXY_ACCESS *pUseProxy);
+            _Out_  PROXY_ACCESS *pUseProxy);
         
         DECLSPEC_XFGVIRT(ISearchManager, get_LocalBypass)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalBypass )( 
             __RPC__in ISearchManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfLocalBypass);
+            _Out_  BOOL *pfLocalBypass);
         
         DECLSPEC_XFGVIRT(ISearchManager, get_PortNumber)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PortNumber )( 
             __RPC__in ISearchManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwPortNumber);
+            _Out_  DWORD *pdwPortNumber);
         
         END_INTERFACE
     } ISearchManagerVtbl;
@@ -6433,7 +6433,7 @@ EXTERN_C const IID IID_ISearchManager2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROPVARIANT **ppValue);
+            _Out_  PROPVARIANT **ppValue);
         
         DECLSPEC_XFGVIRT(ISearchManager, SetParameter)
         HRESULT ( STDMETHODCALLTYPE *SetParameter )( 
@@ -6447,13 +6447,13 @@ EXTERN_C const IID IID_ISearchManager2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProxyName )( 
             __RPC__in ISearchManager2 * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszProxyName);
+            _Out_  LPWSTR *ppszProxyName);
         
         DECLSPEC_XFGVIRT(ISearchManager, get_BypassList)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_BypassList )( 
             __RPC__in ISearchManager2 * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszBypassList);
+            _Out_  LPWSTR *ppszBypassList);
         
         DECLSPEC_XFGVIRT(ISearchManager, SetProxy)
         HRESULT ( STDMETHODCALLTYPE *SetProxy )( 
@@ -6475,13 +6475,13 @@ EXTERN_C const IID IID_ISearchManager2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszCatalog,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchCatalogManager **ppCatalogManager);
+            _Out_  ISearchCatalogManager **ppCatalogManager);
         
         DECLSPEC_XFGVIRT(ISearchManager, get_UserAgent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserAgent )( 
             __RPC__in ISearchManager2 * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszUserAgent);
+            _Out_  LPWSTR *ppszUserAgent);
         
         DECLSPEC_XFGVIRT(ISearchManager, put_UserAgent)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_UserAgent )( 
@@ -6493,19 +6493,19 @@ EXTERN_C const IID IID_ISearchManager2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_UseProxy )( 
             __RPC__in ISearchManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROXY_ACCESS *pUseProxy);
+            _Out_  PROXY_ACCESS *pUseProxy);
         
         DECLSPEC_XFGVIRT(ISearchManager, get_LocalBypass)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalBypass )( 
             __RPC__in ISearchManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfLocalBypass);
+            _Out_  BOOL *pfLocalBypass);
         
         DECLSPEC_XFGVIRT(ISearchManager, get_PortNumber)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PortNumber )( 
             __RPC__in ISearchManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwPortNumber);
+            _Out_  DWORD *pdwPortNumber);
         
         DECLSPEC_XFGVIRT(ISearchManager2, CreateCatalog)
         HRESULT ( STDMETHODCALLTYPE *CreateCatalog )( 
@@ -6640,7 +6640,7 @@ EXTERN_C const IID IID_ISearchLanguageSupport;
         
         virtual HRESULT STDMETHODCALLTYPE GetDiacriticSensitivity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfDiacriticSensitive) = 0;
+            _Out_  BOOL *pfDiacriticSensitive) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE LoadWordBreaker( 
             /* [annotation][in] */ 
@@ -6709,7 +6709,7 @@ EXTERN_C const IID IID_ISearchLanguageSupport;
         HRESULT ( STDMETHODCALLTYPE *GetDiacriticSensitivity )( 
             __RPC__in ISearchLanguageSupport * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfDiacriticSensitive);
+            _Out_  BOOL *pfDiacriticSensitive);
         
         DECLSPEC_XFGVIRT(ISearchLanguageSupport, LoadWordBreaker)
         HRESULT ( STDMETHODCALLTYPE *LoadWordBreaker )( 

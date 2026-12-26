@@ -96,7 +96,7 @@ EXTERN_C const IID IID_IAccountsSettingsPaneInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **accountsSettingsPane) = 0;
+            _COM_Outptr_  void **accountsSettingsPane) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ShowManageAccountsForWindowAsync( 
             /* [annotation][in] */ 
@@ -104,7 +104,7 @@ EXTERN_C const IID IID_IAccountsSettingsPaneInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncAction) = 0;
+            _COM_Outptr_  void **asyncAction) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ShowAddAccountForWindowAsync( 
             /* [annotation][in] */ 
@@ -112,7 +112,7 @@ EXTERN_C const IID IID_IAccountsSettingsPaneInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncAction) = 0;
+            _COM_Outptr_  void **asyncAction) = 0;
         
     };
     
@@ -163,7 +163,7 @@ EXTERN_C const IID IID_IAccountsSettingsPaneInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **accountsSettingsPane);
+            _COM_Outptr_  void **accountsSettingsPane);
         
         DECLSPEC_XFGVIRT(IAccountsSettingsPaneInterop, ShowManageAccountsForWindowAsync)
         HRESULT ( STDMETHODCALLTYPE *ShowManageAccountsForWindowAsync )( 
@@ -173,7 +173,7 @@ EXTERN_C const IID IID_IAccountsSettingsPaneInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncAction);
+            _COM_Outptr_  void **asyncAction);
         
         DECLSPEC_XFGVIRT(IAccountsSettingsPaneInterop, ShowAddAccountForWindowAsync)
         HRESULT ( STDMETHODCALLTYPE *ShowAddAccountForWindowAsync )( 
@@ -183,7 +183,7 @@ EXTERN_C const IID IID_IAccountsSettingsPaneInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncAction);
+            _COM_Outptr_  void **asyncAction);
         
         END_INTERFACE
     } IAccountsSettingsPaneInteropVtbl;

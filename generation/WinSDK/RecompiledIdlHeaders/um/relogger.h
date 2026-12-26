@@ -138,7 +138,7 @@ typedef const EVENT_DESCRIPTOR *PCEVENT_DESCRIPTOR;
 
 #endif
 #pragma warning(push)
-#pragma warning (disable:4201) 
+#pragma warning(disable: 4201)
 #ifndef EVENT_HEADER_DEF
 #define EVENT_HEADER_DEF
 typedef struct _EVENT_HEADER
@@ -244,15 +244,15 @@ EXTERN_C const IID IID_ITraceEvent;
     public:
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITraceEvent **NewEvent) = 0;
+            _Out_  ITraceEvent **NewEvent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetUserContext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  void **UserContext) = 0;
+            _Out_  void **UserContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEventRecord( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PEVENT_RECORD *EventRecord) = 0;
+            _Out_  PEVENT_RECORD *EventRecord) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetPayload( 
             /* [annotation][size_is][in] */ 
@@ -323,19 +323,19 @@ EXTERN_C const IID IID_ITraceEvent;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             ITraceEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITraceEvent **NewEvent);
+            _Out_  ITraceEvent **NewEvent);
         
         DECLSPEC_XFGVIRT(ITraceEvent, GetUserContext)
         HRESULT ( STDMETHODCALLTYPE *GetUserContext )( 
             ITraceEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  void **UserContext);
+            _Out_  void **UserContext);
         
         DECLSPEC_XFGVIRT(ITraceEvent, GetEventRecord)
         HRESULT ( STDMETHODCALLTYPE *GetEventRecord )( 
             ITraceEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PEVENT_RECORD *EventRecord);
+            _Out_  PEVENT_RECORD *EventRecord);
         
         DECLSPEC_XFGVIRT(ITraceEvent, SetPayload)
         HRESULT ( STDMETHODCALLTYPE *SetPayload )( 
@@ -607,7 +607,7 @@ EXTERN_C const IID IID_ITraceRelogger;
             /* [annotation][in] */ 
             _In_  void *UserContext,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RELOGSTREAM_ID *TraceStreamId) = 0;
+            _Out_  RELOGSTREAM_ID *TraceStreamId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AddRealtimeTraceStream( 
             /* [annotation][in] */ 
@@ -615,7 +615,7 @@ EXTERN_C const IID IID_ITraceRelogger;
             /* [annotation][in] */ 
             _In_  void *UserContext,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RELOGSTREAM_ID *TraceStreamId) = 0;
+            _Out_  RELOGSTREAM_ID *TraceStreamId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RegisterCallback( 
             /* [annotation][in] */ 
@@ -631,7 +631,7 @@ EXTERN_C const IID IID_ITraceRelogger;
             /* [annotation][in] */ 
             _In_  ULONG Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITraceEvent **Event) = 0;
+            _Out_  ITraceEvent **Event) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ProcessTrace( void) = 0;
         
@@ -678,7 +678,7 @@ EXTERN_C const IID IID_ITraceRelogger;
             /* [annotation][in] */ 
             _In_  void *UserContext,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RELOGSTREAM_ID *TraceStreamId);
+            _Out_  RELOGSTREAM_ID *TraceStreamId);
         
         DECLSPEC_XFGVIRT(ITraceRelogger, AddRealtimeTraceStream)
         HRESULT ( STDMETHODCALLTYPE *AddRealtimeTraceStream )( 
@@ -688,7 +688,7 @@ EXTERN_C const IID IID_ITraceRelogger;
             /* [annotation][in] */ 
             _In_  void *UserContext,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RELOGSTREAM_ID *TraceStreamId);
+            _Out_  RELOGSTREAM_ID *TraceStreamId);
         
         DECLSPEC_XFGVIRT(ITraceRelogger, RegisterCallback)
         HRESULT ( STDMETHODCALLTYPE *RegisterCallback )( 
@@ -710,7 +710,7 @@ EXTERN_C const IID IID_ITraceRelogger;
             /* [annotation][in] */ 
             _In_  ULONG Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITraceEvent **Event);
+            _Out_  ITraceEvent **Event);
         
         DECLSPEC_XFGVIRT(ITraceRelogger, ProcessTrace)
         HRESULT ( STDMETHODCALLTYPE *ProcessTrace )( 

@@ -1,0 +1,11 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/devicetopology.idl b/generation/WinSDK/RecompiledIdlHeaders/um/devicetopology.idl
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/devicetopology.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/devicetopology.idl
+@@ -868,5 +868,5 @@
+     //
+     [id(1), helpstring("method IsFormatSupported")]
+-    HRESULT IsFormatSupported([in,size_is(cbFormat)] PKSDATAFORMAT pKsFormat, [in, annotation("_In_")] DWORD cbFormat, [out, annotation("_Out_")]BOOL* pbSupported);
++    HRESULT IsFormatSupported([in,size_is(cbFormat), annotation("_In_reads_bytes_(cbFormat)")] PKSDATAFORMAT pKsFormat, [in, annotation("_In_")] DWORD cbFormat, [out, annotation("_Out_")]BOOL* pbSupported);
+     //-------------------------------------------------------------------------
+     // Description:

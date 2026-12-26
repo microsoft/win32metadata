@@ -119,11 +119,11 @@ EXTERN_C const IID IID_ICertPolicy;
             /* [annotation][in] */ 
             _In_  LONG Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pDisposition) = 0;
+            _Out_  LONG *pDisposition) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDescription( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pstrDescription) = 0;
+            _Out_  BSTR *pstrDescription) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ShutDown( void) = 0;
         
@@ -219,13 +219,13 @@ EXTERN_C const IID IID_ICertPolicy;
             /* [annotation][in] */ 
             _In_  LONG Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pDisposition);
+            _Out_  LONG *pDisposition);
         
         DECLSPEC_XFGVIRT(ICertPolicy, GetDescription)
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
             __RPC__in ICertPolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pstrDescription);
+            _Out_  BSTR *pstrDescription);
         
         DECLSPEC_XFGVIRT(ICertPolicy, ShutDown)
         HRESULT ( STDMETHODCALLTYPE *ShutDown )( 
@@ -307,7 +307,7 @@ EXTERN_C const IID IID_ICertPolicy2;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetManageModule( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICertManageModule **ppManageModule) = 0;
+            _Out_  ICertManageModule **ppManageModule) = 0;
         
     };
     
@@ -401,13 +401,13 @@ EXTERN_C const IID IID_ICertPolicy2;
             /* [annotation][in] */ 
             _In_  LONG Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pDisposition);
+            _Out_  LONG *pDisposition);
         
         DECLSPEC_XFGVIRT(ICertPolicy, GetDescription)
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
             __RPC__in ICertPolicy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pstrDescription);
+            _Out_  BSTR *pstrDescription);
         
         DECLSPEC_XFGVIRT(ICertPolicy, ShutDown)
         HRESULT ( STDMETHODCALLTYPE *ShutDown )( 
@@ -417,7 +417,7 @@ EXTERN_C const IID IID_ICertPolicy2;
         HRESULT ( STDMETHODCALLTYPE *GetManageModule )( 
             __RPC__in ICertPolicy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICertManageModule **ppManageModule);
+            _Out_  ICertManageModule **ppManageModule);
         
         END_INTERFACE
     } ICertPolicy2Vtbl;
@@ -547,7 +547,7 @@ EXTERN_C const IID IID_INDESPolicy;
             /* [ref][in] */ PCWSTR pwszTemplate,
             /* [ref][in] */ PCWSTR pwszParams,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PWSTR *ppwszResponse) = 0;
+            _Out_  PWSTR *ppwszResponse) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE VerifyRequest( 
             /* [ref][in] */ CERTTRANSBLOB *pctbRequest,
@@ -555,7 +555,7 @@ EXTERN_C const IID IID_INDESPolicy;
             /* [ref][in] */ PCWSTR pwszTemplate,
             /* [ref][in] */ PCWSTR pwszTransactionId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfVerified) = 0;
+            _Out_  BOOL *pfVerified) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Notify( 
             /* [ref][in] */ PCWSTR pwszChallenge,
@@ -605,7 +605,7 @@ EXTERN_C const IID IID_INDESPolicy;
             /* [ref][in] */ PCWSTR pwszTemplate,
             /* [ref][in] */ PCWSTR pwszParams,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PWSTR *ppwszResponse);
+            _Out_  PWSTR *ppwszResponse);
         
         DECLSPEC_XFGVIRT(INDESPolicy, VerifyRequest)
         HRESULT ( STDMETHODCALLTYPE *VerifyRequest )( 
@@ -615,7 +615,7 @@ EXTERN_C const IID IID_INDESPolicy;
             /* [ref][in] */ PCWSTR pwszTemplate,
             /* [ref][in] */ PCWSTR pwszTransactionId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfVerified);
+            _Out_  BOOL *pfVerified);
         
         DECLSPEC_XFGVIRT(INDESPolicy, Notify)
         HRESULT ( STDMETHODCALLTYPE *Notify )( 

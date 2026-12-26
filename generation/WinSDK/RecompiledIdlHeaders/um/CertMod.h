@@ -117,7 +117,7 @@ EXTERN_C const IID IID_ICertManageModule;
             /* [annotation][in] */ 
             _In_  LONG Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarProperty) = 0;
+            _Out_  VARIANT *pvarProperty) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetProperty( 
             /* [annotation][in] */ 
@@ -225,7 +225,7 @@ EXTERN_C const IID IID_ICertManageModule;
             /* [annotation][in] */ 
             _In_  LONG Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarProperty);
+            _Out_  VARIANT *pvarProperty);
         
         DECLSPEC_XFGVIRT(ICertManageModule, SetProperty)
         HRESULT ( STDMETHODCALLTYPE *SetProperty )( 

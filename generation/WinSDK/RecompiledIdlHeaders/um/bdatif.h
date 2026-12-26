@@ -486,25 +486,25 @@ EXTERN_C const IID IID_ITuneRequestInfo;
             /* [annotation][in] */ 
             _In_  ITuneRequest *CurrentRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest) = 0;
+            _Out_  ITuneRequest **TuneRequest) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetPreviousProgram( 
             /* [annotation][in] */ 
             _In_  ITuneRequest *CurrentRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest) = 0;
+            _Out_  ITuneRequest **TuneRequest) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetNextLocator( 
             /* [annotation][in] */ 
             _In_  ITuneRequest *CurrentRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest) = 0;
+            _Out_  ITuneRequest **TuneRequest) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetPreviousLocator( 
             /* [annotation][in] */ 
             _In_  ITuneRequest *CurrentRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest) = 0;
+            _Out_  ITuneRequest **TuneRequest) = 0;
         
     };
     
@@ -555,7 +555,7 @@ EXTERN_C const IID IID_ITuneRequestInfo;
             /* [annotation][in] */ 
             _In_  ITuneRequest *CurrentRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequestInfo, GetPreviousProgram)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetPreviousProgram )( 
@@ -563,7 +563,7 @@ EXTERN_C const IID IID_ITuneRequestInfo;
             /* [annotation][in] */ 
             _In_  ITuneRequest *CurrentRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequestInfo, GetNextLocator)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetNextLocator )( 
@@ -571,7 +571,7 @@ EXTERN_C const IID IID_ITuneRequestInfo;
             /* [annotation][in] */ 
             _In_  ITuneRequest *CurrentRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequestInfo, GetPreviousLocator)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetPreviousLocator )( 
@@ -579,7 +579,7 @@ EXTERN_C const IID IID_ITuneRequestInfo;
             /* [annotation][in] */ 
             _In_  ITuneRequest *CurrentRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         END_INTERFACE
     } ITuneRequestInfoVtbl;
@@ -706,7 +706,7 @@ EXTERN_C const IID IID_ITuneRequestInfoEx;
             /* [annotation][in] */ 
             _In_  ITuneRequest *CurrentRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequestInfo, GetPreviousProgram)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetPreviousProgram )( 
@@ -714,7 +714,7 @@ EXTERN_C const IID IID_ITuneRequestInfoEx;
             /* [annotation][in] */ 
             _In_  ITuneRequest *CurrentRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequestInfo, GetNextLocator)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetNextLocator )( 
@@ -722,7 +722,7 @@ EXTERN_C const IID IID_ITuneRequestInfoEx;
             /* [annotation][in] */ 
             _In_  ITuneRequest *CurrentRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequestInfo, GetPreviousLocator)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetPreviousLocator )( 
@@ -730,7 +730,7 @@ EXTERN_C const IID IID_ITuneRequestInfoEx;
             /* [annotation][in] */ 
             _In_  ITuneRequest *CurrentRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequestInfoEx, CreateComponentListEx)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateComponentListEx )( 
@@ -915,7 +915,7 @@ EXTERN_C const IID IID_ISIInbandEPG;
         
         virtual HRESULT STDMETHODCALLTYPE IsSIEPGScanRunning( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *bRunning) = 0;
+            _Out_  BOOL *bRunning) = 0;
         
     };
     
@@ -954,7 +954,7 @@ EXTERN_C const IID IID_ISIInbandEPG;
         HRESULT ( STDMETHODCALLTYPE *IsSIEPGScanRunning )( 
             __RPC__in ISIInbandEPG * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *bRunning);
+            _Out_  BOOL *bRunning);
         
         END_INTERFACE
     } ISIInbandEPGVtbl;
@@ -1550,33 +1550,33 @@ EXTERN_C const IID IID_IGuideData;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetServices( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTuneRequests **ppEnumTuneRequests) = 0;
+            _Out_  IEnumTuneRequests **ppEnumTuneRequests) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetServiceProperties( 
             /* [annotation][in] */ 
             _In_  ITuneRequest *pTuneRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGuideDataProperties **ppEnumProperties) = 0;
+            _Out_  IEnumGuideDataProperties **ppEnumProperties) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetGuideProgramIDs( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pEnumPrograms) = 0;
+            _Out_  IEnumVARIANT **pEnumPrograms) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetProgramProperties( 
             /* [annotation][in] */ 
             _In_  VARIANT varProgramDescriptionID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGuideDataProperties **ppEnumProperties) = 0;
+            _Out_  IEnumGuideDataProperties **ppEnumProperties) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetScheduleEntryIDs( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pEnumScheduleEntries) = 0;
+            _Out_  IEnumVARIANT **pEnumScheduleEntries) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetScheduleEntryProperties( 
             /* [annotation][in] */ 
             _In_  VARIANT varScheduleEntryDescriptionID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGuideDataProperties **ppEnumProperties) = 0;
+            _Out_  IEnumGuideDataProperties **ppEnumProperties) = 0;
         
     };
     
@@ -1607,7 +1607,7 @@ EXTERN_C const IID IID_IGuideData;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetServices )( 
             __RPC__in IGuideData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTuneRequests **ppEnumTuneRequests);
+            _Out_  IEnumTuneRequests **ppEnumTuneRequests);
         
         DECLSPEC_XFGVIRT(IGuideData, GetServiceProperties)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetServiceProperties )( 
@@ -1615,13 +1615,13 @@ EXTERN_C const IID IID_IGuideData;
             /* [annotation][in] */ 
             _In_  ITuneRequest *pTuneRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGuideDataProperties **ppEnumProperties);
+            _Out_  IEnumGuideDataProperties **ppEnumProperties);
         
         DECLSPEC_XFGVIRT(IGuideData, GetGuideProgramIDs)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetGuideProgramIDs )( 
             __RPC__in IGuideData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pEnumPrograms);
+            _Out_  IEnumVARIANT **pEnumPrograms);
         
         DECLSPEC_XFGVIRT(IGuideData, GetProgramProperties)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetProgramProperties )( 
@@ -1629,13 +1629,13 @@ EXTERN_C const IID IID_IGuideData;
             /* [annotation][in] */ 
             _In_  VARIANT varProgramDescriptionID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGuideDataProperties **ppEnumProperties);
+            _Out_  IEnumGuideDataProperties **ppEnumProperties);
         
         DECLSPEC_XFGVIRT(IGuideData, GetScheduleEntryIDs)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetScheduleEntryIDs )( 
             __RPC__in IGuideData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pEnumScheduleEntries);
+            _Out_  IEnumVARIANT **pEnumScheduleEntries);
         
         DECLSPEC_XFGVIRT(IGuideData, GetScheduleEntryProperties)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetScheduleEntryProperties )( 
@@ -1643,7 +1643,7 @@ EXTERN_C const IID IID_IGuideData;
             /* [annotation][in] */ 
             _In_  VARIANT varScheduleEntryDescriptionID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGuideDataProperties **ppEnumProperties);
+            _Out_  IEnumGuideDataProperties **ppEnumProperties);
         
         END_INTERFACE
     } IGuideDataVtbl;

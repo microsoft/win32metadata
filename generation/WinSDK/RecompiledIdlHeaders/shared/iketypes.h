@@ -59,7 +59,7 @@ extern "C"{
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PKG_APPRUNTIME)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4668) 
+#pragma warning(disable: 4668)
 #pragma once
 #pragma region Input Buffer SAL 1 compatibility macros
 #pragma endregion Input Buffer SAL 1 compatibility macros

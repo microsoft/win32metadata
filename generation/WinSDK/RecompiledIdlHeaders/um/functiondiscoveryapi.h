@@ -114,10 +114,10 @@ extern "C"{
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)
@@ -346,13 +346,13 @@ EXTERN_C const IID IID_IFunctionDiscovery;
             /* [annotation][in] */ 
             _In_  BOOL fIncludeAllSubCategories,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstanceCollection **ppIFunctionInstanceCollection) = 0;
+            _Out_  IFunctionInstanceCollection **ppIFunctionInstanceCollection) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetInstance( 
             /* [annotation][string][in] */ 
             _In_  const WCHAR *pszFunctionInstanceIdentity,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstance **ppIFunctionInstance) = 0;
+            _Out_  IFunctionInstance **ppIFunctionInstance) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateInstanceCollectionQuery( 
             /* [annotation][string][in] */ 
@@ -366,7 +366,7 @@ EXTERN_C const IID IID_IFunctionDiscovery;
             /* [annotation][unique][out][in] */ 
             _Inout_  FDQUERYCONTEXT *pfdqcQueryContext,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstanceCollectionQuery **ppIFunctionInstanceCollectionQuery) = 0;
+            _Out_  IFunctionInstanceCollectionQuery **ppIFunctionInstanceCollectionQuery) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateInstanceQuery( 
             /* [annotation][string][in] */ 
@@ -376,7 +376,7 @@ EXTERN_C const IID IID_IFunctionDiscovery;
             /* [annotation][unique][out][in] */ 
             _Inout_  FDQUERYCONTEXT *pfdqcQueryContext,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstanceQuery **ppIFunctionInstanceQuery) = 0;
+            _Out_  IFunctionInstanceQuery **ppIFunctionInstanceQuery) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AddInstance( 
             /* [annotation][in] */ 
@@ -388,7 +388,7 @@ EXTERN_C const IID IID_IFunctionDiscovery;
             /* [annotation][string][in] */ 
             _In_  const WCHAR *pszCategoryIdentity,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstance **ppIFunctionInstance) = 0;
+            _Out_  IFunctionInstance **ppIFunctionInstance) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RemoveInstance( 
             /* [annotation][in] */ 
@@ -435,7 +435,7 @@ EXTERN_C const IID IID_IFunctionDiscovery;
             /* [annotation][in] */ 
             _In_  BOOL fIncludeAllSubCategories,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstanceCollection **ppIFunctionInstanceCollection);
+            _Out_  IFunctionInstanceCollection **ppIFunctionInstanceCollection);
         
         DECLSPEC_XFGVIRT(IFunctionDiscovery, GetInstance)
         HRESULT ( STDMETHODCALLTYPE *GetInstance )( 
@@ -443,7 +443,7 @@ EXTERN_C const IID IID_IFunctionDiscovery;
             /* [annotation][string][in] */ 
             _In_  const WCHAR *pszFunctionInstanceIdentity,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstance **ppIFunctionInstance);
+            _Out_  IFunctionInstance **ppIFunctionInstance);
         
         DECLSPEC_XFGVIRT(IFunctionDiscovery, CreateInstanceCollectionQuery)
         HRESULT ( STDMETHODCALLTYPE *CreateInstanceCollectionQuery )( 
@@ -459,7 +459,7 @@ EXTERN_C const IID IID_IFunctionDiscovery;
             /* [annotation][unique][out][in] */ 
             _Inout_  FDQUERYCONTEXT *pfdqcQueryContext,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstanceCollectionQuery **ppIFunctionInstanceCollectionQuery);
+            _Out_  IFunctionInstanceCollectionQuery **ppIFunctionInstanceCollectionQuery);
         
         DECLSPEC_XFGVIRT(IFunctionDiscovery, CreateInstanceQuery)
         HRESULT ( STDMETHODCALLTYPE *CreateInstanceQuery )( 
@@ -471,7 +471,7 @@ EXTERN_C const IID IID_IFunctionDiscovery;
             /* [annotation][unique][out][in] */ 
             _Inout_  FDQUERYCONTEXT *pfdqcQueryContext,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstanceQuery **ppIFunctionInstanceQuery);
+            _Out_  IFunctionInstanceQuery **ppIFunctionInstanceQuery);
         
         DECLSPEC_XFGVIRT(IFunctionDiscovery, AddInstance)
         HRESULT ( STDMETHODCALLTYPE *AddInstance )( 
@@ -485,7 +485,7 @@ EXTERN_C const IID IID_IFunctionDiscovery;
             /* [annotation][string][in] */ 
             _In_  const WCHAR *pszCategoryIdentity,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstance **ppIFunctionInstance);
+            _Out_  IFunctionInstance **ppIFunctionInstance);
         
         DECLSPEC_XFGVIRT(IFunctionDiscovery, RemoveInstance)
         HRESULT ( STDMETHODCALLTYPE *RemoveInstance )( 
@@ -568,17 +568,17 @@ EXTERN_C const IID IID_IFunctionInstance;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetID( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  WCHAR **ppszCoMemIdentity) = 0;
+            _Out_  WCHAR **ppszCoMemIdentity) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetProviderInstanceID( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  WCHAR **ppszCoMemProviderInstanceIdentity) = 0;
+            _Out_  WCHAR **ppszCoMemProviderInstanceIdentity) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE OpenPropertyStore( 
             /* [annotation][in] */ 
             _In_  DWORD dwStgAccess,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPropertyStore **ppIPropertyStore) = 0;
+            _Out_  IPropertyStore **ppIPropertyStore) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCategory( 
             /* [annotation][string][out] */ 
@@ -625,13 +625,13 @@ EXTERN_C const IID IID_IFunctionInstance;
         HRESULT ( STDMETHODCALLTYPE *GetID )( 
             __RPC__in IFunctionInstance * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  WCHAR **ppszCoMemIdentity);
+            _Out_  WCHAR **ppszCoMemIdentity);
         
         DECLSPEC_XFGVIRT(IFunctionInstance, GetProviderInstanceID)
         HRESULT ( STDMETHODCALLTYPE *GetProviderInstanceID )( 
             __RPC__in IFunctionInstance * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  WCHAR **ppszCoMemProviderInstanceIdentity);
+            _Out_  WCHAR **ppszCoMemProviderInstanceIdentity);
         
         DECLSPEC_XFGVIRT(IFunctionInstance, OpenPropertyStore)
         HRESULT ( STDMETHODCALLTYPE *OpenPropertyStore )( 
@@ -639,7 +639,7 @@ EXTERN_C const IID IID_IFunctionInstance;
             /* [annotation][in] */ 
             _In_  DWORD dwStgAccess,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPropertyStore **ppIPropertyStore);
+            _Out_  IPropertyStore **ppIPropertyStore);
         
         DECLSPEC_XFGVIRT(IFunctionInstance, GetCategory)
         HRESULT ( STDMETHODCALLTYPE *GetCategory )( 
@@ -716,7 +716,7 @@ EXTERN_C const IID IID_IFunctionInstanceCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwCount) = 0;
+            _Out_  DWORD *pdwCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Get( 
             /* [annotation][string][in] */ 
@@ -724,13 +724,13 @@ EXTERN_C const IID IID_IFunctionInstanceCollection;
             /* [annotation][out] */ 
             _Out_  DWORD *pdwIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstance **ppIFunctionInstance) = 0;
+            _Out_  IFunctionInstance **ppIFunctionInstance) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstance **ppIFunctionInstance) = 0;
+            _Out_  IFunctionInstance **ppIFunctionInstance) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -740,7 +740,7 @@ EXTERN_C const IID IID_IFunctionInstanceCollection;
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstance **ppIFunctionInstance) = 0;
+            _Out_  IFunctionInstance **ppIFunctionInstance) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Delete( 
             /* [annotation][in] */ 
@@ -777,7 +777,7 @@ EXTERN_C const IID IID_IFunctionInstanceCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IFunctionInstanceCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwCount);
+            _Out_  DWORD *pdwCount);
         
         DECLSPEC_XFGVIRT(IFunctionInstanceCollection, Get)
         HRESULT ( STDMETHODCALLTYPE *Get )( 
@@ -787,7 +787,7 @@ EXTERN_C const IID IID_IFunctionInstanceCollection;
             /* [annotation][out] */ 
             _Out_  DWORD *pdwIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstance **ppIFunctionInstance);
+            _Out_  IFunctionInstance **ppIFunctionInstance);
         
         DECLSPEC_XFGVIRT(IFunctionInstanceCollection, Item)
         HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -795,7 +795,7 @@ EXTERN_C const IID IID_IFunctionInstanceCollection;
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstance **ppIFunctionInstance);
+            _Out_  IFunctionInstance **ppIFunctionInstance);
         
         DECLSPEC_XFGVIRT(IFunctionInstanceCollection, Add)
         HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -809,7 +809,7 @@ EXTERN_C const IID IID_IFunctionInstanceCollection;
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstance **ppIFunctionInstance);
+            _Out_  IFunctionInstance **ppIFunctionInstance);
         
         DECLSPEC_XFGVIRT(IFunctionInstanceCollection, Delete)
         HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -893,7 +893,7 @@ EXTERN_C const IID IID_IPropertyStoreCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPDWORD pdwCount) = 0;
+            _Out_  LPDWORD pdwCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Get( 
             /* [annotation][string][in] */ 
@@ -901,13 +901,13 @@ EXTERN_C const IID IID_IPropertyStoreCollection;
             /* [annotation][out] */ 
             _Out_  LPDWORD pdwIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPropertyStore **ppIPropertyStore) = 0;
+            _Out_  IPropertyStore **ppIPropertyStore) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPropertyStore **ppIPropertyStore) = 0;
+            _Out_  IPropertyStore **ppIPropertyStore) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -917,7 +917,7 @@ EXTERN_C const IID IID_IPropertyStoreCollection;
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPropertyStore **pIPropertyStore) = 0;
+            _Out_  IPropertyStore **pIPropertyStore) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Delete( 
             /* [annotation][in] */ 
@@ -954,7 +954,7 @@ EXTERN_C const IID IID_IPropertyStoreCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IPropertyStoreCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPDWORD pdwCount);
+            _Out_  LPDWORD pdwCount);
         
         DECLSPEC_XFGVIRT(IPropertyStoreCollection, Get)
         HRESULT ( STDMETHODCALLTYPE *Get )( 
@@ -964,7 +964,7 @@ EXTERN_C const IID IID_IPropertyStoreCollection;
             /* [annotation][out] */ 
             _Out_  LPDWORD pdwIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPropertyStore **ppIPropertyStore);
+            _Out_  IPropertyStore **ppIPropertyStore);
         
         DECLSPEC_XFGVIRT(IPropertyStoreCollection, Item)
         HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -972,7 +972,7 @@ EXTERN_C const IID IID_IPropertyStoreCollection;
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPropertyStore **ppIPropertyStore);
+            _Out_  IPropertyStore **ppIPropertyStore);
         
         DECLSPEC_XFGVIRT(IPropertyStoreCollection, Add)
         HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -986,7 +986,7 @@ EXTERN_C const IID IID_IPropertyStoreCollection;
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPropertyStore **pIPropertyStore);
+            _Out_  IPropertyStore **pIPropertyStore);
         
         DECLSPEC_XFGVIRT(IPropertyStoreCollection, Delete)
         HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -1070,7 +1070,7 @@ EXTERN_C const IID IID_IFunctionInstanceQuery;
     public:
         virtual HRESULT STDMETHODCALLTYPE Execute( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstance **ppIFunctionInstance) = 0;
+            _Out_  IFunctionInstance **ppIFunctionInstance) = 0;
         
     };
     
@@ -1101,7 +1101,7 @@ EXTERN_C const IID IID_IFunctionInstanceQuery;
         HRESULT ( STDMETHODCALLTYPE *Execute )( 
             __RPC__in IFunctionInstanceQuery * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFunctionInstance **ppIFunctionInstance);
+            _Out_  IFunctionInstance **ppIFunctionInstance);
         
         END_INTERFACE
     } IFunctionInstanceQueryVtbl;

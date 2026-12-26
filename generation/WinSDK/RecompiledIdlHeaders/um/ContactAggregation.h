@@ -209,11 +209,11 @@ EXTERN_C const IID IID_IContactAggregationManager;
             /* [annotation][out] */ 
             _Out_  BOOL *pCreatedGroup,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationGroup **ppGroup) = 0;
+            _Out_  IContactAggregationGroup **ppGroup) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateExternalContact( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationContact **ppItem) = 0;
+            _Out_  IContactAggregationContact **ppItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateServerPerson( 
             /* [annotation][out] */ 
@@ -253,7 +253,7 @@ EXTERN_C const IID IID_IContactAggregationManager;
             /* [annotation][in] */ 
             _In_  CONTACT_AGGREGATION_COLLECTION_OPTIONS options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationContactCollection **ppItems) = 0;
+            _Out_  IContactAggregationContactCollection **ppItems) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AggregateContacts( 
             /* [annotation][in] */ 
@@ -320,13 +320,13 @@ EXTERN_C const IID IID_IContactAggregationManager;
             /* [annotation][out] */ 
             _Out_  BOOL *pCreatedGroup,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationGroup **ppGroup);
+            _Out_  IContactAggregationGroup **ppGroup);
         
         DECLSPEC_XFGVIRT(IContactAggregationManager, CreateExternalContact)
         HRESULT ( STDMETHODCALLTYPE *CreateExternalContact )( 
             __RPC__in IContactAggregationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationContact **ppItem);
+            _Out_  IContactAggregationContact **ppItem);
         
         DECLSPEC_XFGVIRT(IContactAggregationManager, CreateServerPerson)
         HRESULT ( STDMETHODCALLTYPE *CreateServerPerson )( 
@@ -382,7 +382,7 @@ EXTERN_C const IID IID_IContactAggregationManager;
             /* [annotation][in] */ 
             _In_  CONTACT_AGGREGATION_COLLECTION_OPTIONS options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationContactCollection **ppItems);
+            _Out_  IContactAggregationContactCollection **ppItems);
         
         DECLSPEC_XFGVIRT(IContactAggregationManager, get_AggregateContacts)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AggregateContacts )( 
@@ -529,7 +529,7 @@ EXTERN_C const IID IID_IContactAggregationContact;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AccountId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppAccountId) = 0;
+            _Out_  LPWSTR *ppAccountId) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_AccountId( 
             /* [annotation][in] */ 
@@ -541,19 +541,19 @@ EXTERN_C const IID IID_IContactAggregationContact;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppItemId) = 0;
+            _Out_  LPWSTR *ppItemId) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsMe( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pIsMe) = 0;
+            _Out_  BOOL *pIsMe) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsExternal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pIsExternal) = 0;
+            _Out_  BOOL *pIsExternal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_NetworkSourceId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pNetworkSourceId) = 0;
+            _Out_  ULONG *pNetworkSourceId) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_NetworkSourceId( 
             /* [annotation][in] */ 
@@ -561,7 +561,7 @@ EXTERN_C const IID IID_IContactAggregationContact;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_NetworkSourceIdString( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppNetworkSourceId) = 0;
+            _Out_  LPWSTR *ppNetworkSourceId) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_NetworkSourceIdString( 
             /* [annotation][in] */ 
@@ -569,7 +569,7 @@ EXTERN_C const IID IID_IContactAggregationContact;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_RemoteObjectId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTACT_AGGREGATION_BLOB **ppRemoteObjectId) = 0;
+            _Out_  CONTACT_AGGREGATION_BLOB **ppRemoteObjectId) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_RemoteObjectId( 
             /* [annotation][in] */ 
@@ -577,7 +577,7 @@ EXTERN_C const IID IID_IContactAggregationContact;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_SyncIdentityHash( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTACT_AGGREGATION_BLOB **ppSyncIdentityHash) = 0;
+            _Out_  CONTACT_AGGREGATION_BLOB **ppSyncIdentityHash) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_SyncIdentityHash( 
             /* [annotation][in] */ 
@@ -630,7 +630,7 @@ EXTERN_C const IID IID_IContactAggregationContact;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AccountId )( 
             __RPC__in IContactAggregationContact * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppAccountId);
+            _Out_  LPWSTR *ppAccountId);
         
         DECLSPEC_XFGVIRT(IContactAggregationContact, put_AccountId)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AccountId )( 
@@ -648,25 +648,25 @@ EXTERN_C const IID IID_IContactAggregationContact;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IContactAggregationContact * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppItemId);
+            _Out_  LPWSTR *ppItemId);
         
         DECLSPEC_XFGVIRT(IContactAggregationContact, get_IsMe)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsMe )( 
             __RPC__in IContactAggregationContact * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pIsMe);
+            _Out_  BOOL *pIsMe);
         
         DECLSPEC_XFGVIRT(IContactAggregationContact, get_IsExternal)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsExternal )( 
             __RPC__in IContactAggregationContact * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pIsExternal);
+            _Out_  BOOL *pIsExternal);
         
         DECLSPEC_XFGVIRT(IContactAggregationContact, get_NetworkSourceId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkSourceId )( 
             __RPC__in IContactAggregationContact * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pNetworkSourceId);
+            _Out_  ULONG *pNetworkSourceId);
         
         DECLSPEC_XFGVIRT(IContactAggregationContact, put_NetworkSourceId)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkSourceId )( 
@@ -678,7 +678,7 @@ EXTERN_C const IID IID_IContactAggregationContact;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkSourceIdString )( 
             __RPC__in IContactAggregationContact * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppNetworkSourceId);
+            _Out_  LPWSTR *ppNetworkSourceId);
         
         DECLSPEC_XFGVIRT(IContactAggregationContact, put_NetworkSourceIdString)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkSourceIdString )( 
@@ -690,7 +690,7 @@ EXTERN_C const IID IID_IContactAggregationContact;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteObjectId )( 
             __RPC__in IContactAggregationContact * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTACT_AGGREGATION_BLOB **ppRemoteObjectId);
+            _Out_  CONTACT_AGGREGATION_BLOB **ppRemoteObjectId);
         
         DECLSPEC_XFGVIRT(IContactAggregationContact, put_RemoteObjectId)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_RemoteObjectId )( 
@@ -702,7 +702,7 @@ EXTERN_C const IID IID_IContactAggregationContact;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_SyncIdentityHash )( 
             __RPC__in IContactAggregationContact * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTACT_AGGREGATION_BLOB **ppSyncIdentityHash);
+            _Out_  CONTACT_AGGREGATION_BLOB **ppSyncIdentityHash);
         
         DECLSPEC_XFGVIRT(IContactAggregationContact, put_SyncIdentityHash)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_SyncIdentityHash )( 
@@ -824,11 +824,11 @@ EXTERN_C const IID IID_IContactAggregationContactCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE FindFirst( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationContact **ppItem) = 0;
+            _Out_  IContactAggregationContact **ppItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationContact **ppItem) = 0;
+            _Out_  IContactAggregationContact **ppItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindFirstByIdentityHash( 
             /* [annotation][in] */ 
@@ -838,11 +838,11 @@ EXTERN_C const IID IID_IContactAggregationContactCollection;
             /* [annotation][in] */ 
             _In_  const CONTACT_AGGREGATION_BLOB *pIdentityHash,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationContact **ppItem) = 0;
+            _Out_  IContactAggregationContact **ppItem) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pCount) = 0;
+            _Out_  int *pCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindFirstByRemoteId( 
             /* [annotation][in] */ 
@@ -852,7 +852,7 @@ EXTERN_C const IID IID_IContactAggregationContactCollection;
             /* [annotation][in] */ 
             _In_  const CONTACT_AGGREGATION_BLOB *pRemoteObjectId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationContact **ppItem) = 0;
+            _Out_  IContactAggregationContact **ppItem) = 0;
         
     };
     
@@ -883,13 +883,13 @@ EXTERN_C const IID IID_IContactAggregationContactCollection;
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
             __RPC__in IContactAggregationContactCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationContact **ppItem);
+            _Out_  IContactAggregationContact **ppItem);
         
         DECLSPEC_XFGVIRT(IContactAggregationContactCollection, FindNext)
         HRESULT ( STDMETHODCALLTYPE *FindNext )( 
             __RPC__in IContactAggregationContactCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationContact **ppItem);
+            _Out_  IContactAggregationContact **ppItem);
         
         DECLSPEC_XFGVIRT(IContactAggregationContactCollection, FindFirstByIdentityHash)
         HRESULT ( STDMETHODCALLTYPE *FindFirstByIdentityHash )( 
@@ -901,13 +901,13 @@ EXTERN_C const IID IID_IContactAggregationContactCollection;
             /* [annotation][in] */ 
             _In_  const CONTACT_AGGREGATION_BLOB *pIdentityHash,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationContact **ppItem);
+            _Out_  IContactAggregationContact **ppItem);
         
         DECLSPEC_XFGVIRT(IContactAggregationContactCollection, get_Count)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IContactAggregationContactCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pCount);
+            _Out_  int *pCount);
         
         DECLSPEC_XFGVIRT(IContactAggregationContactCollection, FindFirstByRemoteId)
         HRESULT ( STDMETHODCALLTYPE *FindFirstByRemoteId )( 
@@ -919,7 +919,7 @@ EXTERN_C const IID IID_IContactAggregationContactCollection;
             /* [annotation][in] */ 
             _In_  const CONTACT_AGGREGATION_BLOB *pRemoteObjectId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationContact **ppItem);
+            _Out_  IContactAggregationContact **ppItem);
         
         END_INTERFACE
     } IContactAggregationContactCollectionVtbl;
@@ -1012,7 +1012,7 @@ EXTERN_C const IID IID_IContactAggregationAggregate;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AntiLink( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppAntiLink) = 0;
+            _Out_  LPWSTR *ppAntiLink) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_AntiLink( 
             /* [annotation][in] */ 
@@ -1020,7 +1020,7 @@ EXTERN_C const IID IID_IContactAggregationAggregate;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_FavoriteOrder( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pFavoriteOrder) = 0;
+            _Out_  ULONG *pFavoriteOrder) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_FavoriteOrder( 
             /* [annotation][in] */ 
@@ -1028,7 +1028,7 @@ EXTERN_C const IID IID_IContactAggregationAggregate;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppItemId) = 0;
+            _Out_  LPWSTR *ppItemId) = 0;
         
     };
     
@@ -1083,7 +1083,7 @@ EXTERN_C const IID IID_IContactAggregationAggregate;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AntiLink )( 
             __RPC__in IContactAggregationAggregate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppAntiLink);
+            _Out_  LPWSTR *ppAntiLink);
         
         DECLSPEC_XFGVIRT(IContactAggregationAggregate, put_AntiLink)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AntiLink )( 
@@ -1095,7 +1095,7 @@ EXTERN_C const IID IID_IContactAggregationAggregate;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_FavoriteOrder )( 
             __RPC__in IContactAggregationAggregate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pFavoriteOrder);
+            _Out_  ULONG *pFavoriteOrder);
         
         DECLSPEC_XFGVIRT(IContactAggregationAggregate, put_FavoriteOrder)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_FavoriteOrder )( 
@@ -1107,7 +1107,7 @@ EXTERN_C const IID IID_IContactAggregationAggregate;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IContactAggregationAggregate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppItemId);
+            _Out_  LPWSTR *ppItemId);
         
         END_INTERFACE
     } IContactAggregationAggregateVtbl;
@@ -1196,21 +1196,21 @@ EXTERN_C const IID IID_IContactAggregationAggregateCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE FindFirst( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationAggregate **ppAggregate) = 0;
+            _Out_  IContactAggregationAggregate **ppAggregate) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindFirstByAntiLinkId( 
             /* [annotation][in] */ 
             _In_  LPCWSTR pAntiLinkId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationAggregate **ppAggregate) = 0;
+            _Out_  IContactAggregationAggregate **ppAggregate) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationAggregate **ppAggregate) = 0;
+            _Out_  IContactAggregationAggregate **ppAggregate) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pCount) = 0;
+            _Out_  int *pCount) = 0;
         
     };
     
@@ -1241,7 +1241,7 @@ EXTERN_C const IID IID_IContactAggregationAggregateCollection;
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
             __RPC__in IContactAggregationAggregateCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationAggregate **ppAggregate);
+            _Out_  IContactAggregationAggregate **ppAggregate);
         
         DECLSPEC_XFGVIRT(IContactAggregationAggregateCollection, FindFirstByAntiLinkId)
         HRESULT ( STDMETHODCALLTYPE *FindFirstByAntiLinkId )( 
@@ -1249,19 +1249,19 @@ EXTERN_C const IID IID_IContactAggregationAggregateCollection;
             /* [annotation][in] */ 
             _In_  LPCWSTR pAntiLinkId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationAggregate **ppAggregate);
+            _Out_  IContactAggregationAggregate **ppAggregate);
         
         DECLSPEC_XFGVIRT(IContactAggregationAggregateCollection, FindNext)
         HRESULT ( STDMETHODCALLTYPE *FindNext )( 
             __RPC__in IContactAggregationAggregateCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationAggregate **ppAggregate);
+            _Out_  IContactAggregationAggregate **ppAggregate);
         
         DECLSPEC_XFGVIRT(IContactAggregationAggregateCollection, get_Count)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IContactAggregationAggregateCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pCount);
+            _Out_  int *pCount);
         
         END_INTERFACE
     } IContactAggregationAggregateCollectionVtbl;
@@ -1347,11 +1347,11 @@ EXTERN_C const IID IID_IContactAggregationGroup;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Members( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationAggregateCollection **ppAggregateContactCollection) = 0;
+            _Out_  IContactAggregationAggregateCollection **ppAggregateContactCollection) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_GlobalObjectId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pGlobalObjectId) = 0;
+            _Out_  GUID *pGlobalObjectId) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_GlobalObjectId( 
             /* [annotation][in] */ 
@@ -1359,11 +1359,11 @@ EXTERN_C const IID IID_IContactAggregationGroup;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppItemId) = 0;
+            _Out_  LPWSTR *ppItemId) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppName) = 0;
+            _Out_  LPWSTR *ppName) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -1418,13 +1418,13 @@ EXTERN_C const IID IID_IContactAggregationGroup;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Members )( 
             __RPC__in IContactAggregationGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationAggregateCollection **ppAggregateContactCollection);
+            _Out_  IContactAggregationAggregateCollection **ppAggregateContactCollection);
         
         DECLSPEC_XFGVIRT(IContactAggregationGroup, get_GlobalObjectId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_GlobalObjectId )( 
             __RPC__in IContactAggregationGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pGlobalObjectId);
+            _Out_  GUID *pGlobalObjectId);
         
         DECLSPEC_XFGVIRT(IContactAggregationGroup, put_GlobalObjectId)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_GlobalObjectId )( 
@@ -1436,13 +1436,13 @@ EXTERN_C const IID IID_IContactAggregationGroup;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IContactAggregationGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppItemId);
+            _Out_  LPWSTR *ppItemId);
         
         DECLSPEC_XFGVIRT(IContactAggregationGroup, get_Name)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IContactAggregationGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppName);
+            _Out_  LPWSTR *ppName);
         
         DECLSPEC_XFGVIRT(IContactAggregationGroup, put_Name)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -1540,21 +1540,21 @@ EXTERN_C const IID IID_IContactAggregationGroupCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE FindFirst( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationGroup **ppGroup) = 0;
+            _Out_  IContactAggregationGroup **ppGroup) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindFirstByGlobalObjectId( 
             /* [annotation][in] */ 
             _In_  const GUID *pGlobalObjectId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationGroup **ppGroup) = 0;
+            _Out_  IContactAggregationGroup **ppGroup) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationGroup **ppGroup) = 0;
+            _Out_  IContactAggregationGroup **ppGroup) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *pCount) = 0;
+            _Out_  UINT *pCount) = 0;
         
     };
     
@@ -1585,7 +1585,7 @@ EXTERN_C const IID IID_IContactAggregationGroupCollection;
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
             __RPC__in IContactAggregationGroupCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationGroup **ppGroup);
+            _Out_  IContactAggregationGroup **ppGroup);
         
         DECLSPEC_XFGVIRT(IContactAggregationGroupCollection, FindFirstByGlobalObjectId)
         HRESULT ( STDMETHODCALLTYPE *FindFirstByGlobalObjectId )( 
@@ -1593,19 +1593,19 @@ EXTERN_C const IID IID_IContactAggregationGroupCollection;
             /* [annotation][in] */ 
             _In_  const GUID *pGlobalObjectId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationGroup **ppGroup);
+            _Out_  IContactAggregationGroup **ppGroup);
         
         DECLSPEC_XFGVIRT(IContactAggregationGroupCollection, FindNext)
         HRESULT ( STDMETHODCALLTYPE *FindNext )( 
             __RPC__in IContactAggregationGroupCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationGroup **ppGroup);
+            _Out_  IContactAggregationGroup **ppGroup);
         
         DECLSPEC_XFGVIRT(IContactAggregationGroupCollection, get_Count)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IContactAggregationGroupCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *pCount);
+            _Out_  UINT *pCount);
         
         END_INTERFACE
     } IContactAggregationGroupCollectionVtbl;
@@ -1683,7 +1683,7 @@ EXTERN_C const IID IID_IContactAggregationLink;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AccountId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppAccountId) = 0;
+            _Out_  LPWSTR *ppAccountId) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_AccountId( 
             /* [annotation][in] */ 
@@ -1691,11 +1691,11 @@ EXTERN_C const IID IID_IContactAggregationLink;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppItemId) = 0;
+            _Out_  LPWSTR *ppItemId) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsLinkResolved( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pIsLinkResolved) = 0;
+            _Out_  BOOL *pIsLinkResolved) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_IsLinkResolved( 
             /* [annotation][in] */ 
@@ -1703,7 +1703,7 @@ EXTERN_C const IID IID_IContactAggregationLink;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_NetworkSourceIdString( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppNetworkSourceId) = 0;
+            _Out_  LPWSTR *ppNetworkSourceId) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_NetworkSourceIdString( 
             /* [annotation][in] */ 
@@ -1711,7 +1711,7 @@ EXTERN_C const IID IID_IContactAggregationLink;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_RemoteObjectId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTACT_AGGREGATION_BLOB **ppRemoteObjectId) = 0;
+            _Out_  CONTACT_AGGREGATION_BLOB **ppRemoteObjectId) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_RemoteObjectId( 
             /* [annotation][in] */ 
@@ -1719,7 +1719,7 @@ EXTERN_C const IID IID_IContactAggregationLink;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ServerPerson( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppServerPersonId) = 0;
+            _Out_  LPWSTR *ppServerPersonId) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_ServerPerson( 
             /* [annotation][in] */ 
@@ -1727,7 +1727,7 @@ EXTERN_C const IID IID_IContactAggregationLink;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ServerPersonBaseline( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppServerPersonId) = 0;
+            _Out_  LPWSTR *ppServerPersonId) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_ServerPersonBaseline( 
             /* [annotation][in] */ 
@@ -1735,7 +1735,7 @@ EXTERN_C const IID IID_IContactAggregationLink;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_SyncIdentityHash( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTACT_AGGREGATION_BLOB **ppSyncIdentityHash) = 0;
+            _Out_  CONTACT_AGGREGATION_BLOB **ppSyncIdentityHash) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_SyncIdentityHash( 
             /* [annotation][in] */ 
@@ -1778,7 +1778,7 @@ EXTERN_C const IID IID_IContactAggregationLink;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AccountId )( 
             __RPC__in IContactAggregationLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppAccountId);
+            _Out_  LPWSTR *ppAccountId);
         
         DECLSPEC_XFGVIRT(IContactAggregationLink, put_AccountId)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AccountId )( 
@@ -1790,13 +1790,13 @@ EXTERN_C const IID IID_IContactAggregationLink;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IContactAggregationLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppItemId);
+            _Out_  LPWSTR *ppItemId);
         
         DECLSPEC_XFGVIRT(IContactAggregationLink, get_IsLinkResolved)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsLinkResolved )( 
             __RPC__in IContactAggregationLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pIsLinkResolved);
+            _Out_  BOOL *pIsLinkResolved);
         
         DECLSPEC_XFGVIRT(IContactAggregationLink, put_IsLinkResolved)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_IsLinkResolved )( 
@@ -1808,7 +1808,7 @@ EXTERN_C const IID IID_IContactAggregationLink;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkSourceIdString )( 
             __RPC__in IContactAggregationLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppNetworkSourceId);
+            _Out_  LPWSTR *ppNetworkSourceId);
         
         DECLSPEC_XFGVIRT(IContactAggregationLink, put_NetworkSourceIdString)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkSourceIdString )( 
@@ -1820,7 +1820,7 @@ EXTERN_C const IID IID_IContactAggregationLink;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteObjectId )( 
             __RPC__in IContactAggregationLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTACT_AGGREGATION_BLOB **ppRemoteObjectId);
+            _Out_  CONTACT_AGGREGATION_BLOB **ppRemoteObjectId);
         
         DECLSPEC_XFGVIRT(IContactAggregationLink, put_RemoteObjectId)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_RemoteObjectId )( 
@@ -1832,7 +1832,7 @@ EXTERN_C const IID IID_IContactAggregationLink;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ServerPerson )( 
             __RPC__in IContactAggregationLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppServerPersonId);
+            _Out_  LPWSTR *ppServerPersonId);
         
         DECLSPEC_XFGVIRT(IContactAggregationLink, put_ServerPerson)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_ServerPerson )( 
@@ -1844,7 +1844,7 @@ EXTERN_C const IID IID_IContactAggregationLink;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ServerPersonBaseline )( 
             __RPC__in IContactAggregationLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppServerPersonId);
+            _Out_  LPWSTR *ppServerPersonId);
         
         DECLSPEC_XFGVIRT(IContactAggregationLink, put_ServerPersonBaseline)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_ServerPersonBaseline )( 
@@ -1856,7 +1856,7 @@ EXTERN_C const IID IID_IContactAggregationLink;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_SyncIdentityHash )( 
             __RPC__in IContactAggregationLink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTACT_AGGREGATION_BLOB **ppSyncIdentityHash);
+            _Out_  CONTACT_AGGREGATION_BLOB **ppSyncIdentityHash);
         
         DECLSPEC_XFGVIRT(IContactAggregationLink, put_SyncIdentityHash)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_SyncIdentityHash )( 
@@ -1975,7 +1975,7 @@ EXTERN_C const IID IID_IContactAggregationLinkCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE FindFirst( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationLink **ppServerContactLink) = 0;
+            _Out_  IContactAggregationLink **ppServerContactLink) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindFirstByRemoteId( 
             /* [annotation][in] */ 
@@ -1985,15 +1985,15 @@ EXTERN_C const IID IID_IContactAggregationLinkCollection;
             /* [annotation][in] */ 
             _In_  const CONTACT_AGGREGATION_BLOB *pRemoteId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationLink **ppServerContactLink) = 0;
+            _Out_  IContactAggregationLink **ppServerContactLink) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationLink **ppServerContactLink) = 0;
+            _Out_  IContactAggregationLink **ppServerContactLink) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *pCount) = 0;
+            _Out_  UINT *pCount) = 0;
         
     };
     
@@ -2024,7 +2024,7 @@ EXTERN_C const IID IID_IContactAggregationLinkCollection;
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
             __RPC__in IContactAggregationLinkCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationLink **ppServerContactLink);
+            _Out_  IContactAggregationLink **ppServerContactLink);
         
         DECLSPEC_XFGVIRT(IContactAggregationLinkCollection, FindFirstByRemoteId)
         HRESULT ( STDMETHODCALLTYPE *FindFirstByRemoteId )( 
@@ -2036,19 +2036,19 @@ EXTERN_C const IID IID_IContactAggregationLinkCollection;
             /* [annotation][in] */ 
             _In_  const CONTACT_AGGREGATION_BLOB *pRemoteId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationLink **ppServerContactLink);
+            _Out_  IContactAggregationLink **ppServerContactLink);
         
         DECLSPEC_XFGVIRT(IContactAggregationLinkCollection, FindNext)
         HRESULT ( STDMETHODCALLTYPE *FindNext )( 
             __RPC__in IContactAggregationLinkCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationLink **ppServerContactLink);
+            _Out_  IContactAggregationLink **ppServerContactLink);
         
         DECLSPEC_XFGVIRT(IContactAggregationLinkCollection, get_Count)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IContactAggregationLinkCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *pCount);
+            _Out_  UINT *pCount);
         
         END_INTERFACE
     } IContactAggregationLinkCollectionVtbl;
@@ -2126,7 +2126,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AggregateId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppAggregateId) = 0;
+            _Out_  LPWSTR *ppAggregateId) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_AggregateId( 
             /* [annotation][in] */ 
@@ -2134,7 +2134,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AntiLink( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppAntiLink) = 0;
+            _Out_  LPWSTR *ppAntiLink) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_AntiLink( 
             /* [annotation][in] */ 
@@ -2142,7 +2142,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AntiLinkBaseline( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppAntiLink) = 0;
+            _Out_  LPWSTR *ppAntiLink) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_AntiLinkBaseline( 
             /* [annotation][in] */ 
@@ -2150,7 +2150,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_FavoriteOrder( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pFavoriteOrder) = 0;
+            _Out_  ULONG *pFavoriteOrder) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_FavoriteOrder( 
             /* [annotation][in] */ 
@@ -2158,7 +2158,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_FavoriteOrderBaseline( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pFavoriteOrder) = 0;
+            _Out_  ULONG *pFavoriteOrder) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_FavoriteOrderBaseline( 
             /* [annotation][in] */ 
@@ -2166,7 +2166,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Groups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTACT_AGGREGATION_BLOB **pGroups) = 0;
+            _Out_  CONTACT_AGGREGATION_BLOB **pGroups) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_Groups( 
             /* [annotation][in] */ 
@@ -2174,7 +2174,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_GroupsBaseline( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTACT_AGGREGATION_BLOB **ppGroups) = 0;
+            _Out_  CONTACT_AGGREGATION_BLOB **ppGroups) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_GroupsBaseline( 
             /* [annotation][in] */ 
@@ -2182,11 +2182,11 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppId) = 0;
+            _Out_  LPWSTR *ppId) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsTombstone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pIsTombstone) = 0;
+            _Out_  BOOL *pIsTombstone) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_IsTombstone( 
             /* [annotation][in] */ 
@@ -2194,7 +2194,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_LinkedAggregateId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppLinkedAggregateId) = 0;
+            _Out_  LPWSTR *ppLinkedAggregateId) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_LinkedAggregateId( 
             /* [annotation][in] */ 
@@ -2202,7 +2202,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ObjectId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppObjectId) = 0;
+            _Out_  LPWSTR *ppObjectId) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_ObjectId( 
             /* [annotation][in] */ 
@@ -2245,7 +2245,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AggregateId )( 
             __RPC__in IContactAggregationServerPerson * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppAggregateId);
+            _Out_  LPWSTR *ppAggregateId);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPerson, put_AggregateId)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AggregateId )( 
@@ -2257,7 +2257,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AntiLink )( 
             __RPC__in IContactAggregationServerPerson * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppAntiLink);
+            _Out_  LPWSTR *ppAntiLink);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPerson, put_AntiLink)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AntiLink )( 
@@ -2269,7 +2269,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AntiLinkBaseline )( 
             __RPC__in IContactAggregationServerPerson * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppAntiLink);
+            _Out_  LPWSTR *ppAntiLink);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPerson, put_AntiLinkBaseline)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AntiLinkBaseline )( 
@@ -2281,7 +2281,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_FavoriteOrder )( 
             __RPC__in IContactAggregationServerPerson * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pFavoriteOrder);
+            _Out_  ULONG *pFavoriteOrder);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPerson, put_FavoriteOrder)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_FavoriteOrder )( 
@@ -2293,7 +2293,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_FavoriteOrderBaseline )( 
             __RPC__in IContactAggregationServerPerson * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pFavoriteOrder);
+            _Out_  ULONG *pFavoriteOrder);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPerson, put_FavoriteOrderBaseline)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_FavoriteOrderBaseline )( 
@@ -2305,7 +2305,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Groups )( 
             __RPC__in IContactAggregationServerPerson * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTACT_AGGREGATION_BLOB **pGroups);
+            _Out_  CONTACT_AGGREGATION_BLOB **pGroups);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPerson, put_Groups)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_Groups )( 
@@ -2317,7 +2317,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_GroupsBaseline )( 
             __RPC__in IContactAggregationServerPerson * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTACT_AGGREGATION_BLOB **ppGroups);
+            _Out_  CONTACT_AGGREGATION_BLOB **ppGroups);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPerson, put_GroupsBaseline)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_GroupsBaseline )( 
@@ -2329,13 +2329,13 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IContactAggregationServerPerson * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppId);
+            _Out_  LPWSTR *ppId);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPerson, get_IsTombstone)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsTombstone )( 
             __RPC__in IContactAggregationServerPerson * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pIsTombstone);
+            _Out_  BOOL *pIsTombstone);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPerson, put_IsTombstone)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_IsTombstone )( 
@@ -2347,7 +2347,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_LinkedAggregateId )( 
             __RPC__in IContactAggregationServerPerson * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppLinkedAggregateId);
+            _Out_  LPWSTR *ppLinkedAggregateId);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPerson, put_LinkedAggregateId)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_LinkedAggregateId )( 
@@ -2359,7 +2359,7 @@ EXTERN_C const IID IID_IContactAggregationServerPerson;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ObjectId )( 
             __RPC__in IContactAggregationServerPerson * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppObjectId);
+            _Out_  LPWSTR *ppObjectId);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPerson, put_ObjectId)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_ObjectId )( 
@@ -2496,33 +2496,33 @@ EXTERN_C const IID IID_IContactAggregationServerPersonCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE FindFirst( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationServerPerson **ppServerPerson) = 0;
+            _Out_  IContactAggregationServerPerson **ppServerPerson) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindFirstByServerId( 
             /* [annotation][in] */ 
             _In_  LPCWSTR pServerId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationServerPerson **ppServerPerson) = 0;
+            _Out_  IContactAggregationServerPerson **ppServerPerson) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindFirstByAggregateId( 
             /* [annotation][in] */ 
             _In_  LPCWSTR pAggregateId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationServerPerson **ppServerPerson) = 0;
+            _Out_  IContactAggregationServerPerson **ppServerPerson) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindFirstByLinkedAggregateId( 
             /* [annotation][in] */ 
             _In_  LPCWSTR pAggregateId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationServerPerson **ppServerPerson) = 0;
+            _Out_  IContactAggregationServerPerson **ppServerPerson) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationServerPerson **ppServerPerson) = 0;
+            _Out_  IContactAggregationServerPerson **ppServerPerson) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *pCount) = 0;
+            _Out_  UINT *pCount) = 0;
         
     };
     
@@ -2553,7 +2553,7 @@ EXTERN_C const IID IID_IContactAggregationServerPersonCollection;
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
             __RPC__in IContactAggregationServerPersonCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationServerPerson **ppServerPerson);
+            _Out_  IContactAggregationServerPerson **ppServerPerson);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPersonCollection, FindFirstByServerId)
         HRESULT ( STDMETHODCALLTYPE *FindFirstByServerId )( 
@@ -2561,7 +2561,7 @@ EXTERN_C const IID IID_IContactAggregationServerPersonCollection;
             /* [annotation][in] */ 
             _In_  LPCWSTR pServerId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationServerPerson **ppServerPerson);
+            _Out_  IContactAggregationServerPerson **ppServerPerson);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPersonCollection, FindFirstByAggregateId)
         HRESULT ( STDMETHODCALLTYPE *FindFirstByAggregateId )( 
@@ -2569,7 +2569,7 @@ EXTERN_C const IID IID_IContactAggregationServerPersonCollection;
             /* [annotation][in] */ 
             _In_  LPCWSTR pAggregateId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationServerPerson **ppServerPerson);
+            _Out_  IContactAggregationServerPerson **ppServerPerson);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPersonCollection, FindFirstByLinkedAggregateId)
         HRESULT ( STDMETHODCALLTYPE *FindFirstByLinkedAggregateId )( 
@@ -2577,19 +2577,19 @@ EXTERN_C const IID IID_IContactAggregationServerPersonCollection;
             /* [annotation][in] */ 
             _In_  LPCWSTR pAggregateId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationServerPerson **ppServerPerson);
+            _Out_  IContactAggregationServerPerson **ppServerPerson);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPersonCollection, FindNext)
         HRESULT ( STDMETHODCALLTYPE *FindNext )( 
             __RPC__in IContactAggregationServerPersonCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IContactAggregationServerPerson **ppServerPerson);
+            _Out_  IContactAggregationServerPerson **ppServerPerson);
         
         DECLSPEC_XFGVIRT(IContactAggregationServerPersonCollection, get_Count)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IContactAggregationServerPersonCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *pCount);
+            _Out_  UINT *pCount);
         
         END_INTERFACE
     } IContactAggregationServerPersonCollectionVtbl;

@@ -1595,7 +1595,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
         
         virtual HRESULT STDMETHODCALLTYPE GetRuntimeId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *runtimeId) = 0;
+            _Out_  SAFEARRAY * *runtimeId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindFirst( 
             /* [annotation][in] */ 
@@ -1603,7 +1603,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found) = 0;
+            _Out_  IUIAutomationElement **found) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindAll( 
             /* [annotation][in] */ 
@@ -1611,7 +1611,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found) = 0;
+            _Out_  IUIAutomationElementArray **found) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindFirstBuildCache( 
             /* [annotation][in] */ 
@@ -1621,7 +1621,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found) = 0;
+            _Out_  IUIAutomationElement **found) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindAllBuildCache( 
             /* [annotation][in] */ 
@@ -1631,19 +1631,19 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found) = 0;
+            _Out_  IUIAutomationElementArray **found) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE BuildUpdatedCache( 
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **updatedElement) = 0;
+            _Out_  IUIAutomationElement **updatedElement) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentPropertyValue( 
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal) = 0;
+            _Out_  VARIANT *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentPropertyValueEx( 
             /* [annotation][in] */ 
@@ -1651,13 +1651,13 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal) = 0;
+            _Out_  VARIANT *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedPropertyValue( 
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal) = 0;
+            _Out_  VARIANT *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedPropertyValueEx( 
             /* [annotation][in] */ 
@@ -1665,7 +1665,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal) = 0;
+            _Out_  VARIANT *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentPatternAs( 
             /* [annotation][in] */ 
@@ -1673,7 +1673,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject) = 0;
+            _COM_Outptr_  void **patternObject) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedPatternAs( 
             /* [annotation][in] */ 
@@ -1681,289 +1681,289 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject) = 0;
+            _COM_Outptr_  void **patternObject) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentPattern( 
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject) = 0;
+            _Out_  IUnknown **patternObject) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedPattern( 
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject) = 0;
+            _Out_  IUnknown **patternObject) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedParent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent) = 0;
+            _Out_  IUIAutomationElement **parent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedChildren( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children) = 0;
+            _Out_  IUIAutomationElementArray **children) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentProcessId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentControlType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal) = 0;
+            _Out_  CONTROLTYPEID *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentLocalizedControlType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentAcceleratorKey( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentAccessKey( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentHasKeyboardFocus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsKeyboardFocusable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentAutomationId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentClassName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentHelpText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentCulture( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsControlElement( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsContentElement( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsPassword( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentNativeWindowHandle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal) = 0;
+            _Out_  UIA_HWND *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentItemType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsOffscreen( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentOrientation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal) = 0;
+            _Out_  enum OrientationType *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentFrameworkId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsRequiredForForm( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentItemStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentBoundingRectangle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal) = 0;
+            _Out_  RECT *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentLabeledBy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentAriaRole( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentAriaProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsDataValidForForm( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentControllerFor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentDescribedBy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentFlowsTo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentProviderDescription( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedProcessId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedControlType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal) = 0;
+            _Out_  CONTROLTYPEID *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedLocalizedControlType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedAcceleratorKey( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedAccessKey( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedHasKeyboardFocus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsKeyboardFocusable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedAutomationId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedClassName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedHelpText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedCulture( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsControlElement( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsContentElement( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsPassword( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedNativeWindowHandle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal) = 0;
+            _Out_  UIA_HWND *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedItemType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsOffscreen( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedOrientation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal) = 0;
+            _Out_  enum OrientationType *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedFrameworkId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsRequiredForForm( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedItemStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedBoundingRectangle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal) = 0;
+            _Out_  RECT *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedLabeledBy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedAriaRole( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedAriaProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsDataValidForForm( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedControllerFor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedDescribedBy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedFlowsTo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedProviderDescription( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetClickablePoint( 
             /* [annotation][out] */ 
             _Out_  POINT *clickable,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *gotClickable) = 0;
+            _Out_  BOOL *gotClickable) = 0;
         
     };
     
@@ -1998,7 +1998,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeId )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *runtimeId);
+            _Out_  SAFEARRAY * *runtimeId);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirst)
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
@@ -2008,7 +2008,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAll)
         HRESULT ( STDMETHODCALLTYPE *FindAll )( 
@@ -2018,7 +2018,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirstBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindFirstBuildCache )( 
@@ -2030,7 +2030,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAllBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindAllBuildCache )( 
@@ -2042,7 +2042,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, BuildUpdatedCache)
         HRESULT ( STDMETHODCALLTYPE *BuildUpdatedCache )( 
@@ -2050,7 +2050,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **updatedElement);
+            _Out_  IUIAutomationElement **updatedElement);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValue )( 
@@ -2058,7 +2058,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValueEx )( 
@@ -2068,7 +2068,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValue )( 
@@ -2076,7 +2076,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValueEx )( 
@@ -2086,7 +2086,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPatternAs )( 
@@ -2096,7 +2096,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPatternAs )( 
@@ -2106,7 +2106,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPattern )( 
@@ -2114,7 +2114,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPattern )( 
@@ -2122,403 +2122,403 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedParent)
         HRESULT ( STDMETHODCALLTYPE *GetCachedParent )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent);
+            _Out_  IUIAutomationElement **parent);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedChildren)
         HRESULT ( STDMETHODCALLTYPE *GetCachedChildren )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children);
+            _Out_  IUIAutomationElementArray **children);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProcessId )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControlType )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedControlType )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentName )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAcceleratorKey )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAccessKey )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsEnabled )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAutomationId )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentClassName )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHelpText )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCulture )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsControlElement )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsContentElement )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPassword )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentNativeWindowHandle )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemType )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsOffscreen )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOrientation )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFrameworkId )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsRequiredForForm )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemStatus )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentBoundingRectangle )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLabeledBy )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaRole )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaProperties )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsDataValidForForm )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControllerFor )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDescribedBy )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsTo )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProviderDescription )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProcessId )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControlType )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedControlType )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedName )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAcceleratorKey )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAccessKey )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsEnabled )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAutomationId )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedClassName )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHelpText )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCulture )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsControlElement )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsContentElement )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPassword )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedNativeWindowHandle )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemType )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsOffscreen )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOrientation )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFrameworkId )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsRequiredForForm )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemStatus )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedBoundingRectangle )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLabeledBy )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaRole )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaProperties )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsDataValidForForm )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControllerFor )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDescribedBy )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsTo )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProviderDescription )( 
             __RPC__in IUIAutomationElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetClickablePoint)
         HRESULT ( STDMETHODCALLTYPE *GetClickablePoint )( 
@@ -2526,7 +2526,7 @@ EXTERN_C const IID IID_IUIAutomationElement;
             /* [annotation][out] */ 
             _Out_  POINT *clickable,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *gotClickable);
+            _Out_  BOOL *gotClickable);
         
         END_INTERFACE
     } IUIAutomationElementVtbl;
@@ -2825,13 +2825,13 @@ EXTERN_C const IID IID_IUIAutomationElementArray;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *length) = 0;
+            _Out_  int *length) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetElement( 
             /* [annotation][in] */ 
             _In_  int index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element) = 0;
+            _Out_  IUIAutomationElement **element) = 0;
         
     };
     
@@ -2862,7 +2862,7 @@ EXTERN_C const IID IID_IUIAutomationElementArray;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Length )( 
             __RPC__in IUIAutomationElementArray * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *length);
+            _Out_  int *length);
         
         DECLSPEC_XFGVIRT(IUIAutomationElementArray, GetElement)
         HRESULT ( STDMETHODCALLTYPE *GetElement )( 
@@ -2870,7 +2870,7 @@ EXTERN_C const IID IID_IUIAutomationElementArray;
             /* [annotation][in] */ 
             _In_  int index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         END_INTERFACE
     } IUIAutomationElementArrayVtbl;
@@ -3003,7 +3003,7 @@ EXTERN_C const IID IID_IUIAutomationBoolCondition;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_BooleanValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *boolVal) = 0;
+            _Out_  BOOL *boolVal) = 0;
         
     };
     
@@ -3034,7 +3034,7 @@ EXTERN_C const IID IID_IUIAutomationBoolCondition;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_BooleanValue )( 
             __RPC__in IUIAutomationBoolCondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *boolVal);
+            _Out_  BOOL *boolVal);
         
         END_INTERFACE
     } IUIAutomationBoolConditionVtbl;
@@ -3091,15 +3091,15 @@ EXTERN_C const IID IID_IUIAutomationPropertyCondition;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_PropertyId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROPERTYID *propertyId) = 0;
+            _Out_  PROPERTYID *propertyId) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_PropertyValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *propertyValue) = 0;
+            _Out_  VARIANT *propertyValue) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_PropertyConditionFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum PropertyConditionFlags *flags) = 0;
+            _Out_  enum PropertyConditionFlags *flags) = 0;
         
     };
     
@@ -3130,19 +3130,19 @@ EXTERN_C const IID IID_IUIAutomationPropertyCondition;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PropertyId )( 
             __RPC__in IUIAutomationPropertyCondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROPERTYID *propertyId);
+            _Out_  PROPERTYID *propertyId);
         
         DECLSPEC_XFGVIRT(IUIAutomationPropertyCondition, get_PropertyValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PropertyValue )( 
             __RPC__in IUIAutomationPropertyCondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *propertyValue);
+            _Out_  VARIANT *propertyValue);
         
         DECLSPEC_XFGVIRT(IUIAutomationPropertyCondition, get_PropertyConditionFlags)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PropertyConditionFlags )( 
             __RPC__in IUIAutomationPropertyCondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum PropertyConditionFlags *flags);
+            _Out_  enum PropertyConditionFlags *flags);
         
         END_INTERFACE
     } IUIAutomationPropertyConditionVtbl;
@@ -3205,7 +3205,7 @@ EXTERN_C const IID IID_IUIAutomationAndCondition;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ChildCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *childCount) = 0;
+            _Out_  int *childCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetChildrenAsNativeArray( 
             /* [annotation][size_is][size_is][out] */ 
@@ -3215,7 +3215,7 @@ EXTERN_C const IID IID_IUIAutomationAndCondition;
         
         virtual HRESULT STDMETHODCALLTYPE GetChildren( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *childArray) = 0;
+            _Out_  SAFEARRAY * *childArray) = 0;
         
     };
     
@@ -3246,7 +3246,7 @@ EXTERN_C const IID IID_IUIAutomationAndCondition;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ChildCount )( 
             __RPC__in IUIAutomationAndCondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *childCount);
+            _Out_  int *childCount);
         
         DECLSPEC_XFGVIRT(IUIAutomationAndCondition, GetChildrenAsNativeArray)
         HRESULT ( STDMETHODCALLTYPE *GetChildrenAsNativeArray )( 
@@ -3260,7 +3260,7 @@ EXTERN_C const IID IID_IUIAutomationAndCondition;
         HRESULT ( STDMETHODCALLTYPE *GetChildren )( 
             __RPC__in IUIAutomationAndCondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *childArray);
+            _Out_  SAFEARRAY * *childArray);
         
         END_INTERFACE
     } IUIAutomationAndConditionVtbl;
@@ -3323,7 +3323,7 @@ EXTERN_C const IID IID_IUIAutomationOrCondition;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ChildCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *childCount) = 0;
+            _Out_  int *childCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetChildrenAsNativeArray( 
             /* [annotation][size_is][size_is][out] */ 
@@ -3333,7 +3333,7 @@ EXTERN_C const IID IID_IUIAutomationOrCondition;
         
         virtual HRESULT STDMETHODCALLTYPE GetChildren( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *childArray) = 0;
+            _Out_  SAFEARRAY * *childArray) = 0;
         
     };
     
@@ -3364,7 +3364,7 @@ EXTERN_C const IID IID_IUIAutomationOrCondition;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ChildCount )( 
             __RPC__in IUIAutomationOrCondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *childCount);
+            _Out_  int *childCount);
         
         DECLSPEC_XFGVIRT(IUIAutomationOrCondition, GetChildrenAsNativeArray)
         HRESULT ( STDMETHODCALLTYPE *GetChildrenAsNativeArray )( 
@@ -3378,7 +3378,7 @@ EXTERN_C const IID IID_IUIAutomationOrCondition;
         HRESULT ( STDMETHODCALLTYPE *GetChildren )( 
             __RPC__in IUIAutomationOrCondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *childArray);
+            _Out_  SAFEARRAY * *childArray);
         
         END_INTERFACE
     } IUIAutomationOrConditionVtbl;
@@ -3441,7 +3441,7 @@ EXTERN_C const IID IID_IUIAutomationNotCondition;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetChild( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition) = 0;
+            _Out_  IUIAutomationCondition **condition) = 0;
         
     };
     
@@ -3472,7 +3472,7 @@ EXTERN_C const IID IID_IUIAutomationNotCondition;
         HRESULT ( STDMETHODCALLTYPE *GetChild )( 
             __RPC__in IUIAutomationNotCondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         END_INTERFACE
     } IUIAutomationNotConditionVtbl;
@@ -3537,11 +3537,11 @@ EXTERN_C const IID IID_IUIAutomationCacheRequest;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCacheRequest **clonedRequest) = 0;
+            _Out_  IUIAutomationCacheRequest **clonedRequest) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_TreeScope( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum TreeScope *scope) = 0;
+            _Out_  enum TreeScope *scope) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_TreeScope( 
             /* [annotation][in] */ 
@@ -3549,7 +3549,7 @@ EXTERN_C const IID IID_IUIAutomationCacheRequest;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_TreeFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **filter) = 0;
+            _Out_  IUIAutomationCondition **filter) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_TreeFilter( 
             /* [annotation][in] */ 
@@ -3557,7 +3557,7 @@ EXTERN_C const IID IID_IUIAutomationCacheRequest;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AutomationElementMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum AutomationElementMode *mode) = 0;
+            _Out_  enum AutomationElementMode *mode) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_AutomationElementMode( 
             /* [annotation][in] */ 
@@ -3604,13 +3604,13 @@ EXTERN_C const IID IID_IUIAutomationCacheRequest;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IUIAutomationCacheRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCacheRequest **clonedRequest);
+            _Out_  IUIAutomationCacheRequest **clonedRequest);
         
         DECLSPEC_XFGVIRT(IUIAutomationCacheRequest, get_TreeScope)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_TreeScope )( 
             __RPC__in IUIAutomationCacheRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum TreeScope *scope);
+            _Out_  enum TreeScope *scope);
         
         DECLSPEC_XFGVIRT(IUIAutomationCacheRequest, put_TreeScope)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_TreeScope )( 
@@ -3622,7 +3622,7 @@ EXTERN_C const IID IID_IUIAutomationCacheRequest;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_TreeFilter )( 
             __RPC__in IUIAutomationCacheRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **filter);
+            _Out_  IUIAutomationCondition **filter);
         
         DECLSPEC_XFGVIRT(IUIAutomationCacheRequest, put_TreeFilter)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_TreeFilter )( 
@@ -3634,7 +3634,7 @@ EXTERN_C const IID IID_IUIAutomationCacheRequest;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutomationElementMode )( 
             __RPC__in IUIAutomationCacheRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum AutomationElementMode *mode);
+            _Out_  enum AutomationElementMode *mode);
         
         DECLSPEC_XFGVIRT(IUIAutomationCacheRequest, put_AutomationElementMode)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutomationElementMode )( 
@@ -3722,37 +3722,37 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *element,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent) = 0;
+            _Out_  IUIAutomationElement **parent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFirstChildElement( 
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *element,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **first) = 0;
+            _Out_  IUIAutomationElement **first) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetLastChildElement( 
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *element,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **last) = 0;
+            _Out_  IUIAutomationElement **last) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetNextSiblingElement( 
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *element,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **next) = 0;
+            _Out_  IUIAutomationElement **next) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPreviousSiblingElement( 
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *element,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **previous) = 0;
+            _Out_  IUIAutomationElement **previous) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE NormalizeElement( 
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *element,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **normalized) = 0;
+            _Out_  IUIAutomationElement **normalized) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetParentElementBuildCache( 
             /* [annotation][in] */ 
@@ -3760,7 +3760,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent) = 0;
+            _Out_  IUIAutomationElement **parent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFirstChildElementBuildCache( 
             /* [annotation][in] */ 
@@ -3768,7 +3768,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **first) = 0;
+            _Out_  IUIAutomationElement **first) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetLastChildElementBuildCache( 
             /* [annotation][in] */ 
@@ -3776,7 +3776,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **last) = 0;
+            _Out_  IUIAutomationElement **last) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetNextSiblingElementBuildCache( 
             /* [annotation][in] */ 
@@ -3784,7 +3784,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **next) = 0;
+            _Out_  IUIAutomationElement **next) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPreviousSiblingElementBuildCache( 
             /* [annotation][in] */ 
@@ -3792,7 +3792,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **previous) = 0;
+            _Out_  IUIAutomationElement **previous) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE NormalizeElementBuildCache( 
             /* [annotation][in] */ 
@@ -3800,11 +3800,11 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **normalized) = 0;
+            _Out_  IUIAutomationElement **normalized) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Condition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition) = 0;
+            _Out_  IUIAutomationCondition **condition) = 0;
         
     };
     
@@ -3837,7 +3837,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *element,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent);
+            _Out_  IUIAutomationElement **parent);
         
         DECLSPEC_XFGVIRT(IUIAutomationTreeWalker, GetFirstChildElement)
         HRESULT ( STDMETHODCALLTYPE *GetFirstChildElement )( 
@@ -3845,7 +3845,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *element,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **first);
+            _Out_  IUIAutomationElement **first);
         
         DECLSPEC_XFGVIRT(IUIAutomationTreeWalker, GetLastChildElement)
         HRESULT ( STDMETHODCALLTYPE *GetLastChildElement )( 
@@ -3853,7 +3853,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *element,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **last);
+            _Out_  IUIAutomationElement **last);
         
         DECLSPEC_XFGVIRT(IUIAutomationTreeWalker, GetNextSiblingElement)
         HRESULT ( STDMETHODCALLTYPE *GetNextSiblingElement )( 
@@ -3861,7 +3861,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *element,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **next);
+            _Out_  IUIAutomationElement **next);
         
         DECLSPEC_XFGVIRT(IUIAutomationTreeWalker, GetPreviousSiblingElement)
         HRESULT ( STDMETHODCALLTYPE *GetPreviousSiblingElement )( 
@@ -3869,7 +3869,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *element,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **previous);
+            _Out_  IUIAutomationElement **previous);
         
         DECLSPEC_XFGVIRT(IUIAutomationTreeWalker, NormalizeElement)
         HRESULT ( STDMETHODCALLTYPE *NormalizeElement )( 
@@ -3877,7 +3877,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *element,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **normalized);
+            _Out_  IUIAutomationElement **normalized);
         
         DECLSPEC_XFGVIRT(IUIAutomationTreeWalker, GetParentElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetParentElementBuildCache )( 
@@ -3887,7 +3887,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent);
+            _Out_  IUIAutomationElement **parent);
         
         DECLSPEC_XFGVIRT(IUIAutomationTreeWalker, GetFirstChildElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetFirstChildElementBuildCache )( 
@@ -3897,7 +3897,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **first);
+            _Out_  IUIAutomationElement **first);
         
         DECLSPEC_XFGVIRT(IUIAutomationTreeWalker, GetLastChildElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetLastChildElementBuildCache )( 
@@ -3907,7 +3907,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **last);
+            _Out_  IUIAutomationElement **last);
         
         DECLSPEC_XFGVIRT(IUIAutomationTreeWalker, GetNextSiblingElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetNextSiblingElementBuildCache )( 
@@ -3917,7 +3917,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **next);
+            _Out_  IUIAutomationElement **next);
         
         DECLSPEC_XFGVIRT(IUIAutomationTreeWalker, GetPreviousSiblingElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetPreviousSiblingElementBuildCache )( 
@@ -3927,7 +3927,7 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **previous);
+            _Out_  IUIAutomationElement **previous);
         
         DECLSPEC_XFGVIRT(IUIAutomationTreeWalker, NormalizeElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *NormalizeElementBuildCache )( 
@@ -3937,13 +3937,13 @@ EXTERN_C const IID IID_IUIAutomationTreeWalker;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **normalized);
+            _Out_  IUIAutomationElement **normalized);
         
         DECLSPEC_XFGVIRT(IUIAutomationTreeWalker, get_Condition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Condition )( 
             __RPC__in IUIAutomationTreeWalker * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         END_INTERFACE
     } IUIAutomationTreeWalkerVtbl;
@@ -4779,11 +4779,11 @@ EXTERN_C const IID IID_IUIAutomationDockPattern;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentDockPosition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum DockPosition *retVal) = 0;
+            _Out_  enum DockPosition *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedDockPosition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum DockPosition *retVal) = 0;
+            _Out_  enum DockPosition *retVal) = 0;
         
     };
     
@@ -4820,13 +4820,13 @@ EXTERN_C const IID IID_IUIAutomationDockPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDockPosition )( 
             __RPC__in IUIAutomationDockPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum DockPosition *retVal);
+            _Out_  enum DockPosition *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationDockPattern, get_CachedDockPosition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDockPosition )( 
             __RPC__in IUIAutomationDockPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum DockPosition *retVal);
+            _Out_  enum DockPosition *retVal);
         
         END_INTERFACE
     } IUIAutomationDockPatternVtbl;
@@ -4892,11 +4892,11 @@ EXTERN_C const IID IID_IUIAutomationExpandCollapsePattern;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentExpandCollapseState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ExpandCollapseState *retVal) = 0;
+            _Out_  enum ExpandCollapseState *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedExpandCollapseState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ExpandCollapseState *retVal) = 0;
+            _Out_  enum ExpandCollapseState *retVal) = 0;
         
     };
     
@@ -4935,13 +4935,13 @@ EXTERN_C const IID IID_IUIAutomationExpandCollapsePattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentExpandCollapseState )( 
             __RPC__in IUIAutomationExpandCollapsePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ExpandCollapseState *retVal);
+            _Out_  enum ExpandCollapseState *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationExpandCollapsePattern, get_CachedExpandCollapseState)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedExpandCollapseState )( 
             __RPC__in IUIAutomationExpandCollapsePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ExpandCollapseState *retVal);
+            _Out_  enum ExpandCollapseState *retVal);
         
         END_INTERFACE
     } IUIAutomationExpandCollapsePatternVtbl;
@@ -5010,23 +5010,23 @@ EXTERN_C const IID IID_IUIAutomationGridPattern;
             /* [annotation][in] */ 
             _In_  int column,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element) = 0;
+            _Out_  IUIAutomationElement **element) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentRowCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentColumnCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedRowCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedColumnCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
     };
     
@@ -5061,31 +5061,31 @@ EXTERN_C const IID IID_IUIAutomationGridPattern;
             /* [annotation][in] */ 
             _In_  int column,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomationGridPattern, get_CurrentRowCount)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentRowCount )( 
             __RPC__in IUIAutomationGridPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationGridPattern, get_CurrentColumnCount)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentColumnCount )( 
             __RPC__in IUIAutomationGridPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationGridPattern, get_CachedRowCount)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedRowCount )( 
             __RPC__in IUIAutomationGridPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationGridPattern, get_CachedColumnCount)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedColumnCount )( 
             __RPC__in IUIAutomationGridPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         END_INTERFACE
     } IUIAutomationGridPatternVtbl;
@@ -5153,43 +5153,43 @@ EXTERN_C const IID IID_IUIAutomationGridItemPattern;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentContainingGrid( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentRow( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentColumn( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentRowSpan( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentColumnSpan( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedContainingGrid( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedRow( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedColumn( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedRowSpan( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedColumnSpan( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
     };
     
@@ -5220,61 +5220,61 @@ EXTERN_C const IID IID_IUIAutomationGridItemPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentContainingGrid )( 
             __RPC__in IUIAutomationGridItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationGridItemPattern, get_CurrentRow)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentRow )( 
             __RPC__in IUIAutomationGridItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationGridItemPattern, get_CurrentColumn)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentColumn )( 
             __RPC__in IUIAutomationGridItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationGridItemPattern, get_CurrentRowSpan)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentRowSpan )( 
             __RPC__in IUIAutomationGridItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationGridItemPattern, get_CurrentColumnSpan)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentColumnSpan )( 
             __RPC__in IUIAutomationGridItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationGridItemPattern, get_CachedContainingGrid)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedContainingGrid )( 
             __RPC__in IUIAutomationGridItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationGridItemPattern, get_CachedRow)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedRow )( 
             __RPC__in IUIAutomationGridItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationGridItemPattern, get_CachedColumn)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedColumn )( 
             __RPC__in IUIAutomationGridItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationGridItemPattern, get_CachedRowSpan)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedRowSpan )( 
             __RPC__in IUIAutomationGridItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationGridItemPattern, get_CachedColumnSpan)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedColumnSpan )( 
             __RPC__in IUIAutomationGridItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         END_INTERFACE
     } IUIAutomationGridItemPatternVtbl;
@@ -5359,7 +5359,7 @@ EXTERN_C const IID IID_IUIAutomationMultipleViewPattern;
             /* [annotation][in] */ 
             _In_  int view,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetCurrentView( 
             /* [annotation][in] */ 
@@ -5367,19 +5367,19 @@ EXTERN_C const IID IID_IUIAutomationMultipleViewPattern;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentCurrentView( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentSupportedViews( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal) = 0;
+            _Out_  SAFEARRAY * *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedCurrentView( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedSupportedViews( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal) = 0;
+            _Out_  SAFEARRAY * *retVal) = 0;
         
     };
     
@@ -5412,7 +5412,7 @@ EXTERN_C const IID IID_IUIAutomationMultipleViewPattern;
             /* [annotation][in] */ 
             _In_  int view,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IUIAutomationMultipleViewPattern, SetCurrentView)
         HRESULT ( STDMETHODCALLTYPE *SetCurrentView )( 
@@ -5424,25 +5424,25 @@ EXTERN_C const IID IID_IUIAutomationMultipleViewPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCurrentView )( 
             __RPC__in IUIAutomationMultipleViewPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationMultipleViewPattern, GetCurrentSupportedViews)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentSupportedViews )( 
             __RPC__in IUIAutomationMultipleViewPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationMultipleViewPattern, get_CachedCurrentView)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCurrentView )( 
             __RPC__in IUIAutomationMultipleViewPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationMultipleViewPattern, GetCachedSupportedViews)
         HRESULT ( STDMETHODCALLTYPE *GetCachedSupportedViews )( 
             __RPC__in IUIAutomationMultipleViewPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         END_INTERFACE
     } IUIAutomationMultipleViewPatternVtbl;
@@ -5513,7 +5513,7 @@ EXTERN_C const IID IID_IUIAutomationObjectModelPattern;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetUnderlyingObjectModel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retVal) = 0;
+            _Out_  IUnknown **retVal) = 0;
         
     };
     
@@ -5544,7 +5544,7 @@ EXTERN_C const IID IID_IUIAutomationObjectModelPattern;
         HRESULT ( STDMETHODCALLTYPE *GetUnderlyingObjectModel )( 
             __RPC__in IUIAutomationObjectModelPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retVal);
+            _Out_  IUnknown **retVal);
         
         END_INTERFACE
     } IUIAutomationObjectModelPatternVtbl;
@@ -5604,51 +5604,51 @@ EXTERN_C const IID IID_IUIAutomationRangeValuePattern;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsReadOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentMaximum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentMinimum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentLargeChange( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentSmallChange( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsReadOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedMaximum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedMinimum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedLargeChange( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedSmallChange( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
     };
     
@@ -5685,73 +5685,73 @@ EXTERN_C const IID IID_IUIAutomationRangeValuePattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentValue )( 
             __RPC__in IUIAutomationRangeValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationRangeValuePattern, get_CurrentIsReadOnly)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsReadOnly )( 
             __RPC__in IUIAutomationRangeValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationRangeValuePattern, get_CurrentMaximum)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentMaximum )( 
             __RPC__in IUIAutomationRangeValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationRangeValuePattern, get_CurrentMinimum)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentMinimum )( 
             __RPC__in IUIAutomationRangeValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationRangeValuePattern, get_CurrentLargeChange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLargeChange )( 
             __RPC__in IUIAutomationRangeValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationRangeValuePattern, get_CurrentSmallChange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentSmallChange )( 
             __RPC__in IUIAutomationRangeValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationRangeValuePattern, get_CachedValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedValue )( 
             __RPC__in IUIAutomationRangeValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationRangeValuePattern, get_CachedIsReadOnly)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsReadOnly )( 
             __RPC__in IUIAutomationRangeValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationRangeValuePattern, get_CachedMaximum)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedMaximum )( 
             __RPC__in IUIAutomationRangeValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationRangeValuePattern, get_CachedMinimum)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedMinimum )( 
             __RPC__in IUIAutomationRangeValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationRangeValuePattern, get_CachedLargeChange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLargeChange )( 
             __RPC__in IUIAutomationRangeValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationRangeValuePattern, get_CachedSmallChange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedSmallChange )( 
             __RPC__in IUIAutomationRangeValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         END_INTERFACE
     } IUIAutomationRangeValuePatternVtbl;
@@ -5855,51 +5855,51 @@ EXTERN_C const IID IID_IUIAutomationScrollPattern;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentHorizontalScrollPercent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentVerticalScrollPercent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentHorizontalViewSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentVerticalViewSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentHorizontallyScrollable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentVerticallyScrollable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedHorizontalScrollPercent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedVerticalScrollPercent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedHorizontalViewSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedVerticalViewSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedHorizontallyScrollable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedVerticallyScrollable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
     };
     
@@ -5946,73 +5946,73 @@ EXTERN_C const IID IID_IUIAutomationScrollPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHorizontalScrollPercent )( 
             __RPC__in IUIAutomationScrollPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationScrollPattern, get_CurrentVerticalScrollPercent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentVerticalScrollPercent )( 
             __RPC__in IUIAutomationScrollPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationScrollPattern, get_CurrentHorizontalViewSize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHorizontalViewSize )( 
             __RPC__in IUIAutomationScrollPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationScrollPattern, get_CurrentVerticalViewSize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentVerticalViewSize )( 
             __RPC__in IUIAutomationScrollPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationScrollPattern, get_CurrentHorizontallyScrollable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHorizontallyScrollable )( 
             __RPC__in IUIAutomationScrollPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationScrollPattern, get_CurrentVerticallyScrollable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentVerticallyScrollable )( 
             __RPC__in IUIAutomationScrollPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationScrollPattern, get_CachedHorizontalScrollPercent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHorizontalScrollPercent )( 
             __RPC__in IUIAutomationScrollPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationScrollPattern, get_CachedVerticalScrollPercent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedVerticalScrollPercent )( 
             __RPC__in IUIAutomationScrollPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationScrollPattern, get_CachedHorizontalViewSize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHorizontalViewSize )( 
             __RPC__in IUIAutomationScrollPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationScrollPattern, get_CachedVerticalViewSize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedVerticalViewSize )( 
             __RPC__in IUIAutomationScrollPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationScrollPattern, get_CachedHorizontallyScrollable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHorizontallyScrollable )( 
             __RPC__in IUIAutomationScrollPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationScrollPattern, get_CachedVerticallyScrollable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedVerticallyScrollable )( 
             __RPC__in IUIAutomationScrollPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         END_INTERFACE
     } IUIAutomationScrollPatternVtbl;
@@ -6190,27 +6190,27 @@ EXTERN_C const IID IID_IUIAutomationSelectionPattern;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrentSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentCanSelectMultiple( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsSelectionRequired( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedCanSelectMultiple( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsSelectionRequired( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
     };
     
@@ -6241,37 +6241,37 @@ EXTERN_C const IID IID_IUIAutomationSelectionPattern;
         HRESULT ( STDMETHODCALLTYPE *GetCurrentSelection )( 
             __RPC__in IUIAutomationSelectionPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern, get_CurrentCanSelectMultiple)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCanSelectMultiple )( 
             __RPC__in IUIAutomationSelectionPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern, get_CurrentIsSelectionRequired)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsSelectionRequired )( 
             __RPC__in IUIAutomationSelectionPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern, GetCachedSelection)
         HRESULT ( STDMETHODCALLTYPE *GetCachedSelection )( 
             __RPC__in IUIAutomationSelectionPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern, get_CachedCanSelectMultiple)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCanSelectMultiple )( 
             __RPC__in IUIAutomationSelectionPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern, get_CachedIsSelectionRequired)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsSelectionRequired )( 
             __RPC__in IUIAutomationSelectionPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         END_INTERFACE
     } IUIAutomationSelectionPatternVtbl;
@@ -6342,35 +6342,35 @@ EXTERN_C const IID IID_IUIAutomationSelectionPattern2;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentFirstSelectedItem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentLastSelectedItem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentCurrentSelectedItem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentItemCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedFirstSelectedItem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedLastSelectedItem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedCurrentSelectedItem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedItemCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
     };
     
@@ -6401,85 +6401,85 @@ EXTERN_C const IID IID_IUIAutomationSelectionPattern2;
         HRESULT ( STDMETHODCALLTYPE *GetCurrentSelection )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern, get_CurrentCanSelectMultiple)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCanSelectMultiple )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern, get_CurrentIsSelectionRequired)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsSelectionRequired )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern, GetCachedSelection)
         HRESULT ( STDMETHODCALLTYPE *GetCachedSelection )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern, get_CachedCanSelectMultiple)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCanSelectMultiple )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern, get_CachedIsSelectionRequired)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsSelectionRequired )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern2, get_CurrentFirstSelectedItem)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFirstSelectedItem )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern2, get_CurrentLastSelectedItem)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLastSelectedItem )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern2, get_CurrentCurrentSelectedItem)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCurrentSelectedItem )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern2, get_CurrentItemCount)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemCount )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern2, get_CachedFirstSelectedItem)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFirstSelectedItem )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern2, get_CachedLastSelectedItem)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLastSelectedItem )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern2, get_CachedCurrentSelectedItem)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCurrentSelectedItem )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionPattern2, get_CachedItemCount)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemCount )( 
             __RPC__in IUIAutomationSelectionPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         END_INTERFACE
     } IUIAutomationSelectionPattern2Vtbl;
@@ -6581,19 +6581,19 @@ EXTERN_C const IID IID_IUIAutomationSelectionItemPattern;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsSelected( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentSelectionContainer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsSelected( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedSelectionContainer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
     };
     
@@ -6636,25 +6636,25 @@ EXTERN_C const IID IID_IUIAutomationSelectionItemPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsSelected )( 
             __RPC__in IUIAutomationSelectionItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionItemPattern, get_CurrentSelectionContainer)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentSelectionContainer )( 
             __RPC__in IUIAutomationSelectionItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionItemPattern, get_CachedIsSelected)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsSelected )( 
             __RPC__in IUIAutomationSelectionItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSelectionItemPattern, get_CachedSelectionContainer)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedSelectionContainer )( 
             __RPC__in IUIAutomationSelectionItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         END_INTERFACE
     } IUIAutomationSelectionItemPatternVtbl;
@@ -6824,27 +6824,27 @@ EXTERN_C const IID IID_IUIAutomationTablePattern;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrentRowHeaders( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentColumnHeaders( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentRowOrColumnMajor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum RowOrColumnMajor *retVal) = 0;
+            _Out_  enum RowOrColumnMajor *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedRowHeaders( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedColumnHeaders( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedRowOrColumnMajor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum RowOrColumnMajor *retVal) = 0;
+            _Out_  enum RowOrColumnMajor *retVal) = 0;
         
     };
     
@@ -6875,37 +6875,37 @@ EXTERN_C const IID IID_IUIAutomationTablePattern;
         HRESULT ( STDMETHODCALLTYPE *GetCurrentRowHeaders )( 
             __RPC__in IUIAutomationTablePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTablePattern, GetCurrentColumnHeaders)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentColumnHeaders )( 
             __RPC__in IUIAutomationTablePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTablePattern, get_CurrentRowOrColumnMajor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentRowOrColumnMajor )( 
             __RPC__in IUIAutomationTablePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum RowOrColumnMajor *retVal);
+            _Out_  enum RowOrColumnMajor *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTablePattern, GetCachedRowHeaders)
         HRESULT ( STDMETHODCALLTYPE *GetCachedRowHeaders )( 
             __RPC__in IUIAutomationTablePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTablePattern, GetCachedColumnHeaders)
         HRESULT ( STDMETHODCALLTYPE *GetCachedColumnHeaders )( 
             __RPC__in IUIAutomationTablePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTablePattern, get_CachedRowOrColumnMajor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedRowOrColumnMajor )( 
             __RPC__in IUIAutomationTablePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum RowOrColumnMajor *retVal);
+            _Out_  enum RowOrColumnMajor *retVal);
         
         END_INTERFACE
     } IUIAutomationTablePatternVtbl;
@@ -6976,19 +6976,19 @@ EXTERN_C const IID IID_IUIAutomationTableItemPattern;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrentRowHeaderItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentColumnHeaderItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedRowHeaderItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedColumnHeaderItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
     };
     
@@ -7019,25 +7019,25 @@ EXTERN_C const IID IID_IUIAutomationTableItemPattern;
         HRESULT ( STDMETHODCALLTYPE *GetCurrentRowHeaderItems )( 
             __RPC__in IUIAutomationTableItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTableItemPattern, GetCurrentColumnHeaderItems)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentColumnHeaderItems )( 
             __RPC__in IUIAutomationTableItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTableItemPattern, GetCachedRowHeaderItems)
         HRESULT ( STDMETHODCALLTYPE *GetCachedRowHeaderItems )( 
             __RPC__in IUIAutomationTableItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTableItemPattern, GetCachedColumnHeaderItems)
         HRESULT ( STDMETHODCALLTYPE *GetCachedColumnHeaderItems )( 
             __RPC__in IUIAutomationTableItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         END_INTERFACE
     } IUIAutomationTableItemPatternVtbl;
@@ -7104,11 +7104,11 @@ EXTERN_C const IID IID_IUIAutomationTogglePattern;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentToggleState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ToggleState *retVal) = 0;
+            _Out_  enum ToggleState *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedToggleState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ToggleState *retVal) = 0;
+            _Out_  enum ToggleState *retVal) = 0;
         
     };
     
@@ -7143,13 +7143,13 @@ EXTERN_C const IID IID_IUIAutomationTogglePattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentToggleState )( 
             __RPC__in IUIAutomationTogglePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ToggleState *retVal);
+            _Out_  enum ToggleState *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTogglePattern, get_CachedToggleState)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedToggleState )( 
             __RPC__in IUIAutomationTogglePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ToggleState *retVal);
+            _Out_  enum ToggleState *retVal);
         
         END_INTERFACE
     } IUIAutomationTogglePatternVtbl;
@@ -7227,27 +7227,27 @@ EXTERN_C const IID IID_IUIAutomationTransformPattern;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentCanMove( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentCanResize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentCanRotate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedCanMove( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedCanResize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedCanRotate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
     };
     
@@ -7300,37 +7300,37 @@ EXTERN_C const IID IID_IUIAutomationTransformPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCanMove )( 
             __RPC__in IUIAutomationTransformPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern, get_CurrentCanResize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCanResize )( 
             __RPC__in IUIAutomationTransformPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern, get_CurrentCanRotate)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCanRotate )( 
             __RPC__in IUIAutomationTransformPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern, get_CachedCanMove)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCanMove )( 
             __RPC__in IUIAutomationTransformPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern, get_CachedCanResize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCanResize )( 
             __RPC__in IUIAutomationTransformPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern, get_CachedCanRotate)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCanRotate )( 
             __RPC__in IUIAutomationTransformPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         END_INTERFACE
     } IUIAutomationTransformPatternVtbl;
@@ -7414,19 +7414,19 @@ EXTERN_C const IID IID_IUIAutomationValuePattern;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsReadOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsReadOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
     };
     
@@ -7463,25 +7463,25 @@ EXTERN_C const IID IID_IUIAutomationValuePattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentValue )( 
             __RPC__in IUIAutomationValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationValuePattern, get_CurrentIsReadOnly)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsReadOnly )( 
             __RPC__in IUIAutomationValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationValuePattern, get_CachedValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedValue )( 
             __RPC__in IUIAutomationValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationValuePattern, get_CachedIsReadOnly)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsReadOnly )( 
             __RPC__in IUIAutomationValuePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         END_INTERFACE
     } IUIAutomationValuePatternVtbl;
@@ -7553,7 +7553,7 @@ EXTERN_C const IID IID_IUIAutomationWindowPattern;
             /* [annotation][in] */ 
             _In_  int milliseconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *success) = 0;
+            _Out_  BOOL *success) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetWindowVisualState( 
             /* [annotation][in] */ 
@@ -7561,51 +7561,51 @@ EXTERN_C const IID IID_IUIAutomationWindowPattern;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentCanMaximize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentCanMinimize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsModal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsTopmost( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentWindowVisualState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum WindowVisualState *retVal) = 0;
+            _Out_  enum WindowVisualState *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentWindowInteractionState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum WindowInteractionState *retVal) = 0;
+            _Out_  enum WindowInteractionState *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedCanMaximize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedCanMinimize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsModal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsTopmost( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedWindowVisualState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum WindowVisualState *retVal) = 0;
+            _Out_  enum WindowVisualState *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedWindowInteractionState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum WindowInteractionState *retVal) = 0;
+            _Out_  enum WindowInteractionState *retVal) = 0;
         
     };
     
@@ -7642,7 +7642,7 @@ EXTERN_C const IID IID_IUIAutomationWindowPattern;
             /* [annotation][in] */ 
             _In_  int milliseconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *success);
+            _Out_  BOOL *success);
         
         DECLSPEC_XFGVIRT(IUIAutomationWindowPattern, SetWindowVisualState)
         HRESULT ( STDMETHODCALLTYPE *SetWindowVisualState )( 
@@ -7654,73 +7654,73 @@ EXTERN_C const IID IID_IUIAutomationWindowPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCanMaximize )( 
             __RPC__in IUIAutomationWindowPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationWindowPattern, get_CurrentCanMinimize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCanMinimize )( 
             __RPC__in IUIAutomationWindowPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationWindowPattern, get_CurrentIsModal)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsModal )( 
             __RPC__in IUIAutomationWindowPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationWindowPattern, get_CurrentIsTopmost)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsTopmost )( 
             __RPC__in IUIAutomationWindowPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationWindowPattern, get_CurrentWindowVisualState)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentWindowVisualState )( 
             __RPC__in IUIAutomationWindowPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum WindowVisualState *retVal);
+            _Out_  enum WindowVisualState *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationWindowPattern, get_CurrentWindowInteractionState)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentWindowInteractionState )( 
             __RPC__in IUIAutomationWindowPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum WindowInteractionState *retVal);
+            _Out_  enum WindowInteractionState *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationWindowPattern, get_CachedCanMaximize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCanMaximize )( 
             __RPC__in IUIAutomationWindowPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationWindowPattern, get_CachedCanMinimize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCanMinimize )( 
             __RPC__in IUIAutomationWindowPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationWindowPattern, get_CachedIsModal)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsModal )( 
             __RPC__in IUIAutomationWindowPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationWindowPattern, get_CachedIsTopmost)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsTopmost )( 
             __RPC__in IUIAutomationWindowPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationWindowPattern, get_CachedWindowVisualState)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedWindowVisualState )( 
             __RPC__in IUIAutomationWindowPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum WindowVisualState *retVal);
+            _Out_  enum WindowVisualState *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationWindowPattern, get_CachedWindowInteractionState)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedWindowInteractionState )( 
             __RPC__in IUIAutomationWindowPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum WindowInteractionState *retVal);
+            _Out_  enum WindowInteractionState *retVal);
         
         END_INTERFACE
     } IUIAutomationWindowPatternVtbl;
@@ -7818,13 +7818,13 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
     public:
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **clonedRange) = 0;
+            _Out_  IUIAutomationTextRange **clonedRange) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Compare( 
             /* [annotation][in] */ 
             _In_  IUIAutomationTextRange *range,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame) = 0;
+            _Out_  BOOL *areSame) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CompareEndpoints( 
             /* [annotation][in] */ 
@@ -7834,7 +7834,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
             /* [annotation][in] */ 
             _In_  enum TextPatternRangeEndpoint targetEndPoint,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *compValue) = 0;
+            _Out_  int *compValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ExpandToEnclosingUnit( 
             /* [annotation][in] */ 
@@ -7848,7 +7848,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
             /* [annotation][in] */ 
             _In_  BOOL backward,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **found) = 0;
+            _Out_  IUIAutomationTextRange **found) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindText( 
             /* [annotation][in] */ 
@@ -7858,27 +7858,27 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
             /* [annotation][in] */ 
             _In_  BOOL ignoreCase,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **found) = 0;
+            _Out_  IUIAutomationTextRange **found) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAttributeValue( 
             /* [annotation][in] */ 
             _In_  TEXTATTRIBUTEID attr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value) = 0;
+            _Out_  VARIANT *value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetBoundingRectangles( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *boundingRects) = 0;
+            _Out_  SAFEARRAY * *boundingRects) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEnclosingElement( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **enclosingElement) = 0;
+            _Out_  IUIAutomationElement **enclosingElement) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetText( 
             /* [annotation][in] */ 
             _In_  int maxLength,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *text) = 0;
+            _Out_  BSTR *text) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Move( 
             /* [annotation][in] */ 
@@ -7886,7 +7886,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *moved) = 0;
+            _Out_  int *moved) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveEndpointByUnit( 
             /* [annotation][in] */ 
@@ -7896,7 +7896,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *moved) = 0;
+            _Out_  int *moved) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveEndpointByRange( 
             /* [annotation][in] */ 
@@ -7918,7 +7918,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
         
         virtual HRESULT STDMETHODCALLTYPE GetChildren( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children) = 0;
+            _Out_  IUIAutomationElementArray **children) = 0;
         
     };
     
@@ -7949,7 +7949,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IUIAutomationTextRange * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **clonedRange);
+            _Out_  IUIAutomationTextRange **clonedRange);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, Compare)
         HRESULT ( STDMETHODCALLTYPE *Compare )( 
@@ -7957,7 +7957,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
             /* [annotation][in] */ 
             _In_  IUIAutomationTextRange *range,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, CompareEndpoints)
         HRESULT ( STDMETHODCALLTYPE *CompareEndpoints )( 
@@ -7969,7 +7969,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
             /* [annotation][in] */ 
             _In_  enum TextPatternRangeEndpoint targetEndPoint,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *compValue);
+            _Out_  int *compValue);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, ExpandToEnclosingUnit)
         HRESULT ( STDMETHODCALLTYPE *ExpandToEnclosingUnit )( 
@@ -7987,7 +7987,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
             /* [annotation][in] */ 
             _In_  BOOL backward,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **found);
+            _Out_  IUIAutomationTextRange **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, FindText)
         HRESULT ( STDMETHODCALLTYPE *FindText )( 
@@ -7999,7 +7999,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
             /* [annotation][in] */ 
             _In_  BOOL ignoreCase,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **found);
+            _Out_  IUIAutomationTextRange **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, GetAttributeValue)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeValue )( 
@@ -8007,19 +8007,19 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
             /* [annotation][in] */ 
             _In_  TEXTATTRIBUTEID attr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, GetBoundingRectangles)
         HRESULT ( STDMETHODCALLTYPE *GetBoundingRectangles )( 
             __RPC__in IUIAutomationTextRange * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *boundingRects);
+            _Out_  SAFEARRAY * *boundingRects);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, GetEnclosingElement)
         HRESULT ( STDMETHODCALLTYPE *GetEnclosingElement )( 
             __RPC__in IUIAutomationTextRange * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **enclosingElement);
+            _Out_  IUIAutomationElement **enclosingElement);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, GetText)
         HRESULT ( STDMETHODCALLTYPE *GetText )( 
@@ -8027,7 +8027,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
             /* [annotation][in] */ 
             _In_  int maxLength,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, Move)
         HRESULT ( STDMETHODCALLTYPE *Move )( 
@@ -8037,7 +8037,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *moved);
+            _Out_  int *moved);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, MoveEndpointByUnit)
         HRESULT ( STDMETHODCALLTYPE *MoveEndpointByUnit )( 
@@ -8049,7 +8049,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *moved);
+            _Out_  int *moved);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, MoveEndpointByRange)
         HRESULT ( STDMETHODCALLTYPE *MoveEndpointByRange )( 
@@ -8083,7 +8083,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange;
         HRESULT ( STDMETHODCALLTYPE *GetChildren )( 
             __RPC__in IUIAutomationTextRange * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children);
+            _Out_  IUIAutomationElementArray **children);
         
         END_INTERFACE
     } IUIAutomationTextRangeVtbl;
@@ -8219,7 +8219,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange2;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IUIAutomationTextRange2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **clonedRange);
+            _Out_  IUIAutomationTextRange **clonedRange);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, Compare)
         HRESULT ( STDMETHODCALLTYPE *Compare )( 
@@ -8227,7 +8227,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange2;
             /* [annotation][in] */ 
             _In_  IUIAutomationTextRange *range,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, CompareEndpoints)
         HRESULT ( STDMETHODCALLTYPE *CompareEndpoints )( 
@@ -8239,7 +8239,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange2;
             /* [annotation][in] */ 
             _In_  enum TextPatternRangeEndpoint targetEndPoint,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *compValue);
+            _Out_  int *compValue);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, ExpandToEnclosingUnit)
         HRESULT ( STDMETHODCALLTYPE *ExpandToEnclosingUnit )( 
@@ -8257,7 +8257,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange2;
             /* [annotation][in] */ 
             _In_  BOOL backward,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **found);
+            _Out_  IUIAutomationTextRange **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, FindText)
         HRESULT ( STDMETHODCALLTYPE *FindText )( 
@@ -8269,7 +8269,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange2;
             /* [annotation][in] */ 
             _In_  BOOL ignoreCase,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **found);
+            _Out_  IUIAutomationTextRange **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, GetAttributeValue)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeValue )( 
@@ -8277,19 +8277,19 @@ EXTERN_C const IID IID_IUIAutomationTextRange2;
             /* [annotation][in] */ 
             _In_  TEXTATTRIBUTEID attr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, GetBoundingRectangles)
         HRESULT ( STDMETHODCALLTYPE *GetBoundingRectangles )( 
             __RPC__in IUIAutomationTextRange2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *boundingRects);
+            _Out_  SAFEARRAY * *boundingRects);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, GetEnclosingElement)
         HRESULT ( STDMETHODCALLTYPE *GetEnclosingElement )( 
             __RPC__in IUIAutomationTextRange2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **enclosingElement);
+            _Out_  IUIAutomationElement **enclosingElement);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, GetText)
         HRESULT ( STDMETHODCALLTYPE *GetText )( 
@@ -8297,7 +8297,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange2;
             /* [annotation][in] */ 
             _In_  int maxLength,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, Move)
         HRESULT ( STDMETHODCALLTYPE *Move )( 
@@ -8307,7 +8307,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange2;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *moved);
+            _Out_  int *moved);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, MoveEndpointByUnit)
         HRESULT ( STDMETHODCALLTYPE *MoveEndpointByUnit )( 
@@ -8319,7 +8319,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange2;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *moved);
+            _Out_  int *moved);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, MoveEndpointByRange)
         HRESULT ( STDMETHODCALLTYPE *MoveEndpointByRange )( 
@@ -8353,7 +8353,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange2;
         HRESULT ( STDMETHODCALLTYPE *GetChildren )( 
             __RPC__in IUIAutomationTextRange2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children);
+            _Out_  IUIAutomationElementArray **children);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange2, ShowContextMenu)
         HRESULT ( STDMETHODCALLTYPE *ShowContextMenu )( 
@@ -8470,13 +8470,13 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **enclosingElement) = 0;
+            _Out_  IUIAutomationElement **enclosingElement) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetChildrenBuildCache( 
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children) = 0;
+            _Out_  IUIAutomationElementArray **children) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAttributeValues( 
             /* [annotation][size_is][in] */ 
@@ -8484,7 +8484,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
             /* [annotation][in] */ 
             _In_  int attributeIdCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *attributeValues) = 0;
+            _Out_  SAFEARRAY * *attributeValues) = 0;
         
     };
     
@@ -8515,7 +8515,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IUIAutomationTextRange3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **clonedRange);
+            _Out_  IUIAutomationTextRange **clonedRange);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, Compare)
         HRESULT ( STDMETHODCALLTYPE *Compare )( 
@@ -8523,7 +8523,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
             /* [annotation][in] */ 
             _In_  IUIAutomationTextRange *range,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, CompareEndpoints)
         HRESULT ( STDMETHODCALLTYPE *CompareEndpoints )( 
@@ -8535,7 +8535,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
             /* [annotation][in] */ 
             _In_  enum TextPatternRangeEndpoint targetEndPoint,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *compValue);
+            _Out_  int *compValue);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, ExpandToEnclosingUnit)
         HRESULT ( STDMETHODCALLTYPE *ExpandToEnclosingUnit )( 
@@ -8553,7 +8553,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
             /* [annotation][in] */ 
             _In_  BOOL backward,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **found);
+            _Out_  IUIAutomationTextRange **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, FindText)
         HRESULT ( STDMETHODCALLTYPE *FindText )( 
@@ -8565,7 +8565,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
             /* [annotation][in] */ 
             _In_  BOOL ignoreCase,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **found);
+            _Out_  IUIAutomationTextRange **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, GetAttributeValue)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeValue )( 
@@ -8573,19 +8573,19 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
             /* [annotation][in] */ 
             _In_  TEXTATTRIBUTEID attr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, GetBoundingRectangles)
         HRESULT ( STDMETHODCALLTYPE *GetBoundingRectangles )( 
             __RPC__in IUIAutomationTextRange3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *boundingRects);
+            _Out_  SAFEARRAY * *boundingRects);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, GetEnclosingElement)
         HRESULT ( STDMETHODCALLTYPE *GetEnclosingElement )( 
             __RPC__in IUIAutomationTextRange3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **enclosingElement);
+            _Out_  IUIAutomationElement **enclosingElement);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, GetText)
         HRESULT ( STDMETHODCALLTYPE *GetText )( 
@@ -8593,7 +8593,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
             /* [annotation][in] */ 
             _In_  int maxLength,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, Move)
         HRESULT ( STDMETHODCALLTYPE *Move )( 
@@ -8603,7 +8603,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *moved);
+            _Out_  int *moved);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, MoveEndpointByUnit)
         HRESULT ( STDMETHODCALLTYPE *MoveEndpointByUnit )( 
@@ -8615,7 +8615,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *moved);
+            _Out_  int *moved);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange, MoveEndpointByRange)
         HRESULT ( STDMETHODCALLTYPE *MoveEndpointByRange )( 
@@ -8649,7 +8649,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
         HRESULT ( STDMETHODCALLTYPE *GetChildren )( 
             __RPC__in IUIAutomationTextRange3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children);
+            _Out_  IUIAutomationElementArray **children);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange2, ShowContextMenu)
         HRESULT ( STDMETHODCALLTYPE *ShowContextMenu )( 
@@ -8661,7 +8661,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **enclosingElement);
+            _Out_  IUIAutomationElement **enclosingElement);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange3, GetChildrenBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetChildrenBuildCache )( 
@@ -8669,7 +8669,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children);
+            _Out_  IUIAutomationElementArray **children);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRange3, GetAttributeValues)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeValues )( 
@@ -8679,7 +8679,7 @@ EXTERN_C const IID IID_IUIAutomationTextRange3;
             /* [annotation][in] */ 
             _In_  int attributeIdCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *attributeValues);
+            _Out_  SAFEARRAY * *attributeValues);
         
         END_INTERFACE
     } IUIAutomationTextRange3Vtbl;
@@ -8800,13 +8800,13 @@ EXTERN_C const IID IID_IUIAutomationTextRangeArray;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *length) = 0;
+            _Out_  int *length) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetElement( 
             /* [annotation][in] */ 
             _In_  int index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **element) = 0;
+            _Out_  IUIAutomationTextRange **element) = 0;
         
     };
     
@@ -8837,7 +8837,7 @@ EXTERN_C const IID IID_IUIAutomationTextRangeArray;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Length )( 
             __RPC__in IUIAutomationTextRangeArray * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *length);
+            _Out_  int *length);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextRangeArray, GetElement)
         HRESULT ( STDMETHODCALLTYPE *GetElement )( 
@@ -8845,7 +8845,7 @@ EXTERN_C const IID IID_IUIAutomationTextRangeArray;
             /* [annotation][in] */ 
             _In_  int index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **element);
+            _Out_  IUIAutomationTextRange **element);
         
         END_INTERFACE
     } IUIAutomationTextRangeArrayVtbl;
@@ -8906,29 +8906,29 @@ EXTERN_C const IID IID_IUIAutomationTextPattern;
             /* [annotation][in] */ 
             _In_  POINT pt,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range) = 0;
+            _Out_  IUIAutomationTextRange **range) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RangeFromChild( 
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *child,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range) = 0;
+            _Out_  IUIAutomationTextRange **range) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRangeArray **ranges) = 0;
+            _Out_  IUIAutomationTextRangeArray **ranges) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetVisibleRanges( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRangeArray **ranges) = 0;
+            _Out_  IUIAutomationTextRangeArray **ranges) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DocumentRange( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range) = 0;
+            _Out_  IUIAutomationTextRange **range) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_SupportedTextSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum SupportedTextSelection *supportedTextSelection) = 0;
+            _Out_  enum SupportedTextSelection *supportedTextSelection) = 0;
         
     };
     
@@ -8961,7 +8961,7 @@ EXTERN_C const IID IID_IUIAutomationTextPattern;
             /* [annotation][in] */ 
             _In_  POINT pt,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, RangeFromChild)
         HRESULT ( STDMETHODCALLTYPE *RangeFromChild )( 
@@ -8969,31 +8969,31 @@ EXTERN_C const IID IID_IUIAutomationTextPattern;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *child,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, GetSelection)
         HRESULT ( STDMETHODCALLTYPE *GetSelection )( 
             __RPC__in IUIAutomationTextPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRangeArray **ranges);
+            _Out_  IUIAutomationTextRangeArray **ranges);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, GetVisibleRanges)
         HRESULT ( STDMETHODCALLTYPE *GetVisibleRanges )( 
             __RPC__in IUIAutomationTextPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRangeArray **ranges);
+            _Out_  IUIAutomationTextRangeArray **ranges);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, get_DocumentRange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DocumentRange )( 
             __RPC__in IUIAutomationTextPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, get_SupportedTextSelection)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_SupportedTextSelection )( 
             __RPC__in IUIAutomationTextPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum SupportedTextSelection *supportedTextSelection);
+            _Out_  enum SupportedTextSelection *supportedTextSelection);
         
         END_INTERFACE
     } IUIAutomationTextPatternVtbl;
@@ -9066,13 +9066,13 @@ EXTERN_C const IID IID_IUIAutomationTextPattern2;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *annotation,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range) = 0;
+            _Out_  IUIAutomationTextRange **range) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCaretRange( 
             /* [annotation][out] */ 
             _Out_  BOOL *isActive,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range) = 0;
+            _Out_  IUIAutomationTextRange **range) = 0;
         
     };
     
@@ -9105,7 +9105,7 @@ EXTERN_C const IID IID_IUIAutomationTextPattern2;
             /* [annotation][in] */ 
             _In_  POINT pt,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, RangeFromChild)
         HRESULT ( STDMETHODCALLTYPE *RangeFromChild )( 
@@ -9113,31 +9113,31 @@ EXTERN_C const IID IID_IUIAutomationTextPattern2;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *child,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, GetSelection)
         HRESULT ( STDMETHODCALLTYPE *GetSelection )( 
             __RPC__in IUIAutomationTextPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRangeArray **ranges);
+            _Out_  IUIAutomationTextRangeArray **ranges);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, GetVisibleRanges)
         HRESULT ( STDMETHODCALLTYPE *GetVisibleRanges )( 
             __RPC__in IUIAutomationTextPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRangeArray **ranges);
+            _Out_  IUIAutomationTextRangeArray **ranges);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, get_DocumentRange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DocumentRange )( 
             __RPC__in IUIAutomationTextPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, get_SupportedTextSelection)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_SupportedTextSelection )( 
             __RPC__in IUIAutomationTextPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum SupportedTextSelection *supportedTextSelection);
+            _Out_  enum SupportedTextSelection *supportedTextSelection);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern2, RangeFromAnnotation)
         HRESULT ( STDMETHODCALLTYPE *RangeFromAnnotation )( 
@@ -9145,7 +9145,7 @@ EXTERN_C const IID IID_IUIAutomationTextPattern2;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *annotation,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern2, GetCaretRange)
         HRESULT ( STDMETHODCALLTYPE *GetCaretRange )( 
@@ -9153,7 +9153,7 @@ EXTERN_C const IID IID_IUIAutomationTextPattern2;
             /* [annotation][out] */ 
             _Out_  BOOL *isActive,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         END_INTERFACE
     } IUIAutomationTextPattern2Vtbl;
@@ -9231,11 +9231,11 @@ EXTERN_C const IID IID_IUIAutomationTextEditPattern;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetActiveComposition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range) = 0;
+            _Out_  IUIAutomationTextRange **range) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetConversionTarget( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range) = 0;
+            _Out_  IUIAutomationTextRange **range) = 0;
         
     };
     
@@ -9268,7 +9268,7 @@ EXTERN_C const IID IID_IUIAutomationTextEditPattern;
             /* [annotation][in] */ 
             _In_  POINT pt,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, RangeFromChild)
         HRESULT ( STDMETHODCALLTYPE *RangeFromChild )( 
@@ -9276,43 +9276,43 @@ EXTERN_C const IID IID_IUIAutomationTextEditPattern;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *child,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, GetSelection)
         HRESULT ( STDMETHODCALLTYPE *GetSelection )( 
             __RPC__in IUIAutomationTextEditPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRangeArray **ranges);
+            _Out_  IUIAutomationTextRangeArray **ranges);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, GetVisibleRanges)
         HRESULT ( STDMETHODCALLTYPE *GetVisibleRanges )( 
             __RPC__in IUIAutomationTextEditPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRangeArray **ranges);
+            _Out_  IUIAutomationTextRangeArray **ranges);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, get_DocumentRange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DocumentRange )( 
             __RPC__in IUIAutomationTextEditPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextPattern, get_SupportedTextSelection)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_SupportedTextSelection )( 
             __RPC__in IUIAutomationTextEditPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum SupportedTextSelection *supportedTextSelection);
+            _Out_  enum SupportedTextSelection *supportedTextSelection);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextEditPattern, GetActiveComposition)
         HRESULT ( STDMETHODCALLTYPE *GetActiveComposition )( 
             __RPC__in IUIAutomationTextEditPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextEditPattern, GetConversionTarget)
         HRESULT ( STDMETHODCALLTYPE *GetConversionTarget )( 
             __RPC__in IUIAutomationTextEditPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         END_INTERFACE
     } IUIAutomationTextEditPatternVtbl;
@@ -9392,7 +9392,7 @@ EXTERN_C const IID IID_IUIAutomationCustomNavigationPattern;
             /* [annotation][in] */ 
             _In_  enum NavigateDirection direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **pRetVal) = 0;
+            _Out_  IUIAutomationElement **pRetVal) = 0;
         
     };
     
@@ -9425,7 +9425,7 @@ EXTERN_C const IID IID_IUIAutomationCustomNavigationPattern;
             /* [annotation][in] */ 
             _In_  enum NavigateDirection direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **pRetVal);
+            _Out_  IUIAutomationElement **pRetVal);
         
         END_INTERFACE
     } IUIAutomationCustomNavigationPatternVtbl;
@@ -9580,87 +9580,87 @@ EXTERN_C const IID IID_IUIAutomationLegacyIAccessiblePattern;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentChildId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal) = 0;
+            _Out_  int *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszName) = 0;
+            _Out_  BSTR *pszName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszValue) = 0;
+            _Out_  BSTR *pszValue) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentDescription( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszDescription) = 0;
+            _Out_  BSTR *pszDescription) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentRole( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwRole) = 0;
+            _Out_  DWORD *pdwRole) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwState) = 0;
+            _Out_  DWORD *pdwState) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentHelp( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszHelp) = 0;
+            _Out_  BSTR *pszHelp) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentKeyboardShortcut( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszKeyboardShortcut) = 0;
+            _Out_  BSTR *pszKeyboardShortcut) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **pvarSelectedChildren) = 0;
+            _Out_  IUIAutomationElementArray **pvarSelectedChildren) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentDefaultAction( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszDefaultAction) = 0;
+            _Out_  BSTR *pszDefaultAction) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedChildId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal) = 0;
+            _Out_  int *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszName) = 0;
+            _Out_  BSTR *pszName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszValue) = 0;
+            _Out_  BSTR *pszValue) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedDescription( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszDescription) = 0;
+            _Out_  BSTR *pszDescription) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedRole( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwRole) = 0;
+            _Out_  DWORD *pdwRole) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwState) = 0;
+            _Out_  DWORD *pdwState) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedHelp( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszHelp) = 0;
+            _Out_  BSTR *pszHelp) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedKeyboardShortcut( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszKeyboardShortcut) = 0;
+            _Out_  BSTR *pszKeyboardShortcut) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **pvarSelectedChildren) = 0;
+            _Out_  IUIAutomationElementArray **pvarSelectedChildren) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedDefaultAction( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszDefaultAction) = 0;
+            _Out_  BSTR *pszDefaultAction) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetIAccessible( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAccessible **ppAccessible) = 0;
+            _Out_  IAccessible **ppAccessible) = 0;
         
     };
     
@@ -9705,127 +9705,127 @@ EXTERN_C const IID IID_IUIAutomationLegacyIAccessiblePattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentChildId )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CurrentName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentName )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszName);
+            _Out_  BSTR *pszName);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CurrentValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentValue )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszValue);
+            _Out_  BSTR *pszValue);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CurrentDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDescription )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszDescription);
+            _Out_  BSTR *pszDescription);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CurrentRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentRole )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwRole);
+            _Out_  DWORD *pdwRole);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CurrentState)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentState )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwState);
+            _Out_  DWORD *pdwState);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CurrentHelp)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHelp )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszHelp);
+            _Out_  BSTR *pszHelp);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CurrentKeyboardShortcut)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentKeyboardShortcut )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszKeyboardShortcut);
+            _Out_  BSTR *pszKeyboardShortcut);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, GetCurrentSelection)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentSelection )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **pvarSelectedChildren);
+            _Out_  IUIAutomationElementArray **pvarSelectedChildren);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CurrentDefaultAction)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDefaultAction )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszDefaultAction);
+            _Out_  BSTR *pszDefaultAction);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CachedChildId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedChildId )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CachedName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedName )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszName);
+            _Out_  BSTR *pszName);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CachedValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedValue )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszValue);
+            _Out_  BSTR *pszValue);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CachedDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDescription )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszDescription);
+            _Out_  BSTR *pszDescription);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CachedRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedRole )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwRole);
+            _Out_  DWORD *pdwRole);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CachedState)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedState )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwState);
+            _Out_  DWORD *pdwState);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CachedHelp)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHelp )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszHelp);
+            _Out_  BSTR *pszHelp);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CachedKeyboardShortcut)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedKeyboardShortcut )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszKeyboardShortcut);
+            _Out_  BSTR *pszKeyboardShortcut);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, GetCachedSelection)
         HRESULT ( STDMETHODCALLTYPE *GetCachedSelection )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **pvarSelectedChildren);
+            _Out_  IUIAutomationElementArray **pvarSelectedChildren);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, get_CachedDefaultAction)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDefaultAction )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszDefaultAction);
+            _Out_  BSTR *pszDefaultAction);
         
         DECLSPEC_XFGVIRT(IUIAutomationLegacyIAccessiblePattern, GetIAccessible)
         HRESULT ( STDMETHODCALLTYPE *GetIAccessible )( 
             __RPC__in IUIAutomationLegacyIAccessiblePattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAccessible **ppAccessible);
+            _Out_  IAccessible **ppAccessible);
         
         END_INTERFACE
     } IUIAutomationLegacyIAccessiblePatternVtbl;
@@ -9956,7 +9956,7 @@ EXTERN_C const IID IID_IUIAutomationItemContainerPattern;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **pFound) = 0;
+            _Out_  IUIAutomationElement **pFound) = 0;
         
     };
     
@@ -9993,7 +9993,7 @@ EXTERN_C const IID IID_IUIAutomationItemContainerPattern;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **pFound);
+            _Out_  IUIAutomationElement **pFound);
         
         END_INTERFACE
     } IUIAutomationItemContainerPatternVtbl;
@@ -10132,43 +10132,43 @@ EXTERN_C const IID IID_IUIAutomationAnnotationPattern;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentAnnotationTypeId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentAnnotationTypeName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentAuthor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentDateTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentTarget( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedAnnotationTypeId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedAnnotationTypeName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedAuthor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedDateTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedTarget( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal) = 0;
+            _Out_  IUIAutomationElement **retVal) = 0;
         
     };
     
@@ -10199,61 +10199,61 @@ EXTERN_C const IID IID_IUIAutomationAnnotationPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationTypeId )( 
             __RPC__in IUIAutomationAnnotationPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationAnnotationPattern, get_CurrentAnnotationTypeName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationTypeName )( 
             __RPC__in IUIAutomationAnnotationPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationAnnotationPattern, get_CurrentAuthor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAuthor )( 
             __RPC__in IUIAutomationAnnotationPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationAnnotationPattern, get_CurrentDateTime)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDateTime )( 
             __RPC__in IUIAutomationAnnotationPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationAnnotationPattern, get_CurrentTarget)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentTarget )( 
             __RPC__in IUIAutomationAnnotationPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationAnnotationPattern, get_CachedAnnotationTypeId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationTypeId )( 
             __RPC__in IUIAutomationAnnotationPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationAnnotationPattern, get_CachedAnnotationTypeName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationTypeName )( 
             __RPC__in IUIAutomationAnnotationPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationAnnotationPattern, get_CachedAuthor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAuthor )( 
             __RPC__in IUIAutomationAnnotationPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationAnnotationPattern, get_CachedDateTime)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDateTime )( 
             __RPC__in IUIAutomationAnnotationPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationAnnotationPattern, get_CachedTarget)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedTarget )( 
             __RPC__in IUIAutomationAnnotationPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         END_INTERFACE
     } IUIAutomationAnnotationPatternVtbl;
@@ -10336,31 +10336,31 @@ EXTERN_C const IID IID_IUIAutomationStylesPattern;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentStyleId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentStyleName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentFillColor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentFillPatternStyle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentShape( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentFillPatternColor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentExtendedProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentExtendedPropertiesAsArray( 
             /* [annotation][size_is][size_is][out] */ 
@@ -10370,31 +10370,31 @@ EXTERN_C const IID IID_IUIAutomationStylesPattern;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedStyleId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedStyleName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedFillColor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedFillPatternStyle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedShape( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedFillPatternColor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedExtendedProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedExtendedPropertiesAsArray( 
             /* [annotation][size_is][size_is][out] */ 
@@ -10431,43 +10431,43 @@ EXTERN_C const IID IID_IUIAutomationStylesPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentStyleId )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, get_CurrentStyleName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentStyleName )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, get_CurrentFillColor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFillColor )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, get_CurrentFillPatternStyle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFillPatternStyle )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, get_CurrentShape)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentShape )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, get_CurrentFillPatternColor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFillPatternColor )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, get_CurrentExtendedProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentExtendedProperties )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, GetCurrentExtendedPropertiesAsArray)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentExtendedPropertiesAsArray )( 
@@ -10481,43 +10481,43 @@ EXTERN_C const IID IID_IUIAutomationStylesPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedStyleId )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, get_CachedStyleName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedStyleName )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, get_CachedFillColor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFillColor )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, get_CachedFillPatternStyle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFillPatternStyle )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, get_CachedShape)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedShape )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, get_CachedFillPatternColor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFillPatternColor )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, get_CachedExtendedProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedExtendedProperties )( 
             __RPC__in IUIAutomationStylesPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationStylesPattern, GetCachedExtendedPropertiesAsArray)
         HRESULT ( STDMETHODCALLTYPE *GetCachedExtendedPropertiesAsArray )( 
@@ -10628,7 +10628,7 @@ EXTERN_C const IID IID_IUIAutomationSpreadsheetPattern;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element) = 0;
+            _Out_  IUIAutomationElement **element) = 0;
         
     };
     
@@ -10661,7 +10661,7 @@ EXTERN_C const IID IID_IUIAutomationSpreadsheetPattern;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         END_INTERFACE
     } IUIAutomationSpreadsheetPatternVtbl;
@@ -10717,27 +10717,27 @@ EXTERN_C const IID IID_IUIAutomationSpreadsheetItemPattern;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentFormula( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentAnnotationObjects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentAnnotationTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal) = 0;
+            _Out_  SAFEARRAY * *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedFormula( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedAnnotationObjects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedAnnotationTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal) = 0;
+            _Out_  SAFEARRAY * *retVal) = 0;
         
     };
     
@@ -10768,37 +10768,37 @@ EXTERN_C const IID IID_IUIAutomationSpreadsheetItemPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFormula )( 
             __RPC__in IUIAutomationSpreadsheetItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSpreadsheetItemPattern, GetCurrentAnnotationObjects)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentAnnotationObjects )( 
             __RPC__in IUIAutomationSpreadsheetItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSpreadsheetItemPattern, GetCurrentAnnotationTypes)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentAnnotationTypes )( 
             __RPC__in IUIAutomationSpreadsheetItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSpreadsheetItemPattern, get_CachedFormula)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFormula )( 
             __RPC__in IUIAutomationSpreadsheetItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSpreadsheetItemPattern, GetCachedAnnotationObjects)
         HRESULT ( STDMETHODCALLTYPE *GetCachedAnnotationObjects )( 
             __RPC__in IUIAutomationSpreadsheetItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationSpreadsheetItemPattern, GetCachedAnnotationTypes)
         HRESULT ( STDMETHODCALLTYPE *GetCachedAnnotationTypes )( 
             __RPC__in IUIAutomationSpreadsheetItemPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         END_INTERFACE
     } IUIAutomationSpreadsheetItemPatternVtbl;
@@ -10877,35 +10877,35 @@ EXTERN_C const IID IID_IUIAutomationTransformPattern2;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentCanZoom( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedCanZoom( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentZoomLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedZoomLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentZoomMinimum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedZoomMinimum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentZoomMaximum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedZoomMaximum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal) = 0;
+            _Out_  double *retVal) = 0;
         
     };
     
@@ -10958,37 +10958,37 @@ EXTERN_C const IID IID_IUIAutomationTransformPattern2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCanMove )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern, get_CurrentCanResize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCanResize )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern, get_CurrentCanRotate)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCanRotate )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern, get_CachedCanMove)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCanMove )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern, get_CachedCanResize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCanResize )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern, get_CachedCanRotate)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCanRotate )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern2, Zoom)
         HRESULT ( STDMETHODCALLTYPE *Zoom )( 
@@ -11006,49 +11006,49 @@ EXTERN_C const IID IID_IUIAutomationTransformPattern2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCanZoom )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern2, get_CachedCanZoom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCanZoom )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern2, get_CurrentZoomLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentZoomLevel )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern2, get_CachedZoomLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedZoomLevel )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern2, get_CurrentZoomMinimum)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentZoomMinimum )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern2, get_CachedZoomMinimum)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedZoomMinimum )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern2, get_CurrentZoomMaximum)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentZoomMaximum )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationTransformPattern2, get_CachedZoomMaximum)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedZoomMaximum )( 
             __RPC__in IUIAutomationTransformPattern2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *retVal);
+            _Out_  double *retVal);
         
         END_INTERFACE
     } IUIAutomationTransformPattern2Vtbl;
@@ -11159,11 +11159,11 @@ EXTERN_C const IID IID_IUIAutomationTextChildPattern;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_TextContainer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **container) = 0;
+            _Out_  IUIAutomationElement **container) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_TextRange( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range) = 0;
+            _Out_  IUIAutomationTextRange **range) = 0;
         
     };
     
@@ -11194,13 +11194,13 @@ EXTERN_C const IID IID_IUIAutomationTextChildPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_TextContainer )( 
             __RPC__in IUIAutomationTextChildPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **container);
+            _Out_  IUIAutomationElement **container);
         
         DECLSPEC_XFGVIRT(IUIAutomationTextChildPattern, get_TextRange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_TextRange )( 
             __RPC__in IUIAutomationTextChildPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTextRange **range);
+            _Out_  IUIAutomationTextRange **range);
         
         END_INTERFACE
     } IUIAutomationTextChildPatternVtbl;
@@ -11259,35 +11259,35 @@ EXTERN_C const IID IID_IUIAutomationDragPattern;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsGrabbed( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsGrabbed( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentDropEffect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedDropEffect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentDropEffects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal) = 0;
+            _Out_  SAFEARRAY * *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedDropEffects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal) = 0;
+            _Out_  SAFEARRAY * *retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentGrabbedItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCachedGrabbedItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
     };
     
@@ -11318,49 +11318,49 @@ EXTERN_C const IID IID_IUIAutomationDragPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsGrabbed )( 
             __RPC__in IUIAutomationDragPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationDragPattern, get_CachedIsGrabbed)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsGrabbed )( 
             __RPC__in IUIAutomationDragPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationDragPattern, get_CurrentDropEffect)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDropEffect )( 
             __RPC__in IUIAutomationDragPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationDragPattern, get_CachedDropEffect)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDropEffect )( 
             __RPC__in IUIAutomationDragPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationDragPattern, get_CurrentDropEffects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDropEffects )( 
             __RPC__in IUIAutomationDragPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationDragPattern, get_CachedDropEffects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDropEffects )( 
             __RPC__in IUIAutomationDragPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationDragPattern, GetCurrentGrabbedItems)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentGrabbedItems )( 
             __RPC__in IUIAutomationDragPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationDragPattern, GetCachedGrabbedItems)
         HRESULT ( STDMETHODCALLTYPE *GetCachedGrabbedItems )( 
             __RPC__in IUIAutomationDragPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         END_INTERFACE
     } IUIAutomationDragPatternVtbl;
@@ -11437,19 +11437,19 @@ EXTERN_C const IID IID_IUIAutomationDropTargetPattern;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentDropTargetEffect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedDropTargetEffect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentDropTargetEffects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal) = 0;
+            _Out_  SAFEARRAY * *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedDropTargetEffects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal) = 0;
+            _Out_  SAFEARRAY * *retVal) = 0;
         
     };
     
@@ -11480,25 +11480,25 @@ EXTERN_C const IID IID_IUIAutomationDropTargetPattern;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDropTargetEffect )( 
             __RPC__in IUIAutomationDropTargetPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationDropTargetPattern, get_CachedDropTargetEffect)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDropTargetEffect )( 
             __RPC__in IUIAutomationDropTargetPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationDropTargetPattern, get_CurrentDropTargetEffects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDropTargetEffects )( 
             __RPC__in IUIAutomationDropTargetPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationDropTargetPattern, get_CachedDropTargetEffects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDropTargetEffects )( 
             __RPC__in IUIAutomationDropTargetPattern * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         END_INTERFACE
     } IUIAutomationDropTargetPatternVtbl;
@@ -11563,27 +11563,27 @@ EXTERN_C const IID IID_IUIAutomationElement2;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentOptimizeForVisualContent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedOptimizeForVisualContent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentLiveSetting( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal) = 0;
+            _Out_  enum LiveSetting *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedLiveSetting( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal) = 0;
+            _Out_  enum LiveSetting *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentFlowsFrom( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedFlowsFrom( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
     };
     
@@ -11618,7 +11618,7 @@ EXTERN_C const IID IID_IUIAutomationElement2;
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeId )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *runtimeId);
+            _Out_  SAFEARRAY * *runtimeId);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirst)
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
@@ -11628,7 +11628,7 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAll)
         HRESULT ( STDMETHODCALLTYPE *FindAll )( 
@@ -11638,7 +11638,7 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirstBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindFirstBuildCache )( 
@@ -11650,7 +11650,7 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAllBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindAllBuildCache )( 
@@ -11662,7 +11662,7 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, BuildUpdatedCache)
         HRESULT ( STDMETHODCALLTYPE *BuildUpdatedCache )( 
@@ -11670,7 +11670,7 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **updatedElement);
+            _Out_  IUIAutomationElement **updatedElement);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValue )( 
@@ -11678,7 +11678,7 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValueEx )( 
@@ -11688,7 +11688,7 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValue )( 
@@ -11696,7 +11696,7 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValueEx )( 
@@ -11706,7 +11706,7 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPatternAs )( 
@@ -11716,7 +11716,7 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPatternAs )( 
@@ -11726,7 +11726,7 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPattern )( 
@@ -11734,7 +11734,7 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPattern )( 
@@ -11742,403 +11742,403 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedParent)
         HRESULT ( STDMETHODCALLTYPE *GetCachedParent )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent);
+            _Out_  IUIAutomationElement **parent);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedChildren)
         HRESULT ( STDMETHODCALLTYPE *GetCachedChildren )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children);
+            _Out_  IUIAutomationElementArray **children);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProcessId )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControlType )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedControlType )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentName )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAcceleratorKey )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAccessKey )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsEnabled )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAutomationId )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentClassName )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHelpText )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCulture )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsControlElement )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsContentElement )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPassword )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentNativeWindowHandle )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemType )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsOffscreen )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOrientation )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFrameworkId )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsRequiredForForm )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemStatus )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentBoundingRectangle )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLabeledBy )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaRole )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaProperties )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsDataValidForForm )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControllerFor )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDescribedBy )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsTo )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProviderDescription )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProcessId )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControlType )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedControlType )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedName )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAcceleratorKey )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAccessKey )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsEnabled )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAutomationId )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedClassName )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHelpText )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCulture )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsControlElement )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsContentElement )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPassword )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedNativeWindowHandle )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemType )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsOffscreen )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOrientation )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFrameworkId )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsRequiredForForm )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemStatus )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedBoundingRectangle )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLabeledBy )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaRole )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaProperties )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsDataValidForForm )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControllerFor )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDescribedBy )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsTo )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProviderDescription )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetClickablePoint)
         HRESULT ( STDMETHODCALLTYPE *GetClickablePoint )( 
@@ -12146,43 +12146,43 @@ EXTERN_C const IID IID_IUIAutomationElement2;
             /* [annotation][out] */ 
             _Out_  POINT *clickable,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *gotClickable);
+            _Out_  BOOL *gotClickable);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLiveSetting )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLiveSetting )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsFrom )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsFrom )( 
             __RPC__in IUIAutomationElement2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         END_INTERFACE
     } IUIAutomationElement2Vtbl;
@@ -12502,11 +12502,11 @@ EXTERN_C const IID IID_IUIAutomationElement3;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsPeripheral( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsPeripheral( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
     };
     
@@ -12541,7 +12541,7 @@ EXTERN_C const IID IID_IUIAutomationElement3;
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeId )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *runtimeId);
+            _Out_  SAFEARRAY * *runtimeId);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirst)
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
@@ -12551,7 +12551,7 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAll)
         HRESULT ( STDMETHODCALLTYPE *FindAll )( 
@@ -12561,7 +12561,7 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirstBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindFirstBuildCache )( 
@@ -12573,7 +12573,7 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAllBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindAllBuildCache )( 
@@ -12585,7 +12585,7 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, BuildUpdatedCache)
         HRESULT ( STDMETHODCALLTYPE *BuildUpdatedCache )( 
@@ -12593,7 +12593,7 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **updatedElement);
+            _Out_  IUIAutomationElement **updatedElement);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValue )( 
@@ -12601,7 +12601,7 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValueEx )( 
@@ -12611,7 +12611,7 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValue )( 
@@ -12619,7 +12619,7 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValueEx )( 
@@ -12629,7 +12629,7 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPatternAs )( 
@@ -12639,7 +12639,7 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPatternAs )( 
@@ -12649,7 +12649,7 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPattern )( 
@@ -12657,7 +12657,7 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPattern )( 
@@ -12665,403 +12665,403 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedParent)
         HRESULT ( STDMETHODCALLTYPE *GetCachedParent )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent);
+            _Out_  IUIAutomationElement **parent);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedChildren)
         HRESULT ( STDMETHODCALLTYPE *GetCachedChildren )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children);
+            _Out_  IUIAutomationElementArray **children);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProcessId )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControlType )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedControlType )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentName )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAcceleratorKey )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAccessKey )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsEnabled )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAutomationId )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentClassName )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHelpText )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCulture )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsControlElement )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsContentElement )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPassword )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentNativeWindowHandle )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemType )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsOffscreen )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOrientation )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFrameworkId )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsRequiredForForm )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemStatus )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentBoundingRectangle )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLabeledBy )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaRole )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaProperties )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsDataValidForForm )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControllerFor )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDescribedBy )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsTo )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProviderDescription )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProcessId )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControlType )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedControlType )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedName )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAcceleratorKey )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAccessKey )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsEnabled )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAutomationId )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedClassName )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHelpText )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCulture )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsControlElement )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsContentElement )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPassword )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedNativeWindowHandle )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemType )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsOffscreen )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOrientation )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFrameworkId )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsRequiredForForm )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemStatus )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedBoundingRectangle )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLabeledBy )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaRole )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaProperties )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsDataValidForForm )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControllerFor )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDescribedBy )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsTo )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProviderDescription )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetClickablePoint)
         HRESULT ( STDMETHODCALLTYPE *GetClickablePoint )( 
@@ -13069,43 +13069,43 @@ EXTERN_C const IID IID_IUIAutomationElement3;
             /* [annotation][out] */ 
             _Out_  POINT *clickable,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *gotClickable);
+            _Out_  BOOL *gotClickable);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLiveSetting )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLiveSetting )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsFrom )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsFrom )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, ShowContextMenu)
         HRESULT ( STDMETHODCALLTYPE *ShowContextMenu )( 
@@ -13115,13 +13115,13 @@ EXTERN_C const IID IID_IUIAutomationElement3;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPeripheral )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, get_CachedIsPeripheral)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPeripheral )( 
             __RPC__in IUIAutomationElement3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         END_INTERFACE
     } IUIAutomationElement3Vtbl;
@@ -13449,43 +13449,43 @@ EXTERN_C const IID IID_IUIAutomationElement4;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentPositionInSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentSizeOfSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentAnnotationTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal) = 0;
+            _Out_  SAFEARRAY * *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentAnnotationObjects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedPositionInSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedSizeOfSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedAnnotationTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal) = 0;
+            _Out_  SAFEARRAY * *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedAnnotationObjects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal) = 0;
+            _Out_  IUIAutomationElementArray **retVal) = 0;
         
     };
     
@@ -13520,7 +13520,7 @@ EXTERN_C const IID IID_IUIAutomationElement4;
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeId )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *runtimeId);
+            _Out_  SAFEARRAY * *runtimeId);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirst)
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
@@ -13530,7 +13530,7 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAll)
         HRESULT ( STDMETHODCALLTYPE *FindAll )( 
@@ -13540,7 +13540,7 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirstBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindFirstBuildCache )( 
@@ -13552,7 +13552,7 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAllBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindAllBuildCache )( 
@@ -13564,7 +13564,7 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, BuildUpdatedCache)
         HRESULT ( STDMETHODCALLTYPE *BuildUpdatedCache )( 
@@ -13572,7 +13572,7 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **updatedElement);
+            _Out_  IUIAutomationElement **updatedElement);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValue )( 
@@ -13580,7 +13580,7 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValueEx )( 
@@ -13590,7 +13590,7 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValue )( 
@@ -13598,7 +13598,7 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValueEx )( 
@@ -13608,7 +13608,7 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPatternAs )( 
@@ -13618,7 +13618,7 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPatternAs )( 
@@ -13628,7 +13628,7 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPattern )( 
@@ -13636,7 +13636,7 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPattern )( 
@@ -13644,403 +13644,403 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedParent)
         HRESULT ( STDMETHODCALLTYPE *GetCachedParent )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent);
+            _Out_  IUIAutomationElement **parent);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedChildren)
         HRESULT ( STDMETHODCALLTYPE *GetCachedChildren )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children);
+            _Out_  IUIAutomationElementArray **children);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProcessId )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControlType )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedControlType )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentName )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAcceleratorKey )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAccessKey )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsEnabled )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAutomationId )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentClassName )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHelpText )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCulture )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsControlElement )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsContentElement )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPassword )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentNativeWindowHandle )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemType )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsOffscreen )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOrientation )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFrameworkId )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsRequiredForForm )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemStatus )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentBoundingRectangle )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLabeledBy )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaRole )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaProperties )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsDataValidForForm )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControllerFor )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDescribedBy )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsTo )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProviderDescription )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProcessId )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControlType )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedControlType )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedName )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAcceleratorKey )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAccessKey )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsEnabled )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAutomationId )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedClassName )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHelpText )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCulture )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsControlElement )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsContentElement )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPassword )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedNativeWindowHandle )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemType )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsOffscreen )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOrientation )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFrameworkId )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsRequiredForForm )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemStatus )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedBoundingRectangle )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLabeledBy )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaRole )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaProperties )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsDataValidForForm )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControllerFor )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDescribedBy )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsTo )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProviderDescription )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetClickablePoint)
         HRESULT ( STDMETHODCALLTYPE *GetClickablePoint )( 
@@ -14048,43 +14048,43 @@ EXTERN_C const IID IID_IUIAutomationElement4;
             /* [annotation][out] */ 
             _Out_  POINT *clickable,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *gotClickable);
+            _Out_  BOOL *gotClickable);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLiveSetting )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLiveSetting )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsFrom )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsFrom )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, ShowContextMenu)
         HRESULT ( STDMETHODCALLTYPE *ShowContextMenu )( 
@@ -14094,73 +14094,73 @@ EXTERN_C const IID IID_IUIAutomationElement4;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPeripheral )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, get_CachedIsPeripheral)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPeripheral )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentPositionInSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPositionInSet )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentSizeOfSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentSizeOfSet )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLevel )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentAnnotationTypes)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationTypes )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentAnnotationObjects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationObjects )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedPositionInSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedPositionInSet )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedSizeOfSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedSizeOfSet )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLevel )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedAnnotationTypes)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationTypes )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedAnnotationObjects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationObjects )( 
             __RPC__in IUIAutomationElement4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         END_INTERFACE
     } IUIAutomationElement4Vtbl;
@@ -14519,19 +14519,19 @@ EXTERN_C const IID IID_IUIAutomationElement5;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentLandmarkType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LANDMARKTYPEID *retVal) = 0;
+            _Out_  LANDMARKTYPEID *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentLocalizedLandmarkType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedLandmarkType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LANDMARKTYPEID *retVal) = 0;
+            _Out_  LANDMARKTYPEID *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedLocalizedLandmarkType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
     };
     
@@ -14566,7 +14566,7 @@ EXTERN_C const IID IID_IUIAutomationElement5;
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeId )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *runtimeId);
+            _Out_  SAFEARRAY * *runtimeId);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirst)
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
@@ -14576,7 +14576,7 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAll)
         HRESULT ( STDMETHODCALLTYPE *FindAll )( 
@@ -14586,7 +14586,7 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirstBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindFirstBuildCache )( 
@@ -14598,7 +14598,7 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAllBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindAllBuildCache )( 
@@ -14610,7 +14610,7 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, BuildUpdatedCache)
         HRESULT ( STDMETHODCALLTYPE *BuildUpdatedCache )( 
@@ -14618,7 +14618,7 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **updatedElement);
+            _Out_  IUIAutomationElement **updatedElement);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValue )( 
@@ -14626,7 +14626,7 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValueEx )( 
@@ -14636,7 +14636,7 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValue )( 
@@ -14644,7 +14644,7 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValueEx )( 
@@ -14654,7 +14654,7 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPatternAs )( 
@@ -14664,7 +14664,7 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPatternAs )( 
@@ -14674,7 +14674,7 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPattern )( 
@@ -14682,7 +14682,7 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPattern )( 
@@ -14690,403 +14690,403 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedParent)
         HRESULT ( STDMETHODCALLTYPE *GetCachedParent )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent);
+            _Out_  IUIAutomationElement **parent);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedChildren)
         HRESULT ( STDMETHODCALLTYPE *GetCachedChildren )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children);
+            _Out_  IUIAutomationElementArray **children);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProcessId )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControlType )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedControlType )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentName )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAcceleratorKey )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAccessKey )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsEnabled )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAutomationId )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentClassName )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHelpText )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCulture )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsControlElement )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsContentElement )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPassword )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentNativeWindowHandle )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemType )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsOffscreen )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOrientation )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFrameworkId )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsRequiredForForm )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemStatus )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentBoundingRectangle )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLabeledBy )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaRole )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaProperties )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsDataValidForForm )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControllerFor )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDescribedBy )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsTo )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProviderDescription )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProcessId )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControlType )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedControlType )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedName )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAcceleratorKey )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAccessKey )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsEnabled )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAutomationId )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedClassName )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHelpText )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCulture )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsControlElement )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsContentElement )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPassword )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedNativeWindowHandle )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemType )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsOffscreen )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOrientation )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFrameworkId )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsRequiredForForm )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemStatus )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedBoundingRectangle )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLabeledBy )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaRole )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaProperties )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsDataValidForForm )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControllerFor )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDescribedBy )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsTo )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProviderDescription )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetClickablePoint)
         HRESULT ( STDMETHODCALLTYPE *GetClickablePoint )( 
@@ -15094,43 +15094,43 @@ EXTERN_C const IID IID_IUIAutomationElement5;
             /* [annotation][out] */ 
             _Out_  POINT *clickable,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *gotClickable);
+            _Out_  BOOL *gotClickable);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLiveSetting )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLiveSetting )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsFrom )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsFrom )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, ShowContextMenu)
         HRESULT ( STDMETHODCALLTYPE *ShowContextMenu )( 
@@ -15140,97 +15140,97 @@ EXTERN_C const IID IID_IUIAutomationElement5;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPeripheral )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, get_CachedIsPeripheral)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPeripheral )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentPositionInSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPositionInSet )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentSizeOfSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentSizeOfSet )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLevel )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentAnnotationTypes)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationTypes )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentAnnotationObjects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationObjects )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedPositionInSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedPositionInSet )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedSizeOfSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedSizeOfSet )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLevel )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedAnnotationTypes)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationTypes )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedAnnotationObjects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationObjects )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CurrentLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLandmarkType )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LANDMARKTYPEID *retVal);
+            _Out_  LANDMARKTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CurrentLocalizedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedLandmarkType )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CachedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLandmarkType )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LANDMARKTYPEID *retVal);
+            _Out_  LANDMARKTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CachedLocalizedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedLandmarkType )( 
             __RPC__in IUIAutomationElement5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         END_INTERFACE
     } IUIAutomationElement5Vtbl;
@@ -15602,11 +15602,11 @@ EXTERN_C const IID IID_IUIAutomationElement6;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentFullDescription( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedFullDescription( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
     };
     
@@ -15641,7 +15641,7 @@ EXTERN_C const IID IID_IUIAutomationElement6;
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeId )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *runtimeId);
+            _Out_  SAFEARRAY * *runtimeId);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirst)
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
@@ -15651,7 +15651,7 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAll)
         HRESULT ( STDMETHODCALLTYPE *FindAll )( 
@@ -15661,7 +15661,7 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirstBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindFirstBuildCache )( 
@@ -15673,7 +15673,7 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAllBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindAllBuildCache )( 
@@ -15685,7 +15685,7 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, BuildUpdatedCache)
         HRESULT ( STDMETHODCALLTYPE *BuildUpdatedCache )( 
@@ -15693,7 +15693,7 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **updatedElement);
+            _Out_  IUIAutomationElement **updatedElement);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValue )( 
@@ -15701,7 +15701,7 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValueEx )( 
@@ -15711,7 +15711,7 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValue )( 
@@ -15719,7 +15719,7 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValueEx )( 
@@ -15729,7 +15729,7 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPatternAs )( 
@@ -15739,7 +15739,7 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPatternAs )( 
@@ -15749,7 +15749,7 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPattern )( 
@@ -15757,7 +15757,7 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPattern )( 
@@ -15765,403 +15765,403 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedParent)
         HRESULT ( STDMETHODCALLTYPE *GetCachedParent )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent);
+            _Out_  IUIAutomationElement **parent);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedChildren)
         HRESULT ( STDMETHODCALLTYPE *GetCachedChildren )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children);
+            _Out_  IUIAutomationElementArray **children);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProcessId )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControlType )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedControlType )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentName )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAcceleratorKey )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAccessKey )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsEnabled )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAutomationId )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentClassName )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHelpText )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCulture )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsControlElement )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsContentElement )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPassword )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentNativeWindowHandle )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemType )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsOffscreen )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOrientation )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFrameworkId )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsRequiredForForm )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemStatus )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentBoundingRectangle )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLabeledBy )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaRole )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaProperties )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsDataValidForForm )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControllerFor )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDescribedBy )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsTo )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProviderDescription )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProcessId )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControlType )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedControlType )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedName )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAcceleratorKey )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAccessKey )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsEnabled )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAutomationId )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedClassName )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHelpText )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCulture )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsControlElement )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsContentElement )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPassword )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedNativeWindowHandle )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemType )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsOffscreen )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOrientation )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFrameworkId )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsRequiredForForm )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemStatus )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedBoundingRectangle )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLabeledBy )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaRole )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaProperties )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsDataValidForForm )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControllerFor )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDescribedBy )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsTo )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProviderDescription )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetClickablePoint)
         HRESULT ( STDMETHODCALLTYPE *GetClickablePoint )( 
@@ -16169,43 +16169,43 @@ EXTERN_C const IID IID_IUIAutomationElement6;
             /* [annotation][out] */ 
             _Out_  POINT *clickable,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *gotClickable);
+            _Out_  BOOL *gotClickable);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLiveSetting )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLiveSetting )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsFrom )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsFrom )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, ShowContextMenu)
         HRESULT ( STDMETHODCALLTYPE *ShowContextMenu )( 
@@ -16215,109 +16215,109 @@ EXTERN_C const IID IID_IUIAutomationElement6;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPeripheral )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, get_CachedIsPeripheral)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPeripheral )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentPositionInSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPositionInSet )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentSizeOfSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentSizeOfSet )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLevel )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentAnnotationTypes)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationTypes )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentAnnotationObjects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationObjects )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedPositionInSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedPositionInSet )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedSizeOfSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedSizeOfSet )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLevel )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedAnnotationTypes)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationTypes )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedAnnotationObjects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationObjects )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CurrentLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLandmarkType )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LANDMARKTYPEID *retVal);
+            _Out_  LANDMARKTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CurrentLocalizedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedLandmarkType )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CachedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLandmarkType )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LANDMARKTYPEID *retVal);
+            _Out_  LANDMARKTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CachedLocalizedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedLandmarkType )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement6, get_CurrentFullDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFullDescription )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement6, get_CachedFullDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFullDescription )( 
             __RPC__in IUIAutomationElement6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         END_INTERFACE
     } IUIAutomationElement6Vtbl;
@@ -16704,7 +16704,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found) = 0;
+            _Out_  IUIAutomationElement **found) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindAllWithOptions( 
             /* [annotation][in] */ 
@@ -16716,7 +16716,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found) = 0;
+            _Out_  IUIAutomationElementArray **found) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindFirstWithOptionsBuildCache( 
             /* [annotation][in] */ 
@@ -16730,7 +16730,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found) = 0;
+            _Out_  IUIAutomationElement **found) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindAllWithOptionsBuildCache( 
             /* [annotation][in] */ 
@@ -16744,7 +16744,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found) = 0;
+            _Out_  IUIAutomationElementArray **found) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrentMetadataValue( 
             /* [annotation][in] */ 
@@ -16752,7 +16752,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  METADATAID metadataId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *returnVal) = 0;
+            _Out_  VARIANT *returnVal) = 0;
         
     };
     
@@ -16787,7 +16787,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeId )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *runtimeId);
+            _Out_  SAFEARRAY * *runtimeId);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirst)
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
@@ -16797,7 +16797,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAll)
         HRESULT ( STDMETHODCALLTYPE *FindAll )( 
@@ -16807,7 +16807,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirstBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindFirstBuildCache )( 
@@ -16819,7 +16819,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAllBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindAllBuildCache )( 
@@ -16831,7 +16831,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, BuildUpdatedCache)
         HRESULT ( STDMETHODCALLTYPE *BuildUpdatedCache )( 
@@ -16839,7 +16839,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **updatedElement);
+            _Out_  IUIAutomationElement **updatedElement);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValue )( 
@@ -16847,7 +16847,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValueEx )( 
@@ -16857,7 +16857,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValue )( 
@@ -16865,7 +16865,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValueEx )( 
@@ -16875,7 +16875,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPatternAs )( 
@@ -16885,7 +16885,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPatternAs )( 
@@ -16895,7 +16895,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPattern )( 
@@ -16903,7 +16903,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPattern )( 
@@ -16911,403 +16911,403 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedParent)
         HRESULT ( STDMETHODCALLTYPE *GetCachedParent )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent);
+            _Out_  IUIAutomationElement **parent);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedChildren)
         HRESULT ( STDMETHODCALLTYPE *GetCachedChildren )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children);
+            _Out_  IUIAutomationElementArray **children);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProcessId )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControlType )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedControlType )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentName )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAcceleratorKey )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAccessKey )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsEnabled )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAutomationId )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentClassName )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHelpText )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCulture )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsControlElement )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsContentElement )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPassword )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentNativeWindowHandle )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemType )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsOffscreen )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOrientation )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFrameworkId )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsRequiredForForm )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemStatus )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentBoundingRectangle )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLabeledBy )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaRole )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaProperties )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsDataValidForForm )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControllerFor )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDescribedBy )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsTo )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProviderDescription )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProcessId )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControlType )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedControlType )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedName )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAcceleratorKey )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAccessKey )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsEnabled )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAutomationId )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedClassName )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHelpText )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCulture )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsControlElement )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsContentElement )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPassword )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedNativeWindowHandle )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemType )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsOffscreen )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOrientation )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFrameworkId )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsRequiredForForm )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemStatus )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedBoundingRectangle )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLabeledBy )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaRole )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaProperties )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsDataValidForForm )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControllerFor )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDescribedBy )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsTo )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProviderDescription )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetClickablePoint)
         HRESULT ( STDMETHODCALLTYPE *GetClickablePoint )( 
@@ -17315,43 +17315,43 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][out] */ 
             _Out_  POINT *clickable,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *gotClickable);
+            _Out_  BOOL *gotClickable);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLiveSetting )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLiveSetting )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsFrom )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsFrom )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, ShowContextMenu)
         HRESULT ( STDMETHODCALLTYPE *ShowContextMenu )( 
@@ -17361,109 +17361,109 @@ EXTERN_C const IID IID_IUIAutomationElement7;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPeripheral )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, get_CachedIsPeripheral)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPeripheral )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentPositionInSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPositionInSet )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentSizeOfSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentSizeOfSet )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLevel )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentAnnotationTypes)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationTypes )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentAnnotationObjects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationObjects )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedPositionInSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedPositionInSet )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedSizeOfSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedSizeOfSet )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLevel )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedAnnotationTypes)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationTypes )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedAnnotationObjects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationObjects )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CurrentLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLandmarkType )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LANDMARKTYPEID *retVal);
+            _Out_  LANDMARKTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CurrentLocalizedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedLandmarkType )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CachedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLandmarkType )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LANDMARKTYPEID *retVal);
+            _Out_  LANDMARKTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CachedLocalizedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedLandmarkType )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement6, get_CurrentFullDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFullDescription )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement6, get_CachedFullDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFullDescription )( 
             __RPC__in IUIAutomationElement7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, FindFirstWithOptions)
         HRESULT ( STDMETHODCALLTYPE *FindFirstWithOptions )( 
@@ -17477,7 +17477,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, FindAllWithOptions)
         HRESULT ( STDMETHODCALLTYPE *FindAllWithOptions )( 
@@ -17491,7 +17491,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, FindFirstWithOptionsBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindFirstWithOptionsBuildCache )( 
@@ -17507,7 +17507,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, FindAllWithOptionsBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindAllWithOptionsBuildCache )( 
@@ -17523,7 +17523,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, GetCurrentMetadataValue)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentMetadataValue )( 
@@ -17533,7 +17533,7 @@ EXTERN_C const IID IID_IUIAutomationElement7;
             /* [annotation][in] */ 
             _In_  METADATAID metadataId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *returnVal);
+            _Out_  VARIANT *returnVal);
         
         END_INTERFACE
     } IUIAutomationElement7Vtbl;
@@ -17928,11 +17928,11 @@ EXTERN_C const IID IID_IUIAutomationElement8;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentHeadingLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HEADINGLEVELID *retVal) = 0;
+            _Out_  HEADINGLEVELID *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedHeadingLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HEADINGLEVELID *retVal) = 0;
+            _Out_  HEADINGLEVELID *retVal) = 0;
         
     };
     
@@ -17967,7 +17967,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeId )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *runtimeId);
+            _Out_  SAFEARRAY * *runtimeId);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirst)
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
@@ -17977,7 +17977,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAll)
         HRESULT ( STDMETHODCALLTYPE *FindAll )( 
@@ -17987,7 +17987,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirstBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindFirstBuildCache )( 
@@ -17999,7 +17999,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAllBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindAllBuildCache )( 
@@ -18011,7 +18011,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, BuildUpdatedCache)
         HRESULT ( STDMETHODCALLTYPE *BuildUpdatedCache )( 
@@ -18019,7 +18019,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **updatedElement);
+            _Out_  IUIAutomationElement **updatedElement);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValue )( 
@@ -18027,7 +18027,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValueEx )( 
@@ -18037,7 +18037,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValue )( 
@@ -18045,7 +18045,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValueEx )( 
@@ -18055,7 +18055,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPatternAs )( 
@@ -18065,7 +18065,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPatternAs )( 
@@ -18075,7 +18075,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPattern )( 
@@ -18083,7 +18083,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPattern )( 
@@ -18091,403 +18091,403 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedParent)
         HRESULT ( STDMETHODCALLTYPE *GetCachedParent )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent);
+            _Out_  IUIAutomationElement **parent);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedChildren)
         HRESULT ( STDMETHODCALLTYPE *GetCachedChildren )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children);
+            _Out_  IUIAutomationElementArray **children);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProcessId )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControlType )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedControlType )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentName )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAcceleratorKey )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAccessKey )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsEnabled )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAutomationId )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentClassName )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHelpText )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCulture )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsControlElement )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsContentElement )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPassword )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentNativeWindowHandle )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemType )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsOffscreen )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOrientation )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFrameworkId )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsRequiredForForm )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemStatus )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentBoundingRectangle )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLabeledBy )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaRole )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaProperties )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsDataValidForForm )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControllerFor )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDescribedBy )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsTo )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProviderDescription )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProcessId )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControlType )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedControlType )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedName )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAcceleratorKey )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAccessKey )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsEnabled )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAutomationId )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedClassName )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHelpText )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCulture )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsControlElement )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsContentElement )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPassword )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedNativeWindowHandle )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemType )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsOffscreen )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOrientation )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFrameworkId )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsRequiredForForm )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemStatus )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedBoundingRectangle )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLabeledBy )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaRole )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaProperties )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsDataValidForForm )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControllerFor )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDescribedBy )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsTo )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProviderDescription )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetClickablePoint)
         HRESULT ( STDMETHODCALLTYPE *GetClickablePoint )( 
@@ -18495,43 +18495,43 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][out] */ 
             _Out_  POINT *clickable,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *gotClickable);
+            _Out_  BOOL *gotClickable);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLiveSetting )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLiveSetting )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsFrom )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsFrom )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, ShowContextMenu)
         HRESULT ( STDMETHODCALLTYPE *ShowContextMenu )( 
@@ -18541,109 +18541,109 @@ EXTERN_C const IID IID_IUIAutomationElement8;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPeripheral )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, get_CachedIsPeripheral)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPeripheral )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentPositionInSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPositionInSet )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentSizeOfSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentSizeOfSet )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLevel )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentAnnotationTypes)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationTypes )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentAnnotationObjects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationObjects )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedPositionInSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedPositionInSet )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedSizeOfSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedSizeOfSet )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLevel )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedAnnotationTypes)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationTypes )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedAnnotationObjects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationObjects )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CurrentLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLandmarkType )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LANDMARKTYPEID *retVal);
+            _Out_  LANDMARKTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CurrentLocalizedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedLandmarkType )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CachedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLandmarkType )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LANDMARKTYPEID *retVal);
+            _Out_  LANDMARKTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CachedLocalizedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedLandmarkType )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement6, get_CurrentFullDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFullDescription )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement6, get_CachedFullDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFullDescription )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, FindFirstWithOptions)
         HRESULT ( STDMETHODCALLTYPE *FindFirstWithOptions )( 
@@ -18657,7 +18657,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, FindAllWithOptions)
         HRESULT ( STDMETHODCALLTYPE *FindAllWithOptions )( 
@@ -18671,7 +18671,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, FindFirstWithOptionsBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindFirstWithOptionsBuildCache )( 
@@ -18687,7 +18687,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, FindAllWithOptionsBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindAllWithOptionsBuildCache )( 
@@ -18703,7 +18703,7 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, GetCurrentMetadataValue)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentMetadataValue )( 
@@ -18713,19 +18713,19 @@ EXTERN_C const IID IID_IUIAutomationElement8;
             /* [annotation][in] */ 
             _In_  METADATAID metadataId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *returnVal);
+            _Out_  VARIANT *returnVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement8, get_CurrentHeadingLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHeadingLevel )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HEADINGLEVELID *retVal);
+            _Out_  HEADINGLEVELID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement8, get_CachedHeadingLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHeadingLevel )( 
             __RPC__in IUIAutomationElement8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HEADINGLEVELID *retVal);
+            _Out_  HEADINGLEVELID *retVal);
         
         END_INTERFACE
     } IUIAutomationElement8Vtbl;
@@ -19127,11 +19127,11 @@ EXTERN_C const IID IID_IUIAutomationElement9;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentIsDialog( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CachedIsDialog( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal) = 0;
+            _Out_  BOOL *retVal) = 0;
         
     };
     
@@ -19166,7 +19166,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeId )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *runtimeId);
+            _Out_  SAFEARRAY * *runtimeId);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirst)
         HRESULT ( STDMETHODCALLTYPE *FindFirst )( 
@@ -19176,7 +19176,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAll)
         HRESULT ( STDMETHODCALLTYPE *FindAll )( 
@@ -19186,7 +19186,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindFirstBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindFirstBuildCache )( 
@@ -19198,7 +19198,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, FindAllBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindAllBuildCache )( 
@@ -19210,7 +19210,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, BuildUpdatedCache)
         HRESULT ( STDMETHODCALLTYPE *BuildUpdatedCache )( 
@@ -19218,7 +19218,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **updatedElement);
+            _Out_  IUIAutomationElement **updatedElement);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValue )( 
@@ -19226,7 +19226,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPropertyValueEx )( 
@@ -19236,7 +19236,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValue )( 
@@ -19244,7 +19244,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPropertyValueEx)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPropertyValueEx )( 
@@ -19254,7 +19254,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  BOOL ignoreDefaultValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retVal);
+            _Out_  VARIANT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPatternAs )( 
@@ -19264,7 +19264,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPatternAs)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPatternAs )( 
@@ -19274,7 +19274,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **patternObject);
+            _COM_Outptr_  void **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCurrentPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPattern )( 
@@ -19282,7 +19282,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedPattern)
         HRESULT ( STDMETHODCALLTYPE *GetCachedPattern )( 
@@ -19290,403 +19290,403 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **patternObject);
+            _Out_  IUnknown **patternObject);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedParent)
         HRESULT ( STDMETHODCALLTYPE *GetCachedParent )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **parent);
+            _Out_  IUIAutomationElement **parent);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetCachedChildren)
         HRESULT ( STDMETHODCALLTYPE *GetCachedChildren )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **children);
+            _Out_  IUIAutomationElementArray **children);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProcessId )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControlType )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedControlType )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentName )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAcceleratorKey )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAccessKey )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsEnabled )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAutomationId )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentClassName )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHelpText )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentCulture )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsControlElement )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsContentElement )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPassword )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentNativeWindowHandle )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemType )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsOffscreen )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOrientation )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFrameworkId )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsRequiredForForm )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentItemStatus )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentBoundingRectangle )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLabeledBy )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaRole )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAriaProperties )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsDataValidForForm )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentControllerFor )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDescribedBy )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsTo )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CurrentProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProviderDescription )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProcessId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProcessId )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControlType )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONTROLTYPEID *retVal);
+            _Out_  CONTROLTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLocalizedControlType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedControlType )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedName )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAcceleratorKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAcceleratorKey )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAccessKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAccessKey )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHasKeyboardFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHasKeyboardFocus )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsKeyboardFocusable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsKeyboardFocusable )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsEnabled)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsEnabled )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAutomationId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAutomationId )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedClassName )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedHelpText)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHelpText )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedCulture)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedCulture )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsControlElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsControlElement )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsContentElement)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsContentElement )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsPassword)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPassword )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedNativeWindowHandle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedNativeWindowHandle )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UIA_HWND *retVal);
+            _Out_  UIA_HWND *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemType )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsOffscreen)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsOffscreen )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedOrientation)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOrientation )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum OrientationType *retVal);
+            _Out_  enum OrientationType *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFrameworkId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFrameworkId )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsRequiredForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsRequiredForForm )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedItemStatus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedItemStatus )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedBoundingRectangle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedBoundingRectangle )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *retVal);
+            _Out_  RECT *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedLabeledBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLabeledBy )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **retVal);
+            _Out_  IUIAutomationElement **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaRole)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaRole )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedAriaProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAriaProperties )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedIsDataValidForForm)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsDataValidForForm )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedControllerFor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedControllerFor )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedDescribedBy)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedDescribedBy )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedFlowsTo)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsTo )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, get_CachedProviderDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedProviderDescription )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement, GetClickablePoint)
         HRESULT ( STDMETHODCALLTYPE *GetClickablePoint )( 
@@ -19694,43 +19694,43 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][out] */ 
             _Out_  POINT *clickable,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *gotClickable);
+            _Out_  BOOL *gotClickable);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedOptimizeForVisualContent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedOptimizeForVisualContent )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLiveSetting )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedLiveSetting)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLiveSetting )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum LiveSetting *retVal);
+            _Out_  enum LiveSetting *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CurrentFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFlowsFrom )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement2, get_CachedFlowsFrom)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFlowsFrom )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, ShowContextMenu)
         HRESULT ( STDMETHODCALLTYPE *ShowContextMenu )( 
@@ -19740,109 +19740,109 @@ EXTERN_C const IID IID_IUIAutomationElement9;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsPeripheral )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement3, get_CachedIsPeripheral)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsPeripheral )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentPositionInSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPositionInSet )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentSizeOfSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentSizeOfSet )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLevel )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentAnnotationTypes)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationTypes )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CurrentAnnotationObjects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAnnotationObjects )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedPositionInSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedPositionInSet )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedSizeOfSet)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedSizeOfSet )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLevel )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedAnnotationTypes)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationTypes )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *retVal);
+            _Out_  SAFEARRAY * *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement4, get_CachedAnnotationObjects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedAnnotationObjects )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **retVal);
+            _Out_  IUIAutomationElementArray **retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CurrentLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLandmarkType )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LANDMARKTYPEID *retVal);
+            _Out_  LANDMARKTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CurrentLocalizedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentLocalizedLandmarkType )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CachedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLandmarkType )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LANDMARKTYPEID *retVal);
+            _Out_  LANDMARKTYPEID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement5, get_CachedLocalizedLandmarkType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedLocalizedLandmarkType )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement6, get_CurrentFullDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFullDescription )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement6, get_CachedFullDescription)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedFullDescription )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, FindFirstWithOptions)
         HRESULT ( STDMETHODCALLTYPE *FindFirstWithOptions )( 
@@ -19856,7 +19856,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, FindAllWithOptions)
         HRESULT ( STDMETHODCALLTYPE *FindAllWithOptions )( 
@@ -19870,7 +19870,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, FindFirstWithOptionsBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindFirstWithOptionsBuildCache )( 
@@ -19886,7 +19886,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **found);
+            _Out_  IUIAutomationElement **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, FindAllWithOptionsBuildCache)
         HRESULT ( STDMETHODCALLTYPE *FindAllWithOptionsBuildCache )( 
@@ -19902,7 +19902,7 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *root,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElementArray **found);
+            _Out_  IUIAutomationElementArray **found);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement7, GetCurrentMetadataValue)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentMetadataValue )( 
@@ -19912,31 +19912,31 @@ EXTERN_C const IID IID_IUIAutomationElement9;
             /* [annotation][in] */ 
             _In_  METADATAID metadataId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *returnVal);
+            _Out_  VARIANT *returnVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement8, get_CurrentHeadingLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentHeadingLevel )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HEADINGLEVELID *retVal);
+            _Out_  HEADINGLEVELID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement8, get_CachedHeadingLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedHeadingLevel )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HEADINGLEVELID *retVal);
+            _Out_  HEADINGLEVELID *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement9, get_CurrentIsDialog)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentIsDialog )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         DECLSPEC_XFGVIRT(IUIAutomationElement9, get_CachedIsDialog)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CachedIsDialog )( 
             __RPC__in IUIAutomationElement9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *retVal);
+            _Out_  BOOL *retVal);
         
         END_INTERFACE
     } IUIAutomationElement9Vtbl;
@@ -20351,11 +20351,11 @@ EXTERN_C const IID IID_IUIAutomationProxyFactory;
             /* [annotation][in] */ 
             _In_  LONG idChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **provider) = 0;
+            _Out_  IRawElementProviderSimple **provider) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProxyFactoryId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *factoryId) = 0;
+            _Out_  BSTR *factoryId) = 0;
         
     };
     
@@ -20392,13 +20392,13 @@ EXTERN_C const IID IID_IUIAutomationProxyFactory;
             /* [annotation][in] */ 
             _In_  LONG idChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **provider);
+            _Out_  IRawElementProviderSimple **provider);
         
         DECLSPEC_XFGVIRT(IUIAutomationProxyFactory, get_ProxyFactoryId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProxyFactoryId )( 
             __RPC__in IUIAutomationProxyFactory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *factoryId);
+            _Out_  BSTR *factoryId);
         
         END_INTERFACE
     } IUIAutomationProxyFactoryVtbl;
@@ -20457,27 +20457,27 @@ EXTERN_C const IID IID_IUIAutomationProxyFactoryEntry;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProxyFactory( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactory **factory) = 0;
+            _Out_  IUIAutomationProxyFactory **factory) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ClassName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *className) = 0;
+            _Out_  BSTR *className) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ImageName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *imageName) = 0;
+            _Out_  BSTR *imageName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AllowSubstringMatch( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *allowSubstringMatch) = 0;
+            _Out_  BOOL *allowSubstringMatch) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CanCheckBaseClass( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *canCheckBaseClass) = 0;
+            _Out_  BOOL *canCheckBaseClass) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_NeedsAdviseEvents( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *adviseEvents) = 0;
+            _Out_  BOOL *adviseEvents) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_ClassName( 
             /* [annotation][in] */ 
@@ -20513,7 +20513,7 @@ EXTERN_C const IID IID_IUIAutomationProxyFactoryEntry;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *winEvents) = 0;
+            _Out_  SAFEARRAY * *winEvents) = 0;
         
     };
     
@@ -20544,37 +20544,37 @@ EXTERN_C const IID IID_IUIAutomationProxyFactoryEntry;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProxyFactory )( 
             __RPC__in IUIAutomationProxyFactoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactory **factory);
+            _Out_  IUIAutomationProxyFactory **factory);
         
         DECLSPEC_XFGVIRT(IUIAutomationProxyFactoryEntry, get_ClassName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassName )( 
             __RPC__in IUIAutomationProxyFactoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *className);
+            _Out_  BSTR *className);
         
         DECLSPEC_XFGVIRT(IUIAutomationProxyFactoryEntry, get_ImageName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ImageName )( 
             __RPC__in IUIAutomationProxyFactoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *imageName);
+            _Out_  BSTR *imageName);
         
         DECLSPEC_XFGVIRT(IUIAutomationProxyFactoryEntry, get_AllowSubstringMatch)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AllowSubstringMatch )( 
             __RPC__in IUIAutomationProxyFactoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *allowSubstringMatch);
+            _Out_  BOOL *allowSubstringMatch);
         
         DECLSPEC_XFGVIRT(IUIAutomationProxyFactoryEntry, get_CanCheckBaseClass)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanCheckBaseClass )( 
             __RPC__in IUIAutomationProxyFactoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *canCheckBaseClass);
+            _Out_  BOOL *canCheckBaseClass);
         
         DECLSPEC_XFGVIRT(IUIAutomationProxyFactoryEntry, get_NeedsAdviseEvents)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_NeedsAdviseEvents )( 
             __RPC__in IUIAutomationProxyFactoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *adviseEvents);
+            _Out_  BOOL *adviseEvents);
         
         DECLSPEC_XFGVIRT(IUIAutomationProxyFactoryEntry, put_ClassName)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_ClassName )( 
@@ -20624,7 +20624,7 @@ EXTERN_C const IID IID_IUIAutomationProxyFactoryEntry;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *winEvents);
+            _Out_  SAFEARRAY * *winEvents);
         
         END_INTERFACE
     } IUIAutomationProxyFactoryEntryVtbl;
@@ -20716,17 +20716,17 @@ EXTERN_C const IID IID_IUIAutomationProxyFactoryMapping;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *count) = 0;
+            _Out_  UINT *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetTable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *table) = 0;
+            _Out_  SAFEARRAY * *table) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEntry( 
             /* [annotation][in] */ 
             _In_  UINT index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryEntry **entry) = 0;
+            _Out_  IUIAutomationProxyFactoryEntry **entry) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetTable( 
             /* [annotation][in] */ 
@@ -20781,13 +20781,13 @@ EXTERN_C const IID IID_IUIAutomationProxyFactoryMapping;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IUIAutomationProxyFactoryMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *count);
+            _Out_  UINT *count);
         
         DECLSPEC_XFGVIRT(IUIAutomationProxyFactoryMapping, GetTable)
         HRESULT ( STDMETHODCALLTYPE *GetTable )( 
             __RPC__in IUIAutomationProxyFactoryMapping * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *table);
+            _Out_  SAFEARRAY * *table);
         
         DECLSPEC_XFGVIRT(IUIAutomationProxyFactoryMapping, GetEntry)
         HRESULT ( STDMETHODCALLTYPE *GetEntry )( 
@@ -20795,7 +20795,7 @@ EXTERN_C const IID IID_IUIAutomationProxyFactoryMapping;
             /* [annotation][in] */ 
             _In_  UINT index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryEntry **entry);
+            _Out_  IUIAutomationProxyFactoryEntry **entry);
         
         DECLSPEC_XFGVIRT(IUIAutomationProxyFactoryMapping, SetTable)
         HRESULT ( STDMETHODCALLTYPE *SetTable )( 
@@ -21160,7 +21160,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *el2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame) = 0;
+            _Out_  BOOL *areSame) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CompareRuntimeIds( 
             /* [annotation][in] */ 
@@ -21168,33 +21168,33 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * runtimeId2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame) = 0;
+            _Out_  BOOL *areSame) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRootElement( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root) = 0;
+            _Out_  IUIAutomationElement **root) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ElementFromHandle( 
             /* [annotation][in] */ 
             _In_  UIA_HWND hwnd,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element) = 0;
+            _Out_  IUIAutomationElement **element) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ElementFromPoint( 
             /* [annotation][in] */ 
             _In_  POINT pt,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element) = 0;
+            _Out_  IUIAutomationElement **element) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFocusedElement( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element) = 0;
+            _Out_  IUIAutomationElement **element) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRootElementBuildCache( 
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root) = 0;
+            _Out_  IUIAutomationElement **root) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ElementFromHandleBuildCache( 
             /* [annotation][in] */ 
@@ -21202,7 +21202,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element) = 0;
+            _Out_  IUIAutomationElement **element) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ElementFromPointBuildCache( 
             /* [annotation][in] */ 
@@ -21210,55 +21210,55 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element) = 0;
+            _Out_  IUIAutomationElement **element) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFocusedElementBuildCache( 
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element) = 0;
+            _Out_  IUIAutomationElement **element) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateTreeWalker( 
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *pCondition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker) = 0;
+            _Out_  IUIAutomationTreeWalker **walker) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ControlViewWalker( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker) = 0;
+            _Out_  IUIAutomationTreeWalker **walker) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ContentViewWalker( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker) = 0;
+            _Out_  IUIAutomationTreeWalker **walker) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_RawViewWalker( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker) = 0;
+            _Out_  IUIAutomationTreeWalker **walker) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_RawViewCondition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition) = 0;
+            _Out_  IUIAutomationCondition **condition) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ControlViewCondition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition) = 0;
+            _Out_  IUIAutomationCondition **condition) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ContentViewCondition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition) = 0;
+            _Out_  IUIAutomationCondition **condition) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateCacheRequest( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCacheRequest **cacheRequest) = 0;
+            _Out_  IUIAutomationCacheRequest **cacheRequest) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateTrueCondition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition) = 0;
+            _Out_  IUIAutomationCondition **newCondition) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateFalseCondition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition) = 0;
+            _Out_  IUIAutomationCondition **newCondition) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePropertyCondition( 
             /* [annotation][in] */ 
@@ -21266,7 +21266,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition) = 0;
+            _Out_  IUIAutomationCondition **newCondition) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePropertyConditionEx( 
             /* [annotation][in] */ 
@@ -21276,7 +21276,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  enum PropertyConditionFlags flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition) = 0;
+            _Out_  IUIAutomationCondition **newCondition) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateAndCondition( 
             /* [annotation][in] */ 
@@ -21284,13 +21284,13 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition) = 0;
+            _Out_  IUIAutomationCondition **newCondition) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateAndConditionFromArray( 
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition) = 0;
+            _Out_  IUIAutomationCondition **newCondition) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateAndConditionFromNativeArray( 
             /* [annotation][size_is][in] */ 
@@ -21298,7 +21298,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition) = 0;
+            _Out_  IUIAutomationCondition **newCondition) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateOrCondition( 
             /* [annotation][in] */ 
@@ -21306,13 +21306,13 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition) = 0;
+            _Out_  IUIAutomationCondition **newCondition) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateOrConditionFromArray( 
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition) = 0;
+            _Out_  IUIAutomationCondition **newCondition) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateOrConditionFromNativeArray( 
             /* [annotation][size_is][in] */ 
@@ -21320,13 +21320,13 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition) = 0;
+            _Out_  IUIAutomationCondition **newCondition) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateNotCondition( 
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition) = 0;
+            _Out_  IUIAutomationCondition **newCondition) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AddAutomationEventHandler( 
             /* [annotation][in] */ 
@@ -21414,7 +21414,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  int arrayCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *safeArray) = 0;
+            _Out_  SAFEARRAY * *safeArray) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE IntSafeArrayToNativeArray( 
             /* [annotation][in] */ 
@@ -21422,19 +21422,19 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*arrayCount)  int **array,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *arrayCount) = 0;
+            _Out_  int *arrayCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RectToVariant( 
             /* [annotation][in] */ 
             _In_  RECT rc,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *var) = 0;
+            _Out_  VARIANT *var) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE VariantToRect( 
             /* [annotation][in] */ 
             _In_  VARIANT var,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *rc) = 0;
+            _Out_  RECT *rc) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SafeArrayToRectNativeArray( 
             /* [annotation][in] */ 
@@ -21442,29 +21442,29 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*rectArrayCount)  RECT **rectArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *rectArrayCount) = 0;
+            _Out_  int *rectArrayCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateProxyFactoryEntry( 
             /* [annotation][in] */ 
             _In_  IUIAutomationProxyFactory *factory,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryEntry **factoryEntry) = 0;
+            _Out_  IUIAutomationProxyFactoryEntry **factoryEntry) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProxyFactoryMapping( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryMapping **factoryMapping) = 0;
+            _Out_  IUIAutomationProxyFactoryMapping **factoryMapping) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPropertyProgrammaticName( 
             /* [annotation][in] */ 
             _In_  PROPERTYID property,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPatternProgrammaticName( 
             /* [annotation][in] */ 
             _In_  PATTERNID pattern,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE PollForPotentialSupportedPatterns( 
             /* [annotation][in] */ 
@@ -21486,15 +21486,15 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isNotSupported) = 0;
+            _Out_  BOOL *isNotSupported) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ReservedNotSupportedValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **notSupportedValue) = 0;
+            _Out_  IUnknown **notSupportedValue) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ReservedMixedAttributeValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **mixedAttributeValue) = 0;
+            _Out_  IUnknown **mixedAttributeValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ElementFromIAccessible( 
             /* [annotation][in] */ 
@@ -21502,7 +21502,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  int childId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element) = 0;
+            _Out_  IUIAutomationElement **element) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ElementFromIAccessibleBuildCache( 
             /* [annotation][in] */ 
@@ -21512,7 +21512,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element) = 0;
+            _Out_  IUIAutomationElement **element) = 0;
         
     };
     
@@ -21547,7 +21547,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *el2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CompareRuntimeIds)
         HRESULT ( STDMETHODCALLTYPE *CompareRuntimeIds )( 
@@ -21557,13 +21557,13 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * runtimeId2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetRootElement)
         HRESULT ( STDMETHODCALLTYPE *GetRootElement )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root);
+            _Out_  IUIAutomationElement **root);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromHandle)
         HRESULT ( STDMETHODCALLTYPE *ElementFromHandle )( 
@@ -21571,7 +21571,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  UIA_HWND hwnd,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromPoint)
         HRESULT ( STDMETHODCALLTYPE *ElementFromPoint )( 
@@ -21579,13 +21579,13 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  POINT pt,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetFocusedElement)
         HRESULT ( STDMETHODCALLTYPE *GetFocusedElement )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetRootElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetRootElementBuildCache )( 
@@ -21593,7 +21593,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root);
+            _Out_  IUIAutomationElement **root);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromHandleBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromHandleBuildCache )( 
@@ -21603,7 +21603,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromPointBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromPointBuildCache )( 
@@ -21613,7 +21613,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetFocusedElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetFocusedElementBuildCache )( 
@@ -21621,7 +21621,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateTreeWalker)
         HRESULT ( STDMETHODCALLTYPE *CreateTreeWalker )( 
@@ -21629,61 +21629,61 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *pCondition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ControlViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControlViewWalker )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ContentViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentViewWalker )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_RawViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RawViewWalker )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_RawViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RawViewCondition )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ControlViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControlViewCondition )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ContentViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentViewCondition )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateCacheRequest)
         HRESULT ( STDMETHODCALLTYPE *CreateCacheRequest )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCacheRequest **cacheRequest);
+            _Out_  IUIAutomationCacheRequest **cacheRequest);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateTrueCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateTrueCondition )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateFalseCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateFalseCondition )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreatePropertyCondition)
         HRESULT ( STDMETHODCALLTYPE *CreatePropertyCondition )( 
@@ -21693,7 +21693,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreatePropertyConditionEx)
         HRESULT ( STDMETHODCALLTYPE *CreatePropertyConditionEx )( 
@@ -21705,7 +21705,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  enum PropertyConditionFlags flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateAndCondition )( 
@@ -21715,7 +21715,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndConditionFromArray)
         HRESULT ( STDMETHODCALLTYPE *CreateAndConditionFromArray )( 
@@ -21723,7 +21723,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndConditionFromNativeArray)
         HRESULT ( STDMETHODCALLTYPE *CreateAndConditionFromNativeArray )( 
@@ -21733,7 +21733,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateOrCondition )( 
@@ -21743,7 +21743,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrConditionFromArray)
         HRESULT ( STDMETHODCALLTYPE *CreateOrConditionFromArray )( 
@@ -21751,7 +21751,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrConditionFromNativeArray)
         HRESULT ( STDMETHODCALLTYPE *CreateOrConditionFromNativeArray )( 
@@ -21761,7 +21761,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateNotCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateNotCondition )( 
@@ -21769,7 +21769,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, AddAutomationEventHandler)
         HRESULT ( STDMETHODCALLTYPE *AddAutomationEventHandler )( 
@@ -21879,7 +21879,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  int arrayCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *safeArray);
+            _Out_  SAFEARRAY * *safeArray);
         
         DECLSPEC_XFGVIRT(IUIAutomation, IntSafeArrayToNativeArray)
         HRESULT ( STDMETHODCALLTYPE *IntSafeArrayToNativeArray )( 
@@ -21889,7 +21889,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*arrayCount)  int **array,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *arrayCount);
+            _Out_  int *arrayCount);
         
         DECLSPEC_XFGVIRT(IUIAutomation, RectToVariant)
         HRESULT ( STDMETHODCALLTYPE *RectToVariant )( 
@@ -21897,7 +21897,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  RECT rc,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *var);
+            _Out_  VARIANT *var);
         
         DECLSPEC_XFGVIRT(IUIAutomation, VariantToRect)
         HRESULT ( STDMETHODCALLTYPE *VariantToRect )( 
@@ -21905,7 +21905,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  VARIANT var,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *rc);
+            _Out_  RECT *rc);
         
         DECLSPEC_XFGVIRT(IUIAutomation, SafeArrayToRectNativeArray)
         HRESULT ( STDMETHODCALLTYPE *SafeArrayToRectNativeArray )( 
@@ -21915,7 +21915,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*rectArrayCount)  RECT **rectArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *rectArrayCount);
+            _Out_  int *rectArrayCount);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateProxyFactoryEntry)
         HRESULT ( STDMETHODCALLTYPE *CreateProxyFactoryEntry )( 
@@ -21923,13 +21923,13 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationProxyFactory *factory,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryEntry **factoryEntry);
+            _Out_  IUIAutomationProxyFactoryEntry **factoryEntry);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ProxyFactoryMapping)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProxyFactoryMapping )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryMapping **factoryMapping);
+            _Out_  IUIAutomationProxyFactoryMapping **factoryMapping);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetPropertyProgrammaticName)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyProgrammaticName )( 
@@ -21937,7 +21937,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  PROPERTYID property,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetPatternProgrammaticName)
         HRESULT ( STDMETHODCALLTYPE *GetPatternProgrammaticName )( 
@@ -21945,7 +21945,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  PATTERNID pattern,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IUIAutomation, PollForPotentialSupportedPatterns)
         HRESULT ( STDMETHODCALLTYPE *PollForPotentialSupportedPatterns )( 
@@ -21973,19 +21973,19 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isNotSupported);
+            _Out_  BOOL *isNotSupported);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ReservedNotSupportedValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReservedNotSupportedValue )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **notSupportedValue);
+            _Out_  IUnknown **notSupportedValue);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ReservedMixedAttributeValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReservedMixedAttributeValue )( 
             __RPC__in IUIAutomation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **mixedAttributeValue);
+            _Out_  IUnknown **mixedAttributeValue);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromIAccessible)
         HRESULT ( STDMETHODCALLTYPE *ElementFromIAccessible )( 
@@ -21995,7 +21995,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  int childId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromIAccessibleBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromIAccessibleBuildCache )( 
@@ -22007,7 +22007,7 @@ EXTERN_C const IID IID_IUIAutomation;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         END_INTERFACE
     } IUIAutomationVtbl;
@@ -22225,7 +22225,7 @@ EXTERN_C const IID IID_IUIAutomation2;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AutoSetFocus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *autoSetFocus) = 0;
+            _Out_  BOOL *autoSetFocus) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_AutoSetFocus( 
             /* [annotation][in] */ 
@@ -22233,7 +22233,7 @@ EXTERN_C const IID IID_IUIAutomation2;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ConnectionTimeout( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *timeout) = 0;
+            _Out_  DWORD *timeout) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_ConnectionTimeout( 
             /* [annotation][in] */ 
@@ -22241,7 +22241,7 @@ EXTERN_C const IID IID_IUIAutomation2;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_TransactionTimeout( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *timeout) = 0;
+            _Out_  DWORD *timeout) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_TransactionTimeout( 
             /* [annotation][in] */ 
@@ -22280,7 +22280,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *el2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CompareRuntimeIds)
         HRESULT ( STDMETHODCALLTYPE *CompareRuntimeIds )( 
@@ -22290,13 +22290,13 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * runtimeId2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetRootElement)
         HRESULT ( STDMETHODCALLTYPE *GetRootElement )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root);
+            _Out_  IUIAutomationElement **root);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromHandle)
         HRESULT ( STDMETHODCALLTYPE *ElementFromHandle )( 
@@ -22304,7 +22304,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  UIA_HWND hwnd,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromPoint)
         HRESULT ( STDMETHODCALLTYPE *ElementFromPoint )( 
@@ -22312,13 +22312,13 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  POINT pt,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetFocusedElement)
         HRESULT ( STDMETHODCALLTYPE *GetFocusedElement )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetRootElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetRootElementBuildCache )( 
@@ -22326,7 +22326,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root);
+            _Out_  IUIAutomationElement **root);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromHandleBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromHandleBuildCache )( 
@@ -22336,7 +22336,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromPointBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromPointBuildCache )( 
@@ -22346,7 +22346,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetFocusedElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetFocusedElementBuildCache )( 
@@ -22354,7 +22354,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateTreeWalker)
         HRESULT ( STDMETHODCALLTYPE *CreateTreeWalker )( 
@@ -22362,61 +22362,61 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *pCondition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ControlViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControlViewWalker )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ContentViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentViewWalker )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_RawViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RawViewWalker )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_RawViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RawViewCondition )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ControlViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControlViewCondition )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ContentViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentViewCondition )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateCacheRequest)
         HRESULT ( STDMETHODCALLTYPE *CreateCacheRequest )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCacheRequest **cacheRequest);
+            _Out_  IUIAutomationCacheRequest **cacheRequest);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateTrueCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateTrueCondition )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateFalseCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateFalseCondition )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreatePropertyCondition)
         HRESULT ( STDMETHODCALLTYPE *CreatePropertyCondition )( 
@@ -22426,7 +22426,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreatePropertyConditionEx)
         HRESULT ( STDMETHODCALLTYPE *CreatePropertyConditionEx )( 
@@ -22438,7 +22438,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  enum PropertyConditionFlags flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateAndCondition )( 
@@ -22448,7 +22448,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndConditionFromArray)
         HRESULT ( STDMETHODCALLTYPE *CreateAndConditionFromArray )( 
@@ -22456,7 +22456,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndConditionFromNativeArray)
         HRESULT ( STDMETHODCALLTYPE *CreateAndConditionFromNativeArray )( 
@@ -22466,7 +22466,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateOrCondition )( 
@@ -22476,7 +22476,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrConditionFromArray)
         HRESULT ( STDMETHODCALLTYPE *CreateOrConditionFromArray )( 
@@ -22484,7 +22484,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrConditionFromNativeArray)
         HRESULT ( STDMETHODCALLTYPE *CreateOrConditionFromNativeArray )( 
@@ -22494,7 +22494,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateNotCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateNotCondition )( 
@@ -22502,7 +22502,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, AddAutomationEventHandler)
         HRESULT ( STDMETHODCALLTYPE *AddAutomationEventHandler )( 
@@ -22612,7 +22612,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  int arrayCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *safeArray);
+            _Out_  SAFEARRAY * *safeArray);
         
         DECLSPEC_XFGVIRT(IUIAutomation, IntSafeArrayToNativeArray)
         HRESULT ( STDMETHODCALLTYPE *IntSafeArrayToNativeArray )( 
@@ -22622,7 +22622,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*arrayCount)  int **array,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *arrayCount);
+            _Out_  int *arrayCount);
         
         DECLSPEC_XFGVIRT(IUIAutomation, RectToVariant)
         HRESULT ( STDMETHODCALLTYPE *RectToVariant )( 
@@ -22630,7 +22630,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  RECT rc,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *var);
+            _Out_  VARIANT *var);
         
         DECLSPEC_XFGVIRT(IUIAutomation, VariantToRect)
         HRESULT ( STDMETHODCALLTYPE *VariantToRect )( 
@@ -22638,7 +22638,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  VARIANT var,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *rc);
+            _Out_  RECT *rc);
         
         DECLSPEC_XFGVIRT(IUIAutomation, SafeArrayToRectNativeArray)
         HRESULT ( STDMETHODCALLTYPE *SafeArrayToRectNativeArray )( 
@@ -22648,7 +22648,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*rectArrayCount)  RECT **rectArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *rectArrayCount);
+            _Out_  int *rectArrayCount);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateProxyFactoryEntry)
         HRESULT ( STDMETHODCALLTYPE *CreateProxyFactoryEntry )( 
@@ -22656,13 +22656,13 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  IUIAutomationProxyFactory *factory,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryEntry **factoryEntry);
+            _Out_  IUIAutomationProxyFactoryEntry **factoryEntry);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ProxyFactoryMapping)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProxyFactoryMapping )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryMapping **factoryMapping);
+            _Out_  IUIAutomationProxyFactoryMapping **factoryMapping);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetPropertyProgrammaticName)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyProgrammaticName )( 
@@ -22670,7 +22670,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  PROPERTYID property,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetPatternProgrammaticName)
         HRESULT ( STDMETHODCALLTYPE *GetPatternProgrammaticName )( 
@@ -22678,7 +22678,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  PATTERNID pattern,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IUIAutomation, PollForPotentialSupportedPatterns)
         HRESULT ( STDMETHODCALLTYPE *PollForPotentialSupportedPatterns )( 
@@ -22706,19 +22706,19 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isNotSupported);
+            _Out_  BOOL *isNotSupported);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ReservedNotSupportedValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReservedNotSupportedValue )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **notSupportedValue);
+            _Out_  IUnknown **notSupportedValue);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ReservedMixedAttributeValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReservedMixedAttributeValue )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **mixedAttributeValue);
+            _Out_  IUnknown **mixedAttributeValue);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromIAccessible)
         HRESULT ( STDMETHODCALLTYPE *ElementFromIAccessible )( 
@@ -22728,7 +22728,7 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  int childId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromIAccessibleBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromIAccessibleBuildCache )( 
@@ -22740,13 +22740,13 @@ EXTERN_C const IID IID_IUIAutomation2;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, get_AutoSetFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSetFocus )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *autoSetFocus);
+            _Out_  BOOL *autoSetFocus);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_AutoSetFocus)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoSetFocus )( 
@@ -22758,7 +22758,7 @@ EXTERN_C const IID IID_IUIAutomation2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConnectionTimeout )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *timeout);
+            _Out_  DWORD *timeout);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_ConnectionTimeout)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_ConnectionTimeout )( 
@@ -22770,7 +22770,7 @@ EXTERN_C const IID IID_IUIAutomation2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_TransactionTimeout )( 
             __RPC__in IUIAutomation2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *timeout);
+            _Out_  DWORD *timeout);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_TransactionTimeout)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_TransactionTimeout )( 
@@ -23062,7 +23062,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *el2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CompareRuntimeIds)
         HRESULT ( STDMETHODCALLTYPE *CompareRuntimeIds )( 
@@ -23072,13 +23072,13 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * runtimeId2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetRootElement)
         HRESULT ( STDMETHODCALLTYPE *GetRootElement )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root);
+            _Out_  IUIAutomationElement **root);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromHandle)
         HRESULT ( STDMETHODCALLTYPE *ElementFromHandle )( 
@@ -23086,7 +23086,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  UIA_HWND hwnd,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromPoint)
         HRESULT ( STDMETHODCALLTYPE *ElementFromPoint )( 
@@ -23094,13 +23094,13 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  POINT pt,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetFocusedElement)
         HRESULT ( STDMETHODCALLTYPE *GetFocusedElement )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetRootElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetRootElementBuildCache )( 
@@ -23108,7 +23108,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root);
+            _Out_  IUIAutomationElement **root);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromHandleBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromHandleBuildCache )( 
@@ -23118,7 +23118,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromPointBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromPointBuildCache )( 
@@ -23128,7 +23128,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetFocusedElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetFocusedElementBuildCache )( 
@@ -23136,7 +23136,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateTreeWalker)
         HRESULT ( STDMETHODCALLTYPE *CreateTreeWalker )( 
@@ -23144,61 +23144,61 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *pCondition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ControlViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControlViewWalker )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ContentViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentViewWalker )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_RawViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RawViewWalker )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_RawViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RawViewCondition )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ControlViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControlViewCondition )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ContentViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentViewCondition )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateCacheRequest)
         HRESULT ( STDMETHODCALLTYPE *CreateCacheRequest )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCacheRequest **cacheRequest);
+            _Out_  IUIAutomationCacheRequest **cacheRequest);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateTrueCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateTrueCondition )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateFalseCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateFalseCondition )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreatePropertyCondition)
         HRESULT ( STDMETHODCALLTYPE *CreatePropertyCondition )( 
@@ -23208,7 +23208,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreatePropertyConditionEx)
         HRESULT ( STDMETHODCALLTYPE *CreatePropertyConditionEx )( 
@@ -23220,7 +23220,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  enum PropertyConditionFlags flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateAndCondition )( 
@@ -23230,7 +23230,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndConditionFromArray)
         HRESULT ( STDMETHODCALLTYPE *CreateAndConditionFromArray )( 
@@ -23238,7 +23238,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndConditionFromNativeArray)
         HRESULT ( STDMETHODCALLTYPE *CreateAndConditionFromNativeArray )( 
@@ -23248,7 +23248,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateOrCondition )( 
@@ -23258,7 +23258,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrConditionFromArray)
         HRESULT ( STDMETHODCALLTYPE *CreateOrConditionFromArray )( 
@@ -23266,7 +23266,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrConditionFromNativeArray)
         HRESULT ( STDMETHODCALLTYPE *CreateOrConditionFromNativeArray )( 
@@ -23276,7 +23276,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateNotCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateNotCondition )( 
@@ -23284,7 +23284,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, AddAutomationEventHandler)
         HRESULT ( STDMETHODCALLTYPE *AddAutomationEventHandler )( 
@@ -23394,7 +23394,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  int arrayCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *safeArray);
+            _Out_  SAFEARRAY * *safeArray);
         
         DECLSPEC_XFGVIRT(IUIAutomation, IntSafeArrayToNativeArray)
         HRESULT ( STDMETHODCALLTYPE *IntSafeArrayToNativeArray )( 
@@ -23404,7 +23404,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*arrayCount)  int **array,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *arrayCount);
+            _Out_  int *arrayCount);
         
         DECLSPEC_XFGVIRT(IUIAutomation, RectToVariant)
         HRESULT ( STDMETHODCALLTYPE *RectToVariant )( 
@@ -23412,7 +23412,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  RECT rc,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *var);
+            _Out_  VARIANT *var);
         
         DECLSPEC_XFGVIRT(IUIAutomation, VariantToRect)
         HRESULT ( STDMETHODCALLTYPE *VariantToRect )( 
@@ -23420,7 +23420,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  VARIANT var,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *rc);
+            _Out_  RECT *rc);
         
         DECLSPEC_XFGVIRT(IUIAutomation, SafeArrayToRectNativeArray)
         HRESULT ( STDMETHODCALLTYPE *SafeArrayToRectNativeArray )( 
@@ -23430,7 +23430,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*rectArrayCount)  RECT **rectArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *rectArrayCount);
+            _Out_  int *rectArrayCount);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateProxyFactoryEntry)
         HRESULT ( STDMETHODCALLTYPE *CreateProxyFactoryEntry )( 
@@ -23438,13 +23438,13 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  IUIAutomationProxyFactory *factory,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryEntry **factoryEntry);
+            _Out_  IUIAutomationProxyFactoryEntry **factoryEntry);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ProxyFactoryMapping)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProxyFactoryMapping )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryMapping **factoryMapping);
+            _Out_  IUIAutomationProxyFactoryMapping **factoryMapping);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetPropertyProgrammaticName)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyProgrammaticName )( 
@@ -23452,7 +23452,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  PROPERTYID property,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetPatternProgrammaticName)
         HRESULT ( STDMETHODCALLTYPE *GetPatternProgrammaticName )( 
@@ -23460,7 +23460,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  PATTERNID pattern,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IUIAutomation, PollForPotentialSupportedPatterns)
         HRESULT ( STDMETHODCALLTYPE *PollForPotentialSupportedPatterns )( 
@@ -23488,19 +23488,19 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isNotSupported);
+            _Out_  BOOL *isNotSupported);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ReservedNotSupportedValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReservedNotSupportedValue )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **notSupportedValue);
+            _Out_  IUnknown **notSupportedValue);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ReservedMixedAttributeValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReservedMixedAttributeValue )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **mixedAttributeValue);
+            _Out_  IUnknown **mixedAttributeValue);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromIAccessible)
         HRESULT ( STDMETHODCALLTYPE *ElementFromIAccessible )( 
@@ -23510,7 +23510,7 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  int childId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromIAccessibleBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromIAccessibleBuildCache )( 
@@ -23522,13 +23522,13 @@ EXTERN_C const IID IID_IUIAutomation3;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, get_AutoSetFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSetFocus )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *autoSetFocus);
+            _Out_  BOOL *autoSetFocus);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_AutoSetFocus)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoSetFocus )( 
@@ -23540,7 +23540,7 @@ EXTERN_C const IID IID_IUIAutomation3;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConnectionTimeout )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *timeout);
+            _Out_  DWORD *timeout);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_ConnectionTimeout)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_ConnectionTimeout )( 
@@ -23552,7 +23552,7 @@ EXTERN_C const IID IID_IUIAutomation3;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_TransactionTimeout )( 
             __RPC__in IUIAutomation3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *timeout);
+            _Out_  DWORD *timeout);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_TransactionTimeout)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_TransactionTimeout )( 
@@ -23875,7 +23875,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *el2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CompareRuntimeIds)
         HRESULT ( STDMETHODCALLTYPE *CompareRuntimeIds )( 
@@ -23885,13 +23885,13 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * runtimeId2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetRootElement)
         HRESULT ( STDMETHODCALLTYPE *GetRootElement )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root);
+            _Out_  IUIAutomationElement **root);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromHandle)
         HRESULT ( STDMETHODCALLTYPE *ElementFromHandle )( 
@@ -23899,7 +23899,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  UIA_HWND hwnd,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromPoint)
         HRESULT ( STDMETHODCALLTYPE *ElementFromPoint )( 
@@ -23907,13 +23907,13 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  POINT pt,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetFocusedElement)
         HRESULT ( STDMETHODCALLTYPE *GetFocusedElement )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetRootElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetRootElementBuildCache )( 
@@ -23921,7 +23921,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root);
+            _Out_  IUIAutomationElement **root);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromHandleBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromHandleBuildCache )( 
@@ -23931,7 +23931,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromPointBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromPointBuildCache )( 
@@ -23941,7 +23941,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetFocusedElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetFocusedElementBuildCache )( 
@@ -23949,7 +23949,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateTreeWalker)
         HRESULT ( STDMETHODCALLTYPE *CreateTreeWalker )( 
@@ -23957,61 +23957,61 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *pCondition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ControlViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControlViewWalker )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ContentViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentViewWalker )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_RawViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RawViewWalker )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_RawViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RawViewCondition )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ControlViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControlViewCondition )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ContentViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentViewCondition )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateCacheRequest)
         HRESULT ( STDMETHODCALLTYPE *CreateCacheRequest )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCacheRequest **cacheRequest);
+            _Out_  IUIAutomationCacheRequest **cacheRequest);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateTrueCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateTrueCondition )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateFalseCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateFalseCondition )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreatePropertyCondition)
         HRESULT ( STDMETHODCALLTYPE *CreatePropertyCondition )( 
@@ -24021,7 +24021,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreatePropertyConditionEx)
         HRESULT ( STDMETHODCALLTYPE *CreatePropertyConditionEx )( 
@@ -24033,7 +24033,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  enum PropertyConditionFlags flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateAndCondition )( 
@@ -24043,7 +24043,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndConditionFromArray)
         HRESULT ( STDMETHODCALLTYPE *CreateAndConditionFromArray )( 
@@ -24051,7 +24051,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndConditionFromNativeArray)
         HRESULT ( STDMETHODCALLTYPE *CreateAndConditionFromNativeArray )( 
@@ -24061,7 +24061,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateOrCondition )( 
@@ -24071,7 +24071,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrConditionFromArray)
         HRESULT ( STDMETHODCALLTYPE *CreateOrConditionFromArray )( 
@@ -24079,7 +24079,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrConditionFromNativeArray)
         HRESULT ( STDMETHODCALLTYPE *CreateOrConditionFromNativeArray )( 
@@ -24089,7 +24089,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateNotCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateNotCondition )( 
@@ -24097,7 +24097,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, AddAutomationEventHandler)
         HRESULT ( STDMETHODCALLTYPE *AddAutomationEventHandler )( 
@@ -24207,7 +24207,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  int arrayCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *safeArray);
+            _Out_  SAFEARRAY * *safeArray);
         
         DECLSPEC_XFGVIRT(IUIAutomation, IntSafeArrayToNativeArray)
         HRESULT ( STDMETHODCALLTYPE *IntSafeArrayToNativeArray )( 
@@ -24217,7 +24217,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*arrayCount)  int **array,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *arrayCount);
+            _Out_  int *arrayCount);
         
         DECLSPEC_XFGVIRT(IUIAutomation, RectToVariant)
         HRESULT ( STDMETHODCALLTYPE *RectToVariant )( 
@@ -24225,7 +24225,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  RECT rc,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *var);
+            _Out_  VARIANT *var);
         
         DECLSPEC_XFGVIRT(IUIAutomation, VariantToRect)
         HRESULT ( STDMETHODCALLTYPE *VariantToRect )( 
@@ -24233,7 +24233,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  VARIANT var,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *rc);
+            _Out_  RECT *rc);
         
         DECLSPEC_XFGVIRT(IUIAutomation, SafeArrayToRectNativeArray)
         HRESULT ( STDMETHODCALLTYPE *SafeArrayToRectNativeArray )( 
@@ -24243,7 +24243,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*rectArrayCount)  RECT **rectArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *rectArrayCount);
+            _Out_  int *rectArrayCount);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateProxyFactoryEntry)
         HRESULT ( STDMETHODCALLTYPE *CreateProxyFactoryEntry )( 
@@ -24251,13 +24251,13 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  IUIAutomationProxyFactory *factory,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryEntry **factoryEntry);
+            _Out_  IUIAutomationProxyFactoryEntry **factoryEntry);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ProxyFactoryMapping)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProxyFactoryMapping )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryMapping **factoryMapping);
+            _Out_  IUIAutomationProxyFactoryMapping **factoryMapping);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetPropertyProgrammaticName)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyProgrammaticName )( 
@@ -24265,7 +24265,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  PROPERTYID property,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetPatternProgrammaticName)
         HRESULT ( STDMETHODCALLTYPE *GetPatternProgrammaticName )( 
@@ -24273,7 +24273,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  PATTERNID pattern,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IUIAutomation, PollForPotentialSupportedPatterns)
         HRESULT ( STDMETHODCALLTYPE *PollForPotentialSupportedPatterns )( 
@@ -24301,19 +24301,19 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isNotSupported);
+            _Out_  BOOL *isNotSupported);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ReservedNotSupportedValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReservedNotSupportedValue )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **notSupportedValue);
+            _Out_  IUnknown **notSupportedValue);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ReservedMixedAttributeValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReservedMixedAttributeValue )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **mixedAttributeValue);
+            _Out_  IUnknown **mixedAttributeValue);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromIAccessible)
         HRESULT ( STDMETHODCALLTYPE *ElementFromIAccessible )( 
@@ -24323,7 +24323,7 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  int childId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromIAccessibleBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromIAccessibleBuildCache )( 
@@ -24335,13 +24335,13 @@ EXTERN_C const IID IID_IUIAutomation4;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, get_AutoSetFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSetFocus )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *autoSetFocus);
+            _Out_  BOOL *autoSetFocus);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_AutoSetFocus)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoSetFocus )( 
@@ -24353,7 +24353,7 @@ EXTERN_C const IID IID_IUIAutomation4;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConnectionTimeout )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *timeout);
+            _Out_  DWORD *timeout);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_ConnectionTimeout)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_ConnectionTimeout )( 
@@ -24365,7 +24365,7 @@ EXTERN_C const IID IID_IUIAutomation4;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_TransactionTimeout )( 
             __RPC__in IUIAutomation4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *timeout);
+            _Out_  DWORD *timeout);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_TransactionTimeout)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_TransactionTimeout )( 
@@ -24715,7 +24715,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *el2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CompareRuntimeIds)
         HRESULT ( STDMETHODCALLTYPE *CompareRuntimeIds )( 
@@ -24725,13 +24725,13 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * runtimeId2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetRootElement)
         HRESULT ( STDMETHODCALLTYPE *GetRootElement )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root);
+            _Out_  IUIAutomationElement **root);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromHandle)
         HRESULT ( STDMETHODCALLTYPE *ElementFromHandle )( 
@@ -24739,7 +24739,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  UIA_HWND hwnd,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromPoint)
         HRESULT ( STDMETHODCALLTYPE *ElementFromPoint )( 
@@ -24747,13 +24747,13 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  POINT pt,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetFocusedElement)
         HRESULT ( STDMETHODCALLTYPE *GetFocusedElement )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetRootElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetRootElementBuildCache )( 
@@ -24761,7 +24761,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root);
+            _Out_  IUIAutomationElement **root);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromHandleBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromHandleBuildCache )( 
@@ -24771,7 +24771,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromPointBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromPointBuildCache )( 
@@ -24781,7 +24781,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetFocusedElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetFocusedElementBuildCache )( 
@@ -24789,7 +24789,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateTreeWalker)
         HRESULT ( STDMETHODCALLTYPE *CreateTreeWalker )( 
@@ -24797,61 +24797,61 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *pCondition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ControlViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControlViewWalker )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ContentViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentViewWalker )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_RawViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RawViewWalker )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_RawViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RawViewCondition )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ControlViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControlViewCondition )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ContentViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentViewCondition )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateCacheRequest)
         HRESULT ( STDMETHODCALLTYPE *CreateCacheRequest )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCacheRequest **cacheRequest);
+            _Out_  IUIAutomationCacheRequest **cacheRequest);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateTrueCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateTrueCondition )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateFalseCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateFalseCondition )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreatePropertyCondition)
         HRESULT ( STDMETHODCALLTYPE *CreatePropertyCondition )( 
@@ -24861,7 +24861,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreatePropertyConditionEx)
         HRESULT ( STDMETHODCALLTYPE *CreatePropertyConditionEx )( 
@@ -24873,7 +24873,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  enum PropertyConditionFlags flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateAndCondition )( 
@@ -24883,7 +24883,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndConditionFromArray)
         HRESULT ( STDMETHODCALLTYPE *CreateAndConditionFromArray )( 
@@ -24891,7 +24891,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndConditionFromNativeArray)
         HRESULT ( STDMETHODCALLTYPE *CreateAndConditionFromNativeArray )( 
@@ -24901,7 +24901,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateOrCondition )( 
@@ -24911,7 +24911,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrConditionFromArray)
         HRESULT ( STDMETHODCALLTYPE *CreateOrConditionFromArray )( 
@@ -24919,7 +24919,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrConditionFromNativeArray)
         HRESULT ( STDMETHODCALLTYPE *CreateOrConditionFromNativeArray )( 
@@ -24929,7 +24929,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateNotCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateNotCondition )( 
@@ -24937,7 +24937,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, AddAutomationEventHandler)
         HRESULT ( STDMETHODCALLTYPE *AddAutomationEventHandler )( 
@@ -25047,7 +25047,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  int arrayCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *safeArray);
+            _Out_  SAFEARRAY * *safeArray);
         
         DECLSPEC_XFGVIRT(IUIAutomation, IntSafeArrayToNativeArray)
         HRESULT ( STDMETHODCALLTYPE *IntSafeArrayToNativeArray )( 
@@ -25057,7 +25057,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*arrayCount)  int **array,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *arrayCount);
+            _Out_  int *arrayCount);
         
         DECLSPEC_XFGVIRT(IUIAutomation, RectToVariant)
         HRESULT ( STDMETHODCALLTYPE *RectToVariant )( 
@@ -25065,7 +25065,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  RECT rc,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *var);
+            _Out_  VARIANT *var);
         
         DECLSPEC_XFGVIRT(IUIAutomation, VariantToRect)
         HRESULT ( STDMETHODCALLTYPE *VariantToRect )( 
@@ -25073,7 +25073,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  VARIANT var,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *rc);
+            _Out_  RECT *rc);
         
         DECLSPEC_XFGVIRT(IUIAutomation, SafeArrayToRectNativeArray)
         HRESULT ( STDMETHODCALLTYPE *SafeArrayToRectNativeArray )( 
@@ -25083,7 +25083,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*rectArrayCount)  RECT **rectArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *rectArrayCount);
+            _Out_  int *rectArrayCount);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateProxyFactoryEntry)
         HRESULT ( STDMETHODCALLTYPE *CreateProxyFactoryEntry )( 
@@ -25091,13 +25091,13 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  IUIAutomationProxyFactory *factory,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryEntry **factoryEntry);
+            _Out_  IUIAutomationProxyFactoryEntry **factoryEntry);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ProxyFactoryMapping)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProxyFactoryMapping )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryMapping **factoryMapping);
+            _Out_  IUIAutomationProxyFactoryMapping **factoryMapping);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetPropertyProgrammaticName)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyProgrammaticName )( 
@@ -25105,7 +25105,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  PROPERTYID property,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetPatternProgrammaticName)
         HRESULT ( STDMETHODCALLTYPE *GetPatternProgrammaticName )( 
@@ -25113,7 +25113,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  PATTERNID pattern,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IUIAutomation, PollForPotentialSupportedPatterns)
         HRESULT ( STDMETHODCALLTYPE *PollForPotentialSupportedPatterns )( 
@@ -25141,19 +25141,19 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isNotSupported);
+            _Out_  BOOL *isNotSupported);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ReservedNotSupportedValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReservedNotSupportedValue )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **notSupportedValue);
+            _Out_  IUnknown **notSupportedValue);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ReservedMixedAttributeValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReservedMixedAttributeValue )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **mixedAttributeValue);
+            _Out_  IUnknown **mixedAttributeValue);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromIAccessible)
         HRESULT ( STDMETHODCALLTYPE *ElementFromIAccessible )( 
@@ -25163,7 +25163,7 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  int childId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromIAccessibleBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromIAccessibleBuildCache )( 
@@ -25175,13 +25175,13 @@ EXTERN_C const IID IID_IUIAutomation5;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, get_AutoSetFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSetFocus )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *autoSetFocus);
+            _Out_  BOOL *autoSetFocus);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_AutoSetFocus)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoSetFocus )( 
@@ -25193,7 +25193,7 @@ EXTERN_C const IID IID_IUIAutomation5;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConnectionTimeout )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *timeout);
+            _Out_  DWORD *timeout);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_ConnectionTimeout)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_ConnectionTimeout )( 
@@ -25205,7 +25205,7 @@ EXTERN_C const IID IID_IUIAutomation5;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_TransactionTimeout )( 
             __RPC__in IUIAutomation5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *timeout);
+            _Out_  DWORD *timeout);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_TransactionTimeout)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_TransactionTimeout )( 
@@ -25551,7 +25551,7 @@ EXTERN_C const IID IID_IUIAutomation6;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ConnectionRecoveryBehavior( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ConnectionRecoveryBehaviorOptions *connectionRecoveryBehaviorOptions) = 0;
+            _Out_  enum ConnectionRecoveryBehaviorOptions *connectionRecoveryBehaviorOptions) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_ConnectionRecoveryBehavior( 
             /* [annotation][in] */ 
@@ -25559,7 +25559,7 @@ EXTERN_C const IID IID_IUIAutomation6;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CoalesceEvents( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum CoalesceEventsOptions *coalesceEventsOptions) = 0;
+            _Out_  enum CoalesceEventsOptions *coalesceEventsOptions) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_CoalesceEvents( 
             /* [annotation][in] */ 
@@ -25614,7 +25614,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  IUIAutomationElement *el2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CompareRuntimeIds)
         HRESULT ( STDMETHODCALLTYPE *CompareRuntimeIds )( 
@@ -25624,13 +25624,13 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * runtimeId2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *areSame);
+            _Out_  BOOL *areSame);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetRootElement)
         HRESULT ( STDMETHODCALLTYPE *GetRootElement )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root);
+            _Out_  IUIAutomationElement **root);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromHandle)
         HRESULT ( STDMETHODCALLTYPE *ElementFromHandle )( 
@@ -25638,7 +25638,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  UIA_HWND hwnd,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromPoint)
         HRESULT ( STDMETHODCALLTYPE *ElementFromPoint )( 
@@ -25646,13 +25646,13 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  POINT pt,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetFocusedElement)
         HRESULT ( STDMETHODCALLTYPE *GetFocusedElement )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetRootElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetRootElementBuildCache )( 
@@ -25660,7 +25660,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **root);
+            _Out_  IUIAutomationElement **root);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromHandleBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromHandleBuildCache )( 
@@ -25670,7 +25670,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromPointBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromPointBuildCache )( 
@@ -25680,7 +25680,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetFocusedElementBuildCache)
         HRESULT ( STDMETHODCALLTYPE *GetFocusedElementBuildCache )( 
@@ -25688,7 +25688,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateTreeWalker)
         HRESULT ( STDMETHODCALLTYPE *CreateTreeWalker )( 
@@ -25696,61 +25696,61 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *pCondition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ControlViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControlViewWalker )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ContentViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentViewWalker )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_RawViewWalker)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RawViewWalker )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationTreeWalker **walker);
+            _Out_  IUIAutomationTreeWalker **walker);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_RawViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RawViewCondition )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ControlViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ControlViewCondition )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ContentViewCondition)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentViewCondition )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **condition);
+            _Out_  IUIAutomationCondition **condition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateCacheRequest)
         HRESULT ( STDMETHODCALLTYPE *CreateCacheRequest )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCacheRequest **cacheRequest);
+            _Out_  IUIAutomationCacheRequest **cacheRequest);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateTrueCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateTrueCondition )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateFalseCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateFalseCondition )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreatePropertyCondition)
         HRESULT ( STDMETHODCALLTYPE *CreatePropertyCondition )( 
@@ -25760,7 +25760,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreatePropertyConditionEx)
         HRESULT ( STDMETHODCALLTYPE *CreatePropertyConditionEx )( 
@@ -25772,7 +25772,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  enum PropertyConditionFlags flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateAndCondition )( 
@@ -25782,7 +25782,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndConditionFromArray)
         HRESULT ( STDMETHODCALLTYPE *CreateAndConditionFromArray )( 
@@ -25790,7 +25790,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateAndConditionFromNativeArray)
         HRESULT ( STDMETHODCALLTYPE *CreateAndConditionFromNativeArray )( 
@@ -25800,7 +25800,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateOrCondition )( 
@@ -25810,7 +25810,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition2,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrConditionFromArray)
         HRESULT ( STDMETHODCALLTYPE *CreateOrConditionFromArray )( 
@@ -25818,7 +25818,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  SAFEARRAY * conditions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateOrConditionFromNativeArray)
         HRESULT ( STDMETHODCALLTYPE *CreateOrConditionFromNativeArray )( 
@@ -25828,7 +25828,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  int conditionCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateNotCondition)
         HRESULT ( STDMETHODCALLTYPE *CreateNotCondition )( 
@@ -25836,7 +25836,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCondition *condition,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationCondition **newCondition);
+            _Out_  IUIAutomationCondition **newCondition);
         
         DECLSPEC_XFGVIRT(IUIAutomation, AddAutomationEventHandler)
         HRESULT ( STDMETHODCALLTYPE *AddAutomationEventHandler )( 
@@ -25946,7 +25946,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  int arrayCount,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *safeArray);
+            _Out_  SAFEARRAY * *safeArray);
         
         DECLSPEC_XFGVIRT(IUIAutomation, IntSafeArrayToNativeArray)
         HRESULT ( STDMETHODCALLTYPE *IntSafeArrayToNativeArray )( 
@@ -25956,7 +25956,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*arrayCount)  int **array,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *arrayCount);
+            _Out_  int *arrayCount);
         
         DECLSPEC_XFGVIRT(IUIAutomation, RectToVariant)
         HRESULT ( STDMETHODCALLTYPE *RectToVariant )( 
@@ -25964,7 +25964,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  RECT rc,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *var);
+            _Out_  VARIANT *var);
         
         DECLSPEC_XFGVIRT(IUIAutomation, VariantToRect)
         HRESULT ( STDMETHODCALLTYPE *VariantToRect )( 
@@ -25972,7 +25972,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  VARIANT var,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RECT *rc);
+            _Out_  RECT *rc);
         
         DECLSPEC_XFGVIRT(IUIAutomation, SafeArrayToRectNativeArray)
         HRESULT ( STDMETHODCALLTYPE *SafeArrayToRectNativeArray )( 
@@ -25982,7 +25982,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*rectArrayCount)  RECT **rectArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *rectArrayCount);
+            _Out_  int *rectArrayCount);
         
         DECLSPEC_XFGVIRT(IUIAutomation, CreateProxyFactoryEntry)
         HRESULT ( STDMETHODCALLTYPE *CreateProxyFactoryEntry )( 
@@ -25990,13 +25990,13 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  IUIAutomationProxyFactory *factory,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryEntry **factoryEntry);
+            _Out_  IUIAutomationProxyFactoryEntry **factoryEntry);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ProxyFactoryMapping)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProxyFactoryMapping )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationProxyFactoryMapping **factoryMapping);
+            _Out_  IUIAutomationProxyFactoryMapping **factoryMapping);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetPropertyProgrammaticName)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyProgrammaticName )( 
@@ -26004,7 +26004,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  PROPERTYID property,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IUIAutomation, GetPatternProgrammaticName)
         HRESULT ( STDMETHODCALLTYPE *GetPatternProgrammaticName )( 
@@ -26012,7 +26012,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  PATTERNID pattern,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IUIAutomation, PollForPotentialSupportedPatterns)
         HRESULT ( STDMETHODCALLTYPE *PollForPotentialSupportedPatterns )( 
@@ -26040,19 +26040,19 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isNotSupported);
+            _Out_  BOOL *isNotSupported);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ReservedNotSupportedValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReservedNotSupportedValue )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **notSupportedValue);
+            _Out_  IUnknown **notSupportedValue);
         
         DECLSPEC_XFGVIRT(IUIAutomation, get_ReservedMixedAttributeValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReservedMixedAttributeValue )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **mixedAttributeValue);
+            _Out_  IUnknown **mixedAttributeValue);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromIAccessible)
         HRESULT ( STDMETHODCALLTYPE *ElementFromIAccessible )( 
@@ -26062,7 +26062,7 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  int childId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation, ElementFromIAccessibleBuildCache)
         HRESULT ( STDMETHODCALLTYPE *ElementFromIAccessibleBuildCache )( 
@@ -26074,13 +26074,13 @@ EXTERN_C const IID IID_IUIAutomation6;
             /* [annotation][in] */ 
             _In_  IUIAutomationCacheRequest *cacheRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUIAutomationElement **element);
+            _Out_  IUIAutomationElement **element);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, get_AutoSetFocus)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSetFocus )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *autoSetFocus);
+            _Out_  BOOL *autoSetFocus);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_AutoSetFocus)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoSetFocus )( 
@@ -26092,7 +26092,7 @@ EXTERN_C const IID IID_IUIAutomation6;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConnectionTimeout )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *timeout);
+            _Out_  DWORD *timeout);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_ConnectionTimeout)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_ConnectionTimeout )( 
@@ -26104,7 +26104,7 @@ EXTERN_C const IID IID_IUIAutomation6;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_TransactionTimeout )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *timeout);
+            _Out_  DWORD *timeout);
         
         DECLSPEC_XFGVIRT(IUIAutomation2, put_TransactionTimeout)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_TransactionTimeout )( 
@@ -26204,7 +26204,7 @@ EXTERN_C const IID IID_IUIAutomation6;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConnectionRecoveryBehavior )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ConnectionRecoveryBehaviorOptions *connectionRecoveryBehaviorOptions);
+            _Out_  enum ConnectionRecoveryBehaviorOptions *connectionRecoveryBehaviorOptions);
         
         DECLSPEC_XFGVIRT(IUIAutomation6, put_ConnectionRecoveryBehavior)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_ConnectionRecoveryBehavior )( 
@@ -26216,7 +26216,7 @@ EXTERN_C const IID IID_IUIAutomation6;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CoalesceEvents )( 
             __RPC__in IUIAutomation6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum CoalesceEventsOptions *coalesceEventsOptions);
+            _Out_  enum CoalesceEventsOptions *coalesceEventsOptions);
         
         DECLSPEC_XFGVIRT(IUIAutomation6, put_CoalesceEvents)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_CoalesceEvents )( 

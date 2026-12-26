@@ -2910,10 +2910,10 @@ extern RPC_IF_HANDLE DBStructureDefinitions_v0_0_s_ifspec;
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)
@@ -2955,7 +2955,7 @@ enum DBBINDSTATUSENUM
         DBBINDSTATUS_NOINTERFACE	= 5,
         DBBINDSTATUS_MULTIPLESTORAGE	= 6
     } ;
-#pragma warning( disable: 26020 )
+#pragma warning(disable: 26020)
 
 EXTERN_C const IID IID_IAccessor;
 
@@ -14016,8 +14016,8 @@ void __RPC_STUB ITransactionObject_RemoteGetTransactionObject_Stub(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 #if 0  // to get around a MIDL limitation
 #pragma warning(push)
-#pragma warning(disable:4820) 
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4820)
+#pragma warning(disable: 4001)
 #pragma region Application Family or OneCore Family
 typedef 
 enum _SE_OBJECT_TYPE
@@ -14337,8 +14337,8 @@ typedef TRUSTEE_ACCESSW TRUSTEE_ACCESS;
 
 typedef PTRUSTEE_ACCESSW PTRUSTEE_ACCESS;
 
-#pragma warning (push)
-#pragma warning (disable: 4201)
+#pragma warning(push)
+#pragma warning(disable: 4201)
 typedef struct _ACTRL_OVERLAPPED
     {
     union 

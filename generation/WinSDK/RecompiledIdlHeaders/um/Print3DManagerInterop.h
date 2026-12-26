@@ -96,7 +96,7 @@ EXTERN_C const IID IID_IPrinting3DManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **printManager) = 0;
+            _COM_Outptr_  void **printManager) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ShowPrintUIForWindowAsync( 
             /* [annotation][in] */ 
@@ -104,7 +104,7 @@ EXTERN_C const IID IID_IPrinting3DManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation) = 0;
+            _COM_Outptr_  void **asyncOperation) = 0;
         
     };
     
@@ -155,7 +155,7 @@ EXTERN_C const IID IID_IPrinting3DManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **printManager);
+            _COM_Outptr_  void **printManager);
         
         DECLSPEC_XFGVIRT(IPrinting3DManagerInterop, ShowPrintUIForWindowAsync)
         HRESULT ( STDMETHODCALLTYPE *ShowPrintUIForWindowAsync )( 
@@ -165,7 +165,7 @@ EXTERN_C const IID IID_IPrinting3DManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **asyncOperation);
+            _COM_Outptr_  void **asyncOperation);
         
         END_INTERFACE
     } IPrinting3DManagerInteropVtbl;

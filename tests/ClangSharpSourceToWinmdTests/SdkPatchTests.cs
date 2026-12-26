@@ -42,7 +42,7 @@ namespace ClangSharpSourceToWinmdTests
             CollectionAssert.AreEqual(staged, File.ReadAllBytes(header));
             string generated = File.ReadAllText(header);
             StringAssert.Matches(generated, new Regex(@"_COM_Outptr_\s+IHlinkSite \*\*ppihlSite,"));
-            StringAssert.Matches(generated, new Regex(@"SetHlinkSite\(\s*/\*[^*]+\*/\s*_In_opt_\s+IHlinkSite \*pihlSite,"));
+            StringAssert.Matches(generated, new Regex(@"SetHlinkSite\(\s*/\*[^*]+\*/\s*_In_\s+IHlinkSite \*pihlSite,"));
             StringAssert.Matches(generated, new Regex(@"GetMonikerReference\([^;]*_Outptr_opt_result_maybenull_\s+IMoniker \*\*ppimkTarget,"));
         }
 
@@ -107,23 +107,25 @@ namespace ClangSharpSourceToWinmdTests
                 (@"HRESULT F([in] [out, size_is(counts[x][y])] int* p);",
                  @"HRESULT F([in, out, size_is(counts[x][y])][annotation(""_Inout_updates_(counts[x][y])"")] int* p);"),
                 (@"HRESULT F([in, out, unique, size_is(capacity), length_is(*written)] byte* p);",
-                 @"HRESULT F([in, out, unique, size_is(capacity), length_is(*written)][annotation(""_Inout_updates_to_opt_(capacity,*written)"")] byte* p);"),
+                 @"HRESULT F([in, out, unique, size_is(capacity), length_is(*written)][annotation(""_Inout_updates_to_(capacity,*written)"")] byte* p);"),
                 (@"HRESULT F([in, unique, size_is(cbReserved1)] byte *reserved1);",
-                 @"HRESULT F([in, unique, size_is(cbReserved1)][annotation(""_In_reads_opt_(cbReserved1)"")] byte *reserved1);"),
+                 @"HRESULT F([in, unique, size_is(cbReserved1)][annotation(""_In_reads_(cbReserved1)"")] byte *reserved1);"),
                 (@"HRESULT F([out, unique, size_is(capacity), length_is(*written)] byte* p);",
-                 @"HRESULT F([out, unique, size_is(capacity), length_is(*written)][annotation(""_Out_writes_to_opt_(capacity,*written)"")] byte* p);"),
+                 @"HRESULT F([out, unique, size_is(capacity), length_is(*written)][annotation(""_Out_writes_to_(capacity,*written)"")] byte* p);"),
                 (@"HRESULT F([in, unique] int* p, [out, unique] int* q);",
-                 @"HRESULT F([in, unique][annotation(""_In_opt_"")] int* p, [out, unique][annotation(""_Out_opt_"")] int* q);"),
+                 @"HRESULT F([in, unique][annotation(""_In_"")] int* p, [out, unique][annotation(""_Out_"")] int* q);"),
+                (@"HRESULT F([in, unique, annotation(""_In_opt_"")] int* p, [in, unique] int* q);",
+                 @"HRESULT F([in, unique, annotation(""_In_opt_"")] int* p, [in, unique][annotation(""_In_"")] int* q);"),
                 (@"HRESULT F([out, unique, iid_is(iid)] void** p);",
-                 @"HRESULT F([out, unique, iid_is(iid)][annotation(""_COM_Outptr_opt_"")] void** p);"),
+                 @"HRESULT F([out, unique, iid_is(iid)][annotation(""_COM_Outptr_"")] void** p);"),
                 (@"HRESULT F([out, retval] int* p, [in] int n);",
                  @"HRESULT F([out, retval][annotation(""_Out_"")] int* p, [in][annotation(""_In_"")] int n);"),
                 (@"HRESULT F([out, retval, iid_is(iid)] void** p);",
                  @"HRESULT F([out, retval, iid_is(iid)][annotation(""_COM_Outptr_"")] void** p);"),
                 (@"HRESULT F([out, retval, unique, iid_is(iid)] void** p);",
-                 @"HRESULT F([out, retval, unique, iid_is(iid)][annotation(""_COM_Outptr_opt_"")] void** p);"),
+                 @"HRESULT F([out, retval, unique, iid_is(iid)][annotation(""_COM_Outptr_"")] void** p);"),
                 (@"HRESULT F([out, retval, unique, size_is(capacity), length_is(*written)] byte* p);",
-                 @"HRESULT F([out, retval, unique, size_is(capacity), length_is(*written)][annotation(""_Out_writes_to_opt_(capacity,*written)"")] byte* p);"),
+                 @"HRESULT F([out, retval, unique, size_is(capacity), length_is(*written)][annotation(""_Out_writes_to_(capacity,*written)"")] byte* p);"),
                 (@"HRESULT F([in, unique, annotation(""_In_"")] int* p, [out] int* q);",
                  @"HRESULT F([in, unique, annotation(""_In_"")] int* p, [out][annotation(""_Out_"")] int* q);"),
                 (@"HRESULT F([annotation(""_In_"")][annotation(""_Out_"")][in, out] int* p);",
@@ -133,7 +135,7 @@ namespace ClangSharpSourceToWinmdTests
                 ("HRESULT F([in]\n[annotation(\"_In_opt_\")] int* p, [out] int* q);",
                  "HRESULT F([in]\n[annotation(\"_In_opt_\")] int* p, [out][annotation(\"_Out_\")] int* q);"),
                 ("HRESULT F([in,\n out, unique] int* p);",
-                 "HRESULT F([in,\n out, unique][annotation(\"_Inout_opt_\")] int* p);"),
+                 "HRESULT F([in,\n out, unique][annotation(\"_Inout_\")] int* p);"),
                 ("HRESULT F([in]\n/* [out] */[annotation(\"_In_opt_\")] int* p);",
                  "HRESULT F([in]\n/* [out] */[annotation(\"_In_opt_\")] int* p);"),
                 ("HRESULT F([out,\n annotation(\"_Out_opt_\")] int* p, [in] int n);",
@@ -274,7 +276,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
         }
 
         [TestMethod]
-        public void MixedMidl_StockSdkCompilesOptionalCountsAndNativeRetvalWithoutPrivateSal()
+        public void MixedMidl_StockSdkPreservesExplicitOptionalityCountsAndNativeRetval()
         {
             using var fixture = new Fixture();
             string sdk = LastErrorHeaderTests.SdkPackagePath();
@@ -292,7 +294,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             string converted = Path.Combine(fixture.Path, "converted.idl");
             string resultHeader = Path.Combine(fixture.Headers, "um", "probe.h");
             string regbag = File.ReadAllText(Path.Combine(include, "um", "regbag.idl"));
-            string mixedRegbag = regbag.Replace("[in] LPCOLESTR subkey", "[in, unique] LPCOLESTR subkey", StringComparison.Ordinal)
+            string mixedRegbag = regbag.Replace("[in] LPCOLESTR subkey", "[in, unique, annotation(\"_In_opt_\")] LPCOLESTR subkey", StringComparison.Ordinal)
                 .Replace("[out] LPVOID *ppBag", "[out, annotation(\"_COM_Outptr_\")] LPVOID *ppBag", StringComparison.Ordinal);
             Assert.AreNotEqual(regbag, mixedRegbag);
             string regbagInput = fixture.Header("regbag.idl", Encoding.UTF8.GetBytes(mixedRegbag));
@@ -328,7 +330,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             Assert.AreEqual(0, result.ExitCode, result.Output);
             string transformed = File.ReadAllText(converted);
             StringAssert.Contains(transformed, "[in, out, unique, size_is(capacity), length_is(*written)]" +
-                "[annotation(\"_Inout_updates_to_opt_(capacity,*written)\")]");
+                "[annotation(\"_Inout_updates_to_(capacity,*written)\")]");
             StringAssert.Contains(transformed, "[out, retval][annotation(\"_Out_\")] long* result");
             StringAssert.Contains(transformed, "[out, retval, iid_is(iid)][annotation(\"_COM_Outptr_\")] void** result");
             Assert.IsFalse(transformed.Contains("_Out_retval_", StringComparison.Ordinal));
@@ -337,11 +339,11 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             string changedHeader = File.ReadAllText(resultHeader);
             string withoutLocalHeader = File.ReadAllText(Path.Combine(fixture.Path, "without-local.h"));
             StringAssert.Contains(nativeHeader, "__RPC__inout_ecount_part_opt(capacity, *written)");
-            StringAssert.Contains(changedHeader, "_Inout_updates_to_opt_(capacity,*written)");
+            StringAssert.Contains(changedHeader, "_Inout_updates_to_(capacity,*written)");
             Assert.AreEqual(2, Regex.Matches(nativeHeader,
                 @"__RPC__inout_ecount_part_opt\(capacity, \*written\)\s+byte \*buffer").Count, "C++ and C-vtable count/optionality.");
             Assert.AreEqual(2, Regex.Matches(changedHeader,
-                @"_Inout_updates_to_opt_\(capacity,\*written\)\s+byte \*buffer").Count, "C++ and C-vtable count/optionality.");
+                @"_Inout_updates_to_\(capacity,\*written\)\s+byte \*buffer").Count, "C++ and C-vtable counts without inferred optionality.");
             const string localValuePattern = @"virtual\s+(?:/\*[^*]*\*/\s+)?HRESULT STDMETHODCALLTYPE LocalValue\([\s\S]+?=\s*0;";
             Assert.IsFalse(Regex.Match(withoutLocalHeader, localValuePattern)
                 .Value.Contains("__RPC__out", StringComparison.Ordinal));
@@ -354,7 +356,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 "Standard COM output SAL must survive in C++ and C vtables alongside native retval comments.");
             CollectionAssert.AreEqual(File.ReadAllBytes(Path.Combine(fixture.Path, "native.p.c")),
                 File.ReadAllBytes(Path.Combine(fixture.Path, "converted.p.c")), "Complete same-path RPC proxy bytes.");
-            StringAssert.Contains(File.ReadAllText(regbagConverted), "[in, unique][annotation(\"_In_opt_\")] LPCOLESTR subkey");
+            StringAssert.Contains(File.ReadAllText(regbagConverted), "[in, unique, annotation(\"_In_opt_\")] LPCOLESTR subkey");
             Assert.AreEqual(2, Regex.Matches(File.ReadAllText(regbagHeader), @"_In_opt_\s+LPCOLESTR subkey").Count);
 
             string source = Path.Combine(fixture.Path, "native.c");
@@ -434,7 +436,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                         .Single(method => reader.GetString(method.Name) == "Counted");
                     parameter = method.GetParameters().Select(reader.GetParameter)
                         .Single(parameter => reader.GetString(parameter.Name) == "buffer");
-                    Assert.AreEqual(ParameterAttributes.In | ParameterAttributes.Out | ParameterAttributes.Optional, parameter.Attributes);
+                    Assert.AreEqual(ParameterAttributes.In | ParameterAttributes.Out, parameter.Attributes);
                     method = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
                         .Single(method => reader.GetString(method.Name) == "Object");
                     parameter = method.GetParameters().Select(reader.GetParameter)

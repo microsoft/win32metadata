@@ -3715,10 +3715,10 @@ EXTERN_C const IID IID_IXFeedEnclosure;
 /* [custom][version][lcid][helpstring][uuid] */ 
 
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)
@@ -3744,43 +3744,43 @@ EXTERN_C const IID IID_IFeedsManager;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RootFolder( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsSubscribed( 
             /* [annotation][in] */ 
             _In_  BSTR feedUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *subscribed) = 0;
+            _Out_  VARIANT_BOOL *subscribed) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExistsFeed( 
             /* [annotation][in] */ 
             _In_  BSTR feedPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *exists) = 0;
+            _Out_  VARIANT_BOOL *exists) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetFeed( 
             /* [annotation][in] */ 
             _In_  BSTR feedPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetFeedByUrl( 
             /* [annotation][in] */ 
             _In_  BSTR feedUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExistsFolder( 
             /* [annotation][in] */ 
             _In_  BSTR folderPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *exists) = 0;
+            _Out_  VARIANT_BOOL *exists) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetFolder( 
             /* [annotation][in] */ 
             _In_  BSTR folderPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeleteFeed( 
             /* [annotation][in] */ 
@@ -3796,11 +3796,11 @@ EXTERN_C const IID IID_IFeedsManager;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_BackgroundSyncStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_BACKGROUNDSYNC_STATUS *status) = 0;
+            _Out_  FEEDS_BACKGROUNDSYNC_STATUS *status) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DefaultInterval( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *minutes) = 0;
+            _Out_  LONG *minutes) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_DefaultInterval( 
             /* [annotation][in] */ 
@@ -3812,11 +3812,11 @@ EXTERN_C const IID IID_IFeedsManager;
             /* [annotation][in] */ 
             _In_  BSTR feedXmlIn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *feedXmlOut) = 0;
+            _Out_  BSTR *feedXmlOut) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ItemCountLimit( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *itemCountLimit) = 0;
+            _Out_  LONG *itemCountLimit) = 0;
         
     };
     
@@ -3896,7 +3896,7 @@ EXTERN_C const IID IID_IFeedsManager;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RootFolder )( 
             __RPC__in IFeedsManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedsManager, IsSubscribed)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsSubscribed )( 
@@ -3904,7 +3904,7 @@ EXTERN_C const IID IID_IFeedsManager;
             /* [annotation][in] */ 
             _In_  BSTR feedUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *subscribed);
+            _Out_  VARIANT_BOOL *subscribed);
         
         DECLSPEC_XFGVIRT(IFeedsManager, ExistsFeed)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExistsFeed )( 
@@ -3912,7 +3912,7 @@ EXTERN_C const IID IID_IFeedsManager;
             /* [annotation][in] */ 
             _In_  BSTR feedPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *exists);
+            _Out_  VARIANT_BOOL *exists);
         
         DECLSPEC_XFGVIRT(IFeedsManager, GetFeed)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetFeed )( 
@@ -3920,7 +3920,7 @@ EXTERN_C const IID IID_IFeedsManager;
             /* [annotation][in] */ 
             _In_  BSTR feedPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedsManager, GetFeedByUrl)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetFeedByUrl )( 
@@ -3928,7 +3928,7 @@ EXTERN_C const IID IID_IFeedsManager;
             /* [annotation][in] */ 
             _In_  BSTR feedUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedsManager, ExistsFolder)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExistsFolder )( 
@@ -3936,7 +3936,7 @@ EXTERN_C const IID IID_IFeedsManager;
             /* [annotation][in] */ 
             _In_  BSTR folderPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *exists);
+            _Out_  VARIANT_BOOL *exists);
         
         DECLSPEC_XFGVIRT(IFeedsManager, GetFolder)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetFolder )( 
@@ -3944,7 +3944,7 @@ EXTERN_C const IID IID_IFeedsManager;
             /* [annotation][in] */ 
             _In_  BSTR folderPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedsManager, DeleteFeed)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteFeed )( 
@@ -3968,13 +3968,13 @@ EXTERN_C const IID IID_IFeedsManager;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BackgroundSyncStatus )( 
             __RPC__in IFeedsManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_BACKGROUNDSYNC_STATUS *status);
+            _Out_  FEEDS_BACKGROUNDSYNC_STATUS *status);
         
         DECLSPEC_XFGVIRT(IFeedsManager, get_DefaultInterval)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultInterval )( 
             __RPC__in IFeedsManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *minutes);
+            _Out_  LONG *minutes);
         
         DECLSPEC_XFGVIRT(IFeedsManager, put_DefaultInterval)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultInterval )( 
@@ -3992,13 +3992,13 @@ EXTERN_C const IID IID_IFeedsManager;
             /* [annotation][in] */ 
             _In_  BSTR feedXmlIn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *feedXmlOut);
+            _Out_  BSTR *feedXmlOut);
         
         DECLSPEC_XFGVIRT(IFeedsManager, get_ItemCountLimit)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ItemCountLimit )( 
             __RPC__in IFeedsManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *itemCountLimit);
+            _Out_  LONG *itemCountLimit);
         
         END_INTERFACE
     } IFeedsManagerVtbl;
@@ -4112,17 +4112,17 @@ EXTERN_C const IID IID_IFeedsEnum;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count) = 0;
+            _Out_  LONG *count) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [restricted][hidden][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **enumVar) = 0;
+            _Out_  IEnumVARIANT **enumVar) = 0;
         
     };
     
@@ -4202,7 +4202,7 @@ EXTERN_C const IID IID_IFeedsEnum;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IFeedsEnum * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count);
+            _Out_  LONG *count);
         
         DECLSPEC_XFGVIRT(IFeedsEnum, Item)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -4210,13 +4210,13 @@ EXTERN_C const IID IID_IFeedsEnum;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedsEnum, get__NewEnum)
         /* [restricted][hidden][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IFeedsEnum * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **enumVar);
+            _Out_  IEnumVARIANT **enumVar);
         
         END_INTERFACE
     } IFeedsEnumVtbl;
@@ -4291,11 +4291,11 @@ EXTERN_C const IID IID_IFeedFolder;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Feeds( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Subfolders( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateFeed( 
             /* [annotation][in] */ 
@@ -4303,43 +4303,43 @@ EXTERN_C const IID IID_IFeedFolder;
             /* [annotation][in] */ 
             _In_  BSTR feedUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateSubfolder( 
             /* [annotation][in] */ 
             _In_  BSTR folderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExistsFeed( 
             /* [annotation][in] */ 
             _In_  BSTR feedName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *exists) = 0;
+            _Out_  VARIANT_BOOL *exists) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetFeed( 
             /* [annotation][in] */ 
             _In_  BSTR feedName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExistsSubfolder( 
             /* [annotation][in] */ 
             _In_  BSTR folderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *exists) = 0;
+            _Out_  VARIANT_BOOL *exists) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetSubfolder( 
             /* [annotation][in] */ 
             _In_  BSTR folderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Delete( void) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *folderName) = 0;
+            _Out_  BSTR *folderName) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Rename( 
             /* [annotation][in] */ 
@@ -4347,7 +4347,7 @@ EXTERN_C const IID IID_IFeedFolder;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Path( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *folderPath) = 0;
+            _Out_  BSTR *folderPath) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Move( 
             /* [annotation][in] */ 
@@ -4355,19 +4355,19 @@ EXTERN_C const IID IID_IFeedFolder;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Parent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsRoot( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isRoot) = 0;
+            _Out_  VARIANT_BOOL *isRoot) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_TotalUnreadItemCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count) = 0;
+            _Out_  LONG *count) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_TotalItemCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count) = 0;
+            _Out_  LONG *count) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetWatcher( 
             /* [annotation][in] */ 
@@ -4375,7 +4375,7 @@ EXTERN_C const IID IID_IFeedFolder;
             /* [annotation][in] */ 
             _In_  FEEDS_EVENTS_MASK mask,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
     };
     
@@ -4455,13 +4455,13 @@ EXTERN_C const IID IID_IFeedFolder;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Feeds )( 
             __RPC__in IFeedFolder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedFolder, get_Subfolders)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Subfolders )( 
             __RPC__in IFeedFolder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedFolder, CreateFeed)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateFeed )( 
@@ -4471,7 +4471,7 @@ EXTERN_C const IID IID_IFeedFolder;
             /* [annotation][in] */ 
             _In_  BSTR feedUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedFolder, CreateSubfolder)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateSubfolder )( 
@@ -4479,7 +4479,7 @@ EXTERN_C const IID IID_IFeedFolder;
             /* [annotation][in] */ 
             _In_  BSTR folderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedFolder, ExistsFeed)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExistsFeed )( 
@@ -4487,7 +4487,7 @@ EXTERN_C const IID IID_IFeedFolder;
             /* [annotation][in] */ 
             _In_  BSTR feedName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *exists);
+            _Out_  VARIANT_BOOL *exists);
         
         DECLSPEC_XFGVIRT(IFeedFolder, GetFeed)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetFeed )( 
@@ -4495,7 +4495,7 @@ EXTERN_C const IID IID_IFeedFolder;
             /* [annotation][in] */ 
             _In_  BSTR feedName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedFolder, ExistsSubfolder)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExistsSubfolder )( 
@@ -4503,7 +4503,7 @@ EXTERN_C const IID IID_IFeedFolder;
             /* [annotation][in] */ 
             _In_  BSTR folderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *exists);
+            _Out_  VARIANT_BOOL *exists);
         
         DECLSPEC_XFGVIRT(IFeedFolder, GetSubfolder)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSubfolder )( 
@@ -4511,7 +4511,7 @@ EXTERN_C const IID IID_IFeedFolder;
             /* [annotation][in] */ 
             _In_  BSTR folderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedFolder, Delete)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -4521,7 +4521,7 @@ EXTERN_C const IID IID_IFeedFolder;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFeedFolder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *folderName);
+            _Out_  BSTR *folderName);
         
         DECLSPEC_XFGVIRT(IFeedFolder, Rename)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Rename )( 
@@ -4533,7 +4533,7 @@ EXTERN_C const IID IID_IFeedFolder;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IFeedFolder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *folderPath);
+            _Out_  BSTR *folderPath);
         
         DECLSPEC_XFGVIRT(IFeedFolder, Move)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Move )( 
@@ -4545,25 +4545,25 @@ EXTERN_C const IID IID_IFeedFolder;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Parent )( 
             __RPC__in IFeedFolder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedFolder, get_IsRoot)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsRoot )( 
             __RPC__in IFeedFolder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isRoot);
+            _Out_  VARIANT_BOOL *isRoot);
         
         DECLSPEC_XFGVIRT(IFeedFolder, get_TotalUnreadItemCount)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_TotalUnreadItemCount )( 
             __RPC__in IFeedFolder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count);
+            _Out_  LONG *count);
         
         DECLSPEC_XFGVIRT(IFeedFolder, get_TotalItemCount)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_TotalItemCount )( 
             __RPC__in IFeedFolder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count);
+            _Out_  LONG *count);
         
         DECLSPEC_XFGVIRT(IFeedFolder, GetWatcher)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetWatcher )( 
@@ -4573,7 +4573,7 @@ EXTERN_C const IID IID_IFeedFolder;
             /* [annotation][in] */ 
             _In_  FEEDS_EVENTS_MASK mask,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         END_INTERFACE
     } IFeedFolderVtbl;
@@ -5079,11 +5079,11 @@ EXTERN_C const IID IID_IFeed;
             /* [annotation][in] */ 
             _In_  FEEDS_XML_INCLUDE_FLAGS includeFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *xml) = 0;
+            _Out_  BSTR *xml) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Rename( 
             /* [annotation][in] */ 
@@ -5091,7 +5091,7 @@ EXTERN_C const IID IID_IFeed;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Url( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *feedUrl) = 0;
+            _Out_  BSTR *feedUrl) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Url( 
             /* [annotation][in] */ 
@@ -5099,11 +5099,11 @@ EXTERN_C const IID IID_IFeed;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LocalId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *feedGuid) = 0;
+            _Out_  BSTR *feedGuid) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Path( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path) = 0;
+            _Out_  BSTR *path) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Move( 
             /* [annotation][in] */ 
@@ -5111,11 +5111,11 @@ EXTERN_C const IID IID_IFeed;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Parent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LastWriteTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastWrite) = 0;
+            _Out_  DATE *lastWrite) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Delete( void) = 0;
         
@@ -5127,7 +5127,7 @@ EXTERN_C const IID IID_IFeed;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_SyncSetting( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_SYNC_SETTING *syncSetting) = 0;
+            _Out_  FEEDS_SYNC_SETTING *syncSetting) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_SyncSetting( 
             /* [annotation][in] */ 
@@ -5135,7 +5135,7 @@ EXTERN_C const IID IID_IFeed;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Interval( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *minutes) = 0;
+            _Out_  LONG *minutes) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Interval( 
             /* [annotation][in] */ 
@@ -5143,61 +5143,61 @@ EXTERN_C const IID IID_IFeed;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LastDownloadTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastDownload) = 0;
+            _Out_  DATE *lastDownload) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LocalEnclosurePath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path) = 0;
+            _Out_  BSTR *path) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Items( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetItem( 
             /* [annotation][in] */ 
             _In_  LONG itemId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Title( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *title) = 0;
+            _Out_  BSTR *title) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description) = 0;
+            _Out_  BSTR *description) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Link( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *homePage) = 0;
+            _Out_  BSTR *homePage) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Image( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *imageUrl) = 0;
+            _Out_  BSTR *imageUrl) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LastBuildDate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastBuildDate) = 0;
+            _Out_  DATE *lastBuildDate) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_PubDate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastPopulateDate) = 0;
+            _Out_  DATE *lastPopulateDate) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Ttl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *ttl) = 0;
+            _Out_  LONG *ttl) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Language( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *language) = 0;
+            _Out_  BSTR *language) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Copyright( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *copyright) = 0;
+            _Out_  BSTR *copyright) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_MaxItemCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count) = 0;
+            _Out_  LONG *count) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_MaxItemCount( 
             /* [annotation][in] */ 
@@ -5205,7 +5205,7 @@ EXTERN_C const IID IID_IFeed;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DownloadEnclosuresAutomatically( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *downloadEnclosuresAutomatically) = 0;
+            _Out_  VARIANT_BOOL *downloadEnclosuresAutomatically) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_DownloadEnclosuresAutomatically( 
             /* [annotation][in] */ 
@@ -5213,11 +5213,11 @@ EXTERN_C const IID IID_IFeed;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DownloadStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_DOWNLOAD_STATUS *status) = 0;
+            _Out_  FEEDS_DOWNLOAD_STATUS *status) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LastDownloadError( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_DOWNLOAD_ERROR *error) = 0;
+            _Out_  FEEDS_DOWNLOAD_ERROR *error) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Merge( 
             /* [annotation][in] */ 
@@ -5227,11 +5227,11 @@ EXTERN_C const IID IID_IFeed;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DownloadUrl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *feedUrl) = 0;
+            _Out_  BSTR *feedUrl) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsList( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isList) = 0;
+            _Out_  VARIANT_BOOL *isList) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE MarkAllItemsRead( void) = 0;
         
@@ -5241,15 +5241,15 @@ EXTERN_C const IID IID_IFeed;
             /* [annotation][in] */ 
             _In_  FEEDS_EVENTS_MASK mask,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UnreadItemCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count) = 0;
+            _Out_  LONG *count) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ItemCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count) = 0;
+            _Out_  LONG *count) = 0;
         
     };
     
@@ -5339,13 +5339,13 @@ EXTERN_C const IID IID_IFeed;
             /* [annotation][in] */ 
             _In_  FEEDS_XML_INCLUDE_FLAGS includeFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *xml);
+            _Out_  BSTR *xml);
         
         DECLSPEC_XFGVIRT(IFeed, get_Name)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFeed, Rename)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Rename )( 
@@ -5357,7 +5357,7 @@ EXTERN_C const IID IID_IFeed;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Url )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *feedUrl);
+            _Out_  BSTR *feedUrl);
         
         DECLSPEC_XFGVIRT(IFeed, put_Url)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Url )( 
@@ -5369,13 +5369,13 @@ EXTERN_C const IID IID_IFeed;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalId )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *feedGuid);
+            _Out_  BSTR *feedGuid);
         
         DECLSPEC_XFGVIRT(IFeed, get_Path)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path);
+            _Out_  BSTR *path);
         
         DECLSPEC_XFGVIRT(IFeed, Move)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Move )( 
@@ -5387,13 +5387,13 @@ EXTERN_C const IID IID_IFeed;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Parent )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeed, get_LastWriteTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastWriteTime )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastWrite);
+            _Out_  DATE *lastWrite);
         
         DECLSPEC_XFGVIRT(IFeed, Delete)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -5415,7 +5415,7 @@ EXTERN_C const IID IID_IFeed;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SyncSetting )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_SYNC_SETTING *syncSetting);
+            _Out_  FEEDS_SYNC_SETTING *syncSetting);
         
         DECLSPEC_XFGVIRT(IFeed, put_SyncSetting)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_SyncSetting )( 
@@ -5427,7 +5427,7 @@ EXTERN_C const IID IID_IFeed;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Interval )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *minutes);
+            _Out_  LONG *minutes);
         
         DECLSPEC_XFGVIRT(IFeed, put_Interval)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Interval )( 
@@ -5439,19 +5439,19 @@ EXTERN_C const IID IID_IFeed;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDownloadTime )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastDownload);
+            _Out_  DATE *lastDownload);
         
         DECLSPEC_XFGVIRT(IFeed, get_LocalEnclosurePath)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalEnclosurePath )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path);
+            _Out_  BSTR *path);
         
         DECLSPEC_XFGVIRT(IFeed, get_Items)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Items )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeed, GetItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetItem )( 
@@ -5459,67 +5459,67 @@ EXTERN_C const IID IID_IFeed;
             /* [annotation][in] */ 
             _In_  LONG itemId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeed, get_Title)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *title);
+            _Out_  BSTR *title);
         
         DECLSPEC_XFGVIRT(IFeed, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFeed, get_Link)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Link )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *homePage);
+            _Out_  BSTR *homePage);
         
         DECLSPEC_XFGVIRT(IFeed, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *imageUrl);
+            _Out_  BSTR *imageUrl);
         
         DECLSPEC_XFGVIRT(IFeed, get_LastBuildDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastBuildDate )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastBuildDate);
+            _Out_  DATE *lastBuildDate);
         
         DECLSPEC_XFGVIRT(IFeed, get_PubDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PubDate )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastPopulateDate);
+            _Out_  DATE *lastPopulateDate);
         
         DECLSPEC_XFGVIRT(IFeed, get_Ttl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Ttl )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *ttl);
+            _Out_  LONG *ttl);
         
         DECLSPEC_XFGVIRT(IFeed, get_Language)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Language )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *language);
+            _Out_  BSTR *language);
         
         DECLSPEC_XFGVIRT(IFeed, get_Copyright)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Copyright )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *copyright);
+            _Out_  BSTR *copyright);
         
         DECLSPEC_XFGVIRT(IFeed, get_MaxItemCount)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MaxItemCount )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count);
+            _Out_  LONG *count);
         
         DECLSPEC_XFGVIRT(IFeed, put_MaxItemCount)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_MaxItemCount )( 
@@ -5531,7 +5531,7 @@ EXTERN_C const IID IID_IFeed;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadEnclosuresAutomatically )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *downloadEnclosuresAutomatically);
+            _Out_  VARIANT_BOOL *downloadEnclosuresAutomatically);
         
         DECLSPEC_XFGVIRT(IFeed, put_DownloadEnclosuresAutomatically)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_DownloadEnclosuresAutomatically )( 
@@ -5543,13 +5543,13 @@ EXTERN_C const IID IID_IFeed;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadStatus )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_DOWNLOAD_STATUS *status);
+            _Out_  FEEDS_DOWNLOAD_STATUS *status);
         
         DECLSPEC_XFGVIRT(IFeed, get_LastDownloadError)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDownloadError )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_DOWNLOAD_ERROR *error);
+            _Out_  FEEDS_DOWNLOAD_ERROR *error);
         
         DECLSPEC_XFGVIRT(IFeed, Merge)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Merge )( 
@@ -5563,13 +5563,13 @@ EXTERN_C const IID IID_IFeed;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadUrl )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *feedUrl);
+            _Out_  BSTR *feedUrl);
         
         DECLSPEC_XFGVIRT(IFeed, get_IsList)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsList )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isList);
+            _Out_  VARIANT_BOOL *isList);
         
         DECLSPEC_XFGVIRT(IFeed, MarkAllItemsRead)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *MarkAllItemsRead )( 
@@ -5583,19 +5583,19 @@ EXTERN_C const IID IID_IFeed;
             /* [annotation][in] */ 
             _In_  FEEDS_EVENTS_MASK mask,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeed, get_UnreadItemCount)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UnreadItemCount )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count);
+            _Out_  LONG *count);
         
         DECLSPEC_XFGVIRT(IFeed, get_ItemCount)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ItemCount )( 
             __RPC__in IFeed * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count);
+            _Out_  LONG *count);
         
         END_INTERFACE
     } IFeedVtbl;
@@ -5795,19 +5795,19 @@ EXTERN_C const IID IID_IFeed2;
             /* [annotation][in] */ 
             _In_  LONG itemEffectiveId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LastItemDownloadTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastItemDownloadTime) = 0;
+            _Out_  DATE *lastItemDownloadTime) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Username( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *username) = 0;
+            _Out_  BSTR *username) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Password( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *password) = 0;
+            _Out_  BSTR *password) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetCredentials( 
             /* [annotation][in] */ 
@@ -5905,13 +5905,13 @@ EXTERN_C const IID IID_IFeed2;
             /* [annotation][in] */ 
             _In_  FEEDS_XML_INCLUDE_FLAGS includeFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *xml);
+            _Out_  BSTR *xml);
         
         DECLSPEC_XFGVIRT(IFeed, get_Name)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFeed, Rename)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Rename )( 
@@ -5923,7 +5923,7 @@ EXTERN_C const IID IID_IFeed2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Url )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *feedUrl);
+            _Out_  BSTR *feedUrl);
         
         DECLSPEC_XFGVIRT(IFeed, put_Url)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Url )( 
@@ -5935,13 +5935,13 @@ EXTERN_C const IID IID_IFeed2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalId )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *feedGuid);
+            _Out_  BSTR *feedGuid);
         
         DECLSPEC_XFGVIRT(IFeed, get_Path)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path);
+            _Out_  BSTR *path);
         
         DECLSPEC_XFGVIRT(IFeed, Move)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Move )( 
@@ -5953,13 +5953,13 @@ EXTERN_C const IID IID_IFeed2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Parent )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeed, get_LastWriteTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastWriteTime )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastWrite);
+            _Out_  DATE *lastWrite);
         
         DECLSPEC_XFGVIRT(IFeed, Delete)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -5981,7 +5981,7 @@ EXTERN_C const IID IID_IFeed2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SyncSetting )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_SYNC_SETTING *syncSetting);
+            _Out_  FEEDS_SYNC_SETTING *syncSetting);
         
         DECLSPEC_XFGVIRT(IFeed, put_SyncSetting)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_SyncSetting )( 
@@ -5993,7 +5993,7 @@ EXTERN_C const IID IID_IFeed2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Interval )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *minutes);
+            _Out_  LONG *minutes);
         
         DECLSPEC_XFGVIRT(IFeed, put_Interval)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Interval )( 
@@ -6005,19 +6005,19 @@ EXTERN_C const IID IID_IFeed2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDownloadTime )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastDownload);
+            _Out_  DATE *lastDownload);
         
         DECLSPEC_XFGVIRT(IFeed, get_LocalEnclosurePath)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalEnclosurePath )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path);
+            _Out_  BSTR *path);
         
         DECLSPEC_XFGVIRT(IFeed, get_Items)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Items )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeed, GetItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetItem )( 
@@ -6025,67 +6025,67 @@ EXTERN_C const IID IID_IFeed2;
             /* [annotation][in] */ 
             _In_  LONG itemId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeed, get_Title)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *title);
+            _Out_  BSTR *title);
         
         DECLSPEC_XFGVIRT(IFeed, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFeed, get_Link)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Link )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *homePage);
+            _Out_  BSTR *homePage);
         
         DECLSPEC_XFGVIRT(IFeed, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *imageUrl);
+            _Out_  BSTR *imageUrl);
         
         DECLSPEC_XFGVIRT(IFeed, get_LastBuildDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastBuildDate )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastBuildDate);
+            _Out_  DATE *lastBuildDate);
         
         DECLSPEC_XFGVIRT(IFeed, get_PubDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PubDate )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastPopulateDate);
+            _Out_  DATE *lastPopulateDate);
         
         DECLSPEC_XFGVIRT(IFeed, get_Ttl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Ttl )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *ttl);
+            _Out_  LONG *ttl);
         
         DECLSPEC_XFGVIRT(IFeed, get_Language)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Language )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *language);
+            _Out_  BSTR *language);
         
         DECLSPEC_XFGVIRT(IFeed, get_Copyright)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Copyright )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *copyright);
+            _Out_  BSTR *copyright);
         
         DECLSPEC_XFGVIRT(IFeed, get_MaxItemCount)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MaxItemCount )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count);
+            _Out_  LONG *count);
         
         DECLSPEC_XFGVIRT(IFeed, put_MaxItemCount)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_MaxItemCount )( 
@@ -6097,7 +6097,7 @@ EXTERN_C const IID IID_IFeed2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadEnclosuresAutomatically )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *downloadEnclosuresAutomatically);
+            _Out_  VARIANT_BOOL *downloadEnclosuresAutomatically);
         
         DECLSPEC_XFGVIRT(IFeed, put_DownloadEnclosuresAutomatically)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_DownloadEnclosuresAutomatically )( 
@@ -6109,13 +6109,13 @@ EXTERN_C const IID IID_IFeed2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadStatus )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_DOWNLOAD_STATUS *status);
+            _Out_  FEEDS_DOWNLOAD_STATUS *status);
         
         DECLSPEC_XFGVIRT(IFeed, get_LastDownloadError)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDownloadError )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_DOWNLOAD_ERROR *error);
+            _Out_  FEEDS_DOWNLOAD_ERROR *error);
         
         DECLSPEC_XFGVIRT(IFeed, Merge)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Merge )( 
@@ -6129,13 +6129,13 @@ EXTERN_C const IID IID_IFeed2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadUrl )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *feedUrl);
+            _Out_  BSTR *feedUrl);
         
         DECLSPEC_XFGVIRT(IFeed, get_IsList)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsList )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isList);
+            _Out_  VARIANT_BOOL *isList);
         
         DECLSPEC_XFGVIRT(IFeed, MarkAllItemsRead)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *MarkAllItemsRead )( 
@@ -6149,19 +6149,19 @@ EXTERN_C const IID IID_IFeed2;
             /* [annotation][in] */ 
             _In_  FEEDS_EVENTS_MASK mask,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeed, get_UnreadItemCount)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UnreadItemCount )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count);
+            _Out_  LONG *count);
         
         DECLSPEC_XFGVIRT(IFeed, get_ItemCount)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ItemCount )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count);
+            _Out_  LONG *count);
         
         DECLSPEC_XFGVIRT(IFeed2, GetItemByEffectiveId)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetItemByEffectiveId )( 
@@ -6169,25 +6169,25 @@ EXTERN_C const IID IID_IFeed2;
             /* [annotation][in] */ 
             _In_  LONG itemEffectiveId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeed2, get_LastItemDownloadTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastItemDownloadTime )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastItemDownloadTime);
+            _Out_  DATE *lastItemDownloadTime);
         
         DECLSPEC_XFGVIRT(IFeed2, get_Username)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Username )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *username);
+            _Out_  BSTR *username);
         
         DECLSPEC_XFGVIRT(IFeed2, get_Password)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Password )( 
             __RPC__in IFeed2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *password);
+            _Out_  BSTR *password);
         
         DECLSPEC_XFGVIRT(IFeed2, SetCredentials)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetCredentials )( 
@@ -6670,43 +6670,43 @@ EXTERN_C const IID IID_IFeedItem;
             /* [annotation][in] */ 
             _In_  FEEDS_XML_INCLUDE_FLAGS includeFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *xml) = 0;
+            _Out_  BSTR *xml) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Title( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *title) = 0;
+            _Out_  BSTR *title) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Link( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *linkUrl) = 0;
+            _Out_  BSTR *linkUrl) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Guid( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *itemGuid) = 0;
+            _Out_  BSTR *itemGuid) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description) = 0;
+            _Out_  BSTR *description) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_PubDate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pubDate) = 0;
+            _Out_  DATE *pubDate) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Comments( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *comments) = 0;
+            _Out_  BSTR *comments) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Author( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *author) = 0;
+            _Out_  BSTR *author) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Enclosure( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsRead( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isRead) = 0;
+            _Out_  VARIANT_BOOL *isRead) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_IsRead( 
             /* [annotation][in] */ 
@@ -6714,25 +6714,25 @@ EXTERN_C const IID IID_IFeedItem;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LocalId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *itemId) = 0;
+            _Out_  LONG *itemId) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Parent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Delete( void) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DownloadUrl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *itemUrl) = 0;
+            _Out_  BSTR *itemUrl) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LastDownloadTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastDownload) = 0;
+            _Out_  DATE *lastDownload) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Modified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *modified) = 0;
+            _Out_  DATE *modified) = 0;
         
     };
     
@@ -6814,61 +6814,61 @@ EXTERN_C const IID IID_IFeedItem;
             /* [annotation][in] */ 
             _In_  FEEDS_XML_INCLUDE_FLAGS includeFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *xml);
+            _Out_  BSTR *xml);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Title)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *title);
+            _Out_  BSTR *title);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Link)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Link )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *linkUrl);
+            _Out_  BSTR *linkUrl);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Guid)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Guid )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *itemGuid);
+            _Out_  BSTR *itemGuid);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_PubDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PubDate )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pubDate);
+            _Out_  DATE *pubDate);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Comments)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Comments )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *comments);
+            _Out_  BSTR *comments);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Author)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Author )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *author);
+            _Out_  BSTR *author);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Enclosure)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Enclosure )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_IsRead)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsRead )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isRead);
+            _Out_  VARIANT_BOOL *isRead);
         
         DECLSPEC_XFGVIRT(IFeedItem, put_IsRead)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsRead )( 
@@ -6880,13 +6880,13 @@ EXTERN_C const IID IID_IFeedItem;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalId )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *itemId);
+            _Out_  LONG *itemId);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Parent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Parent )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedItem, Delete)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -6896,19 +6896,19 @@ EXTERN_C const IID IID_IFeedItem;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadUrl )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *itemUrl);
+            _Out_  BSTR *itemUrl);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_LastDownloadTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDownloadTime )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastDownload);
+            _Out_  DATE *lastDownload);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Modified)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Modified )( 
             __RPC__in IFeedItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *modified);
+            _Out_  DATE *modified);
         
         END_INTERFACE
     } IFeedItemVtbl;
@@ -7025,7 +7025,7 @@ EXTERN_C const IID IID_IFeedItem2;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_EffectiveId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *effectiveId) = 0;
+            _Out_  LONG *effectiveId) = 0;
         
     };
     
@@ -7107,61 +7107,61 @@ EXTERN_C const IID IID_IFeedItem2;
             /* [annotation][in] */ 
             _In_  FEEDS_XML_INCLUDE_FLAGS includeFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *xml);
+            _Out_  BSTR *xml);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Title)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *title);
+            _Out_  BSTR *title);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Link)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Link )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *linkUrl);
+            _Out_  BSTR *linkUrl);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Guid)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Guid )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *itemGuid);
+            _Out_  BSTR *itemGuid);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_PubDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PubDate )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pubDate);
+            _Out_  DATE *pubDate);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Comments)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Comments )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *comments);
+            _Out_  BSTR *comments);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Author)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Author )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *author);
+            _Out_  BSTR *author);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Enclosure)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Enclosure )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_IsRead)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsRead )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isRead);
+            _Out_  VARIANT_BOOL *isRead);
         
         DECLSPEC_XFGVIRT(IFeedItem, put_IsRead)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsRead )( 
@@ -7173,13 +7173,13 @@ EXTERN_C const IID IID_IFeedItem2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalId )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *itemId);
+            _Out_  LONG *itemId);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Parent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Parent )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedItem, Delete)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -7189,25 +7189,25 @@ EXTERN_C const IID IID_IFeedItem2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadUrl )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *itemUrl);
+            _Out_  BSTR *itemUrl);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_LastDownloadTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDownloadTime )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *lastDownload);
+            _Out_  DATE *lastDownload);
         
         DECLSPEC_XFGVIRT(IFeedItem, get_Modified)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Modified )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *modified);
+            _Out_  DATE *modified);
         
         DECLSPEC_XFGVIRT(IFeedItem2, get_EffectiveId)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EffectiveId )( 
             __RPC__in IFeedItem2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *effectiveId);
+            _Out_  LONG *effectiveId);
         
         END_INTERFACE
     } IFeedItem2Vtbl;
@@ -7328,15 +7328,15 @@ EXTERN_C const IID IID_IFeedEnclosure;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Url( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *enclosureUrl) = 0;
+            _Out_  BSTR *enclosureUrl) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mimeType) = 0;
+            _Out_  BSTR *mimeType) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *length) = 0;
+            _Out_  LONG *length) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AsyncDownload( void) = 0;
         
@@ -7344,27 +7344,27 @@ EXTERN_C const IID IID_IFeedEnclosure;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DownloadStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_DOWNLOAD_STATUS *status) = 0;
+            _Out_  FEEDS_DOWNLOAD_STATUS *status) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LastDownloadError( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_DOWNLOAD_ERROR *error) = 0;
+            _Out_  FEEDS_DOWNLOAD_ERROR *error) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LocalPath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *localPath) = 0;
+            _Out_  BSTR *localPath) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Parent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp) = 0;
+            _Out_  IDispatch **disp) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DownloadUrl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *enclosureUrl) = 0;
+            _Out_  BSTR *enclosureUrl) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DownloadMimeType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mimeType) = 0;
+            _Out_  BSTR *mimeType) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RemoveFile( void) = 0;
         
@@ -7456,19 +7456,19 @@ EXTERN_C const IID IID_IFeedEnclosure;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Url )( 
             __RPC__in IFeedEnclosure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *enclosureUrl);
+            _Out_  BSTR *enclosureUrl);
         
         DECLSPEC_XFGVIRT(IFeedEnclosure, get_Type)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IFeedEnclosure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mimeType);
+            _Out_  BSTR *mimeType);
         
         DECLSPEC_XFGVIRT(IFeedEnclosure, get_Length)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Length )( 
             __RPC__in IFeedEnclosure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *length);
+            _Out_  LONG *length);
         
         DECLSPEC_XFGVIRT(IFeedEnclosure, AsyncDownload)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AsyncDownload )( 
@@ -7482,37 +7482,37 @@ EXTERN_C const IID IID_IFeedEnclosure;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadStatus )( 
             __RPC__in IFeedEnclosure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_DOWNLOAD_STATUS *status);
+            _Out_  FEEDS_DOWNLOAD_STATUS *status);
         
         DECLSPEC_XFGVIRT(IFeedEnclosure, get_LastDownloadError)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDownloadError )( 
             __RPC__in IFeedEnclosure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FEEDS_DOWNLOAD_ERROR *error);
+            _Out_  FEEDS_DOWNLOAD_ERROR *error);
         
         DECLSPEC_XFGVIRT(IFeedEnclosure, get_LocalPath)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalPath )( 
             __RPC__in IFeedEnclosure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *localPath);
+            _Out_  BSTR *localPath);
         
         DECLSPEC_XFGVIRT(IFeedEnclosure, get_Parent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Parent )( 
             __RPC__in IFeedEnclosure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **disp);
+            _Out_  IDispatch **disp);
         
         DECLSPEC_XFGVIRT(IFeedEnclosure, get_DownloadUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadUrl )( 
             __RPC__in IFeedEnclosure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *enclosureUrl);
+            _Out_  BSTR *enclosureUrl);
         
         DECLSPEC_XFGVIRT(IFeedEnclosure, get_DownloadMimeType)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadMimeType )( 
             __RPC__in IFeedEnclosure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mimeType);
+            _Out_  BSTR *mimeType);
         
         DECLSPEC_XFGVIRT(IFeedEnclosure, RemoveFile)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RemoveFile )( 

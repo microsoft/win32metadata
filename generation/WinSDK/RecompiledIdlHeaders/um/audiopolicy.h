@@ -155,19 +155,22 @@ EXTERN_C const IID IID_IAudioSessionEvents;
         virtual HRESULT STDMETHODCALLTYPE OnDisplayNameChanged( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR NewDisplayName,
-            /* [in] */ LPCGUID EventContext) = 0;
+            /* [annotation][in] */ 
+            _In_  LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE OnIconPathChanged( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR NewIconPath,
-            /* [in] */ LPCGUID EventContext) = 0;
+            /* [annotation][in] */ 
+            _In_  LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE OnSimpleVolumeChanged( 
             /* [annotation][in] */ 
             _In_  float NewVolume,
             /* [annotation][in] */ 
             _In_  BOOL NewMute,
-            /* [in] */ LPCGUID EventContext) = 0;
+            /* [annotation][in] */ 
+            _In_  LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE OnChannelVolumeChanged( 
             /* [annotation][in] */ 
@@ -176,12 +179,14 @@ EXTERN_C const IID IID_IAudioSessionEvents;
             _In_reads_(ChannelCount)  float NewChannelVolumeArray[  ],
             /* [annotation][in] */ 
             _In_  DWORD ChangedChannel,
-            /* [in] */ LPCGUID EventContext) = 0;
+            /* [annotation][in] */ 
+            _In_  LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE OnGroupingParamChanged( 
             /* [annotation][in] */ 
             _In_  LPCGUID NewGroupingParam,
-            /* [in] */ LPCGUID EventContext) = 0;
+            /* [annotation][in] */ 
+            _In_  LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE OnStateChanged( 
             /* [annotation][in] */ 
@@ -221,14 +226,16 @@ EXTERN_C const IID IID_IAudioSessionEvents;
             IAudioSessionEvents * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR NewDisplayName,
-            /* [in] */ LPCGUID EventContext);
+            /* [annotation][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IAudioSessionEvents, OnIconPathChanged)
         HRESULT ( STDMETHODCALLTYPE *OnIconPathChanged )( 
             IAudioSessionEvents * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR NewIconPath,
-            /* [in] */ LPCGUID EventContext);
+            /* [annotation][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IAudioSessionEvents, OnSimpleVolumeChanged)
         HRESULT ( STDMETHODCALLTYPE *OnSimpleVolumeChanged )( 
@@ -237,7 +244,8 @@ EXTERN_C const IID IID_IAudioSessionEvents;
             _In_  float NewVolume,
             /* [annotation][in] */ 
             _In_  BOOL NewMute,
-            /* [in] */ LPCGUID EventContext);
+            /* [annotation][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IAudioSessionEvents, OnChannelVolumeChanged)
         HRESULT ( STDMETHODCALLTYPE *OnChannelVolumeChanged )( 
@@ -248,14 +256,16 @@ EXTERN_C const IID IID_IAudioSessionEvents;
             _In_reads_(ChannelCount)  float NewChannelVolumeArray[  ],
             /* [annotation][in] */ 
             _In_  DWORD ChangedChannel,
-            /* [in] */ LPCGUID EventContext);
+            /* [annotation][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IAudioSessionEvents, OnGroupingParamChanged)
         HRESULT ( STDMETHODCALLTYPE *OnGroupingParamChanged )( 
             IAudioSessionEvents * This,
             /* [annotation][in] */ 
             _In_  LPCGUID NewGroupingParam,
-            /* [in] */ LPCGUID EventContext);
+            /* [annotation][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IAudioSessionEvents, OnStateChanged)
         HRESULT ( STDMETHODCALLTYPE *OnStateChanged )( 
@@ -350,7 +360,8 @@ EXTERN_C const IID IID_IAudioSessionControl;
         virtual HRESULT STDMETHODCALLTYPE SetDisplayName( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR Value,
-            /* [unique][in] */ LPCGUID EventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetIconPath( 
             /* [annotation][string][out] */ 
@@ -359,7 +370,8 @@ EXTERN_C const IID IID_IAudioSessionControl;
         virtual HRESULT STDMETHODCALLTYPE SetIconPath( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR Value,
-            /* [unique][in] */ LPCGUID EventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetGroupingParam( 
             /* [annotation][out] */ 
@@ -368,7 +380,8 @@ EXTERN_C const IID IID_IAudioSessionControl;
         virtual HRESULT STDMETHODCALLTYPE SetGroupingParam( 
             /* [annotation][in] */ 
             _In_  LPCGUID Override,
-            /* [unique][in] */ LPCGUID EventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RegisterAudioSessionNotification( 
             /* [annotation][in] */ 
@@ -420,7 +433,8 @@ EXTERN_C const IID IID_IAudioSessionControl;
             IAudioSessionControl * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR Value,
-            /* [unique][in] */ LPCGUID EventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IAudioSessionControl, GetIconPath)
         HRESULT ( STDMETHODCALLTYPE *GetIconPath )( 
@@ -433,7 +447,8 @@ EXTERN_C const IID IID_IAudioSessionControl;
             IAudioSessionControl * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR Value,
-            /* [unique][in] */ LPCGUID EventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IAudioSessionControl, GetGroupingParam)
         HRESULT ( STDMETHODCALLTYPE *GetGroupingParam )( 
@@ -446,7 +461,8 @@ EXTERN_C const IID IID_IAudioSessionControl;
             IAudioSessionControl * This,
             /* [annotation][in] */ 
             _In_  LPCGUID Override,
-            /* [unique][in] */ LPCGUID EventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IAudioSessionControl, RegisterAudioSessionNotification)
         HRESULT ( STDMETHODCALLTYPE *RegisterAudioSessionNotification )( 
@@ -608,7 +624,8 @@ EXTERN_C const IID IID_IAudioSessionControl2;
             IAudioSessionControl2 * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR Value,
-            /* [unique][in] */ LPCGUID EventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IAudioSessionControl, GetIconPath)
         HRESULT ( STDMETHODCALLTYPE *GetIconPath )( 
@@ -621,7 +638,8 @@ EXTERN_C const IID IID_IAudioSessionControl2;
             IAudioSessionControl2 * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR Value,
-            /* [unique][in] */ LPCGUID EventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IAudioSessionControl, GetGroupingParam)
         HRESULT ( STDMETHODCALLTYPE *GetGroupingParam )( 
@@ -634,7 +652,8 @@ EXTERN_C const IID IID_IAudioSessionControl2;
             IAudioSessionControl2 * This,
             /* [annotation][in] */ 
             _In_  LPCGUID Override,
-            /* [unique][in] */ LPCGUID EventContext);
+            /* [annotation][unique][in] */ 
+            _In_  LPCGUID EventContext);
         
         DECLSPEC_XFGVIRT(IAudioSessionControl, RegisterAudioSessionNotification)
         HRESULT ( STDMETHODCALLTYPE *RegisterAudioSessionNotification )( 
@@ -1181,7 +1200,7 @@ EXTERN_C const IID IID_IAudioSessionManager2;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetSessionEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAudioSessionEnumerator **SessionEnum) = 0;
+            _Out_  IAudioSessionEnumerator **SessionEnum) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RegisterSessionNotification( 
             IAudioSessionNotification *SessionNotification) = 0;
@@ -1190,7 +1209,8 @@ EXTERN_C const IID IID_IAudioSessionManager2;
             IAudioSessionNotification *SessionNotification) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RegisterDuckNotification( 
-            /* [string][in] */ LPCWSTR sessionID,
+            /* [annotation][string][in] */ 
+            _In_  LPCWSTR sessionID,
             /* [annotation][in] */ 
             _In_  IAudioVolumeDuckNotification *duckNotification) = 0;
         
@@ -1247,7 +1267,7 @@ EXTERN_C const IID IID_IAudioSessionManager2;
         HRESULT ( STDMETHODCALLTYPE *GetSessionEnumerator )( 
             IAudioSessionManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAudioSessionEnumerator **SessionEnum);
+            _Out_  IAudioSessionEnumerator **SessionEnum);
         
         DECLSPEC_XFGVIRT(IAudioSessionManager2, RegisterSessionNotification)
         HRESULT ( STDMETHODCALLTYPE *RegisterSessionNotification )( 
@@ -1262,7 +1282,8 @@ EXTERN_C const IID IID_IAudioSessionManager2;
         DECLSPEC_XFGVIRT(IAudioSessionManager2, RegisterDuckNotification)
         HRESULT ( STDMETHODCALLTYPE *RegisterDuckNotification )( 
             IAudioSessionManager2 * This,
-            /* [string][in] */ LPCWSTR sessionID,
+            /* [annotation][string][in] */ 
+            _In_  LPCWSTR sessionID,
             /* [annotation][in] */ 
             _In_  IAudioVolumeDuckNotification *duckNotification);
         

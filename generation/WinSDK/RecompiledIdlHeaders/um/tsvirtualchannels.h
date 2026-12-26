@@ -1405,11 +1405,11 @@ EXTERN_C const IID IID_IWTSWindowInfoService;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetRdpClientProcessId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *processId) = 0;
+            _Out_  unsigned long *processId) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetRdpSessionType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RdpSessionType *sessionType) = 0;
+            _Out_  RdpSessionType *sessionType) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SubscribeWindowChanged( 
             /* [annotation][in] */ 
@@ -1460,13 +1460,13 @@ EXTERN_C const IID IID_IWTSWindowInfoService;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetRdpClientProcessId )( 
             __RPC__in IWTSWindowInfoService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *processId);
+            _Out_  unsigned long *processId);
         
         DECLSPEC_XFGVIRT(IWTSWindowInfoService, GetRdpSessionType)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetRdpSessionType )( 
             __RPC__in IWTSWindowInfoService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RdpSessionType *sessionType);
+            _Out_  RdpSessionType *sessionType);
         
         DECLSPEC_XFGVIRT(IWTSWindowInfoService, SubscribeWindowChanged)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SubscribeWindowChanged )( 

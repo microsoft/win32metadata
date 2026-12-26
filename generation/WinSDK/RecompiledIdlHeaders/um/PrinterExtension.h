@@ -614,10 +614,10 @@ extern "C"{
 //  Copyright (c) Microsoft Corporation. All rights reserved.
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)
@@ -662,15 +662,15 @@ EXTERN_C const IID IID_IPrintSchemaElement;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_XmlNode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode) = 0;
+            _Out_  IUnknown **ppXmlNode) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_NamespaceUri( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri) = 0;
+            _Out_  BSTR *pbstrNamespaceUri) = 0;
         
     };
     
@@ -750,19 +750,19 @@ EXTERN_C const IID IID_IPrintSchemaElement;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XmlNode )( 
             __RPC__in IPrintSchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IPrintSchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_NamespaceUri)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceUri )( 
             __RPC__in IPrintSchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri);
+            _Out_  BSTR *pbstrNamespaceUri);
         
         END_INTERFACE
     } IPrintSchemaElementVtbl;
@@ -837,7 +837,7 @@ EXTERN_C const IID IID_IPrintSchemaDisplayableElement;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_DisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDisplayName) = 0;
+            _Out_  BSTR *pbstrDisplayName) = 0;
         
     };
     
@@ -917,25 +917,25 @@ EXTERN_C const IID IID_IPrintSchemaDisplayableElement;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XmlNode )( 
             __RPC__in IPrintSchemaDisplayableElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IPrintSchemaDisplayableElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_NamespaceUri)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceUri )( 
             __RPC__in IPrintSchemaDisplayableElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri);
+            _Out_  BSTR *pbstrNamespaceUri);
         
         DECLSPEC_XFGVIRT(IPrintSchemaDisplayableElement, get_DisplayName)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IPrintSchemaDisplayableElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDisplayName);
+            _Out_  BSTR *pbstrDisplayName);
         
         END_INTERFACE
     } IPrintSchemaDisplayableElementVtbl;
@@ -1031,11 +1031,11 @@ EXTERN_C const IID IID_IPrintSchemaOption;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Selected( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbIsSelected) = 0;
+            _Out_  BOOL *pbIsSelected) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Constrained( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PrintSchemaConstrainedSetting *pSetting) = 0;
+            _Out_  PrintSchemaConstrainedSetting *pSetting) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetPropertyValue( 
             /* [annotation][in] */ 
@@ -1043,7 +1043,7 @@ EXTERN_C const IID IID_IPrintSchemaOption;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlValueNode) = 0;
+            _Out_  IUnknown **ppXmlValueNode) = 0;
         
     };
     
@@ -1123,37 +1123,37 @@ EXTERN_C const IID IID_IPrintSchemaOption;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XmlNode )( 
             __RPC__in IPrintSchemaOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IPrintSchemaOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_NamespaceUri)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceUri )( 
             __RPC__in IPrintSchemaOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri);
+            _Out_  BSTR *pbstrNamespaceUri);
         
         DECLSPEC_XFGVIRT(IPrintSchemaDisplayableElement, get_DisplayName)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IPrintSchemaOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDisplayName);
+            _Out_  BSTR *pbstrDisplayName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaOption, get_Selected)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Selected )( 
             __RPC__in IPrintSchemaOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbIsSelected);
+            _Out_  BOOL *pbIsSelected);
         
         DECLSPEC_XFGVIRT(IPrintSchemaOption, get_Constrained)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Constrained )( 
             __RPC__in IPrintSchemaOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PrintSchemaConstrainedSetting *pSetting);
+            _Out_  PrintSchemaConstrainedSetting *pSetting);
         
         DECLSPEC_XFGVIRT(IPrintSchemaOption, GetPropertyValue)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetPropertyValue )( 
@@ -1163,7 +1163,7 @@ EXTERN_C const IID IID_IPrintSchemaOption;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlValueNode);
+            _Out_  IUnknown **ppXmlValueNode);
         
         END_INTERFACE
     } IPrintSchemaOptionVtbl;
@@ -1252,11 +1252,11 @@ EXTERN_C const IID IID_IPrintSchemaPageMediaSizeOption;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_WidthInMicrons( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulWidth) = 0;
+            _Out_  ULONG *pulWidth) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_HeightInMicrons( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulHeight) = 0;
+            _Out_  ULONG *pulHeight) = 0;
         
     };
     
@@ -1336,37 +1336,37 @@ EXTERN_C const IID IID_IPrintSchemaPageMediaSizeOption;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XmlNode )( 
             __RPC__in IPrintSchemaPageMediaSizeOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IPrintSchemaPageMediaSizeOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_NamespaceUri)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceUri )( 
             __RPC__in IPrintSchemaPageMediaSizeOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri);
+            _Out_  BSTR *pbstrNamespaceUri);
         
         DECLSPEC_XFGVIRT(IPrintSchemaDisplayableElement, get_DisplayName)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IPrintSchemaPageMediaSizeOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDisplayName);
+            _Out_  BSTR *pbstrDisplayName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaOption, get_Selected)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Selected )( 
             __RPC__in IPrintSchemaPageMediaSizeOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbIsSelected);
+            _Out_  BOOL *pbIsSelected);
         
         DECLSPEC_XFGVIRT(IPrintSchemaOption, get_Constrained)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Constrained )( 
             __RPC__in IPrintSchemaPageMediaSizeOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PrintSchemaConstrainedSetting *pSetting);
+            _Out_  PrintSchemaConstrainedSetting *pSetting);
         
         DECLSPEC_XFGVIRT(IPrintSchemaOption, GetPropertyValue)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetPropertyValue )( 
@@ -1376,19 +1376,19 @@ EXTERN_C const IID IID_IPrintSchemaPageMediaSizeOption;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlValueNode);
+            _Out_  IUnknown **ppXmlValueNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaPageMediaSizeOption, get_WidthInMicrons)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WidthInMicrons )( 
             __RPC__in IPrintSchemaPageMediaSizeOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulWidth);
+            _Out_  ULONG *pulWidth);
         
         DECLSPEC_XFGVIRT(IPrintSchemaPageMediaSizeOption, get_HeightInMicrons)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_HeightInMicrons )( 
             __RPC__in IPrintSchemaPageMediaSizeOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulHeight);
+            _Out_  ULONG *pulHeight);
         
         END_INTERFACE
     } IPrintSchemaPageMediaSizeOptionVtbl;
@@ -1484,7 +1484,7 @@ EXTERN_C const IID IID_IPrintSchemaNUpOption;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_PagesPerSheet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulPagesPerSheet) = 0;
+            _Out_  ULONG *pulPagesPerSheet) = 0;
         
     };
     
@@ -1564,37 +1564,37 @@ EXTERN_C const IID IID_IPrintSchemaNUpOption;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XmlNode )( 
             __RPC__in IPrintSchemaNUpOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IPrintSchemaNUpOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_NamespaceUri)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceUri )( 
             __RPC__in IPrintSchemaNUpOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri);
+            _Out_  BSTR *pbstrNamespaceUri);
         
         DECLSPEC_XFGVIRT(IPrintSchemaDisplayableElement, get_DisplayName)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IPrintSchemaNUpOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDisplayName);
+            _Out_  BSTR *pbstrDisplayName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaOption, get_Selected)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Selected )( 
             __RPC__in IPrintSchemaNUpOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbIsSelected);
+            _Out_  BOOL *pbIsSelected);
         
         DECLSPEC_XFGVIRT(IPrintSchemaOption, get_Constrained)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Constrained )( 
             __RPC__in IPrintSchemaNUpOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PrintSchemaConstrainedSetting *pSetting);
+            _Out_  PrintSchemaConstrainedSetting *pSetting);
         
         DECLSPEC_XFGVIRT(IPrintSchemaOption, GetPropertyValue)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetPropertyValue )( 
@@ -1604,13 +1604,13 @@ EXTERN_C const IID IID_IPrintSchemaNUpOption;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlValueNode);
+            _Out_  IUnknown **ppXmlValueNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaNUpOption, get_PagesPerSheet)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PagesPerSheet )( 
             __RPC__in IPrintSchemaNUpOption * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulPagesPerSheet);
+            _Out_  ULONG *pulPagesPerSheet);
         
         END_INTERFACE
     } IPrintSchemaNUpOptionVtbl;
@@ -1718,17 +1718,17 @@ EXTERN_C const IID IID_IPrintSchemaOptionCollection;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulCount) = 0;
+            _Out_  ULONG *pulCount) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  ULONG ulIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaOption **ppOption) = 0;
+            _Out_  IPrintSchemaOption **ppOption) = 0;
         
         virtual /* [id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
     };
     
@@ -1808,7 +1808,7 @@ EXTERN_C const IID IID_IPrintSchemaOptionCollection;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IPrintSchemaOptionCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulCount);
+            _Out_  ULONG *pulCount);
         
         DECLSPEC_XFGVIRT(IPrintSchemaOptionCollection, GetAt)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -1816,13 +1816,13 @@ EXTERN_C const IID IID_IPrintSchemaOptionCollection;
             /* [annotation][in] */ 
             _In_  ULONG ulIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaOption **ppOption);
+            _Out_  IPrintSchemaOption **ppOption);
         
         DECLSPEC_XFGVIRT(IPrintSchemaOptionCollection, get__NewEnum)
         /* [id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IPrintSchemaOptionCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         END_INTERFACE
     } IPrintSchemaOptionCollectionVtbl;
@@ -1897,7 +1897,7 @@ EXTERN_C const IID IID_IPrintSchemaFeature;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_SelectedOption( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaOption **ppOption) = 0;
+            _Out_  IPrintSchemaOption **ppOption) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_SelectedOption( 
             /* [annotation][in] */ 
@@ -1905,7 +1905,7 @@ EXTERN_C const IID IID_IPrintSchemaFeature;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_SelectionType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PrintSchemaSelectionType *pSelectionType) = 0;
+            _Out_  PrintSchemaSelectionType *pSelectionType) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetOption( 
             /* [annotation][in] */ 
@@ -1913,11 +1913,11 @@ EXTERN_C const IID IID_IPrintSchemaFeature;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaOption **ppOption) = 0;
+            _Out_  IPrintSchemaOption **ppOption) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_DisplayUI( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbShow) = 0;
+            _Out_  BOOL *pbShow) = 0;
         
     };
     
@@ -1997,31 +1997,31 @@ EXTERN_C const IID IID_IPrintSchemaFeature;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XmlNode )( 
             __RPC__in IPrintSchemaFeature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IPrintSchemaFeature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_NamespaceUri)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceUri )( 
             __RPC__in IPrintSchemaFeature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri);
+            _Out_  BSTR *pbstrNamespaceUri);
         
         DECLSPEC_XFGVIRT(IPrintSchemaDisplayableElement, get_DisplayName)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IPrintSchemaFeature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDisplayName);
+            _Out_  BSTR *pbstrDisplayName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaFeature, get_SelectedOption)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SelectedOption )( 
             __RPC__in IPrintSchemaFeature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaOption **ppOption);
+            _Out_  IPrintSchemaOption **ppOption);
         
         DECLSPEC_XFGVIRT(IPrintSchemaFeature, put_SelectedOption)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SelectedOption )( 
@@ -2033,7 +2033,7 @@ EXTERN_C const IID IID_IPrintSchemaFeature;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SelectionType )( 
             __RPC__in IPrintSchemaFeature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PrintSchemaSelectionType *pSelectionType);
+            _Out_  PrintSchemaSelectionType *pSelectionType);
         
         DECLSPEC_XFGVIRT(IPrintSchemaFeature, GetOption)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetOption )( 
@@ -2043,13 +2043,13 @@ EXTERN_C const IID IID_IPrintSchemaFeature;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaOption **ppOption);
+            _Out_  IPrintSchemaOption **ppOption);
         
         DECLSPEC_XFGVIRT(IPrintSchemaFeature, get_DisplayUI)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayUI )( 
             __RPC__in IPrintSchemaFeature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbShow);
+            _Out_  BOOL *pbShow);
         
         END_INTERFACE
     } IPrintSchemaFeatureVtbl;
@@ -2144,27 +2144,27 @@ EXTERN_C const IID IID_IPrintSchemaPageImageableSize;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ImageableSizeWidthInMicrons( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulImageableSizeWidth) = 0;
+            _Out_  ULONG *pulImageableSizeWidth) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ImageableSizeHeightInMicrons( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulImageableSizeHeight) = 0;
+            _Out_  ULONG *pulImageableSizeHeight) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_OriginWidthInMicrons( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulOriginWidth) = 0;
+            _Out_  ULONG *pulOriginWidth) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_OriginHeightInMicrons( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulOriginHeight) = 0;
+            _Out_  ULONG *pulOriginHeight) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ExtentWidthInMicrons( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulExtentWidth) = 0;
+            _Out_  ULONG *pulExtentWidth) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ExtentHeightInMicrons( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulExtentHeight) = 0;
+            _Out_  ULONG *pulExtentHeight) = 0;
         
     };
     
@@ -2244,55 +2244,55 @@ EXTERN_C const IID IID_IPrintSchemaPageImageableSize;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XmlNode )( 
             __RPC__in IPrintSchemaPageImageableSize * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IPrintSchemaPageImageableSize * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_NamespaceUri)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceUri )( 
             __RPC__in IPrintSchemaPageImageableSize * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri);
+            _Out_  BSTR *pbstrNamespaceUri);
         
         DECLSPEC_XFGVIRT(IPrintSchemaPageImageableSize, get_ImageableSizeWidthInMicrons)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ImageableSizeWidthInMicrons )( 
             __RPC__in IPrintSchemaPageImageableSize * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulImageableSizeWidth);
+            _Out_  ULONG *pulImageableSizeWidth);
         
         DECLSPEC_XFGVIRT(IPrintSchemaPageImageableSize, get_ImageableSizeHeightInMicrons)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ImageableSizeHeightInMicrons )( 
             __RPC__in IPrintSchemaPageImageableSize * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulImageableSizeHeight);
+            _Out_  ULONG *pulImageableSizeHeight);
         
         DECLSPEC_XFGVIRT(IPrintSchemaPageImageableSize, get_OriginWidthInMicrons)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OriginWidthInMicrons )( 
             __RPC__in IPrintSchemaPageImageableSize * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulOriginWidth);
+            _Out_  ULONG *pulOriginWidth);
         
         DECLSPEC_XFGVIRT(IPrintSchemaPageImageableSize, get_OriginHeightInMicrons)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OriginHeightInMicrons )( 
             __RPC__in IPrintSchemaPageImageableSize * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulOriginHeight);
+            _Out_  ULONG *pulOriginHeight);
         
         DECLSPEC_XFGVIRT(IPrintSchemaPageImageableSize, get_ExtentWidthInMicrons)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExtentWidthInMicrons )( 
             __RPC__in IPrintSchemaPageImageableSize * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulExtentWidth);
+            _Out_  ULONG *pulExtentWidth);
         
         DECLSPEC_XFGVIRT(IPrintSchemaPageImageableSize, get_ExtentHeightInMicrons)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExtentHeightInMicrons )( 
             __RPC__in IPrintSchemaPageImageableSize * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulExtentHeight);
+            _Out_  ULONG *pulExtentHeight);
         
         END_INTERFACE
     } IPrintSchemaPageImageableSizeVtbl;
@@ -2403,23 +2403,23 @@ EXTERN_C const IID IID_IPrintSchemaParameterDefinition;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_UserInputRequired( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbIsRequired) = 0;
+            _Out_  BOOL *pbIsRequired) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_UnitType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUnitType) = 0;
+            _Out_  BSTR *pbstrUnitType) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_DataType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PrintSchemaParameterDataType *pDataType) = 0;
+            _Out_  PrintSchemaParameterDataType *pDataType) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_RangeMin( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INT *pRangeMin) = 0;
+            _Out_  INT *pRangeMin) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_RangeMax( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INT *pRangeMax) = 0;
+            _Out_  INT *pRangeMax) = 0;
         
     };
     
@@ -2499,55 +2499,55 @@ EXTERN_C const IID IID_IPrintSchemaParameterDefinition;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XmlNode )( 
             __RPC__in IPrintSchemaParameterDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IPrintSchemaParameterDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_NamespaceUri)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceUri )( 
             __RPC__in IPrintSchemaParameterDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri);
+            _Out_  BSTR *pbstrNamespaceUri);
         
         DECLSPEC_XFGVIRT(IPrintSchemaDisplayableElement, get_DisplayName)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IPrintSchemaParameterDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDisplayName);
+            _Out_  BSTR *pbstrDisplayName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaParameterDefinition, get_UserInputRequired)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserInputRequired )( 
             __RPC__in IPrintSchemaParameterDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbIsRequired);
+            _Out_  BOOL *pbIsRequired);
         
         DECLSPEC_XFGVIRT(IPrintSchemaParameterDefinition, get_UnitType)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UnitType )( 
             __RPC__in IPrintSchemaParameterDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUnitType);
+            _Out_  BSTR *pbstrUnitType);
         
         DECLSPEC_XFGVIRT(IPrintSchemaParameterDefinition, get_DataType)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataType )( 
             __RPC__in IPrintSchemaParameterDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PrintSchemaParameterDataType *pDataType);
+            _Out_  PrintSchemaParameterDataType *pDataType);
         
         DECLSPEC_XFGVIRT(IPrintSchemaParameterDefinition, get_RangeMin)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RangeMin )( 
             __RPC__in IPrintSchemaParameterDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INT *pRangeMin);
+            _Out_  INT *pRangeMin);
         
         DECLSPEC_XFGVIRT(IPrintSchemaParameterDefinition, get_RangeMax)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RangeMax )( 
             __RPC__in IPrintSchemaParameterDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INT *pRangeMax);
+            _Out_  INT *pRangeMax);
         
         END_INTERFACE
     } IPrintSchemaParameterDefinitionVtbl;
@@ -2642,7 +2642,7 @@ EXTERN_C const IID IID_IPrintSchemaParameterInitializer;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVar) = 0;
+            _Out_  VARIANT *pVar) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Value( 
             /* [annotation][in] */ 
@@ -2726,25 +2726,25 @@ EXTERN_C const IID IID_IPrintSchemaParameterInitializer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XmlNode )( 
             __RPC__in IPrintSchemaParameterInitializer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IPrintSchemaParameterInitializer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_NamespaceUri)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceUri )( 
             __RPC__in IPrintSchemaParameterInitializer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri);
+            _Out_  BSTR *pbstrNamespaceUri);
         
         DECLSPEC_XFGVIRT(IPrintSchemaParameterInitializer, get_Value)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             __RPC__in IPrintSchemaParameterInitializer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVar);
+            _Out_  VARIANT *pVar);
         
         DECLSPEC_XFGVIRT(IPrintSchemaParameterInitializer, put_Value)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Value )( 
@@ -2843,7 +2843,7 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities;
             /* [annotation][in] */ 
             _In_  BSTR bstrKeyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaFeature **ppFeature) = 0;
+            _Out_  IPrintSchemaFeature **ppFeature) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetFeature( 
             /* [annotation][in] */ 
@@ -2851,31 +2851,31 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaFeature **ppFeature) = 0;
+            _Out_  IPrintSchemaFeature **ppFeature) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_PageImageableSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaPageImageableSize **ppPageImageableSize) = 0;
+            _Out_  IPrintSchemaPageImageableSize **ppPageImageableSize) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_JobCopiesAllDocumentsMinValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulJobCopiesAllDocumentsMinValue) = 0;
+            _Out_  ULONG *pulJobCopiesAllDocumentsMinValue) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_JobCopiesAllDocumentsMaxValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulJobCopiesAllDocumentsMaxValue) = 0;
+            _Out_  ULONG *pulJobCopiesAllDocumentsMaxValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetSelectedOptionInPrintTicket( 
             /* [annotation][in] */ 
             _In_  IPrintSchemaFeature *pFeature,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaOption **ppOption) = 0;
+            _Out_  IPrintSchemaOption **ppOption) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetOptions( 
             /* [annotation][in] */ 
             _In_  IPrintSchemaFeature *pFeature,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaOptionCollection **ppOptionCollection) = 0;
+            _Out_  IPrintSchemaOptionCollection **ppOptionCollection) = 0;
         
     };
     
@@ -2955,19 +2955,19 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XmlNode )( 
             __RPC__in IPrintSchemaCapabilities * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IPrintSchemaCapabilities * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_NamespaceUri)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceUri )( 
             __RPC__in IPrintSchemaCapabilities * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri);
+            _Out_  BSTR *pbstrNamespaceUri);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, GetFeatureByKeyName)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetFeatureByKeyName )( 
@@ -2975,7 +2975,7 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities;
             /* [annotation][in] */ 
             _In_  BSTR bstrKeyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaFeature **ppFeature);
+            _Out_  IPrintSchemaFeature **ppFeature);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, GetFeature)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetFeature )( 
@@ -2985,25 +2985,25 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaFeature **ppFeature);
+            _Out_  IPrintSchemaFeature **ppFeature);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, get_PageImageableSize)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PageImageableSize )( 
             __RPC__in IPrintSchemaCapabilities * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaPageImageableSize **ppPageImageableSize);
+            _Out_  IPrintSchemaPageImageableSize **ppPageImageableSize);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, get_JobCopiesAllDocumentsMinValue)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_JobCopiesAllDocumentsMinValue )( 
             __RPC__in IPrintSchemaCapabilities * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulJobCopiesAllDocumentsMinValue);
+            _Out_  ULONG *pulJobCopiesAllDocumentsMinValue);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, get_JobCopiesAllDocumentsMaxValue)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_JobCopiesAllDocumentsMaxValue )( 
             __RPC__in IPrintSchemaCapabilities * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulJobCopiesAllDocumentsMaxValue);
+            _Out_  ULONG *pulJobCopiesAllDocumentsMaxValue);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, GetSelectedOptionInPrintTicket)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetSelectedOptionInPrintTicket )( 
@@ -3011,7 +3011,7 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities;
             /* [annotation][in] */ 
             _In_  IPrintSchemaFeature *pFeature,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaOption **ppOption);
+            _Out_  IPrintSchemaOption **ppOption);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, GetOptions)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetOptions )( 
@@ -3019,7 +3019,7 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities;
             /* [annotation][in] */ 
             _In_  IPrintSchemaFeature *pFeature,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaOptionCollection **ppOptionCollection);
+            _Out_  IPrintSchemaOptionCollection **ppOptionCollection);
         
         END_INTERFACE
     } IPrintSchemaCapabilitiesVtbl;
@@ -3129,7 +3129,7 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities2;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaParameterDefinition **ppParameterDefinition) = 0;
+            _Out_  IPrintSchemaParameterDefinition **ppParameterDefinition) = 0;
         
     };
     
@@ -3209,19 +3209,19 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XmlNode )( 
             __RPC__in IPrintSchemaCapabilities2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IPrintSchemaCapabilities2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_NamespaceUri)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceUri )( 
             __RPC__in IPrintSchemaCapabilities2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri);
+            _Out_  BSTR *pbstrNamespaceUri);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, GetFeatureByKeyName)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetFeatureByKeyName )( 
@@ -3229,7 +3229,7 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities2;
             /* [annotation][in] */ 
             _In_  BSTR bstrKeyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaFeature **ppFeature);
+            _Out_  IPrintSchemaFeature **ppFeature);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, GetFeature)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetFeature )( 
@@ -3239,25 +3239,25 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities2;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaFeature **ppFeature);
+            _Out_  IPrintSchemaFeature **ppFeature);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, get_PageImageableSize)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PageImageableSize )( 
             __RPC__in IPrintSchemaCapabilities2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaPageImageableSize **ppPageImageableSize);
+            _Out_  IPrintSchemaPageImageableSize **ppPageImageableSize);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, get_JobCopiesAllDocumentsMinValue)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_JobCopiesAllDocumentsMinValue )( 
             __RPC__in IPrintSchemaCapabilities2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulJobCopiesAllDocumentsMinValue);
+            _Out_  ULONG *pulJobCopiesAllDocumentsMinValue);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, get_JobCopiesAllDocumentsMaxValue)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_JobCopiesAllDocumentsMaxValue )( 
             __RPC__in IPrintSchemaCapabilities2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulJobCopiesAllDocumentsMaxValue);
+            _Out_  ULONG *pulJobCopiesAllDocumentsMaxValue);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, GetSelectedOptionInPrintTicket)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetSelectedOptionInPrintTicket )( 
@@ -3265,7 +3265,7 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities2;
             /* [annotation][in] */ 
             _In_  IPrintSchemaFeature *pFeature,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaOption **ppOption);
+            _Out_  IPrintSchemaOption **ppOption);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities, GetOptions)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetOptions )( 
@@ -3273,7 +3273,7 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities2;
             /* [annotation][in] */ 
             _In_  IPrintSchemaFeature *pFeature,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaOptionCollection **ppOptionCollection);
+            _Out_  IPrintSchemaOptionCollection **ppOptionCollection);
         
         DECLSPEC_XFGVIRT(IPrintSchemaCapabilities2, GetParameterDefinition)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetParameterDefinition )( 
@@ -3283,7 +3283,7 @@ EXTERN_C const IID IID_IPrintSchemaCapabilities2;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaParameterDefinition **ppParameterDefinition);
+            _Out_  IPrintSchemaParameterDefinition **ppParameterDefinition);
         
         END_INTERFACE
     } IPrintSchemaCapabilities2Vtbl;
@@ -3549,7 +3549,7 @@ EXTERN_C const IID IID_IPrintSchemaTicket;
             /* [annotation][in] */ 
             _In_  BSTR bstrKeyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaFeature **ppFeature) = 0;
+            _Out_  IPrintSchemaFeature **ppFeature) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetFeature( 
             /* [annotation][in] */ 
@@ -3557,7 +3557,7 @@ EXTERN_C const IID IID_IPrintSchemaTicket;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaFeature **ppFeature) = 0;
+            _Out_  IPrintSchemaFeature **ppFeature) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE ValidateAsync( 
             /* [annotation][out] */ 
@@ -3573,11 +3573,11 @@ EXTERN_C const IID IID_IPrintSchemaTicket;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetCapabilities( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaCapabilities **ppCapabilities) = 0;
+            _Out_  IPrintSchemaCapabilities **ppCapabilities) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_JobCopiesAllDocuments( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulJobCopiesAllDocuments) = 0;
+            _Out_  ULONG *pulJobCopiesAllDocuments) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_JobCopiesAllDocuments( 
             /* [annotation][in] */ 
@@ -3661,19 +3661,19 @@ EXTERN_C const IID IID_IPrintSchemaTicket;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XmlNode )( 
             __RPC__in IPrintSchemaTicket * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IPrintSchemaTicket * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_NamespaceUri)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceUri )( 
             __RPC__in IPrintSchemaTicket * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri);
+            _Out_  BSTR *pbstrNamespaceUri);
         
         DECLSPEC_XFGVIRT(IPrintSchemaTicket, GetFeatureByKeyName)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetFeatureByKeyName )( 
@@ -3681,7 +3681,7 @@ EXTERN_C const IID IID_IPrintSchemaTicket;
             /* [annotation][in] */ 
             _In_  BSTR bstrKeyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaFeature **ppFeature);
+            _Out_  IPrintSchemaFeature **ppFeature);
         
         DECLSPEC_XFGVIRT(IPrintSchemaTicket, GetFeature)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetFeature )( 
@@ -3691,7 +3691,7 @@ EXTERN_C const IID IID_IPrintSchemaTicket;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaFeature **ppFeature);
+            _Out_  IPrintSchemaFeature **ppFeature);
         
         DECLSPEC_XFGVIRT(IPrintSchemaTicket, ValidateAsync)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ValidateAsync )( 
@@ -3715,13 +3715,13 @@ EXTERN_C const IID IID_IPrintSchemaTicket;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetCapabilities )( 
             __RPC__in IPrintSchemaTicket * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaCapabilities **ppCapabilities);
+            _Out_  IPrintSchemaCapabilities **ppCapabilities);
         
         DECLSPEC_XFGVIRT(IPrintSchemaTicket, get_JobCopiesAllDocuments)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_JobCopiesAllDocuments )( 
             __RPC__in IPrintSchemaTicket * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulJobCopiesAllDocuments);
+            _Out_  ULONG *pulJobCopiesAllDocuments);
         
         DECLSPEC_XFGVIRT(IPrintSchemaTicket, put_JobCopiesAllDocuments)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_JobCopiesAllDocuments )( 
@@ -3840,7 +3840,7 @@ EXTERN_C const IID IID_IPrintSchemaTicket2;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaParameterInitializer **ppParameterInitializer) = 0;
+            _Out_  IPrintSchemaParameterInitializer **ppParameterInitializer) = 0;
         
     };
     
@@ -3920,19 +3920,19 @@ EXTERN_C const IID IID_IPrintSchemaTicket2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XmlNode )( 
             __RPC__in IPrintSchemaTicket2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IPrintSchemaTicket2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintSchemaElement, get_NamespaceUri)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceUri )( 
             __RPC__in IPrintSchemaTicket2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNamespaceUri);
+            _Out_  BSTR *pbstrNamespaceUri);
         
         DECLSPEC_XFGVIRT(IPrintSchemaTicket, GetFeatureByKeyName)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetFeatureByKeyName )( 
@@ -3940,7 +3940,7 @@ EXTERN_C const IID IID_IPrintSchemaTicket2;
             /* [annotation][in] */ 
             _In_  BSTR bstrKeyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaFeature **ppFeature);
+            _Out_  IPrintSchemaFeature **ppFeature);
         
         DECLSPEC_XFGVIRT(IPrintSchemaTicket, GetFeature)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetFeature )( 
@@ -3950,7 +3950,7 @@ EXTERN_C const IID IID_IPrintSchemaTicket2;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaFeature **ppFeature);
+            _Out_  IPrintSchemaFeature **ppFeature);
         
         DECLSPEC_XFGVIRT(IPrintSchemaTicket, ValidateAsync)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ValidateAsync )( 
@@ -3974,13 +3974,13 @@ EXTERN_C const IID IID_IPrintSchemaTicket2;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetCapabilities )( 
             __RPC__in IPrintSchemaTicket2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaCapabilities **ppCapabilities);
+            _Out_  IPrintSchemaCapabilities **ppCapabilities);
         
         DECLSPEC_XFGVIRT(IPrintSchemaTicket, get_JobCopiesAllDocuments)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_JobCopiesAllDocuments )( 
             __RPC__in IPrintSchemaTicket2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulJobCopiesAllDocuments);
+            _Out_  ULONG *pulJobCopiesAllDocuments);
         
         DECLSPEC_XFGVIRT(IPrintSchemaTicket, put_JobCopiesAllDocuments)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_JobCopiesAllDocuments )( 
@@ -3996,7 +3996,7 @@ EXTERN_C const IID IID_IPrintSchemaTicket2;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR bstrNamespaceUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaParameterInitializer **ppParameterInitializer);
+            _Out_  IPrintSchemaParameterInitializer **ppParameterInitializer);
         
         END_INTERFACE
     } IPrintSchemaTicket2Vtbl;
@@ -4276,13 +4276,13 @@ EXTERN_C const IID IID_IPrinterScriptableSequentialStream;
             /* [annotation][in] */ 
             _In_  LONG cbRead,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppArray) = 0;
+            _Out_  IDispatch **ppArray) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Write( 
             /* [annotation][in] */ 
             _In_  IDispatch *pArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pcbWritten) = 0;
+            _Out_  LONG *pcbWritten) = 0;
         
     };
     
@@ -4364,7 +4364,7 @@ EXTERN_C const IID IID_IPrinterScriptableSequentialStream;
             /* [annotation][in] */ 
             _In_  LONG cbRead,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppArray);
+            _Out_  IDispatch **ppArray);
         
         DECLSPEC_XFGVIRT(IPrinterScriptableSequentialStream, Write)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Write )( 
@@ -4372,7 +4372,7 @@ EXTERN_C const IID IID_IPrinterScriptableSequentialStream;
             /* [annotation][in] */ 
             _In_  IDispatch *pArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pcbWritten);
+            _Out_  LONG *pcbWritten);
         
         END_INTERFACE
     } IPrinterScriptableSequentialStreamVtbl;
@@ -4450,7 +4450,7 @@ EXTERN_C const IID IID_IPrinterScriptableStream;
             /* [annotation][in] */ 
             _In_  STREAM_SEEK streamSeek,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plPosition) = 0;
+            _Out_  LONG *plPosition) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetSize( 
             /* [annotation][in] */ 
@@ -4536,7 +4536,7 @@ EXTERN_C const IID IID_IPrinterScriptableStream;
             /* [annotation][in] */ 
             _In_  LONG cbRead,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppArray);
+            _Out_  IDispatch **ppArray);
         
         DECLSPEC_XFGVIRT(IPrinterScriptableSequentialStream, Write)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Write )( 
@@ -4544,7 +4544,7 @@ EXTERN_C const IID IID_IPrinterScriptableStream;
             /* [annotation][in] */ 
             _In_  IDispatch *pArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pcbWritten);
+            _Out_  LONG *pcbWritten);
         
         DECLSPEC_XFGVIRT(IPrinterScriptableStream, Commit)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Commit )( 
@@ -4558,7 +4558,7 @@ EXTERN_C const IID IID_IPrinterScriptableStream;
             /* [annotation][in] */ 
             _In_  STREAM_SEEK streamSeek,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plPosition);
+            _Out_  LONG *plPosition);
         
         DECLSPEC_XFGVIRT(IPrinterScriptableStream, SetSize)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetSize )( 
@@ -4660,7 +4660,7 @@ EXTERN_C const IID IID_IPrinterPropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbValue) = 0;
+            _Out_  BOOL *pbValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetBool( 
             /* [annotation][in] */ 
@@ -4672,7 +4672,7 @@ EXTERN_C const IID IID_IPrinterPropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pnValue) = 0;
+            _Out_  LONG *pnValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetInt32( 
             /* [annotation][in] */ 
@@ -4684,7 +4684,7 @@ EXTERN_C const IID IID_IPrinterPropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue) = 0;
+            _Out_  BSTR *pbstrValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetString( 
             /* [annotation][in] */ 
@@ -4712,13 +4712,13 @@ EXTERN_C const IID IID_IPrinterPropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **ppValue) = 0;
+            _Out_  IStream **ppValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetWriteStream( 
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **ppValue) = 0;
+            _Out_  IStream **ppValue) = 0;
         
     };
     
@@ -4800,7 +4800,7 @@ EXTERN_C const IID IID_IPrinterPropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbValue);
+            _Out_  BOOL *pbValue);
         
         DECLSPEC_XFGVIRT(IPrinterPropertyBag, SetBool)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetBool )( 
@@ -4816,7 +4816,7 @@ EXTERN_C const IID IID_IPrinterPropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pnValue);
+            _Out_  LONG *pnValue);
         
         DECLSPEC_XFGVIRT(IPrinterPropertyBag, SetInt32)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetInt32 )( 
@@ -4832,7 +4832,7 @@ EXTERN_C const IID IID_IPrinterPropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue);
+            _Out_  BSTR *pbstrValue);
         
         DECLSPEC_XFGVIRT(IPrinterPropertyBag, SetString)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetString )( 
@@ -4868,7 +4868,7 @@ EXTERN_C const IID IID_IPrinterPropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **ppValue);
+            _Out_  IStream **ppValue);
         
         DECLSPEC_XFGVIRT(IPrinterPropertyBag, GetWriteStream)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetWriteStream )( 
@@ -4876,7 +4876,7 @@ EXTERN_C const IID IID_IPrinterPropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **ppValue);
+            _Out_  IStream **ppValue);
         
         END_INTERFACE
     } IPrinterPropertyBagVtbl;
@@ -4986,7 +4986,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbValue) = 0;
+            _Out_  BOOL *pbValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetBool( 
             /* [annotation][in] */ 
@@ -4998,7 +4998,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pnValue) = 0;
+            _Out_  LONG *pnValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetInt32( 
             /* [annotation][in] */ 
@@ -5010,7 +5010,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue) = 0;
+            _Out_  BSTR *pbstrValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetString( 
             /* [annotation][in] */ 
@@ -5022,7 +5022,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppArray) = 0;
+            _Out_  IDispatch **ppArray) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetBytes( 
             /* [annotation][in] */ 
@@ -5034,13 +5034,13 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterScriptableStream **ppStream) = 0;
+            _Out_  IPrinterScriptableStream **ppStream) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetWriteStream( 
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterScriptableStream **ppStream) = 0;
+            _Out_  IPrinterScriptableStream **ppStream) = 0;
         
     };
     
@@ -5122,7 +5122,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbValue);
+            _Out_  BOOL *pbValue);
         
         DECLSPEC_XFGVIRT(IPrinterScriptablePropertyBag, SetBool)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetBool )( 
@@ -5138,7 +5138,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pnValue);
+            _Out_  LONG *pnValue);
         
         DECLSPEC_XFGVIRT(IPrinterScriptablePropertyBag, SetInt32)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetInt32 )( 
@@ -5154,7 +5154,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue);
+            _Out_  BSTR *pbstrValue);
         
         DECLSPEC_XFGVIRT(IPrinterScriptablePropertyBag, SetString)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetString )( 
@@ -5170,7 +5170,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppArray);
+            _Out_  IDispatch **ppArray);
         
         DECLSPEC_XFGVIRT(IPrinterScriptablePropertyBag, SetBytes)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetBytes )( 
@@ -5186,7 +5186,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterScriptableStream **ppStream);
+            _Out_  IPrinterScriptableStream **ppStream);
         
         DECLSPEC_XFGVIRT(IPrinterScriptablePropertyBag, GetWriteStream)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetWriteStream )( 
@@ -5194,7 +5194,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterScriptableStream **ppStream);
+            _Out_  IPrinterScriptableStream **ppStream);
         
         END_INTERFACE
     } IPrinterScriptablePropertyBagVtbl;
@@ -5305,7 +5305,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag2;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode) = 0;
+            _Out_  IUnknown **ppXmlNode) = 0;
         
     };
     
@@ -5387,7 +5387,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag2;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbValue);
+            _Out_  BOOL *pbValue);
         
         DECLSPEC_XFGVIRT(IPrinterScriptablePropertyBag, SetBool)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetBool )( 
@@ -5403,7 +5403,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag2;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pnValue);
+            _Out_  LONG *pnValue);
         
         DECLSPEC_XFGVIRT(IPrinterScriptablePropertyBag, SetInt32)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetInt32 )( 
@@ -5419,7 +5419,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag2;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue);
+            _Out_  BSTR *pbstrValue);
         
         DECLSPEC_XFGVIRT(IPrinterScriptablePropertyBag, SetString)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetString )( 
@@ -5435,7 +5435,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag2;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppArray);
+            _Out_  IDispatch **ppArray);
         
         DECLSPEC_XFGVIRT(IPrinterScriptablePropertyBag, SetBytes)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetBytes )( 
@@ -5451,7 +5451,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag2;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterScriptableStream **ppStream);
+            _Out_  IPrinterScriptableStream **ppStream);
         
         DECLSPEC_XFGVIRT(IPrinterScriptablePropertyBag, GetWriteStream)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetWriteStream )( 
@@ -5459,7 +5459,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag2;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterScriptableStream **ppStream);
+            _Out_  IPrinterScriptableStream **ppStream);
         
         DECLSPEC_XFGVIRT(IPrinterScriptablePropertyBag2, GetReadStreamAsXML)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetReadStreamAsXML )( 
@@ -5467,7 +5467,7 @@ EXTERN_C const IID IID_IPrinterScriptablePropertyBag2;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppXmlNode);
+            _Out_  IUnknown **ppXmlNode);
         
         END_INTERFACE
     } IPrinterScriptablePropertyBag2Vtbl;
@@ -5580,11 +5580,11 @@ EXTERN_C const IID IID_IPrinterQueue;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Handle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *phPrinter) = 0;
+            _Out_  HANDLE *phPrinter) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SendBidiQuery( 
             /* [annotation][in] */ 
@@ -5592,7 +5592,7 @@ EXTERN_C const IID IID_IPrinterQueue;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterPropertyBag **ppPropertyBag) = 0;
+            _Out_  IPrinterPropertyBag **ppPropertyBag) = 0;
         
     };
     
@@ -5672,13 +5672,13 @@ EXTERN_C const IID IID_IPrinterQueue;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Handle )( 
             IPrinterQueue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *phPrinter);
+            _Out_  HANDLE *phPrinter);
         
         DECLSPEC_XFGVIRT(IPrinterQueue, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             IPrinterQueue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrinterQueue, SendBidiQuery)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SendBidiQuery )( 
@@ -5690,7 +5690,7 @@ EXTERN_C const IID IID_IPrinterQueue;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetProperties )( 
             IPrinterQueue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterPropertyBag **ppPropertyBag);
+            _Out_  IPrinterPropertyBag **ppPropertyBag);
         
         END_INTERFACE
     } IPrinterQueueVtbl;
@@ -5796,27 +5796,27 @@ EXTERN_C const IID IID_IPrintJob;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulID) = 0;
+            _Out_  ULONG *pulID) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_PrintedPages( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulPages) = 0;
+            _Out_  ULONG *pulPages) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_TotalPages( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulPages) = 0;
+            _Out_  ULONG *pulPages) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Status( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PrintJobStatus *pStatus) = 0;
+            _Out_  PrintJobStatus *pStatus) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_SubmissionTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pSubmissionTime) = 0;
+            _Out_  DATE *pSubmissionTime) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestCancel( void) = 0;
         
@@ -5849,37 +5849,37 @@ EXTERN_C const IID IID_IPrintJob;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             IPrintJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrintJob, get_Id)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             IPrintJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulID);
+            _Out_  ULONG *pulID);
         
         DECLSPEC_XFGVIRT(IPrintJob, get_PrintedPages)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrintedPages )( 
             IPrintJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulPages);
+            _Out_  ULONG *pulPages);
         
         DECLSPEC_XFGVIRT(IPrintJob, get_TotalPages)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_TotalPages )( 
             IPrintJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulPages);
+            _Out_  ULONG *pulPages);
         
         DECLSPEC_XFGVIRT(IPrintJob, get_Status)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             IPrintJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PrintJobStatus *pStatus);
+            _Out_  PrintJobStatus *pStatus);
         
         DECLSPEC_XFGVIRT(IPrintJob, get_SubmissionTime)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_SubmissionTime )( 
             IPrintJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pSubmissionTime);
+            _Out_  DATE *pSubmissionTime);
         
         DECLSPEC_XFGVIRT(IPrintJob, RequestCancel)
         HRESULT ( STDMETHODCALLTYPE *RequestCancel )( 
@@ -5957,17 +5957,17 @@ EXTERN_C const IID IID_IPrintJobCollection;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulCount) = 0;
+            _Out_  ULONG *pulCount) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  ULONG ulIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintJob **ppJob) = 0;
+            _Out_  IPrintJob **ppJob) = 0;
         
         virtual /* [id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
     };
     
@@ -6047,7 +6047,7 @@ EXTERN_C const IID IID_IPrintJobCollection;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             IPrintJobCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulCount);
+            _Out_  ULONG *pulCount);
         
         DECLSPEC_XFGVIRT(IPrintJobCollection, GetAt)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -6055,13 +6055,13 @@ EXTERN_C const IID IID_IPrintJobCollection;
             /* [annotation][in] */ 
             _In_  ULONG ulIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintJob **ppJob);
+            _Out_  IPrintJob **ppJob);
         
         DECLSPEC_XFGVIRT(IPrintJobCollection, get__NewEnum)
         /* [id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             IPrintJobCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         END_INTERFACE
     } IPrintJobCollectionVtbl;
@@ -6799,7 +6799,7 @@ EXTERN_C const IID IID_IPrinterQueue2;
             /* [annotation][in] */ 
             _In_  IPrinterBidiSetRequestCallback *pCallback,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterExtensionAsyncOperation **ppAsyncOperation) = 0;
+            _Out_  IPrinterExtensionAsyncOperation **ppAsyncOperation) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetPrinterQueueView( 
             /* [annotation][in] */ 
@@ -6807,7 +6807,7 @@ EXTERN_C const IID IID_IPrinterQueue2;
             /* [annotation][in] */ 
             _In_  ULONG ulViewSize,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterQueueView **ppJobView) = 0;
+            _Out_  IPrinterQueueView **ppJobView) = 0;
         
     };
     
@@ -6887,13 +6887,13 @@ EXTERN_C const IID IID_IPrinterQueue2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Handle )( 
             IPrinterQueue2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *phPrinter);
+            _Out_  HANDLE *phPrinter);
         
         DECLSPEC_XFGVIRT(IPrinterQueue, get_Name)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             IPrinterQueue2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IPrinterQueue, SendBidiQuery)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SendBidiQuery )( 
@@ -6905,7 +6905,7 @@ EXTERN_C const IID IID_IPrinterQueue2;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetProperties )( 
             IPrinterQueue2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterPropertyBag **ppPropertyBag);
+            _Out_  IPrinterPropertyBag **ppPropertyBag);
         
         DECLSPEC_XFGVIRT(IPrinterQueue2, SendBidiSetRequestAsync)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SendBidiSetRequestAsync )( 
@@ -6915,7 +6915,7 @@ EXTERN_C const IID IID_IPrinterQueue2;
             /* [annotation][in] */ 
             _In_  IPrinterBidiSetRequestCallback *pCallback,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterExtensionAsyncOperation **ppAsyncOperation);
+            _Out_  IPrinterExtensionAsyncOperation **ppAsyncOperation);
         
         DECLSPEC_XFGVIRT(IPrinterQueue2, GetPrinterQueueView)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetPrinterQueueView )( 
@@ -6925,7 +6925,7 @@ EXTERN_C const IID IID_IPrinterQueue2;
             /* [annotation][in] */ 
             _In_  ULONG ulViewSize,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterQueueView **ppJobView);
+            _Out_  IPrinterQueueView **ppJobView);
         
         END_INTERFACE
     } IPrinterQueue2Vtbl;
@@ -7019,19 +7019,19 @@ EXTERN_C const IID IID_IPrinterExtensionContext;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_PrinterQueue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterQueue **ppQueue) = 0;
+            _Out_  IPrinterQueue **ppQueue) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_PrintSchemaTicket( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaTicket **ppTicket) = 0;
+            _Out_  IPrintSchemaTicket **ppTicket) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_DriverProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterPropertyBag **ppPropertyBag) = 0;
+            _Out_  IPrinterPropertyBag **ppPropertyBag) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_UserProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterPropertyBag **ppPropertyBag) = 0;
+            _Out_  IPrinterPropertyBag **ppPropertyBag) = 0;
         
     };
     
@@ -7111,25 +7111,25 @@ EXTERN_C const IID IID_IPrinterExtensionContext;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrinterQueue )( 
             IPrinterExtensionContext * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterQueue **ppQueue);
+            _Out_  IPrinterQueue **ppQueue);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionContext, get_PrintSchemaTicket)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrintSchemaTicket )( 
             IPrinterExtensionContext * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaTicket **ppTicket);
+            _Out_  IPrintSchemaTicket **ppTicket);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionContext, get_DriverProperties)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DriverProperties )( 
             IPrinterExtensionContext * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterPropertyBag **ppPropertyBag);
+            _Out_  IPrinterPropertyBag **ppPropertyBag);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionContext, get_UserProperties)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserProperties )( 
             IPrinterExtensionContext * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterPropertyBag **ppPropertyBag);
+            _Out_  IPrinterPropertyBag **ppPropertyBag);
         
         END_INTERFACE
     } IPrinterExtensionContextVtbl;
@@ -7381,31 +7381,31 @@ EXTERN_C const IID IID_IPrinterExtensionEventArgs;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_BidiNotification( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrBidiNotification) = 0;
+            _Out_  BSTR *pbstrBidiNotification) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ReasonId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pReasonId) = 0;
+            _Out_  GUID *pReasonId) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Request( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterExtensionRequest **ppRequest) = 0;
+            _Out_  IPrinterExtensionRequest **ppRequest) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_SourceApplication( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrApplication) = 0;
+            _Out_  BSTR *pbstrApplication) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_DetailedReasonId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pDetailedReasonId) = 0;
+            _Out_  GUID *pDetailedReasonId) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_WindowModal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbModal) = 0;
+            _Out_  BOOL *pbModal) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_WindowParent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *phwndParent) = 0;
+            _Out_  HANDLE *phwndParent) = 0;
         
     };
     
@@ -7485,67 +7485,67 @@ EXTERN_C const IID IID_IPrinterExtensionEventArgs;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrinterQueue )( 
             IPrinterExtensionEventArgs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterQueue **ppQueue);
+            _Out_  IPrinterQueue **ppQueue);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionContext, get_PrintSchemaTicket)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrintSchemaTicket )( 
             IPrinterExtensionEventArgs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrintSchemaTicket **ppTicket);
+            _Out_  IPrintSchemaTicket **ppTicket);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionContext, get_DriverProperties)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DriverProperties )( 
             IPrinterExtensionEventArgs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterPropertyBag **ppPropertyBag);
+            _Out_  IPrinterPropertyBag **ppPropertyBag);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionContext, get_UserProperties)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserProperties )( 
             IPrinterExtensionEventArgs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterPropertyBag **ppPropertyBag);
+            _Out_  IPrinterPropertyBag **ppPropertyBag);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionEventArgs, get_BidiNotification)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BidiNotification )( 
             IPrinterExtensionEventArgs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrBidiNotification);
+            _Out_  BSTR *pbstrBidiNotification);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionEventArgs, get_ReasonId)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReasonId )( 
             IPrinterExtensionEventArgs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pReasonId);
+            _Out_  GUID *pReasonId);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionEventArgs, get_Request)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Request )( 
             IPrinterExtensionEventArgs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterExtensionRequest **ppRequest);
+            _Out_  IPrinterExtensionRequest **ppRequest);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionEventArgs, get_SourceApplication)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SourceApplication )( 
             IPrinterExtensionEventArgs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrApplication);
+            _Out_  BSTR *pbstrApplication);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionEventArgs, get_DetailedReasonId)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DetailedReasonId )( 
             IPrinterExtensionEventArgs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pDetailedReasonId);
+            _Out_  GUID *pDetailedReasonId);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionEventArgs, get_WindowModal)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WindowModal )( 
             IPrinterExtensionEventArgs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbModal);
+            _Out_  BOOL *pbModal);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionEventArgs, get_WindowParent)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WindowParent )( 
             IPrinterExtensionEventArgs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *phwndParent);
+            _Out_  HANDLE *phwndParent);
         
         END_INTERFACE
     } IPrinterExtensionEventArgsVtbl;
@@ -7645,17 +7645,17 @@ EXTERN_C const IID IID_IPrinterExtensionContextCollection;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulCount) = 0;
+            _Out_  ULONG *pulCount) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  ULONG ulIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterExtensionContext **ppContext) = 0;
+            _Out_  IPrinterExtensionContext **ppContext) = 0;
         
         virtual /* [id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
     };
     
@@ -7735,7 +7735,7 @@ EXTERN_C const IID IID_IPrinterExtensionContextCollection;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IPrinterExtensionContextCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulCount);
+            _Out_  ULONG *pulCount);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionContextCollection, GetAt)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -7743,13 +7743,13 @@ EXTERN_C const IID IID_IPrinterExtensionContextCollection;
             /* [annotation][in] */ 
             _In_  ULONG ulIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterExtensionContext **ppContext);
+            _Out_  IPrinterExtensionContext **ppContext);
         
         DECLSPEC_XFGVIRT(IPrinterExtensionContextCollection, get__NewEnum)
         /* [id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IPrinterExtensionContextCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         END_INTERFACE
     } IPrinterExtensionContextCollectionVtbl;
@@ -8082,15 +8082,15 @@ EXTERN_C const IID IID_IPrinterScriptContext;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_DriverProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterScriptablePropertyBag **ppPropertyBag) = 0;
+            _Out_  IPrinterScriptablePropertyBag **ppPropertyBag) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_QueueProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterScriptablePropertyBag **ppPropertyBag) = 0;
+            _Out_  IPrinterScriptablePropertyBag **ppPropertyBag) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_UserProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterScriptablePropertyBag **ppPropertyBag) = 0;
+            _Out_  IPrinterScriptablePropertyBag **ppPropertyBag) = 0;
         
     };
     
@@ -8170,19 +8170,19 @@ EXTERN_C const IID IID_IPrinterScriptContext;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DriverProperties )( 
             __RPC__in IPrinterScriptContext * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterScriptablePropertyBag **ppPropertyBag);
+            _Out_  IPrinterScriptablePropertyBag **ppPropertyBag);
         
         DECLSPEC_XFGVIRT(IPrinterScriptContext, get_QueueProperties)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QueueProperties )( 
             __RPC__in IPrinterScriptContext * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterScriptablePropertyBag **ppPropertyBag);
+            _Out_  IPrinterScriptablePropertyBag **ppPropertyBag);
         
         DECLSPEC_XFGVIRT(IPrinterScriptContext, get_UserProperties)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserProperties )( 
             __RPC__in IPrinterScriptContext * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPrinterScriptablePropertyBag **ppPropertyBag);
+            _Out_  IPrinterScriptablePropertyBag **ppPropertyBag);
         
         END_INTERFACE
     } IPrinterScriptContextVtbl;

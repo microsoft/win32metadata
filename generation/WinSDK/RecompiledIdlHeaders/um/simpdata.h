@@ -394,11 +394,11 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
     public:
         virtual HRESULT STDMETHODCALLTYPE getRowCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DBROWCOUNT *pcRows) = 0;
+            _Out_  DBROWCOUNT *pcRows) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE getColumnCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DB_LORDINAL *pcColumns) = 0;
+            _Out_  DB_LORDINAL *pcColumns) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE getRWStatus( 
             /* [annotation][in] */ 
@@ -406,7 +406,7 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
             /* [annotation][in] */ 
             _In_  DB_LORDINAL iColumn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OSPRW *prwStatus) = 0;
+            _Out_  OSPRW *prwStatus) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE getVariant( 
             /* [annotation][in] */ 
@@ -416,7 +416,7 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
             /* [annotation][in] */ 
             _In_  OSPFORMAT format,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVar) = 0;
+            _Out_  VARIANT *pVar) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE setVariant( 
             /* [annotation][in] */ 
@@ -430,7 +430,7 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
         
         virtual HRESULT STDMETHODCALLTYPE getLocale( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrLocale) = 0;
+            _Out_  BSTR *pbstrLocale) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE deleteRows( 
             /* [annotation][in] */ 
@@ -438,7 +438,7 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
             /* [annotation][in] */ 
             _In_  DBROWCOUNT cRows,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DBROWCOUNT *pcRowsDeleted) = 0;
+            _Out_  DBROWCOUNT *pcRowsDeleted) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE insertRows( 
             /* [annotation][in] */ 
@@ -446,7 +446,7 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
             /* [annotation][in] */ 
             _In_  DBROWCOUNT cRows,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DBROWCOUNT *pcRowsInserted) = 0;
+            _Out_  DBROWCOUNT *pcRowsInserted) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE find( 
             /* [annotation][in] */ 
@@ -460,7 +460,7 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
             /* [annotation][in] */ 
             _In_  OSPCOMP compType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DBROWCOUNT *piRowFound) = 0;
+            _Out_  DBROWCOUNT *piRowFound) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE addOLEDBSimpleProviderListener( 
             /* [annotation][in] */ 
@@ -472,11 +472,11 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
         
         virtual HRESULT STDMETHODCALLTYPE isAsync( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbAsynch) = 0;
+            _Out_  BOOL *pbAsynch) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE getEstimatedRows( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DBROWCOUNT *piRows) = 0;
+            _Out_  DBROWCOUNT *piRows) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE stopTransfer( void) = 0;
         
@@ -509,13 +509,13 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
         HRESULT ( STDMETHODCALLTYPE *getRowCount )( 
             __RPC__in OLEDBSimpleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DBROWCOUNT *pcRows);
+            _Out_  DBROWCOUNT *pcRows);
         
         DECLSPEC_XFGVIRT(OLEDBSimpleProvider, getColumnCount)
         HRESULT ( STDMETHODCALLTYPE *getColumnCount )( 
             __RPC__in OLEDBSimpleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DB_LORDINAL *pcColumns);
+            _Out_  DB_LORDINAL *pcColumns);
         
         DECLSPEC_XFGVIRT(OLEDBSimpleProvider, getRWStatus)
         HRESULT ( STDMETHODCALLTYPE *getRWStatus )( 
@@ -525,7 +525,7 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
             /* [annotation][in] */ 
             _In_  DB_LORDINAL iColumn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OSPRW *prwStatus);
+            _Out_  OSPRW *prwStatus);
         
         DECLSPEC_XFGVIRT(OLEDBSimpleProvider, getVariant)
         HRESULT ( STDMETHODCALLTYPE *getVariant )( 
@@ -537,7 +537,7 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
             /* [annotation][in] */ 
             _In_  OSPFORMAT format,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVar);
+            _Out_  VARIANT *pVar);
         
         DECLSPEC_XFGVIRT(OLEDBSimpleProvider, setVariant)
         HRESULT ( STDMETHODCALLTYPE *setVariant )( 
@@ -555,7 +555,7 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
         HRESULT ( STDMETHODCALLTYPE *getLocale )( 
             __RPC__in OLEDBSimpleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrLocale);
+            _Out_  BSTR *pbstrLocale);
         
         DECLSPEC_XFGVIRT(OLEDBSimpleProvider, deleteRows)
         HRESULT ( STDMETHODCALLTYPE *deleteRows )( 
@@ -565,7 +565,7 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
             /* [annotation][in] */ 
             _In_  DBROWCOUNT cRows,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DBROWCOUNT *pcRowsDeleted);
+            _Out_  DBROWCOUNT *pcRowsDeleted);
         
         DECLSPEC_XFGVIRT(OLEDBSimpleProvider, insertRows)
         HRESULT ( STDMETHODCALLTYPE *insertRows )( 
@@ -575,7 +575,7 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
             /* [annotation][in] */ 
             _In_  DBROWCOUNT cRows,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DBROWCOUNT *pcRowsInserted);
+            _Out_  DBROWCOUNT *pcRowsInserted);
         
         DECLSPEC_XFGVIRT(OLEDBSimpleProvider, find)
         HRESULT ( STDMETHODCALLTYPE *find )( 
@@ -591,7 +591,7 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
             /* [annotation][in] */ 
             _In_  OSPCOMP compType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DBROWCOUNT *piRowFound);
+            _Out_  DBROWCOUNT *piRowFound);
         
         DECLSPEC_XFGVIRT(OLEDBSimpleProvider, addOLEDBSimpleProviderListener)
         HRESULT ( STDMETHODCALLTYPE *addOLEDBSimpleProviderListener )( 
@@ -609,13 +609,13 @@ EXTERN_C const IID IID_OLEDBSimpleProvider;
         HRESULT ( STDMETHODCALLTYPE *isAsync )( 
             __RPC__in OLEDBSimpleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbAsynch);
+            _Out_  BOOL *pbAsynch);
         
         DECLSPEC_XFGVIRT(OLEDBSimpleProvider, getEstimatedRows)
         HRESULT ( STDMETHODCALLTYPE *getEstimatedRows )( 
             __RPC__in OLEDBSimpleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DBROWCOUNT *piRows);
+            _Out_  DBROWCOUNT *piRows);
         
         DECLSPEC_XFGVIRT(OLEDBSimpleProvider, stopTransfer)
         HRESULT ( STDMETHODCALLTYPE *stopTransfer )( 

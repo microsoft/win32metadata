@@ -235,11 +235,11 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Protocol( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppProtocol) = 0;
+            _Out_  BSTR *ppProtocol) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Originator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppOriginator) = 0;
+            _Out_  BSTR *ppOriginator) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Originator( 
             /* [annotation][in] */ 
@@ -247,7 +247,7 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AdvertisingScope( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RND_ADVERTISING_SCOPE *pAdvertisingScope) = 0;
+            _Out_  RND_ADVERTISING_SCOPE *pAdvertisingScope) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AdvertisingScope( 
             /* [annotation][in] */ 
@@ -255,7 +255,7 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Url( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppUrl) = 0;
+            _Out_  BSTR *ppUrl) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Url( 
             /* [annotation][in] */ 
@@ -263,7 +263,7 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppDescription) = 0;
+            _Out_  BSTR *ppDescription) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Description( 
             /* [annotation][in] */ 
@@ -271,7 +271,7 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_IsEncrypted( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEncrypted) = 0;
+            _Out_  VARIANT_BOOL *pfEncrypted) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_IsEncrypted( 
             /* [annotation][in] */ 
@@ -279,7 +279,7 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StartTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pDate) = 0;
+            _Out_  DATE *pDate) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_StartTime( 
             /* [annotation][in] */ 
@@ -287,7 +287,7 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StopTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pDate) = 0;
+            _Out_  DATE *pDate) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_StopTime( 
             /* [annotation][in] */ 
@@ -371,13 +371,13 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Protocol )( 
             __RPC__in ITDirectoryObjectConference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppProtocol);
+            _Out_  BSTR *ppProtocol);
         
         DECLSPEC_XFGVIRT(ITDirectoryObjectConference, get_Originator)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Originator )( 
             __RPC__in ITDirectoryObjectConference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppOriginator);
+            _Out_  BSTR *ppOriginator);
         
         DECLSPEC_XFGVIRT(ITDirectoryObjectConference, put_Originator)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Originator )( 
@@ -389,7 +389,7 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AdvertisingScope )( 
             __RPC__in ITDirectoryObjectConference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RND_ADVERTISING_SCOPE *pAdvertisingScope);
+            _Out_  RND_ADVERTISING_SCOPE *pAdvertisingScope);
         
         DECLSPEC_XFGVIRT(ITDirectoryObjectConference, put_AdvertisingScope)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AdvertisingScope )( 
@@ -401,7 +401,7 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Url )( 
             __RPC__in ITDirectoryObjectConference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppUrl);
+            _Out_  BSTR *ppUrl);
         
         DECLSPEC_XFGVIRT(ITDirectoryObjectConference, put_Url)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Url )( 
@@ -413,7 +413,7 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in ITDirectoryObjectConference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppDescription);
+            _Out_  BSTR *ppDescription);
         
         DECLSPEC_XFGVIRT(ITDirectoryObjectConference, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -425,7 +425,7 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsEncrypted )( 
             __RPC__in ITDirectoryObjectConference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEncrypted);
+            _Out_  VARIANT_BOOL *pfEncrypted);
         
         DECLSPEC_XFGVIRT(ITDirectoryObjectConference, put_IsEncrypted)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_IsEncrypted )( 
@@ -437,7 +437,7 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StartTime )( 
             __RPC__in ITDirectoryObjectConference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pDate);
+            _Out_  DATE *pDate);
         
         DECLSPEC_XFGVIRT(ITDirectoryObjectConference, put_StartTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_StartTime )( 
@@ -449,7 +449,7 @@ EXTERN_C const IID IID_ITDirectoryObjectConference;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StopTime )( 
             __RPC__in ITDirectoryObjectConference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pDate);
+            _Out_  DATE *pDate);
         
         DECLSPEC_XFGVIRT(ITDirectoryObjectConference, put_StopTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_StopTime )( 
@@ -566,7 +566,7 @@ EXTERN_C const IID IID_ITDirectoryObjectUser;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_IPPhonePrimary( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName) = 0;
+            _Out_  BSTR *ppName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_IPPhonePrimary( 
             /* [annotation][in] */ 
@@ -650,7 +650,7 @@ EXTERN_C const IID IID_ITDirectoryObjectUser;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IPPhonePrimary )( 
             __RPC__in ITDirectoryObjectUser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName);
+            _Out_  BSTR *ppName);
         
         DECLSPEC_XFGVIRT(ITDirectoryObjectUser, put_IPPhonePrimary)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_IPPhonePrimary )( 
@@ -741,7 +741,7 @@ EXTERN_C const IID IID_IEnumDialableAddrs;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumDialableAddrs **ppEnum) = 0;
+            _Out_  IEnumDialableAddrs **ppEnum) = 0;
         
     };
     
@@ -791,7 +791,7 @@ EXTERN_C const IID IID_IEnumDialableAddrs;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumDialableAddrs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumDialableAddrs **ppEnum);
+            _Out_  IEnumDialableAddrs **ppEnum);
         
         END_INTERFACE
     } IEnumDialableAddrsVtbl;
@@ -856,11 +856,11 @@ EXTERN_C const IID IID_ITDirectoryObject;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ObjectType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DIRECTORY_OBJECT_TYPE *pObjectType) = 0;
+            _Out_  DIRECTORY_OBJECT_TYPE *pObjectType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName) = 0;
+            _Out_  BSTR *ppName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -870,7 +870,7 @@ EXTERN_C const IID IID_ITDirectoryObject;
             /* [annotation][in] */ 
             _In_  long dwAddressType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][restricted][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateDialableAddrs( 
             /* [annotation][in] */ 
@@ -880,7 +880,7 @@ EXTERN_C const IID IID_ITDirectoryObject;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SecurityDescriptor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppSecDes) = 0;
+            _Out_  IDispatch **ppSecDes) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SecurityDescriptor( 
             /* [annotation][in] */ 
@@ -964,13 +964,13 @@ EXTERN_C const IID IID_ITDirectoryObject;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ObjectType )( 
             __RPC__in ITDirectoryObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DIRECTORY_OBJECT_TYPE *pObjectType);
+            _Out_  DIRECTORY_OBJECT_TYPE *pObjectType);
         
         DECLSPEC_XFGVIRT(ITDirectoryObject, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ITDirectoryObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppName);
+            _Out_  BSTR *ppName);
         
         DECLSPEC_XFGVIRT(ITDirectoryObject, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -984,7 +984,7 @@ EXTERN_C const IID IID_ITDirectoryObject;
             /* [annotation][in] */ 
             _In_  long dwAddressType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITDirectoryObject, EnumerateDialableAddrs)
         /* [helpstring][restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateDialableAddrs )( 
@@ -998,7 +998,7 @@ EXTERN_C const IID IID_ITDirectoryObject;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityDescriptor )( 
             __RPC__in ITDirectoryObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppSecDes);
+            _Out_  IDispatch **ppSecDes);
         
         DECLSPEC_XFGVIRT(ITDirectoryObject, put_SecurityDescriptor)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SecurityDescriptor )( 
@@ -1104,7 +1104,7 @@ EXTERN_C const IID IID_IEnumDirectoryObject;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumDirectoryObject **ppEnum) = 0;
+            _Out_  IEnumDirectoryObject **ppEnum) = 0;
         
     };
     
@@ -1154,7 +1154,7 @@ EXTERN_C const IID IID_IEnumDirectoryObject;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumDirectoryObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumDirectoryObject **ppEnum);
+            _Out_  IEnumDirectoryObject **ppEnum);
         
         END_INTERFACE
     } IEnumDirectoryObjectVtbl;
@@ -1219,7 +1219,7 @@ EXTERN_C const IID IID_ITILSConfig;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Port( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pPort) = 0;
+            _Out_  long *pPort) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Port( 
             /* [annotation][in] */ 
@@ -1303,7 +1303,7 @@ EXTERN_C const IID IID_ITILSConfig;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Port )( 
             __RPC__in ITILSConfig * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pPort);
+            _Out_  long *pPort);
         
         DECLSPEC_XFGVIRT(ITILSConfig, put_Port)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Port )( 
@@ -1381,19 +1381,19 @@ EXTERN_C const IID IID_ITDirectory;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DirectoryType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DIRECTORY_TYPE *pDirectoryType) = 0;
+            _Out_  DIRECTORY_TYPE *pDirectoryType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pName) = 0;
+            _Out_  BSTR *pName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_IsDynamic( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfDynamic) = 0;
+            _Out_  VARIANT_BOOL *pfDynamic) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DefaultObjectTTL( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pTTL) = 0;
+            _Out_  long *pTTL) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DefaultObjectTTL( 
             /* [annotation][in] */ 
@@ -1439,7 +1439,7 @@ EXTERN_C const IID IID_ITDirectory;
             /* [annotation][in] */ 
             _In_  BSTR pName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][restricted][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateDirectoryObjects( 
             /* [annotation][in] */ 
@@ -1527,25 +1527,25 @@ EXTERN_C const IID IID_ITDirectory;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DirectoryType )( 
             __RPC__in ITDirectory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DIRECTORY_TYPE *pDirectoryType);
+            _Out_  DIRECTORY_TYPE *pDirectoryType);
         
         DECLSPEC_XFGVIRT(ITDirectory, get_DisplayName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in ITDirectory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pName);
+            _Out_  BSTR *pName);
         
         DECLSPEC_XFGVIRT(ITDirectory, get_IsDynamic)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsDynamic )( 
             __RPC__in ITDirectory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfDynamic);
+            _Out_  VARIANT_BOOL *pfDynamic);
         
         DECLSPEC_XFGVIRT(ITDirectory, get_DefaultObjectTTL)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultObjectTTL )( 
             __RPC__in ITDirectory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pTTL);
+            _Out_  long *pTTL);
         
         DECLSPEC_XFGVIRT(ITDirectory, put_DefaultObjectTTL)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultObjectTTL )( 
@@ -1609,7 +1609,7 @@ EXTERN_C const IID IID_ITDirectory;
             /* [annotation][in] */ 
             _In_  BSTR pName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITDirectory, EnumerateDirectoryObjects)
         /* [helpstring][restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateDirectoryObjects )( 
@@ -1740,7 +1740,7 @@ EXTERN_C const IID IID_IEnumDirectory;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumDirectory **ppEnum) = 0;
+            _Out_  IEnumDirectory **ppEnum) = 0;
         
     };
     
@@ -1790,7 +1790,7 @@ EXTERN_C const IID IID_IEnumDirectory;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IEnumDirectory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumDirectory **ppEnum);
+            _Out_  IEnumDirectory **ppEnum);
         
         END_INTERFACE
     } IEnumDirectoryVtbl;
@@ -1855,7 +1855,7 @@ EXTERN_C const IID IID_ITRendezvous;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DefaultDirectories( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [helpstring][restricted][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumerateDefaultDirectories( 
             /* [annotation][out] */ 
@@ -1867,7 +1867,7 @@ EXTERN_C const IID IID_ITRendezvous;
             /* [annotation][in] */ 
             _In_  BSTR pName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITDirectory **ppDir) = 0;
+            _Out_  ITDirectory **ppDir) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateDirectoryObject( 
             /* [annotation][in] */ 
@@ -1875,7 +1875,7 @@ EXTERN_C const IID IID_ITRendezvous;
             /* [annotation][in] */ 
             _In_  BSTR pName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITDirectoryObject **ppDirectoryObject) = 0;
+            _Out_  ITDirectoryObject **ppDirectoryObject) = 0;
         
     };
     
@@ -1955,7 +1955,7 @@ EXTERN_C const IID IID_ITRendezvous;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultDirectories )( 
             __RPC__in ITRendezvous * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(ITRendezvous, EnumerateDefaultDirectories)
         /* [helpstring][restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateDefaultDirectories )( 
@@ -1971,7 +1971,7 @@ EXTERN_C const IID IID_ITRendezvous;
             /* [annotation][in] */ 
             _In_  BSTR pName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITDirectory **ppDir);
+            _Out_  ITDirectory **ppDir);
         
         DECLSPEC_XFGVIRT(ITRendezvous, CreateDirectoryObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateDirectoryObject )( 
@@ -1981,7 +1981,7 @@ EXTERN_C const IID IID_ITRendezvous;
             /* [annotation][in] */ 
             _In_  BSTR pName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITDirectoryObject **ppDirectoryObject);
+            _Out_  ITDirectoryObject **ppDirectoryObject);
         
         END_INTERFACE
     } ITRendezvousVtbl;

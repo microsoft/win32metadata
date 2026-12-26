@@ -4294,7 +4294,7 @@ EXTERN_C const IID IID_IEnterpriseDropTarget;
         
         virtual HRESULT STDMETHODCALLTYPE IsEvaluatingEdpPolicy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *value) = 0;
+            _Out_  BOOL *value) = 0;
         
     };
     
@@ -4331,7 +4331,7 @@ EXTERN_C const IID IID_IEnterpriseDropTarget;
         HRESULT ( STDMETHODCALLTYPE *IsEvaluatingEdpPolicy )( 
             __RPC__in IEnterpriseDropTarget * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *value);
+            _Out_  BOOL *value);
         
         END_INTERFACE
     } IEnterpriseDropTargetVtbl;

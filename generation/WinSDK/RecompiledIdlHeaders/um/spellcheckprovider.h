@@ -109,25 +109,25 @@ EXTERN_C const IID IID_ISpellCheckProvider;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_LanguageTag( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Check( 
             /* [annotation][in] */ 
             _In_  LPCWSTR text,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSpellingError **value) = 0;
+            _Out_  IEnumSpellingError **value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Suggest( 
             /* [annotation][in] */ 
             _In_  LPCWSTR word,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumString **value) = 0;
+            _Out_  IEnumString **value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetOptionValue( 
             /* [annotation][in] */ 
             _In_  LPCWSTR optionId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BYTE *value) = 0;
+            _Out_  BYTE *value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetOptionValue( 
             /* [annotation][in] */ 
@@ -137,21 +137,21 @@ EXTERN_C const IID IID_ISpellCheckProvider;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_OptionIds( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumString **value) = 0;
+            _Out_  IEnumString **value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_LocalizedName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetOptionDescription( 
             /* [annotation][in] */ 
             _In_  LPCWSTR optionId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOptionDescription **value) = 0;
+            _Out_  IOptionDescription **value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InitializeWordlist( 
             /* [annotation][in] */ 
@@ -188,7 +188,7 @@ EXTERN_C const IID IID_ISpellCheckProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_LanguageTag )( 
             __RPC__in ISpellCheckProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISpellCheckProvider, Check)
         HRESULT ( STDMETHODCALLTYPE *Check )( 
@@ -196,7 +196,7 @@ EXTERN_C const IID IID_ISpellCheckProvider;
             /* [annotation][in] */ 
             _In_  LPCWSTR text,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSpellingError **value);
+            _Out_  IEnumSpellingError **value);
         
         DECLSPEC_XFGVIRT(ISpellCheckProvider, Suggest)
         HRESULT ( STDMETHODCALLTYPE *Suggest )( 
@@ -204,7 +204,7 @@ EXTERN_C const IID IID_ISpellCheckProvider;
             /* [annotation][in] */ 
             _In_  LPCWSTR word,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumString **value);
+            _Out_  IEnumString **value);
         
         DECLSPEC_XFGVIRT(ISpellCheckProvider, GetOptionValue)
         HRESULT ( STDMETHODCALLTYPE *GetOptionValue )( 
@@ -212,7 +212,7 @@ EXTERN_C const IID IID_ISpellCheckProvider;
             /* [annotation][in] */ 
             _In_  LPCWSTR optionId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BYTE *value);
+            _Out_  BYTE *value);
         
         DECLSPEC_XFGVIRT(ISpellCheckProvider, SetOptionValue)
         HRESULT ( STDMETHODCALLTYPE *SetOptionValue )( 
@@ -226,19 +226,19 @@ EXTERN_C const IID IID_ISpellCheckProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_OptionIds )( 
             __RPC__in ISpellCheckProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumString **value);
+            _Out_  IEnumString **value);
         
         DECLSPEC_XFGVIRT(ISpellCheckProvider, get_Id)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in ISpellCheckProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISpellCheckProvider, get_LocalizedName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalizedName )( 
             __RPC__in ISpellCheckProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(ISpellCheckProvider, GetOptionDescription)
         HRESULT ( STDMETHODCALLTYPE *GetOptionDescription )( 
@@ -246,7 +246,7 @@ EXTERN_C const IID IID_ISpellCheckProvider;
             /* [annotation][in] */ 
             _In_  LPCWSTR optionId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOptionDescription **value);
+            _Out_  IOptionDescription **value);
         
         DECLSPEC_XFGVIRT(ISpellCheckProvider, InitializeWordlist)
         HRESULT ( STDMETHODCALLTYPE *InitializeWordlist )( 
@@ -339,7 +339,7 @@ EXTERN_C const IID IID_IComprehensiveSpellCheckProvider;
             /* [annotation][in] */ 
             _In_  LPCWSTR text,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSpellingError **value) = 0;
+            _Out_  IEnumSpellingError **value) = 0;
         
     };
     
@@ -372,7 +372,7 @@ EXTERN_C const IID IID_IComprehensiveSpellCheckProvider;
             /* [annotation][in] */ 
             _In_  LPCWSTR text,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumSpellingError **value);
+            _Out_  IEnumSpellingError **value);
         
         END_INTERFACE
     } IComprehensiveSpellCheckProviderVtbl;
@@ -428,19 +428,19 @@ EXTERN_C const IID IID_ISpellCheckProviderFactory;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_SupportedLanguages( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumString **value) = 0;
+            _Out_  IEnumString **value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE IsSupported( 
             /* [annotation][in] */ 
             _In_  LPCWSTR languageTag,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *value) = 0;
+            _Out_  BOOL *value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateSpellCheckProvider( 
             /* [annotation][in] */ 
             _In_  LPCWSTR languageTag,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISpellCheckProvider **value) = 0;
+            _Out_  ISpellCheckProvider **value) = 0;
         
     };
     
@@ -471,7 +471,7 @@ EXTERN_C const IID IID_ISpellCheckProviderFactory;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_SupportedLanguages )( 
             __RPC__in ISpellCheckProviderFactory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumString **value);
+            _Out_  IEnumString **value);
         
         DECLSPEC_XFGVIRT(ISpellCheckProviderFactory, IsSupported)
         HRESULT ( STDMETHODCALLTYPE *IsSupported )( 
@@ -479,7 +479,7 @@ EXTERN_C const IID IID_ISpellCheckProviderFactory;
             /* [annotation][in] */ 
             _In_  LPCWSTR languageTag,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *value);
+            _Out_  BOOL *value);
         
         DECLSPEC_XFGVIRT(ISpellCheckProviderFactory, CreateSpellCheckProvider)
         HRESULT ( STDMETHODCALLTYPE *CreateSpellCheckProvider )( 
@@ -487,7 +487,7 @@ EXTERN_C const IID IID_ISpellCheckProviderFactory;
             /* [annotation][in] */ 
             _In_  LPCWSTR languageTag,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISpellCheckProvider **value);
+            _Out_  ISpellCheckProvider **value);
         
         END_INTERFACE
     } ISpellCheckProviderFactoryVtbl;

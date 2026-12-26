@@ -1524,7 +1524,7 @@ EXTERN_C const IID IID_IStringCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Item( 
             /* [annotation][in] */ 
@@ -1534,27 +1534,27 @@ EXTERN_C const IID IID_IStringCollection;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ReadOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
             _In_  BSTR value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Clear( void) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Copy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval) = 0;
+            _Out_  IStringCollection **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Insert( 
             /* [annotation][in] */ 
@@ -1646,7 +1646,7 @@ EXTERN_C const IID IID_IStringCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IStringCollection, put_Item)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Item )( 
@@ -1660,19 +1660,19 @@ EXTERN_C const IID IID_IStringCollection;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IStringCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IStringCollection, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IStringCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IStringCollection, get_ReadOnly)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReadOnly )( 
             __RPC__in IStringCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IStringCollection, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -1680,7 +1680,7 @@ EXTERN_C const IID IID_IStringCollection;
             /* [annotation][in] */ 
             _In_  BSTR value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IStringCollection, Clear)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clear )( 
@@ -1690,7 +1690,7 @@ EXTERN_C const IID IID_IStringCollection;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Copy )( 
             __RPC__in IStringCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IStringCollection, Insert)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Insert )( 
@@ -1800,7 +1800,7 @@ EXTERN_C const IID IID_IWebProxy;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Address( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Address( 
             /* [annotation][in] */ 
@@ -1808,7 +1808,7 @@ EXTERN_C const IID IID_IWebProxy;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_BypassList( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval) = 0;
+            _Out_  IStringCollection **retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_BypassList( 
             /* [annotation][in] */ 
@@ -1816,7 +1816,7 @@ EXTERN_C const IID IID_IWebProxy;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_BypassProxyOnLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_BypassProxyOnLocal( 
             /* [annotation][in] */ 
@@ -1824,11 +1824,11 @@ EXTERN_C const IID IID_IWebProxy;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ReadOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UserName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_UserName( 
             /* [annotation][in] */ 
@@ -1852,7 +1852,7 @@ EXTERN_C const IID IID_IWebProxy;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AutoDetect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_AutoDetect( 
             /* [annotation][in] */ 
@@ -1936,7 +1936,7 @@ EXTERN_C const IID IID_IWebProxy;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Address )( 
             __RPC__in IWebProxy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWebProxy, put_Address)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Address )( 
@@ -1948,7 +1948,7 @@ EXTERN_C const IID IID_IWebProxy;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BypassList )( 
             __RPC__in IWebProxy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IWebProxy, put_BypassList)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_BypassList )( 
@@ -1960,7 +1960,7 @@ EXTERN_C const IID IID_IWebProxy;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BypassProxyOnLocal )( 
             __RPC__in IWebProxy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWebProxy, put_BypassProxyOnLocal)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_BypassProxyOnLocal )( 
@@ -1972,13 +1972,13 @@ EXTERN_C const IID IID_IWebProxy;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReadOnly )( 
             __RPC__in IWebProxy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWebProxy, get_UserName)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UserName )( 
             __RPC__in IWebProxy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWebProxy, put_UserName)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_UserName )( 
@@ -2012,7 +2012,7 @@ EXTERN_C const IID IID_IWebProxy;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoDetect )( 
             __RPC__in IWebProxy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWebProxy, put_AutoDetect)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AutoDetect )( 
@@ -2126,11 +2126,11 @@ EXTERN_C const IID IID_ISystemInformation;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_OemHardwareSupportLink( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RebootRequired( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
     };
     
@@ -2210,13 +2210,13 @@ EXTERN_C const IID IID_ISystemInformation;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_OemHardwareSupportLink )( 
             __RPC__in ISystemInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(ISystemInformation, get_RebootRequired)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequired )( 
             __RPC__in ISystemInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         END_INTERFACE
     } ISystemInformationVtbl;
@@ -2290,7 +2290,7 @@ EXTERN_C const IID IID_IWindowsUpdateAgentInfo;
             /* [annotation][in] */ 
             _In_  VARIANT varInfoIdentifier,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval) = 0;
+            _Out_  VARIANT *retval) = 0;
         
     };
     
@@ -2372,7 +2372,7 @@ EXTERN_C const IID IID_IWindowsUpdateAgentInfo;
             /* [annotation][in] */ 
             _In_  VARIANT varInfoIdentifier,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         END_INTERFACE
     } IWindowsUpdateAgentInfoVtbl;
@@ -2441,11 +2441,11 @@ EXTERN_C const IID IID_IAutomaticUpdatesResults;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LastSearchSuccessDate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval) = 0;
+            _Out_  VARIANT *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LastInstallationSuccessDate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval) = 0;
+            _Out_  VARIANT *retval) = 0;
         
     };
     
@@ -2525,13 +2525,13 @@ EXTERN_C const IID IID_IAutomaticUpdatesResults;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastSearchSuccessDate )( 
             __RPC__in IAutomaticUpdatesResults * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesResults, get_LastInstallationSuccessDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastInstallationSuccessDate )( 
             __RPC__in IAutomaticUpdatesResults * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         END_INTERFACE
     } IAutomaticUpdatesResultsVtbl;
@@ -2603,7 +2603,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_NotificationLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutomaticUpdatesNotificationLevel *retval) = 0;
+            _Out_  AutomaticUpdatesNotificationLevel *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_NotificationLevel( 
             /* [annotation][in] */ 
@@ -2611,15 +2611,15 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ReadOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Required( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ScheduledInstallationDay( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutomaticUpdatesScheduledInstallationDay *retval) = 0;
+            _Out_  AutomaticUpdatesScheduledInstallationDay *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ScheduledInstallationDay( 
             /* [annotation][in] */ 
@@ -2627,7 +2627,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ScheduledInstallationTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ScheduledInstallationTime( 
             /* [annotation][in] */ 
@@ -2715,7 +2715,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_NotificationLevel )( 
             __RPC__in IAutomaticUpdatesSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutomaticUpdatesNotificationLevel *retval);
+            _Out_  AutomaticUpdatesNotificationLevel *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, put_NotificationLevel)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_NotificationLevel )( 
@@ -2727,19 +2727,19 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReadOnly )( 
             __RPC__in IAutomaticUpdatesSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, get_Required)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Required )( 
             __RPC__in IAutomaticUpdatesSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, get_ScheduledInstallationDay)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ScheduledInstallationDay )( 
             __RPC__in IAutomaticUpdatesSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutomaticUpdatesScheduledInstallationDay *retval);
+            _Out_  AutomaticUpdatesScheduledInstallationDay *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, put_ScheduledInstallationDay)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ScheduledInstallationDay )( 
@@ -2751,7 +2751,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ScheduledInstallationTime )( 
             __RPC__in IAutomaticUpdatesSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, put_ScheduledInstallationTime)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ScheduledInstallationTime )( 
@@ -2861,7 +2861,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings2;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IncludeRecommendedUpdates( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_IncludeRecommendedUpdates( 
             /* [annotation][in] */ 
@@ -2873,7 +2873,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings2;
             /* [annotation][in] */ 
             _In_  AutomaticUpdatesPermissionType permissionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *userHasPermission) = 0;
+            _Out_  VARIANT_BOOL *userHasPermission) = 0;
         
     };
     
@@ -2953,7 +2953,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_NotificationLevel )( 
             __RPC__in IAutomaticUpdatesSettings2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutomaticUpdatesNotificationLevel *retval);
+            _Out_  AutomaticUpdatesNotificationLevel *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, put_NotificationLevel)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_NotificationLevel )( 
@@ -2965,19 +2965,19 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReadOnly )( 
             __RPC__in IAutomaticUpdatesSettings2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, get_Required)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Required )( 
             __RPC__in IAutomaticUpdatesSettings2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, get_ScheduledInstallationDay)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ScheduledInstallationDay )( 
             __RPC__in IAutomaticUpdatesSettings2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutomaticUpdatesScheduledInstallationDay *retval);
+            _Out_  AutomaticUpdatesScheduledInstallationDay *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, put_ScheduledInstallationDay)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ScheduledInstallationDay )( 
@@ -2989,7 +2989,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ScheduledInstallationTime )( 
             __RPC__in IAutomaticUpdatesSettings2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, put_ScheduledInstallationTime)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ScheduledInstallationTime )( 
@@ -3009,7 +3009,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IncludeRecommendedUpdates )( 
             __RPC__in IAutomaticUpdatesSettings2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings2, put_IncludeRecommendedUpdates)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IncludeRecommendedUpdates )( 
@@ -3025,7 +3025,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings2;
             /* [annotation][in] */ 
             _In_  AutomaticUpdatesPermissionType permissionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *userHasPermission);
+            _Out_  VARIANT_BOOL *userHasPermission);
         
         END_INTERFACE
     } IAutomaticUpdatesSettings2Vtbl;
@@ -3131,7 +3131,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings3;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_NonAdministratorsElevated( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_NonAdministratorsElevated( 
             /* [annotation][in] */ 
@@ -3139,7 +3139,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings3;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_FeaturedUpdatesEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_FeaturedUpdatesEnabled( 
             /* [annotation][in] */ 
@@ -3223,7 +3223,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_NotificationLevel )( 
             __RPC__in IAutomaticUpdatesSettings3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutomaticUpdatesNotificationLevel *retval);
+            _Out_  AutomaticUpdatesNotificationLevel *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, put_NotificationLevel)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_NotificationLevel )( 
@@ -3235,19 +3235,19 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReadOnly )( 
             __RPC__in IAutomaticUpdatesSettings3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, get_Required)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Required )( 
             __RPC__in IAutomaticUpdatesSettings3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, get_ScheduledInstallationDay)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ScheduledInstallationDay )( 
             __RPC__in IAutomaticUpdatesSettings3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutomaticUpdatesScheduledInstallationDay *retval);
+            _Out_  AutomaticUpdatesScheduledInstallationDay *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, put_ScheduledInstallationDay)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ScheduledInstallationDay )( 
@@ -3259,7 +3259,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ScheduledInstallationTime )( 
             __RPC__in IAutomaticUpdatesSettings3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings, put_ScheduledInstallationTime)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ScheduledInstallationTime )( 
@@ -3279,7 +3279,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IncludeRecommendedUpdates )( 
             __RPC__in IAutomaticUpdatesSettings3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings2, put_IncludeRecommendedUpdates)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IncludeRecommendedUpdates )( 
@@ -3295,13 +3295,13 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings3;
             /* [annotation][in] */ 
             _In_  AutomaticUpdatesPermissionType permissionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *userHasPermission);
+            _Out_  VARIANT_BOOL *userHasPermission);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings3, get_NonAdministratorsElevated)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_NonAdministratorsElevated )( 
             __RPC__in IAutomaticUpdatesSettings3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings3, put_NonAdministratorsElevated)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_NonAdministratorsElevated )( 
@@ -3313,7 +3313,7 @@ EXTERN_C const IID IID_IAutomaticUpdatesSettings3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_FeaturedUpdatesEnabled )( 
             __RPC__in IAutomaticUpdatesSettings3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdatesSettings3, put_FeaturedUpdatesEnabled)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_FeaturedUpdatesEnabled )( 
@@ -3446,11 +3446,11 @@ EXTERN_C const IID IID_IAutomaticUpdates;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Settings( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAutomaticUpdatesSettings **retval) = 0;
+            _Out_  IAutomaticUpdatesSettings **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ServiceEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnableService( void) = 0;
         
@@ -3548,13 +3548,13 @@ EXTERN_C const IID IID_IAutomaticUpdates;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Settings )( 
             __RPC__in IAutomaticUpdates * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAutomaticUpdatesSettings **retval);
+            _Out_  IAutomaticUpdatesSettings **retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdates, get_ServiceEnabled)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceEnabled )( 
             __RPC__in IAutomaticUpdates * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdates, EnableService)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnableService )( 
@@ -3645,7 +3645,7 @@ EXTERN_C const IID IID_IAutomaticUpdates2;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Results( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAutomaticUpdatesResults **retval) = 0;
+            _Out_  IAutomaticUpdatesResults **retval) = 0;
         
     };
     
@@ -3741,13 +3741,13 @@ EXTERN_C const IID IID_IAutomaticUpdates2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Settings )( 
             __RPC__in IAutomaticUpdates2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAutomaticUpdatesSettings **retval);
+            _Out_  IAutomaticUpdatesSettings **retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdates, get_ServiceEnabled)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceEnabled )( 
             __RPC__in IAutomaticUpdates2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IAutomaticUpdates, EnableService)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnableService )( 
@@ -3757,7 +3757,7 @@ EXTERN_C const IID IID_IAutomaticUpdates2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Results )( 
             __RPC__in IAutomaticUpdates2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAutomaticUpdatesResults **retval);
+            _Out_  IAutomaticUpdatesResults **retval);
         
         END_INTERFACE
     } IAutomaticUpdates2Vtbl;
@@ -3848,11 +3848,11 @@ EXTERN_C const IID IID_IUpdateIdentity;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RevisionNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UpdateID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
     };
     
@@ -3932,13 +3932,13 @@ EXTERN_C const IID IID_IUpdateIdentity;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RevisionNumber )( 
             __RPC__in IUpdateIdentity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateIdentity, get_UpdateID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UpdateID )( 
             __RPC__in IUpdateIdentity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         END_INTERFACE
     } IUpdateIdentityVtbl;
@@ -4010,19 +4010,19 @@ EXTERN_C const IID IID_IImageInformation;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AltText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Height( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Source( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Width( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
     };
     
@@ -4102,25 +4102,25 @@ EXTERN_C const IID IID_IImageInformation;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AltText )( 
             __RPC__in IImageInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IImageInformation, get_Height)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Height )( 
             __RPC__in IImageInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IImageInformation, get_Source)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Source )( 
             __RPC__in IImageInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IImageInformation, get_Width)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Width )( 
             __RPC__in IImageInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         END_INTERFACE
     } IImageInformationVtbl;
@@ -4198,39 +4198,39 @@ EXTERN_C const IID IID_ICategory;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CategoryID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Children( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval) = 0;
+            _Out_  ICategoryCollection **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Image( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval) = 0;
+            _Out_  IImageInformation **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Order( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Parent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategory **retval) = 0;
+            _Out_  ICategory **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Updates( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval) = 0;
+            _Out_  IUpdateCollection **retval) = 0;
         
     };
     
@@ -4310,55 +4310,55 @@ EXTERN_C const IID IID_ICategory;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ICategory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(ICategory, get_CategoryID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CategoryID )( 
             __RPC__in ICategory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(ICategory, get_Children)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Children )( 
             __RPC__in ICategory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         DECLSPEC_XFGVIRT(ICategory, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in ICategory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(ICategory, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in ICategory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval);
+            _Out_  IImageInformation **retval);
         
         DECLSPEC_XFGVIRT(ICategory, get_Order)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Order )( 
             __RPC__in ICategory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(ICategory, get_Parent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Parent )( 
             __RPC__in ICategory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategory **retval);
+            _Out_  ICategory **retval);
         
         DECLSPEC_XFGVIRT(ICategory, get_Type)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in ICategory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(ICategory, get_Updates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Updates )( 
             __RPC__in ICategory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         END_INTERFACE
     } ICategoryVtbl;
@@ -4453,15 +4453,15 @@ EXTERN_C const IID IID_ICategoryCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategory **retval) = 0;
+            _Out_  ICategory **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
     };
     
@@ -4543,19 +4543,19 @@ EXTERN_C const IID IID_ICategoryCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategory **retval);
+            _Out_  ICategory **retval);
         
         DECLSPEC_XFGVIRT(ICategoryCollection, get__NewEnum)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ICategoryCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ICategoryCollection, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ICategoryCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         END_INTERFACE
     } ICategoryCollectionVtbl;
@@ -4630,19 +4630,19 @@ EXTERN_C const IID IID_IInstallationBehavior;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CanRequestUserInput( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Impact( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  InstallationImpact *retval) = 0;
+            _Out_  InstallationImpact *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RebootBehavior( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  InstallationRebootBehavior *retval) = 0;
+            _Out_  InstallationRebootBehavior *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RequiresNetworkConnectivity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
     };
     
@@ -4722,25 +4722,25 @@ EXTERN_C const IID IID_IInstallationBehavior;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRequestUserInput )( 
             __RPC__in IInstallationBehavior * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IInstallationBehavior, get_Impact)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Impact )( 
             __RPC__in IInstallationBehavior * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  InstallationImpact *retval);
+            _Out_  InstallationImpact *retval);
         
         DECLSPEC_XFGVIRT(IInstallationBehavior, get_RebootBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootBehavior )( 
             __RPC__in IInstallationBehavior * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  InstallationRebootBehavior *retval);
+            _Out_  InstallationRebootBehavior *retval);
         
         DECLSPEC_XFGVIRT(IInstallationBehavior, get_RequiresNetworkConnectivity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RequiresNetworkConnectivity )( 
             __RPC__in IInstallationBehavior * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         END_INTERFACE
     } IInstallationBehaviorVtbl;
@@ -4818,7 +4818,7 @@ EXTERN_C const IID IID_IUpdateDownloadContent;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DownloadUrl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
     };
     
@@ -4898,7 +4898,7 @@ EXTERN_C const IID IID_IUpdateDownloadContent;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadUrl )( 
             __RPC__in IUpdateDownloadContent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         END_INTERFACE
     } IUpdateDownloadContentVtbl;
@@ -4967,7 +4967,7 @@ EXTERN_C const IID IID_IUpdateDownloadContent2;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsDeltaCompressedContent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
     };
     
@@ -5047,13 +5047,13 @@ EXTERN_C const IID IID_IUpdateDownloadContent2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadUrl )( 
             __RPC__in IUpdateDownloadContent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloadContent2, get_IsDeltaCompressedContent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsDeltaCompressedContent )( 
             __RPC__in IUpdateDownloadContent2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         END_INTERFACE
     } IUpdateDownloadContent2Vtbl;
@@ -5128,15 +5128,15 @@ EXTERN_C const IID IID_IUpdateDownloadContentCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContent **retval) = 0;
+            _Out_  IUpdateDownloadContent **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
     };
     
@@ -5218,19 +5218,19 @@ EXTERN_C const IID IID_IUpdateDownloadContentCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContent **retval);
+            _Out_  IUpdateDownloadContent **retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloadContentCollection, get__NewEnum)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IUpdateDownloadContentCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloadContentCollection, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IUpdateDownloadContentCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         END_INTERFACE
     } IUpdateDownloadContentCollectionVtbl;
@@ -5305,75 +5305,75 @@ EXTERN_C const IID IID_IUpdate;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Title( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AutoSelectOnWebSites( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_BundledUpdates( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval) = 0;
+            _Out_  IUpdateCollection **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CanRequireSource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Categories( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval) = 0;
+            _Out_  ICategoryCollection **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Deadline( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval) = 0;
+            _Out_  VARIANT *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DeltaCompressedContentAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DeltaCompressedContentPreferred( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_EulaAccepted( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_EulaText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_HandlerID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Identity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval) = 0;
+            _Out_  IUpdateIdentity **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Image( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval) = 0;
+            _Out_  IImageInformation **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_InstallationBehavior( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval) = 0;
+            _Out_  IInstallationBehavior **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsBeta( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsDownloaded( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsHidden( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_IsHidden( 
             /* [annotation][in] */ 
@@ -5381,93 +5381,93 @@ EXTERN_C const IID IID_IUpdate;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsInstalled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsMandatory( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsUninstallable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Languages( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval) = 0;
+            _Out_  IStringCollection **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LastDeploymentChangeTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval) = 0;
+            _Out_  DATE *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_MaxDownloadSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval) = 0;
+            _Out_  DECIMAL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_MinDownloadSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval) = 0;
+            _Out_  DECIMAL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_MoreInfoUrls( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval) = 0;
+            _Out_  IStringCollection **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_MsrcSeverity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RecommendedCpuSpeed( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RecommendedHardDiskSpace( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RecommendedMemory( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ReleaseNotes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_SecurityBulletinIDs( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval) = 0;
+            _Out_  IStringCollection **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_SupersededUpdateIDs( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval) = 0;
+            _Out_  IStringCollection **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_SupportUrl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateType *retval) = 0;
+            _Out_  UpdateType *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UninstallationNotes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UninstallationBehavior( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval) = 0;
+            _Out_  IInstallationBehavior **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UninstallationSteps( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval) = 0;
+            _Out_  IStringCollection **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_KBArticleIDs( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval) = 0;
+            _Out_  IStringCollection **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AcceptEula( void) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DeploymentAction( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DeploymentAction *retval) = 0;
+            _Out_  DeploymentAction *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CopyFromCache( 
             /* [ref][in] */ __RPC__in BSTR path,
@@ -5476,11 +5476,11 @@ EXTERN_C const IID IID_IUpdate;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DownloadPriority( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval) = 0;
+            _Out_  DownloadPriority *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DownloadContents( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContentCollection **retval) = 0;
+            _Out_  IUpdateDownloadContentCollection **retval) = 0;
         
     };
     
@@ -5560,109 +5560,109 @@ EXTERN_C const IID IID_IUpdate;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_AutoSelectOnWebSites)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelectOnWebSites )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_BundledUpdates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BundledUpdates )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_CanRequireSource)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRequireSource )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Categories)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Categories )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Deadline)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Deadline )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentAvailable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentAvailable )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentPreferred)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentPreferred )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaAccepted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaAccepted )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaText)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaText )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_HandlerID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HandlerID )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Identity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Identity )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval);
+            _Out_  IUpdateIdentity **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval);
+            _Out_  IImageInformation **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_InstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InstallationBehavior )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsBeta)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBeta )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsDownloaded)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsDownloaded )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsHidden)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, put_IsHidden)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -5674,127 +5674,127 @@ EXTERN_C const IID IID_IUpdate;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsInstalled )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsMandatory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsMandatory )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsUninstallable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsUninstallable )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Languages)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Languages )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_LastDeploymentChangeTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDeploymentChangeTime )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MaxDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MaxDownloadSize )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MinDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MinDownloadSize )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MoreInfoUrls)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MoreInfoUrls )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MsrcSeverity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MsrcSeverity )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedCpuSpeed)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedCpuSpeed )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedHardDiskSpace)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedHardDiskSpace )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedMemory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedMemory )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_ReleaseNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReleaseNotes )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SecurityBulletinIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityBulletinIDs )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupersededUpdateIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupersededUpdateIDs )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupportUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupportUrl )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Type)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateType *retval);
+            _Out_  UpdateType *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationNotes )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationBehavior )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationSteps)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationSteps )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_KBArticleIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_KBArticleIDs )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, AcceptEula)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AcceptEula )( 
@@ -5804,7 +5804,7 @@ EXTERN_C const IID IID_IUpdate;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeploymentAction )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DeploymentAction *retval);
+            _Out_  DeploymentAction *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, CopyFromCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyFromCache )( 
@@ -5817,13 +5817,13 @@ EXTERN_C const IID IID_IUpdate;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadPriority )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval);
+            _Out_  DownloadPriority *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DownloadContents)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadContents )( 
             __RPC__in IUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContentCollection **retval);
+            _Out_  IUpdateDownloadContentCollection **retval);
         
         END_INTERFACE
     } IUpdateVtbl;
@@ -6024,35 +6024,35 @@ EXTERN_C const IID IID_IWindowsDriverUpdate;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DriverClass( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DriverHardwareID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DriverManufacturer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DriverModel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DriverProvider( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DriverVerDate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval) = 0;
+            _Out_  DATE *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DeviceProblemNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DeviceStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
     };
     
@@ -6132,109 +6132,109 @@ EXTERN_C const IID IID_IWindowsDriverUpdate;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_AutoSelectOnWebSites)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelectOnWebSites )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_BundledUpdates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BundledUpdates )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_CanRequireSource)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRequireSource )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Categories)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Categories )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Deadline)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Deadline )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentAvailable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentAvailable )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentPreferred)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentPreferred )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaAccepted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaAccepted )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaText)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaText )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_HandlerID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HandlerID )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Identity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Identity )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval);
+            _Out_  IUpdateIdentity **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval);
+            _Out_  IImageInformation **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_InstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InstallationBehavior )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsBeta)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBeta )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsDownloaded)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsDownloaded )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsHidden)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, put_IsHidden)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -6246,127 +6246,127 @@ EXTERN_C const IID IID_IWindowsDriverUpdate;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsInstalled )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsMandatory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsMandatory )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsUninstallable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsUninstallable )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Languages)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Languages )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_LastDeploymentChangeTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDeploymentChangeTime )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MaxDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MaxDownloadSize )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MinDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MinDownloadSize )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MoreInfoUrls)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MoreInfoUrls )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MsrcSeverity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MsrcSeverity )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedCpuSpeed)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedCpuSpeed )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedHardDiskSpace)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedHardDiskSpace )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedMemory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedMemory )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_ReleaseNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReleaseNotes )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SecurityBulletinIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityBulletinIDs )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupersededUpdateIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupersededUpdateIDs )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupportUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupportUrl )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Type)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateType *retval);
+            _Out_  UpdateType *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationNotes )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationBehavior )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationSteps)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationSteps )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_KBArticleIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_KBArticleIDs )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, AcceptEula)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AcceptEula )( 
@@ -6376,7 +6376,7 @@ EXTERN_C const IID IID_IWindowsDriverUpdate;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeploymentAction )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DeploymentAction *retval);
+            _Out_  DeploymentAction *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, CopyFromCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyFromCache )( 
@@ -6389,61 +6389,61 @@ EXTERN_C const IID IID_IWindowsDriverUpdate;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadPriority )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval);
+            _Out_  DownloadPriority *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DownloadContents)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadContents )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContentCollection **retval);
+            _Out_  IUpdateDownloadContentCollection **retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverClass)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverClass )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverHardwareID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverHardwareID )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverManufacturer)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverManufacturer )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverModel)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverModel )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverProvider)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverProvider )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverVerDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverVerDate )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DeviceProblemNumber)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceProblemNumber )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DeviceStatus)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceStatus )( 
             __RPC__in IWindowsDriverUpdate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         END_INTERFACE
     } IWindowsDriverUpdateVtbl;
@@ -6669,15 +6669,15 @@ EXTERN_C const IID IID_IUpdate2;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RebootRequired( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsPresent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CveIDs( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval) = 0;
+            _Out_  IStringCollection **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CopyToCache( 
             /* [annotation][in] */ 
@@ -6761,109 +6761,109 @@ EXTERN_C const IID IID_IUpdate2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_AutoSelectOnWebSites)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelectOnWebSites )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_BundledUpdates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BundledUpdates )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_CanRequireSource)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRequireSource )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Categories)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Categories )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Deadline)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Deadline )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentAvailable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentAvailable )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentPreferred)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentPreferred )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaAccepted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaAccepted )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaText)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaText )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_HandlerID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HandlerID )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Identity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Identity )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval);
+            _Out_  IUpdateIdentity **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval);
+            _Out_  IImageInformation **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_InstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InstallationBehavior )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsBeta)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBeta )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsDownloaded)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsDownloaded )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsHidden)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, put_IsHidden)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -6875,127 +6875,127 @@ EXTERN_C const IID IID_IUpdate2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsInstalled )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsMandatory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsMandatory )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsUninstallable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsUninstallable )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Languages)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Languages )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_LastDeploymentChangeTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDeploymentChangeTime )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MaxDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MaxDownloadSize )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MinDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MinDownloadSize )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MoreInfoUrls)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MoreInfoUrls )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MsrcSeverity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MsrcSeverity )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedCpuSpeed)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedCpuSpeed )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedHardDiskSpace)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedHardDiskSpace )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedMemory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedMemory )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_ReleaseNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReleaseNotes )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SecurityBulletinIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityBulletinIDs )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupersededUpdateIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupersededUpdateIDs )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupportUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupportUrl )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Type)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateType *retval);
+            _Out_  UpdateType *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationNotes )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationBehavior )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationSteps)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationSteps )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_KBArticleIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_KBArticleIDs )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, AcceptEula)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AcceptEula )( 
@@ -7005,7 +7005,7 @@ EXTERN_C const IID IID_IUpdate2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeploymentAction )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DeploymentAction *retval);
+            _Out_  DeploymentAction *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, CopyFromCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyFromCache )( 
@@ -7018,31 +7018,31 @@ EXTERN_C const IID IID_IUpdate2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadPriority )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval);
+            _Out_  DownloadPriority *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DownloadContents)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadContents )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContentCollection **retval);
+            _Out_  IUpdateDownloadContentCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_RebootRequired)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequired )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_IsPresent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsPresent )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_CveIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CveIDs )( 
             __RPC__in IUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, CopyToCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyToCache )( 
@@ -7262,7 +7262,7 @@ EXTERN_C const IID IID_IUpdate3;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_BrowseOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
     };
     
@@ -7342,109 +7342,109 @@ EXTERN_C const IID IID_IUpdate3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_AutoSelectOnWebSites)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelectOnWebSites )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_BundledUpdates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BundledUpdates )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_CanRequireSource)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRequireSource )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Categories)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Categories )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Deadline)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Deadline )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentAvailable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentAvailable )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentPreferred)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentPreferred )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaAccepted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaAccepted )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaText)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaText )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_HandlerID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HandlerID )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Identity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Identity )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval);
+            _Out_  IUpdateIdentity **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval);
+            _Out_  IImageInformation **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_InstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InstallationBehavior )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsBeta)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBeta )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsDownloaded)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsDownloaded )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsHidden)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, put_IsHidden)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -7456,127 +7456,127 @@ EXTERN_C const IID IID_IUpdate3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsInstalled )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsMandatory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsMandatory )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsUninstallable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsUninstallable )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Languages)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Languages )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_LastDeploymentChangeTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDeploymentChangeTime )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MaxDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MaxDownloadSize )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MinDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MinDownloadSize )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MoreInfoUrls)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MoreInfoUrls )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MsrcSeverity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MsrcSeverity )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedCpuSpeed)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedCpuSpeed )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedHardDiskSpace)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedHardDiskSpace )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedMemory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedMemory )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_ReleaseNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReleaseNotes )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SecurityBulletinIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityBulletinIDs )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupersededUpdateIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupersededUpdateIDs )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupportUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupportUrl )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Type)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateType *retval);
+            _Out_  UpdateType *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationNotes )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationBehavior )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationSteps)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationSteps )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_KBArticleIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_KBArticleIDs )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, AcceptEula)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AcceptEula )( 
@@ -7586,7 +7586,7 @@ EXTERN_C const IID IID_IUpdate3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeploymentAction )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DeploymentAction *retval);
+            _Out_  DeploymentAction *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, CopyFromCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyFromCache )( 
@@ -7599,31 +7599,31 @@ EXTERN_C const IID IID_IUpdate3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadPriority )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval);
+            _Out_  DownloadPriority *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DownloadContents)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadContents )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContentCollection **retval);
+            _Out_  IUpdateDownloadContentCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_RebootRequired)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequired )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_IsPresent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsPresent )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_CveIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CveIDs )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, CopyToCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyToCache )( 
@@ -7635,7 +7635,7 @@ EXTERN_C const IID IID_IUpdate3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BrowseOnly )( 
             __RPC__in IUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         END_INTERFACE
     } IUpdate3Vtbl;
@@ -7853,7 +7853,7 @@ EXTERN_C const IID IID_IUpdate4;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_PerUser( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
     };
     
@@ -7933,109 +7933,109 @@ EXTERN_C const IID IID_IUpdate4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_AutoSelectOnWebSites)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelectOnWebSites )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_BundledUpdates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BundledUpdates )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_CanRequireSource)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRequireSource )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Categories)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Categories )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Deadline)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Deadline )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentAvailable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentAvailable )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentPreferred)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentPreferred )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaAccepted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaAccepted )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaText)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaText )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_HandlerID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HandlerID )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Identity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Identity )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval);
+            _Out_  IUpdateIdentity **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval);
+            _Out_  IImageInformation **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_InstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InstallationBehavior )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsBeta)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBeta )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsDownloaded)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsDownloaded )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsHidden)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, put_IsHidden)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -8047,127 +8047,127 @@ EXTERN_C const IID IID_IUpdate4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsInstalled )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsMandatory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsMandatory )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsUninstallable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsUninstallable )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Languages)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Languages )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_LastDeploymentChangeTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDeploymentChangeTime )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MaxDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MaxDownloadSize )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MinDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MinDownloadSize )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MoreInfoUrls)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MoreInfoUrls )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MsrcSeverity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MsrcSeverity )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedCpuSpeed)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedCpuSpeed )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedHardDiskSpace)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedHardDiskSpace )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedMemory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedMemory )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_ReleaseNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReleaseNotes )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SecurityBulletinIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityBulletinIDs )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupersededUpdateIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupersededUpdateIDs )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupportUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupportUrl )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Type)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateType *retval);
+            _Out_  UpdateType *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationNotes )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationBehavior )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationSteps)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationSteps )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_KBArticleIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_KBArticleIDs )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, AcceptEula)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AcceptEula )( 
@@ -8177,7 +8177,7 @@ EXTERN_C const IID IID_IUpdate4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeploymentAction )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DeploymentAction *retval);
+            _Out_  DeploymentAction *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, CopyFromCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyFromCache )( 
@@ -8190,31 +8190,31 @@ EXTERN_C const IID IID_IUpdate4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadPriority )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval);
+            _Out_  DownloadPriority *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DownloadContents)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadContents )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContentCollection **retval);
+            _Out_  IUpdateDownloadContentCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_RebootRequired)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequired )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_IsPresent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsPresent )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_CveIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CveIDs )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, CopyToCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyToCache )( 
@@ -8226,13 +8226,13 @@ EXTERN_C const IID IID_IUpdate4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BrowseOnly )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate4, get_PerUser)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PerUser )( 
             __RPC__in IUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         END_INTERFACE
     } IUpdate4Vtbl;
@@ -8454,11 +8454,11 @@ EXTERN_C const IID IID_IUpdate5;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AutoSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutoSelectionMode *retval) = 0;
+            _Out_  AutoSelectionMode *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AutoDownload( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutoDownloadMode *retval) = 0;
+            _Out_  AutoDownloadMode *retval) = 0;
         
     };
     
@@ -8538,109 +8538,109 @@ EXTERN_C const IID IID_IUpdate5;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_AutoSelectOnWebSites)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelectOnWebSites )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_BundledUpdates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BundledUpdates )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_CanRequireSource)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRequireSource )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Categories)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Categories )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Deadline)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Deadline )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentAvailable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentAvailable )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentPreferred)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentPreferred )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaAccepted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaAccepted )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaText)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaText )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_HandlerID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HandlerID )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Identity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Identity )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval);
+            _Out_  IUpdateIdentity **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval);
+            _Out_  IImageInformation **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_InstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InstallationBehavior )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsBeta)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBeta )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsDownloaded)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsDownloaded )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsHidden)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, put_IsHidden)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -8652,127 +8652,127 @@ EXTERN_C const IID IID_IUpdate5;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsInstalled )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsMandatory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsMandatory )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsUninstallable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsUninstallable )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Languages)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Languages )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_LastDeploymentChangeTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDeploymentChangeTime )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MaxDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MaxDownloadSize )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MinDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MinDownloadSize )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MoreInfoUrls)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MoreInfoUrls )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MsrcSeverity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MsrcSeverity )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedCpuSpeed)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedCpuSpeed )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedHardDiskSpace)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedHardDiskSpace )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedMemory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedMemory )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_ReleaseNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReleaseNotes )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SecurityBulletinIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityBulletinIDs )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupersededUpdateIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupersededUpdateIDs )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupportUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupportUrl )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Type)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateType *retval);
+            _Out_  UpdateType *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationNotes )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationBehavior )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationSteps)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationSteps )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_KBArticleIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_KBArticleIDs )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, AcceptEula)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AcceptEula )( 
@@ -8782,7 +8782,7 @@ EXTERN_C const IID IID_IUpdate5;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeploymentAction )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DeploymentAction *retval);
+            _Out_  DeploymentAction *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, CopyFromCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyFromCache )( 
@@ -8795,31 +8795,31 @@ EXTERN_C const IID IID_IUpdate5;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadPriority )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval);
+            _Out_  DownloadPriority *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DownloadContents)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadContents )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContentCollection **retval);
+            _Out_  IUpdateDownloadContentCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_RebootRequired)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequired )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_IsPresent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsPresent )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_CveIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CveIDs )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, CopyToCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyToCache )( 
@@ -8831,25 +8831,25 @@ EXTERN_C const IID IID_IUpdate5;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BrowseOnly )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate4, get_PerUser)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PerUser )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate5, get_AutoSelection)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelection )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutoSelectionMode *retval);
+            _Out_  AutoSelectionMode *retval);
         
         DECLSPEC_XFGVIRT(IUpdate5, get_AutoDownload)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoDownload )( 
             __RPC__in IUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutoDownloadMode *retval);
+            _Out_  AutoDownloadMode *retval);
         
         END_INTERFACE
     } IUpdate5Vtbl;
@@ -9090,13 +9090,13 @@ EXTERN_C const IID IID_IUpdateEx;
             /* [annotation][in] */ 
             _In_  BSTR propertyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval) = 0;
+            _Out_  VARIANT *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EvaluateExtendedDynamicProperty( 
             /* [annotation][in] */ 
             _In_  BSTR propertyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval) = 0;
+            _Out_  VARIANT *retval) = 0;
         
     };
     
@@ -9176,109 +9176,109 @@ EXTERN_C const IID IID_IUpdateEx;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_AutoSelectOnWebSites)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelectOnWebSites )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_BundledUpdates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BundledUpdates )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_CanRequireSource)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRequireSource )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Categories)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Categories )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Deadline)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Deadline )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentAvailable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentAvailable )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentPreferred)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentPreferred )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaAccepted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaAccepted )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaText)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaText )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_HandlerID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HandlerID )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Identity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Identity )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval);
+            _Out_  IUpdateIdentity **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval);
+            _Out_  IImageInformation **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_InstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InstallationBehavior )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsBeta)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBeta )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsDownloaded)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsDownloaded )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsHidden)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, put_IsHidden)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -9290,127 +9290,127 @@ EXTERN_C const IID IID_IUpdateEx;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsInstalled )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsMandatory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsMandatory )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsUninstallable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsUninstallable )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Languages)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Languages )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_LastDeploymentChangeTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDeploymentChangeTime )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MaxDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MaxDownloadSize )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MinDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MinDownloadSize )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MoreInfoUrls)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MoreInfoUrls )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MsrcSeverity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MsrcSeverity )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedCpuSpeed)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedCpuSpeed )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedHardDiskSpace)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedHardDiskSpace )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedMemory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedMemory )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_ReleaseNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReleaseNotes )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SecurityBulletinIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityBulletinIDs )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupersededUpdateIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupersededUpdateIDs )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupportUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupportUrl )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Type)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateType *retval);
+            _Out_  UpdateType *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationNotes )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationBehavior )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationSteps)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationSteps )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_KBArticleIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_KBArticleIDs )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, AcceptEula)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AcceptEula )( 
@@ -9420,7 +9420,7 @@ EXTERN_C const IID IID_IUpdateEx;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeploymentAction )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DeploymentAction *retval);
+            _Out_  DeploymentAction *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, CopyFromCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyFromCache )( 
@@ -9433,31 +9433,31 @@ EXTERN_C const IID IID_IUpdateEx;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadPriority )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval);
+            _Out_  DownloadPriority *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DownloadContents)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadContents )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContentCollection **retval);
+            _Out_  IUpdateDownloadContentCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_RebootRequired)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequired )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_IsPresent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsPresent )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, get_CveIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CveIDs )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate2, CopyToCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyToCache )( 
@@ -9469,25 +9469,25 @@ EXTERN_C const IID IID_IUpdateEx;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BrowseOnly )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate4, get_PerUser)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PerUser )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate5, get_AutoSelection)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelection )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutoSelectionMode *retval);
+            _Out_  AutoSelectionMode *retval);
         
         DECLSPEC_XFGVIRT(IUpdate5, get_AutoDownload)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoDownload )( 
             __RPC__in IUpdateEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutoDownloadMode *retval);
+            _Out_  AutoDownloadMode *retval);
         
         DECLSPEC_XFGVIRT(IUpdateEx, get_ExtendedStaticProperty)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ExtendedStaticProperty )( 
@@ -9495,7 +9495,7 @@ EXTERN_C const IID IID_IUpdateEx;
             /* [annotation][in] */ 
             _In_  BSTR propertyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdateEx, EvaluateExtendedDynamicProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EvaluateExtendedDynamicProperty )( 
@@ -9503,7 +9503,7 @@ EXTERN_C const IID IID_IUpdateEx;
             /* [annotation][in] */ 
             _In_  BSTR propertyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         END_INTERFACE
     } IUpdateExVtbl;
@@ -9739,15 +9739,15 @@ EXTERN_C const IID IID_IWindowsDriverUpdate2;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RebootRequired( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsPresent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CveIDs( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval) = 0;
+            _Out_  IStringCollection **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CopyToCache( 
             /* [annotation][in] */ 
@@ -9831,109 +9831,109 @@ EXTERN_C const IID IID_IWindowsDriverUpdate2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_AutoSelectOnWebSites)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelectOnWebSites )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_BundledUpdates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BundledUpdates )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_CanRequireSource)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRequireSource )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Categories)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Categories )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Deadline)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Deadline )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentAvailable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentAvailable )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentPreferred)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentPreferred )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaAccepted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaAccepted )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaText)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaText )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_HandlerID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HandlerID )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Identity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Identity )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval);
+            _Out_  IUpdateIdentity **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval);
+            _Out_  IImageInformation **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_InstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InstallationBehavior )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsBeta)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBeta )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsDownloaded)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsDownloaded )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsHidden)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, put_IsHidden)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -9945,127 +9945,127 @@ EXTERN_C const IID IID_IWindowsDriverUpdate2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsInstalled )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsMandatory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsMandatory )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsUninstallable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsUninstallable )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Languages)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Languages )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_LastDeploymentChangeTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDeploymentChangeTime )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MaxDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MaxDownloadSize )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MinDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MinDownloadSize )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MoreInfoUrls)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MoreInfoUrls )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MsrcSeverity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MsrcSeverity )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedCpuSpeed)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedCpuSpeed )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedHardDiskSpace)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedHardDiskSpace )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedMemory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedMemory )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_ReleaseNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReleaseNotes )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SecurityBulletinIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityBulletinIDs )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupersededUpdateIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupersededUpdateIDs )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupportUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupportUrl )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Type)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateType *retval);
+            _Out_  UpdateType *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationNotes )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationBehavior )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationSteps)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationSteps )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_KBArticleIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_KBArticleIDs )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, AcceptEula)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AcceptEula )( 
@@ -10075,7 +10075,7 @@ EXTERN_C const IID IID_IWindowsDriverUpdate2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeploymentAction )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DeploymentAction *retval);
+            _Out_  DeploymentAction *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, CopyFromCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyFromCache )( 
@@ -10088,79 +10088,79 @@ EXTERN_C const IID IID_IWindowsDriverUpdate2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadPriority )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval);
+            _Out_  DownloadPriority *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DownloadContents)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadContents )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContentCollection **retval);
+            _Out_  IUpdateDownloadContentCollection **retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverClass)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverClass )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverHardwareID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverHardwareID )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverManufacturer)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverManufacturer )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverModel)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverModel )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverProvider)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverProvider )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverVerDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverVerDate )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DeviceProblemNumber)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceProblemNumber )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DeviceStatus)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceStatus )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, get_RebootRequired)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequired )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, get_IsPresent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsPresent )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, get_CveIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CveIDs )( 
             __RPC__in IWindowsDriverUpdate2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, CopyToCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyToCache )( 
@@ -10405,7 +10405,7 @@ EXTERN_C const IID IID_IWindowsDriverUpdate3;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_BrowseOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
     };
     
@@ -10485,109 +10485,109 @@ EXTERN_C const IID IID_IWindowsDriverUpdate3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_AutoSelectOnWebSites)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelectOnWebSites )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_BundledUpdates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BundledUpdates )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_CanRequireSource)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRequireSource )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Categories)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Categories )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Deadline)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Deadline )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentAvailable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentAvailable )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentPreferred)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentPreferred )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaAccepted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaAccepted )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaText)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaText )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_HandlerID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HandlerID )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Identity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Identity )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval);
+            _Out_  IUpdateIdentity **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval);
+            _Out_  IImageInformation **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_InstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InstallationBehavior )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsBeta)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBeta )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsDownloaded)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsDownloaded )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsHidden)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, put_IsHidden)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -10599,127 +10599,127 @@ EXTERN_C const IID IID_IWindowsDriverUpdate3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsInstalled )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsMandatory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsMandatory )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsUninstallable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsUninstallable )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Languages)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Languages )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_LastDeploymentChangeTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDeploymentChangeTime )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MaxDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MaxDownloadSize )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MinDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MinDownloadSize )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MoreInfoUrls)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MoreInfoUrls )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MsrcSeverity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MsrcSeverity )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedCpuSpeed)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedCpuSpeed )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedHardDiskSpace)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedHardDiskSpace )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedMemory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedMemory )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_ReleaseNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReleaseNotes )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SecurityBulletinIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityBulletinIDs )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupersededUpdateIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupersededUpdateIDs )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupportUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupportUrl )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Type)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateType *retval);
+            _Out_  UpdateType *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationNotes )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationBehavior )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationSteps)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationSteps )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_KBArticleIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_KBArticleIDs )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, AcceptEula)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AcceptEula )( 
@@ -10729,7 +10729,7 @@ EXTERN_C const IID IID_IWindowsDriverUpdate3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeploymentAction )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DeploymentAction *retval);
+            _Out_  DeploymentAction *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, CopyFromCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyFromCache )( 
@@ -10742,79 +10742,79 @@ EXTERN_C const IID IID_IWindowsDriverUpdate3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadPriority )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval);
+            _Out_  DownloadPriority *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DownloadContents)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadContents )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContentCollection **retval);
+            _Out_  IUpdateDownloadContentCollection **retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverClass)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverClass )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverHardwareID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverHardwareID )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverManufacturer)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverManufacturer )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverModel)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverModel )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverProvider)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverProvider )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverVerDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverVerDate )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DeviceProblemNumber)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceProblemNumber )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DeviceStatus)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceStatus )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, get_RebootRequired)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequired )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, get_IsPresent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsPresent )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, get_CveIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CveIDs )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, CopyToCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyToCache )( 
@@ -10826,7 +10826,7 @@ EXTERN_C const IID IID_IWindowsDriverUpdate3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BrowseOnly )( 
             __RPC__in IWindowsDriverUpdate3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         END_INTERFACE
     } IWindowsDriverUpdate3Vtbl;
@@ -11069,35 +11069,35 @@ EXTERN_C const IID IID_IWindowsDriverUpdateEntry;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DriverClass( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DriverHardwareID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DriverManufacturer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DriverModel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DriverProvider( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DriverVerDate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval) = 0;
+            _Out_  DATE *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DeviceProblemNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DeviceStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
     };
     
@@ -11177,49 +11177,49 @@ EXTERN_C const IID IID_IWindowsDriverUpdateEntry;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverClass )( 
             __RPC__in IWindowsDriverUpdateEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdateEntry, get_DriverHardwareID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverHardwareID )( 
             __RPC__in IWindowsDriverUpdateEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdateEntry, get_DriverManufacturer)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverManufacturer )( 
             __RPC__in IWindowsDriverUpdateEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdateEntry, get_DriverModel)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverModel )( 
             __RPC__in IWindowsDriverUpdateEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdateEntry, get_DriverProvider)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverProvider )( 
             __RPC__in IWindowsDriverUpdateEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdateEntry, get_DriverVerDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverVerDate )( 
             __RPC__in IWindowsDriverUpdateEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdateEntry, get_DeviceProblemNumber)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceProblemNumber )( 
             __RPC__in IWindowsDriverUpdateEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdateEntry, get_DeviceStatus)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceStatus )( 
             __RPC__in IWindowsDriverUpdateEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         END_INTERFACE
     } IWindowsDriverUpdateEntryVtbl;
@@ -11311,15 +11311,15 @@ EXTERN_C const IID IID_IWindowsDriverUpdateEntryCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsDriverUpdateEntry **retval) = 0;
+            _Out_  IWindowsDriverUpdateEntry **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
     };
     
@@ -11401,19 +11401,19 @@ EXTERN_C const IID IID_IWindowsDriverUpdateEntryCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsDriverUpdateEntry **retval);
+            _Out_  IWindowsDriverUpdateEntry **retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdateEntryCollection, get__NewEnum)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IWindowsDriverUpdateEntryCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdateEntryCollection, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IWindowsDriverUpdateEntryCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         END_INTERFACE
     } IWindowsDriverUpdateEntryCollectionVtbl;
@@ -11488,11 +11488,11 @@ EXTERN_C const IID IID_IWindowsDriverUpdate4;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_WindowsDriverUpdateEntries( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsDriverUpdateEntryCollection **retval) = 0;
+            _Out_  IWindowsDriverUpdateEntryCollection **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_PerUser( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
     };
     
@@ -11572,109 +11572,109 @@ EXTERN_C const IID IID_IWindowsDriverUpdate4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_AutoSelectOnWebSites)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelectOnWebSites )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_BundledUpdates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BundledUpdates )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_CanRequireSource)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRequireSource )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Categories)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Categories )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Deadline)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Deadline )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentAvailable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentAvailable )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentPreferred)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentPreferred )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaAccepted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaAccepted )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaText)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaText )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_HandlerID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HandlerID )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Identity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Identity )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval);
+            _Out_  IUpdateIdentity **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval);
+            _Out_  IImageInformation **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_InstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InstallationBehavior )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsBeta)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBeta )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsDownloaded)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsDownloaded )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsHidden)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, put_IsHidden)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -11686,127 +11686,127 @@ EXTERN_C const IID IID_IWindowsDriverUpdate4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsInstalled )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsMandatory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsMandatory )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsUninstallable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsUninstallable )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Languages)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Languages )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_LastDeploymentChangeTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDeploymentChangeTime )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MaxDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MaxDownloadSize )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MinDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MinDownloadSize )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MoreInfoUrls)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MoreInfoUrls )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MsrcSeverity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MsrcSeverity )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedCpuSpeed)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedCpuSpeed )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedHardDiskSpace)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedHardDiskSpace )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedMemory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedMemory )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_ReleaseNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReleaseNotes )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SecurityBulletinIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityBulletinIDs )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupersededUpdateIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupersededUpdateIDs )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupportUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupportUrl )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Type)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateType *retval);
+            _Out_  UpdateType *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationNotes )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationBehavior )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationSteps)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationSteps )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_KBArticleIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_KBArticleIDs )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, AcceptEula)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AcceptEula )( 
@@ -11816,7 +11816,7 @@ EXTERN_C const IID IID_IWindowsDriverUpdate4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeploymentAction )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DeploymentAction *retval);
+            _Out_  DeploymentAction *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, CopyFromCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyFromCache )( 
@@ -11829,79 +11829,79 @@ EXTERN_C const IID IID_IWindowsDriverUpdate4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadPriority )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval);
+            _Out_  DownloadPriority *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DownloadContents)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadContents )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContentCollection **retval);
+            _Out_  IUpdateDownloadContentCollection **retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverClass)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverClass )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverHardwareID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverHardwareID )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverManufacturer)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverManufacturer )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverModel)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverModel )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverProvider)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverProvider )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverVerDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverVerDate )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DeviceProblemNumber)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceProblemNumber )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DeviceStatus)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceStatus )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, get_RebootRequired)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequired )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, get_IsPresent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsPresent )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, get_CveIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CveIDs )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, CopyToCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyToCache )( 
@@ -11913,19 +11913,19 @@ EXTERN_C const IID IID_IWindowsDriverUpdate4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BrowseOnly )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate4, get_WindowsDriverUpdateEntries)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_WindowsDriverUpdateEntries )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsDriverUpdateEntryCollection **retval);
+            _Out_  IWindowsDriverUpdateEntryCollection **retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate4, get_PerUser)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PerUser )( 
             __RPC__in IWindowsDriverUpdate4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         END_INTERFACE
     } IWindowsDriverUpdate4Vtbl;
@@ -12175,11 +12175,11 @@ EXTERN_C const IID IID_IWindowsDriverUpdate5;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AutoSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutoSelectionMode *retval) = 0;
+            _Out_  AutoSelectionMode *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AutoDownload( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutoDownloadMode *retval) = 0;
+            _Out_  AutoDownloadMode *retval) = 0;
         
     };
     
@@ -12259,109 +12259,109 @@ EXTERN_C const IID IID_IWindowsDriverUpdate5;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_AutoSelectOnWebSites)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelectOnWebSites )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_BundledUpdates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BundledUpdates )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_CanRequireSource)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRequireSource )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Categories)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Categories )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Deadline)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Deadline )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentAvailable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentAvailable )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DeltaCompressedContentPreferred)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeltaCompressedContentPreferred )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaAccepted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaAccepted )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_EulaText)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EulaText )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_HandlerID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HandlerID )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Identity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Identity )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval);
+            _Out_  IUpdateIdentity **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Image)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Image )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IImageInformation **retval);
+            _Out_  IImageInformation **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_InstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InstallationBehavior )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsBeta)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBeta )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsDownloaded)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsDownloaded )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsHidden)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsHidden )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, put_IsHidden)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsHidden )( 
@@ -12373,127 +12373,127 @@ EXTERN_C const IID IID_IWindowsDriverUpdate5;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsInstalled )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsMandatory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsMandatory )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_IsUninstallable)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsUninstallable )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Languages)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Languages )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_LastDeploymentChangeTime)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LastDeploymentChangeTime )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MaxDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MaxDownloadSize )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MinDownloadSize)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MinDownloadSize )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MoreInfoUrls)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MoreInfoUrls )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_MsrcSeverity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MsrcSeverity )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedCpuSpeed)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedCpuSpeed )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedHardDiskSpace)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedHardDiskSpace )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_RecommendedMemory)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RecommendedMemory )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_ReleaseNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReleaseNotes )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SecurityBulletinIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SecurityBulletinIDs )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupersededUpdateIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupersededUpdateIDs )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_SupportUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupportUrl )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_Type)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateType *retval);
+            _Out_  UpdateType *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationNotes )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationBehavior)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationBehavior )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationBehavior **retval);
+            _Out_  IInstallationBehavior **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_UninstallationSteps)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationSteps )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_KBArticleIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_KBArticleIDs )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdate, AcceptEula)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AcceptEula )( 
@@ -12503,7 +12503,7 @@ EXTERN_C const IID IID_IWindowsDriverUpdate5;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeploymentAction )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DeploymentAction *retval);
+            _Out_  DeploymentAction *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, CopyFromCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyFromCache )( 
@@ -12516,79 +12516,79 @@ EXTERN_C const IID IID_IWindowsDriverUpdate5;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadPriority )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval);
+            _Out_  DownloadPriority *retval);
         
         DECLSPEC_XFGVIRT(IUpdate, get_DownloadContents)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DownloadContents )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadContentCollection **retval);
+            _Out_  IUpdateDownloadContentCollection **retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverClass)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverClass )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverHardwareID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverHardwareID )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverManufacturer)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverManufacturer )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverModel)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverModel )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverProvider)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverProvider )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DriverVerDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DriverVerDate )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DeviceProblemNumber)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceProblemNumber )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate, get_DeviceStatus)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceStatus )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, get_RebootRequired)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequired )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, get_IsPresent)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsPresent )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, get_CveIDs)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CveIDs )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate2, CopyToCache)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CopyToCache )( 
@@ -12600,31 +12600,31 @@ EXTERN_C const IID IID_IWindowsDriverUpdate5;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BrowseOnly )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate4, get_WindowsDriverUpdateEntries)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_WindowsDriverUpdateEntries )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsDriverUpdateEntryCollection **retval);
+            _Out_  IWindowsDriverUpdateEntryCollection **retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate4, get_PerUser)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PerUser )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate5, get_AutoSelection)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSelection )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutoSelectionMode *retval);
+            _Out_  AutoSelectionMode *retval);
         
         DECLSPEC_XFGVIRT(IWindowsDriverUpdate5, get_AutoDownload)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AutoDownload )( 
             __RPC__in IWindowsDriverUpdate5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AutoDownloadMode *retval);
+            _Out_  AutoDownloadMode *retval);
         
         END_INTERFACE
     } IWindowsDriverUpdate5Vtbl;
@@ -12883,7 +12883,7 @@ EXTERN_C const IID IID_IUpdateCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdate **retval) = 0;
+            _Out_  IUpdate **retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Item( 
             /* [annotation][in] */ 
@@ -12893,27 +12893,27 @@ EXTERN_C const IID IID_IUpdateCollection;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ReadOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
             _In_  IUpdate *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Clear( void) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Copy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval) = 0;
+            _Out_  IUpdateCollection **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Insert( 
             /* [annotation][in] */ 
@@ -13005,7 +13005,7 @@ EXTERN_C const IID IID_IUpdateCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdate **retval);
+            _Out_  IUpdate **retval);
         
         DECLSPEC_XFGVIRT(IUpdateCollection, put_Item)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Item )( 
@@ -13019,19 +13019,19 @@ EXTERN_C const IID IID_IUpdateCollection;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IUpdateCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IUpdateCollection, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IUpdateCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateCollection, get_ReadOnly)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReadOnly )( 
             __RPC__in IUpdateCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateCollection, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -13039,7 +13039,7 @@ EXTERN_C const IID IID_IUpdateCollection;
             /* [annotation][in] */ 
             _In_  IUpdate *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateCollection, Clear)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clear )( 
@@ -13049,7 +13049,7 @@ EXTERN_C const IID IID_IUpdateCollection;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Copy )( 
             __RPC__in IUpdateCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateCollection, Insert)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Insert )( 
@@ -13159,15 +13159,15 @@ EXTERN_C const IID IID_IUpdateException;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Message( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_HResult( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Context( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateExceptionContext *retval) = 0;
+            _Out_  UpdateExceptionContext *retval) = 0;
         
     };
     
@@ -13247,19 +13247,19 @@ EXTERN_C const IID IID_IUpdateException;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Message )( 
             __RPC__in IUpdateException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateException, get_HResult)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HResult )( 
             __RPC__in IUpdateException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateException, get_Context)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Context )( 
             __RPC__in IUpdateException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateExceptionContext *retval);
+            _Out_  UpdateExceptionContext *retval);
         
         END_INTERFACE
     } IUpdateExceptionVtbl;
@@ -13334,7 +13334,7 @@ EXTERN_C const IID IID_IInvalidProductLicenseException;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Product( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
     };
     
@@ -13414,25 +13414,25 @@ EXTERN_C const IID IID_IInvalidProductLicenseException;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Message )( 
             __RPC__in IInvalidProductLicenseException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateException, get_HResult)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HResult )( 
             __RPC__in IInvalidProductLicenseException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateException, get_Context)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Context )( 
             __RPC__in IInvalidProductLicenseException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateExceptionContext *retval);
+            _Out_  UpdateExceptionContext *retval);
         
         DECLSPEC_XFGVIRT(IInvalidProductLicenseException, get_Product)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Product )( 
             __RPC__in IInvalidProductLicenseException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         END_INTERFACE
     } IInvalidProductLicenseExceptionVtbl;
@@ -13513,15 +13513,15 @@ EXTERN_C const IID IID_IUpdateExceptionCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateException **retval) = 0;
+            _Out_  IUpdateException **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
     };
     
@@ -13603,19 +13603,19 @@ EXTERN_C const IID IID_IUpdateExceptionCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateException **retval);
+            _Out_  IUpdateException **retval);
         
         DECLSPEC_XFGVIRT(IUpdateExceptionCollection, get__NewEnum)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IUpdateExceptionCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IUpdateExceptionCollection, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IUpdateExceptionCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         END_INTERFACE
     } IUpdateExceptionCollectionVtbl;
@@ -13690,19 +13690,19 @@ EXTERN_C const IID IID_ISearchResult;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ResultCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OperationResultCode *retval) = 0;
+            _Out_  OperationResultCode *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RootCategories( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval) = 0;
+            _Out_  ICategoryCollection **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Updates( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval) = 0;
+            _Out_  IUpdateCollection **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Warnings( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateExceptionCollection **retval) = 0;
+            _Out_  IUpdateExceptionCollection **retval) = 0;
         
     };
     
@@ -13782,25 +13782,25 @@ EXTERN_C const IID IID_ISearchResult;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ResultCode )( 
             __RPC__in ISearchResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OperationResultCode *retval);
+            _Out_  OperationResultCode *retval);
         
         DECLSPEC_XFGVIRT(ISearchResult, get_RootCategories)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RootCategories )( 
             __RPC__in ISearchResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         DECLSPEC_XFGVIRT(ISearchResult, get_Updates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Updates )( 
             __RPC__in ISearchResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(ISearchResult, get_Warnings)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Warnings )( 
             __RPC__in ISearchResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateExceptionCollection **retval);
+            _Out_  IUpdateExceptionCollection **retval);
         
         END_INTERFACE
     } ISearchResultVtbl;
@@ -13878,11 +13878,11 @@ EXTERN_C const IID IID_ISearchJob;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AsyncState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval) = 0;
+            _Out_  VARIANT *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsCompleted( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CleanUp( void) = 0;
         
@@ -13966,13 +13966,13 @@ EXTERN_C const IID IID_ISearchJob;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AsyncState )( 
             __RPC__in ISearchJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(ISearchJob, get_IsCompleted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsCompleted )( 
             __RPC__in ISearchJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(ISearchJob, CleanUp)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CleanUp )( 
@@ -14285,59 +14285,59 @@ EXTERN_C const IID IID_IUpdateHistoryEntry;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Operation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum tagUpdateOperation *retval) = 0;
+            _Out_  enum tagUpdateOperation *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ResultCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OperationResultCode *retval) = 0;
+            _Out_  OperationResultCode *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_HResult( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Date( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval) = 0;
+            _Out_  DATE *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UpdateIdentity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval) = 0;
+            _Out_  IUpdateIdentity **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Title( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UnmappedResultCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ClientApplicationID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ServerSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ServerSelection *retval) = 0;
+            _Out_  ServerSelection *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ServiceID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UninstallationSteps( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval) = 0;
+            _Out_  IStringCollection **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UninstallationNotes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_SupportUrl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
     };
     
@@ -14417,85 +14417,85 @@ EXTERN_C const IID IID_IUpdateHistoryEntry;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Operation )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum tagUpdateOperation *retval);
+            _Out_  enum tagUpdateOperation *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_ResultCode)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ResultCode )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OperationResultCode *retval);
+            _Out_  OperationResultCode *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_HResult)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HResult )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_Date)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Date )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_UpdateIdentity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UpdateIdentity )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval);
+            _Out_  IUpdateIdentity **retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_Title)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_UnmappedResultCode)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UnmappedResultCode )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_ClientApplicationID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_ServerSelection)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServerSelection )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ServerSelection *retval);
+            _Out_  ServerSelection *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_ServiceID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceID )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_UninstallationSteps)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationSteps )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_UninstallationNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationNotes )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_SupportUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupportUrl )( 
             __RPC__in IUpdateHistoryEntry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         END_INTERFACE
     } IUpdateHistoryEntryVtbl;
@@ -14603,7 +14603,7 @@ EXTERN_C const IID IID_IUpdateHistoryEntry2;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Categories( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval) = 0;
+            _Out_  ICategoryCollection **retval) = 0;
         
     };
     
@@ -14683,91 +14683,91 @@ EXTERN_C const IID IID_IUpdateHistoryEntry2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Operation )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum tagUpdateOperation *retval);
+            _Out_  enum tagUpdateOperation *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_ResultCode)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ResultCode )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OperationResultCode *retval);
+            _Out_  OperationResultCode *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_HResult)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HResult )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_Date)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Date )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_UpdateIdentity)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UpdateIdentity )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateIdentity **retval);
+            _Out_  IUpdateIdentity **retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_Title)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Title )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_Description)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_UnmappedResultCode)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UnmappedResultCode )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_ClientApplicationID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_ServerSelection)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServerSelection )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ServerSelection *retval);
+            _Out_  ServerSelection *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_ServiceID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceID )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_UninstallationSteps)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationSteps )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_UninstallationNotes)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UninstallationNotes )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry, get_SupportUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SupportUrl )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntry2, get_Categories)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Categories )( 
             __RPC__in IUpdateHistoryEntry2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICategoryCollection **retval);
+            _Out_  ICategoryCollection **retval);
         
         END_INTERFACE
     } IUpdateHistoryEntry2Vtbl;
@@ -14881,15 +14881,15 @@ EXTERN_C const IID IID_IUpdateHistoryEntryCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateHistoryEntry **retval) = 0;
+            _Out_  IUpdateHistoryEntry **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
     };
     
@@ -14971,19 +14971,19 @@ EXTERN_C const IID IID_IUpdateHistoryEntryCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateHistoryEntry **retval);
+            _Out_  IUpdateHistoryEntry **retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntryCollection, get__NewEnum)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IUpdateHistoryEntryCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IUpdateHistoryEntryCollection, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IUpdateHistoryEntryCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         END_INTERFACE
     } IUpdateHistoryEntryCollectionVtbl;
@@ -15058,7 +15058,7 @@ EXTERN_C const IID IID_IUpdateSearcher;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CanAutomaticallyUpgradeService( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_CanAutomaticallyUpgradeService( 
             /* [annotation][in] */ 
@@ -15066,7 +15066,7 @@ EXTERN_C const IID IID_IUpdateSearcher;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ClientApplicationID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ClientApplicationID( 
             /* [annotation][in] */ 
@@ -15074,7 +15074,7 @@ EXTERN_C const IID IID_IUpdateSearcher;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IncludePotentiallySupersededUpdates( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_IncludePotentiallySupersededUpdates( 
             /* [annotation][in] */ 
@@ -15082,7 +15082,7 @@ EXTERN_C const IID IID_IUpdateSearcher;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ServerSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ServerSelection *retval) = 0;
+            _Out_  ServerSelection *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ServerSelection( 
             /* [annotation][in] */ 
@@ -15096,19 +15096,19 @@ EXTERN_C const IID IID_IUpdateSearcher;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchJob **retval) = 0;
+            _Out_  ISearchJob **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EndSearch( 
             /* [annotation][in] */ 
             _In_  ISearchJob *searchJob,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchResult **retval) = 0;
+            _Out_  ISearchResult **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EscapeString( 
             /* [annotation][in] */ 
             _In_  BSTR unescaped,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE QueryHistory( 
             /* [annotation][in] */ 
@@ -15116,17 +15116,17 @@ EXTERN_C const IID IID_IUpdateSearcher;
             /* [annotation][in] */ 
             _In_  LONG count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateHistoryEntryCollection **retval) = 0;
+            _Out_  IUpdateHistoryEntryCollection **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Search( 
             /* [annotation][in] */ 
             _In_  BSTR criteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchResult **retval) = 0;
+            _Out_  ISearchResult **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Online( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Online( 
             /* [annotation][in] */ 
@@ -15134,11 +15134,11 @@ EXTERN_C const IID IID_IUpdateSearcher;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetTotalHistoryCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ServiceID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ServiceID( 
             /* [annotation][in] */ 
@@ -15222,7 +15222,7 @@ EXTERN_C const IID IID_IUpdateSearcher;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanAutomaticallyUpgradeService )( 
             __RPC__in IUpdateSearcher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_CanAutomaticallyUpgradeService)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_CanAutomaticallyUpgradeService )( 
@@ -15234,7 +15234,7 @@ EXTERN_C const IID IID_IUpdateSearcher;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateSearcher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_ClientApplicationID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ClientApplicationID )( 
@@ -15246,7 +15246,7 @@ EXTERN_C const IID IID_IUpdateSearcher;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IncludePotentiallySupersededUpdates )( 
             __RPC__in IUpdateSearcher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_IncludePotentiallySupersededUpdates)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IncludePotentiallySupersededUpdates )( 
@@ -15258,7 +15258,7 @@ EXTERN_C const IID IID_IUpdateSearcher;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServerSelection )( 
             __RPC__in IUpdateSearcher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ServerSelection *retval);
+            _Out_  ServerSelection *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_ServerSelection)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ServerSelection )( 
@@ -15276,7 +15276,7 @@ EXTERN_C const IID IID_IUpdateSearcher;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchJob **retval);
+            _Out_  ISearchJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, EndSearch)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EndSearch )( 
@@ -15284,7 +15284,7 @@ EXTERN_C const IID IID_IUpdateSearcher;
             /* [annotation][in] */ 
             _In_  ISearchJob *searchJob,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchResult **retval);
+            _Out_  ISearchResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, EscapeString)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EscapeString )( 
@@ -15292,7 +15292,7 @@ EXTERN_C const IID IID_IUpdateSearcher;
             /* [annotation][in] */ 
             _In_  BSTR unescaped,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, QueryHistory)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *QueryHistory )( 
@@ -15302,7 +15302,7 @@ EXTERN_C const IID IID_IUpdateSearcher;
             /* [annotation][in] */ 
             _In_  LONG count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateHistoryEntryCollection **retval);
+            _Out_  IUpdateHistoryEntryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, Search)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Search )( 
@@ -15310,13 +15310,13 @@ EXTERN_C const IID IID_IUpdateSearcher;
             /* [annotation][in] */ 
             _In_  BSTR criteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchResult **retval);
+            _Out_  ISearchResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, get_Online)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Online )( 
             __RPC__in IUpdateSearcher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_Online)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Online )( 
@@ -15328,13 +15328,13 @@ EXTERN_C const IID IID_IUpdateSearcher;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetTotalHistoryCount )( 
             __RPC__in IUpdateSearcher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, get_ServiceID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceID )( 
             __RPC__in IUpdateSearcher * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_ServiceID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ServiceID )( 
@@ -15460,7 +15460,7 @@ EXTERN_C const IID IID_IUpdateSearcher2;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IgnoreDownloadPriority( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_IgnoreDownloadPriority( 
             /* [annotation][in] */ 
@@ -15544,7 +15544,7 @@ EXTERN_C const IID IID_IUpdateSearcher2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanAutomaticallyUpgradeService )( 
             __RPC__in IUpdateSearcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_CanAutomaticallyUpgradeService)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_CanAutomaticallyUpgradeService )( 
@@ -15556,7 +15556,7 @@ EXTERN_C const IID IID_IUpdateSearcher2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateSearcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_ClientApplicationID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ClientApplicationID )( 
@@ -15568,7 +15568,7 @@ EXTERN_C const IID IID_IUpdateSearcher2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IncludePotentiallySupersededUpdates )( 
             __RPC__in IUpdateSearcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_IncludePotentiallySupersededUpdates)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IncludePotentiallySupersededUpdates )( 
@@ -15580,7 +15580,7 @@ EXTERN_C const IID IID_IUpdateSearcher2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServerSelection )( 
             __RPC__in IUpdateSearcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ServerSelection *retval);
+            _Out_  ServerSelection *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_ServerSelection)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ServerSelection )( 
@@ -15598,7 +15598,7 @@ EXTERN_C const IID IID_IUpdateSearcher2;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchJob **retval);
+            _Out_  ISearchJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, EndSearch)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EndSearch )( 
@@ -15606,7 +15606,7 @@ EXTERN_C const IID IID_IUpdateSearcher2;
             /* [annotation][in] */ 
             _In_  ISearchJob *searchJob,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchResult **retval);
+            _Out_  ISearchResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, EscapeString)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EscapeString )( 
@@ -15614,7 +15614,7 @@ EXTERN_C const IID IID_IUpdateSearcher2;
             /* [annotation][in] */ 
             _In_  BSTR unescaped,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, QueryHistory)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *QueryHistory )( 
@@ -15624,7 +15624,7 @@ EXTERN_C const IID IID_IUpdateSearcher2;
             /* [annotation][in] */ 
             _In_  LONG count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateHistoryEntryCollection **retval);
+            _Out_  IUpdateHistoryEntryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, Search)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Search )( 
@@ -15632,13 +15632,13 @@ EXTERN_C const IID IID_IUpdateSearcher2;
             /* [annotation][in] */ 
             _In_  BSTR criteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchResult **retval);
+            _Out_  ISearchResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, get_Online)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Online )( 
             __RPC__in IUpdateSearcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_Online)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Online )( 
@@ -15650,13 +15650,13 @@ EXTERN_C const IID IID_IUpdateSearcher2;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetTotalHistoryCount )( 
             __RPC__in IUpdateSearcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, get_ServiceID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceID )( 
             __RPC__in IUpdateSearcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_ServiceID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ServiceID )( 
@@ -15668,7 +15668,7 @@ EXTERN_C const IID IID_IUpdateSearcher2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IgnoreDownloadPriority )( 
             __RPC__in IUpdateSearcher2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher2, put_IgnoreDownloadPriority)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IgnoreDownloadPriority )( 
@@ -15801,7 +15801,7 @@ EXTERN_C const IID IID_IUpdateSearcher3;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_SearchScope( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SearchScope *retval) = 0;
+            _Out_  SearchScope *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_SearchScope( 
             /* [annotation][in] */ 
@@ -15885,7 +15885,7 @@ EXTERN_C const IID IID_IUpdateSearcher3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanAutomaticallyUpgradeService )( 
             __RPC__in IUpdateSearcher3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_CanAutomaticallyUpgradeService)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_CanAutomaticallyUpgradeService )( 
@@ -15897,7 +15897,7 @@ EXTERN_C const IID IID_IUpdateSearcher3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateSearcher3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_ClientApplicationID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ClientApplicationID )( 
@@ -15909,7 +15909,7 @@ EXTERN_C const IID IID_IUpdateSearcher3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IncludePotentiallySupersededUpdates )( 
             __RPC__in IUpdateSearcher3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_IncludePotentiallySupersededUpdates)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IncludePotentiallySupersededUpdates )( 
@@ -15921,7 +15921,7 @@ EXTERN_C const IID IID_IUpdateSearcher3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServerSelection )( 
             __RPC__in IUpdateSearcher3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ServerSelection *retval);
+            _Out_  ServerSelection *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_ServerSelection)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ServerSelection )( 
@@ -15939,7 +15939,7 @@ EXTERN_C const IID IID_IUpdateSearcher3;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchJob **retval);
+            _Out_  ISearchJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, EndSearch)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EndSearch )( 
@@ -15947,7 +15947,7 @@ EXTERN_C const IID IID_IUpdateSearcher3;
             /* [annotation][in] */ 
             _In_  ISearchJob *searchJob,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchResult **retval);
+            _Out_  ISearchResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, EscapeString)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EscapeString )( 
@@ -15955,7 +15955,7 @@ EXTERN_C const IID IID_IUpdateSearcher3;
             /* [annotation][in] */ 
             _In_  BSTR unescaped,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, QueryHistory)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *QueryHistory )( 
@@ -15965,7 +15965,7 @@ EXTERN_C const IID IID_IUpdateSearcher3;
             /* [annotation][in] */ 
             _In_  LONG count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateHistoryEntryCollection **retval);
+            _Out_  IUpdateHistoryEntryCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, Search)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Search )( 
@@ -15973,13 +15973,13 @@ EXTERN_C const IID IID_IUpdateSearcher3;
             /* [annotation][in] */ 
             _In_  BSTR criteria,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISearchResult **retval);
+            _Out_  ISearchResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, get_Online)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Online )( 
             __RPC__in IUpdateSearcher3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_Online)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Online )( 
@@ -15991,13 +15991,13 @@ EXTERN_C const IID IID_IUpdateSearcher3;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetTotalHistoryCount )( 
             __RPC__in IUpdateSearcher3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, get_ServiceID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceID )( 
             __RPC__in IUpdateSearcher3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher, put_ServiceID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ServiceID )( 
@@ -16009,7 +16009,7 @@ EXTERN_C const IID IID_IUpdateSearcher3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IgnoreDownloadPriority )( 
             __RPC__in IUpdateSearcher3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher2, put_IgnoreDownloadPriority)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IgnoreDownloadPriority )( 
@@ -16021,7 +16021,7 @@ EXTERN_C const IID IID_IUpdateSearcher3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SearchScope )( 
             __RPC__in IUpdateSearcher3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SearchScope *retval);
+            _Out_  SearchScope *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSearcher3, put_SearchScope)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_SearchScope )( 
@@ -16161,11 +16161,11 @@ EXTERN_C const IID IID_IUpdateDownloadResult;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_HResult( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ResultCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OperationResultCode *retval) = 0;
+            _Out_  OperationResultCode *retval) = 0;
         
     };
     
@@ -16245,13 +16245,13 @@ EXTERN_C const IID IID_IUpdateDownloadResult;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HResult )( 
             __RPC__in IUpdateDownloadResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloadResult, get_ResultCode)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ResultCode )( 
             __RPC__in IUpdateDownloadResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OperationResultCode *retval);
+            _Out_  OperationResultCode *retval);
         
         END_INTERFACE
     } IUpdateDownloadResultVtbl;
@@ -16323,17 +16323,17 @@ EXTERN_C const IID IID_IDownloadResult;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_HResult( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ResultCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OperationResultCode *retval) = 0;
+            _Out_  OperationResultCode *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetUpdateResult( 
             /* [annotation][in] */ 
             _In_  LONG updateIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadResult **retval) = 0;
+            _Out_  IUpdateDownloadResult **retval) = 0;
         
     };
     
@@ -16413,13 +16413,13 @@ EXTERN_C const IID IID_IDownloadResult;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HResult )( 
             __RPC__in IDownloadResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IDownloadResult, get_ResultCode)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ResultCode )( 
             __RPC__in IDownloadResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OperationResultCode *retval);
+            _Out_  OperationResultCode *retval);
         
         DECLSPEC_XFGVIRT(IDownloadResult, GetUpdateResult)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetUpdateResult )( 
@@ -16427,7 +16427,7 @@ EXTERN_C const IID IID_IDownloadResult;
             /* [annotation][in] */ 
             _In_  LONG updateIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadResult **retval);
+            _Out_  IUpdateDownloadResult **retval);
         
         END_INTERFACE
     } IDownloadResultVtbl;
@@ -16502,41 +16502,41 @@ EXTERN_C const IID IID_IDownloadProgress;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CurrentUpdateBytesDownloaded( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval) = 0;
+            _Out_  DECIMAL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CurrentUpdateBytesToDownload( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval) = 0;
+            _Out_  DECIMAL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CurrentUpdateIndex( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_PercentComplete( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_TotalBytesDownloaded( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval) = 0;
+            _Out_  DECIMAL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_TotalBytesToDownload( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval) = 0;
+            _Out_  DECIMAL *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetUpdateResult( 
             /* [annotation][in] */ 
             _In_  LONG updateIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadResult **retval) = 0;
+            _Out_  IUpdateDownloadResult **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CurrentUpdateDownloadPhase( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPhase *retval) = 0;
+            _Out_  DownloadPhase *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CurrentUpdatePercentComplete( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
     };
     
@@ -16616,37 +16616,37 @@ EXTERN_C const IID IID_IDownloadProgress;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentUpdateBytesDownloaded )( 
             __RPC__in IDownloadProgress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IDownloadProgress, get_CurrentUpdateBytesToDownload)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentUpdateBytesToDownload )( 
             __RPC__in IDownloadProgress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IDownloadProgress, get_CurrentUpdateIndex)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentUpdateIndex )( 
             __RPC__in IDownloadProgress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IDownloadProgress, get_PercentComplete)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PercentComplete )( 
             __RPC__in IDownloadProgress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IDownloadProgress, get_TotalBytesDownloaded)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_TotalBytesDownloaded )( 
             __RPC__in IDownloadProgress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IDownloadProgress, get_TotalBytesToDownload)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_TotalBytesToDownload )( 
             __RPC__in IDownloadProgress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DECIMAL *retval);
+            _Out_  DECIMAL *retval);
         
         DECLSPEC_XFGVIRT(IDownloadProgress, GetUpdateResult)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetUpdateResult )( 
@@ -16654,19 +16654,19 @@ EXTERN_C const IID IID_IDownloadProgress;
             /* [annotation][in] */ 
             _In_  LONG updateIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloadResult **retval);
+            _Out_  IUpdateDownloadResult **retval);
         
         DECLSPEC_XFGVIRT(IDownloadProgress, get_CurrentUpdateDownloadPhase)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentUpdateDownloadPhase )( 
             __RPC__in IDownloadProgress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPhase *retval);
+            _Out_  DownloadPhase *retval);
         
         DECLSPEC_XFGVIRT(IDownloadProgress, get_CurrentUpdatePercentComplete)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentUpdatePercentComplete )( 
             __RPC__in IDownloadProgress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         END_INTERFACE
     } IDownloadProgressVtbl;
@@ -16759,21 +16759,21 @@ EXTERN_C const IID IID_IDownloadJob;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AsyncState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval) = 0;
+            _Out_  VARIANT *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsCompleted( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Updates( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval) = 0;
+            _Out_  IUpdateCollection **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CleanUp( void) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetProgress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadProgress **retval) = 0;
+            _Out_  IDownloadProgress **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RequestAbort( void) = 0;
         
@@ -16855,19 +16855,19 @@ EXTERN_C const IID IID_IDownloadJob;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AsyncState )( 
             __RPC__in IDownloadJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IDownloadJob, get_IsCompleted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsCompleted )( 
             __RPC__in IDownloadJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IDownloadJob, get_Updates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Updates )( 
             __RPC__in IDownloadJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IDownloadJob, CleanUp)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CleanUp )( 
@@ -16877,7 +16877,7 @@ EXTERN_C const IID IID_IDownloadJob;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetProgress )( 
             __RPC__in IDownloadJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadProgress **retval);
+            _Out_  IDownloadProgress **retval);
         
         DECLSPEC_XFGVIRT(IDownloadJob, RequestAbort)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RequestAbort )( 
@@ -17192,7 +17192,7 @@ EXTERN_C const IID IID_IDownloadProgressChangedCallbackArgs;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Progress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadProgress **retval) = 0;
+            _Out_  IDownloadProgress **retval) = 0;
         
     };
     
@@ -17272,7 +17272,7 @@ EXTERN_C const IID IID_IDownloadProgressChangedCallbackArgs;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Progress )( 
             __RPC__in IDownloadProgressChangedCallbackArgs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadProgress **retval);
+            _Out_  IDownloadProgress **retval);
         
         END_INTERFACE
     } IDownloadProgressChangedCallbackArgsVtbl;
@@ -17432,7 +17432,7 @@ EXTERN_C const IID IID_IUpdateDownloader;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ClientApplicationID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ClientApplicationID( 
             /* [annotation][in] */ 
@@ -17440,7 +17440,7 @@ EXTERN_C const IID IID_IUpdateDownloader;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsForced( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_IsForced( 
             /* [annotation][in] */ 
@@ -17448,7 +17448,7 @@ EXTERN_C const IID IID_IUpdateDownloader;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Priority( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval) = 0;
+            _Out_  DownloadPriority *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Priority( 
             /* [annotation][in] */ 
@@ -17456,7 +17456,7 @@ EXTERN_C const IID IID_IUpdateDownloader;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Updates( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval) = 0;
+            _Out_  IUpdateCollection **retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Updates( 
             /* [annotation][in] */ 
@@ -17470,17 +17470,17 @@ EXTERN_C const IID IID_IUpdateDownloader;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadJob **retval) = 0;
+            _Out_  IDownloadJob **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Download( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadResult **retval) = 0;
+            _Out_  IDownloadResult **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EndDownload( 
             /* [annotation][in] */ 
             _In_  IDownloadJob *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadResult **retval) = 0;
+            _Out_  IDownloadResult **retval) = 0;
         
     };
     
@@ -17560,7 +17560,7 @@ EXTERN_C const IID IID_IUpdateDownloader;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateDownloader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloader, put_ClientApplicationID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ClientApplicationID )( 
@@ -17572,7 +17572,7 @@ EXTERN_C const IID IID_IUpdateDownloader;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsForced )( 
             __RPC__in IUpdateDownloader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloader, put_IsForced)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsForced )( 
@@ -17584,7 +17584,7 @@ EXTERN_C const IID IID_IUpdateDownloader;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Priority )( 
             __RPC__in IUpdateDownloader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval);
+            _Out_  DownloadPriority *retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloader, put_Priority)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Priority )( 
@@ -17596,7 +17596,7 @@ EXTERN_C const IID IID_IUpdateDownloader;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Updates )( 
             __RPC__in IUpdateDownloader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloader, put_Updates)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Updates )( 
@@ -17614,13 +17614,13 @@ EXTERN_C const IID IID_IUpdateDownloader;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadJob **retval);
+            _Out_  IDownloadJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloader, Download)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Download )( 
             __RPC__in IUpdateDownloader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadResult **retval);
+            _Out_  IDownloadResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloader, EndDownload)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EndDownload )( 
@@ -17628,7 +17628,7 @@ EXTERN_C const IID IID_IUpdateDownloader;
             /* [annotation][in] */ 
             _In_  IDownloadJob *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadResult **retval);
+            _Out_  IDownloadResult **retval);
         
         END_INTERFACE
     } IUpdateDownloaderVtbl;
@@ -17735,13 +17735,13 @@ EXTERN_C const IID IID_IUpdateDownloaderEx;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadJob **retval) = 0;
+            _Out_  IDownloadJob **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Download2( 
             /* [annotation][in] */ 
             _In_  DownloadType downloadType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadResult **retval) = 0;
+            _Out_  IDownloadResult **retval) = 0;
         
     };
     
@@ -17821,7 +17821,7 @@ EXTERN_C const IID IID_IUpdateDownloaderEx;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateDownloaderEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloader, put_ClientApplicationID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ClientApplicationID )( 
@@ -17833,7 +17833,7 @@ EXTERN_C const IID IID_IUpdateDownloaderEx;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsForced )( 
             __RPC__in IUpdateDownloaderEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloader, put_IsForced)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsForced )( 
@@ -17845,7 +17845,7 @@ EXTERN_C const IID IID_IUpdateDownloaderEx;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Priority )( 
             __RPC__in IUpdateDownloaderEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DownloadPriority *retval);
+            _Out_  DownloadPriority *retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloader, put_Priority)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Priority )( 
@@ -17857,7 +17857,7 @@ EXTERN_C const IID IID_IUpdateDownloaderEx;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Updates )( 
             __RPC__in IUpdateDownloaderEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloader, put_Updates)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Updates )( 
@@ -17875,13 +17875,13 @@ EXTERN_C const IID IID_IUpdateDownloaderEx;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadJob **retval);
+            _Out_  IDownloadJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloader, Download)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Download )( 
             __RPC__in IUpdateDownloaderEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadResult **retval);
+            _Out_  IDownloadResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloader, EndDownload)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EndDownload )( 
@@ -17889,7 +17889,7 @@ EXTERN_C const IID IID_IUpdateDownloaderEx;
             /* [annotation][in] */ 
             _In_  IDownloadJob *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadResult **retval);
+            _Out_  IDownloadResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloaderEx, BeginDownload2)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *BeginDownload2 )( 
@@ -17903,7 +17903,7 @@ EXTERN_C const IID IID_IUpdateDownloaderEx;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadJob **retval);
+            _Out_  IDownloadJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateDownloaderEx, Download2)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Download2 )( 
@@ -17911,7 +17911,7 @@ EXTERN_C const IID IID_IUpdateDownloaderEx;
             /* [annotation][in] */ 
             _In_  DownloadType downloadType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDownloadResult **retval);
+            _Out_  IDownloadResult **retval);
         
         END_INTERFACE
     } IUpdateDownloaderExVtbl;
@@ -18017,15 +18017,15 @@ EXTERN_C const IID IID_IUpdateInstallationResult;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_HResult( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RebootRequired( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ResultCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OperationResultCode *retval) = 0;
+            _Out_  OperationResultCode *retval) = 0;
         
     };
     
@@ -18105,19 +18105,19 @@ EXTERN_C const IID IID_IUpdateInstallationResult;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HResult )( 
             __RPC__in IUpdateInstallationResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstallationResult, get_RebootRequired)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequired )( 
             __RPC__in IUpdateInstallationResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstallationResult, get_ResultCode)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ResultCode )( 
             __RPC__in IUpdateInstallationResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OperationResultCode *retval);
+            _Out_  OperationResultCode *retval);
         
         END_INTERFACE
     } IUpdateInstallationResultVtbl;
@@ -18192,21 +18192,21 @@ EXTERN_C const IID IID_IInstallationResult;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_HResult( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RebootRequired( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ResultCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OperationResultCode *retval) = 0;
+            _Out_  OperationResultCode *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetUpdateResult( 
             /* [annotation][in] */ 
             _In_  LONG updateIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateInstallationResult **retval) = 0;
+            _Out_  IUpdateInstallationResult **retval) = 0;
         
     };
     
@@ -18286,19 +18286,19 @@ EXTERN_C const IID IID_IInstallationResult;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HResult )( 
             __RPC__in IInstallationResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IInstallationResult, get_RebootRequired)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequired )( 
             __RPC__in IInstallationResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IInstallationResult, get_ResultCode)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ResultCode )( 
             __RPC__in IInstallationResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OperationResultCode *retval);
+            _Out_  OperationResultCode *retval);
         
         DECLSPEC_XFGVIRT(IInstallationResult, GetUpdateResult)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetUpdateResult )( 
@@ -18306,7 +18306,7 @@ EXTERN_C const IID IID_IInstallationResult;
             /* [annotation][in] */ 
             _In_  LONG updateIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateInstallationResult **retval);
+            _Out_  IUpdateInstallationResult **retval);
         
         END_INTERFACE
     } IInstallationResultVtbl;
@@ -18384,21 +18384,21 @@ EXTERN_C const IID IID_IInstallationProgress;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CurrentUpdateIndex( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CurrentUpdatePercentComplete( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_PercentComplete( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetUpdateResult( 
             /* [annotation][in] */ 
             _In_  LONG updateIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateInstallationResult **retval) = 0;
+            _Out_  IUpdateInstallationResult **retval) = 0;
         
     };
     
@@ -18478,19 +18478,19 @@ EXTERN_C const IID IID_IInstallationProgress;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentUpdateIndex )( 
             __RPC__in IInstallationProgress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IInstallationProgress, get_CurrentUpdatePercentComplete)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentUpdatePercentComplete )( 
             __RPC__in IInstallationProgress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IInstallationProgress, get_PercentComplete)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PercentComplete )( 
             __RPC__in IInstallationProgress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         DECLSPEC_XFGVIRT(IInstallationProgress, GetUpdateResult)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetUpdateResult )( 
@@ -18498,7 +18498,7 @@ EXTERN_C const IID IID_IInstallationProgress;
             /* [annotation][in] */ 
             _In_  LONG updateIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateInstallationResult **retval);
+            _Out_  IUpdateInstallationResult **retval);
         
         END_INTERFACE
     } IInstallationProgressVtbl;
@@ -18576,21 +18576,21 @@ EXTERN_C const IID IID_IInstallationJob;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AsyncState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval) = 0;
+            _Out_  VARIANT *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsCompleted( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Updates( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval) = 0;
+            _Out_  IUpdateCollection **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CleanUp( void) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetProgress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationProgress **retval) = 0;
+            _Out_  IInstallationProgress **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RequestAbort( void) = 0;
         
@@ -18672,19 +18672,19 @@ EXTERN_C const IID IID_IInstallationJob;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AsyncState )( 
             __RPC__in IInstallationJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IInstallationJob, get_IsCompleted)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsCompleted )( 
             __RPC__in IInstallationJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IInstallationJob, get_Updates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Updates )( 
             __RPC__in IInstallationJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IInstallationJob, CleanUp)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CleanUp )( 
@@ -18694,7 +18694,7 @@ EXTERN_C const IID IID_IInstallationJob;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetProgress )( 
             __RPC__in IInstallationJob * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationProgress **retval);
+            _Out_  IInstallationProgress **retval);
         
         DECLSPEC_XFGVIRT(IInstallationJob, RequestAbort)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RequestAbort )( 
@@ -19009,7 +19009,7 @@ EXTERN_C const IID IID_IInstallationProgressChangedCallbackArgs;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Progress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationProgress **retval) = 0;
+            _Out_  IInstallationProgress **retval) = 0;
         
     };
     
@@ -19089,7 +19089,7 @@ EXTERN_C const IID IID_IInstallationProgressChangedCallbackArgs;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Progress )( 
             __RPC__in IInstallationProgressChangedCallbackArgs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationProgress **retval);
+            _Out_  IInstallationProgress **retval);
         
         END_INTERFACE
     } IInstallationProgressChangedCallbackArgsVtbl;
@@ -19249,7 +19249,7 @@ EXTERN_C const IID IID_IUpdateInstaller;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ClientApplicationID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ClientApplicationID( 
             /* [annotation][in] */ 
@@ -19257,7 +19257,7 @@ EXTERN_C const IID IID_IUpdateInstaller;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsForced( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_IsForced( 
             /* [annotation][in] */ 
@@ -19265,7 +19265,7 @@ EXTERN_C const IID IID_IUpdateInstaller;
         
         virtual /* [helpstring][restricted][propget][id] */ HRESULT STDMETHODCALLTYPE get_ParentHwnd( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *retval) = 0;
+            _Out_  HWND *retval) = 0;
         
         virtual /* [helpstring][restricted][propput][id] */ HRESULT STDMETHODCALLTYPE put_ParentHwnd( 
             /* [annotation][unique][in] */ 
@@ -19277,11 +19277,11 @@ EXTERN_C const IID IID_IUpdateInstaller;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ParentWindow( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Updates( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval) = 0;
+            _Out_  IUpdateCollection **retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Updates( 
             /* [annotation][in] */ 
@@ -19295,7 +19295,7 @@ EXTERN_C const IID IID_IUpdateInstaller;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationJob **retval) = 0;
+            _Out_  IInstallationJob **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE BeginUninstall( 
             /* [annotation][in] */ 
@@ -19305,41 +19305,41 @@ EXTERN_C const IID IID_IUpdateInstaller;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationJob **retval) = 0;
+            _Out_  IInstallationJob **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EndInstall( 
             /* [annotation][in] */ 
             _In_  IInstallationJob *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval) = 0;
+            _Out_  IInstallationResult **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EndUninstall( 
             /* [annotation][in] */ 
             _In_  IInstallationJob *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval) = 0;
+            _Out_  IInstallationResult **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Install( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval) = 0;
+            _Out_  IInstallationResult **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RunWizard( 
             /* [annotation][defaultvalue][unique][in] */ 
             _In_  BSTR dialogTitle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval) = 0;
+            _Out_  IInstallationResult **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsBusy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Uninstall( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval) = 0;
+            _Out_  IInstallationResult **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AllowSourcePrompts( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_AllowSourcePrompts( 
             /* [annotation][in] */ 
@@ -19347,7 +19347,7 @@ EXTERN_C const IID IID_IUpdateInstaller;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RebootRequiredBeforeInstallation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
     };
     
@@ -19427,7 +19427,7 @@ EXTERN_C const IID IID_IUpdateInstaller;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateInstaller * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_ClientApplicationID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ClientApplicationID )( 
@@ -19439,7 +19439,7 @@ EXTERN_C const IID IID_IUpdateInstaller;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsForced )( 
             __RPC__in IUpdateInstaller * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_IsForced)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsForced )( 
@@ -19451,7 +19451,7 @@ EXTERN_C const IID IID_IUpdateInstaller;
         /* [helpstring][restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ParentHwnd )( 
             __RPC__in IUpdateInstaller * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *retval);
+            _Out_  HWND *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_ParentHwnd)
         /* [helpstring][restricted][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ParentHwnd )( 
@@ -19469,13 +19469,13 @@ EXTERN_C const IID IID_IUpdateInstaller;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ParentWindow )( 
             __RPC__in IUpdateInstaller * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, get_Updates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Updates )( 
             __RPC__in IUpdateInstaller * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_Updates)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Updates )( 
@@ -19493,7 +19493,7 @@ EXTERN_C const IID IID_IUpdateInstaller;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationJob **retval);
+            _Out_  IInstallationJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, BeginUninstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *BeginUninstall )( 
@@ -19505,7 +19505,7 @@ EXTERN_C const IID IID_IUpdateInstaller;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationJob **retval);
+            _Out_  IInstallationJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, EndInstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EndInstall )( 
@@ -19513,7 +19513,7 @@ EXTERN_C const IID IID_IUpdateInstaller;
             /* [annotation][in] */ 
             _In_  IInstallationJob *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, EndUninstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EndUninstall )( 
@@ -19521,13 +19521,13 @@ EXTERN_C const IID IID_IUpdateInstaller;
             /* [annotation][in] */ 
             _In_  IInstallationJob *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, Install)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Install )( 
             __RPC__in IUpdateInstaller * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, RunWizard)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RunWizard )( 
@@ -19535,25 +19535,25 @@ EXTERN_C const IID IID_IUpdateInstaller;
             /* [annotation][defaultvalue][unique][in] */ 
             _In_  BSTR dialogTitle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, get_IsBusy)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBusy )( 
             __RPC__in IUpdateInstaller * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, Uninstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Uninstall )( 
             __RPC__in IUpdateInstaller * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, get_AllowSourcePrompts)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowSourcePrompts )( 
             __RPC__in IUpdateInstaller * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_AllowSourcePrompts)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowSourcePrompts )( 
@@ -19565,7 +19565,7 @@ EXTERN_C const IID IID_IUpdateInstaller;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequiredBeforeInstallation )( 
             __RPC__in IUpdateInstaller * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         END_INTERFACE
     } IUpdateInstallerVtbl;
@@ -19694,7 +19694,7 @@ EXTERN_C const IID IID_IUpdateInstaller2;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ForceQuiet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ForceQuiet( 
             /* [annotation][in] */ 
@@ -19778,7 +19778,7 @@ EXTERN_C const IID IID_IUpdateInstaller2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateInstaller2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_ClientApplicationID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ClientApplicationID )( 
@@ -19790,7 +19790,7 @@ EXTERN_C const IID IID_IUpdateInstaller2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsForced )( 
             __RPC__in IUpdateInstaller2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_IsForced)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsForced )( 
@@ -19802,7 +19802,7 @@ EXTERN_C const IID IID_IUpdateInstaller2;
         /* [helpstring][restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ParentHwnd )( 
             __RPC__in IUpdateInstaller2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *retval);
+            _Out_  HWND *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_ParentHwnd)
         /* [helpstring][restricted][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ParentHwnd )( 
@@ -19820,13 +19820,13 @@ EXTERN_C const IID IID_IUpdateInstaller2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ParentWindow )( 
             __RPC__in IUpdateInstaller2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, get_Updates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Updates )( 
             __RPC__in IUpdateInstaller2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_Updates)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Updates )( 
@@ -19844,7 +19844,7 @@ EXTERN_C const IID IID_IUpdateInstaller2;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationJob **retval);
+            _Out_  IInstallationJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, BeginUninstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *BeginUninstall )( 
@@ -19856,7 +19856,7 @@ EXTERN_C const IID IID_IUpdateInstaller2;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationJob **retval);
+            _Out_  IInstallationJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, EndInstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EndInstall )( 
@@ -19864,7 +19864,7 @@ EXTERN_C const IID IID_IUpdateInstaller2;
             /* [annotation][in] */ 
             _In_  IInstallationJob *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, EndUninstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EndUninstall )( 
@@ -19872,13 +19872,13 @@ EXTERN_C const IID IID_IUpdateInstaller2;
             /* [annotation][in] */ 
             _In_  IInstallationJob *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, Install)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Install )( 
             __RPC__in IUpdateInstaller2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, RunWizard)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RunWizard )( 
@@ -19886,25 +19886,25 @@ EXTERN_C const IID IID_IUpdateInstaller2;
             /* [annotation][defaultvalue][unique][in] */ 
             _In_  BSTR dialogTitle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, get_IsBusy)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBusy )( 
             __RPC__in IUpdateInstaller2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, Uninstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Uninstall )( 
             __RPC__in IUpdateInstaller2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, get_AllowSourcePrompts)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowSourcePrompts )( 
             __RPC__in IUpdateInstaller2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_AllowSourcePrompts)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowSourcePrompts )( 
@@ -19916,13 +19916,13 @@ EXTERN_C const IID IID_IUpdateInstaller2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequiredBeforeInstallation )( 
             __RPC__in IUpdateInstaller2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller2, get_ForceQuiet)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ForceQuiet )( 
             __RPC__in IUpdateInstaller2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller2, put_ForceQuiet)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ForceQuiet )( 
@@ -20064,7 +20064,7 @@ EXTERN_C const IID IID_IUpdateInstaller3;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AttemptCloseAppsIfNecessary( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_AttemptCloseAppsIfNecessary( 
             /* [annotation][in] */ 
@@ -20148,7 +20148,7 @@ EXTERN_C const IID IID_IUpdateInstaller3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateInstaller3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_ClientApplicationID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ClientApplicationID )( 
@@ -20160,7 +20160,7 @@ EXTERN_C const IID IID_IUpdateInstaller3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsForced )( 
             __RPC__in IUpdateInstaller3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_IsForced)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsForced )( 
@@ -20172,7 +20172,7 @@ EXTERN_C const IID IID_IUpdateInstaller3;
         /* [helpstring][restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ParentHwnd )( 
             __RPC__in IUpdateInstaller3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *retval);
+            _Out_  HWND *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_ParentHwnd)
         /* [helpstring][restricted][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ParentHwnd )( 
@@ -20190,13 +20190,13 @@ EXTERN_C const IID IID_IUpdateInstaller3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ParentWindow )( 
             __RPC__in IUpdateInstaller3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, get_Updates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Updates )( 
             __RPC__in IUpdateInstaller3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_Updates)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Updates )( 
@@ -20214,7 +20214,7 @@ EXTERN_C const IID IID_IUpdateInstaller3;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationJob **retval);
+            _Out_  IInstallationJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, BeginUninstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *BeginUninstall )( 
@@ -20226,7 +20226,7 @@ EXTERN_C const IID IID_IUpdateInstaller3;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationJob **retval);
+            _Out_  IInstallationJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, EndInstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EndInstall )( 
@@ -20234,7 +20234,7 @@ EXTERN_C const IID IID_IUpdateInstaller3;
             /* [annotation][in] */ 
             _In_  IInstallationJob *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, EndUninstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EndUninstall )( 
@@ -20242,13 +20242,13 @@ EXTERN_C const IID IID_IUpdateInstaller3;
             /* [annotation][in] */ 
             _In_  IInstallationJob *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, Install)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Install )( 
             __RPC__in IUpdateInstaller3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, RunWizard)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RunWizard )( 
@@ -20256,25 +20256,25 @@ EXTERN_C const IID IID_IUpdateInstaller3;
             /* [annotation][defaultvalue][unique][in] */ 
             _In_  BSTR dialogTitle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, get_IsBusy)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBusy )( 
             __RPC__in IUpdateInstaller3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, Uninstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Uninstall )( 
             __RPC__in IUpdateInstaller3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, get_AllowSourcePrompts)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowSourcePrompts )( 
             __RPC__in IUpdateInstaller3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_AllowSourcePrompts)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowSourcePrompts )( 
@@ -20286,13 +20286,13 @@ EXTERN_C const IID IID_IUpdateInstaller3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequiredBeforeInstallation )( 
             __RPC__in IUpdateInstaller3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller2, get_ForceQuiet)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ForceQuiet )( 
             __RPC__in IUpdateInstaller3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller2, put_ForceQuiet)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ForceQuiet )( 
@@ -20304,7 +20304,7 @@ EXTERN_C const IID IID_IUpdateInstaller3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AttemptCloseAppsIfNecessary )( 
             __RPC__in IUpdateInstaller3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller3, put_AttemptCloseAppsIfNecessary)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AttemptCloseAppsIfNecessary )( 
@@ -20533,7 +20533,7 @@ EXTERN_C const IID IID_IUpdateInstaller4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateInstaller4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_ClientApplicationID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ClientApplicationID )( 
@@ -20545,7 +20545,7 @@ EXTERN_C const IID IID_IUpdateInstaller4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsForced )( 
             __RPC__in IUpdateInstaller4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_IsForced)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IsForced )( 
@@ -20557,7 +20557,7 @@ EXTERN_C const IID IID_IUpdateInstaller4;
         /* [helpstring][restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ParentHwnd )( 
             __RPC__in IUpdateInstaller4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *retval);
+            _Out_  HWND *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_ParentHwnd)
         /* [helpstring][restricted][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ParentHwnd )( 
@@ -20575,13 +20575,13 @@ EXTERN_C const IID IID_IUpdateInstaller4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ParentWindow )( 
             __RPC__in IUpdateInstaller4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, get_Updates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Updates )( 
             __RPC__in IUpdateInstaller4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateCollection **retval);
+            _Out_  IUpdateCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_Updates)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Updates )( 
@@ -20599,7 +20599,7 @@ EXTERN_C const IID IID_IUpdateInstaller4;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationJob **retval);
+            _Out_  IInstallationJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, BeginUninstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *BeginUninstall )( 
@@ -20611,7 +20611,7 @@ EXTERN_C const IID IID_IUpdateInstaller4;
             /* [annotation][in] */ 
             _In_  VARIANT state,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationJob **retval);
+            _Out_  IInstallationJob **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, EndInstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EndInstall )( 
@@ -20619,7 +20619,7 @@ EXTERN_C const IID IID_IUpdateInstaller4;
             /* [annotation][in] */ 
             _In_  IInstallationJob *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, EndUninstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EndUninstall )( 
@@ -20627,13 +20627,13 @@ EXTERN_C const IID IID_IUpdateInstaller4;
             /* [annotation][in] */ 
             _In_  IInstallationJob *value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, Install)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Install )( 
             __RPC__in IUpdateInstaller4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, RunWizard)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RunWizard )( 
@@ -20641,25 +20641,25 @@ EXTERN_C const IID IID_IUpdateInstaller4;
             /* [annotation][defaultvalue][unique][in] */ 
             _In_  BSTR dialogTitle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, get_IsBusy)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsBusy )( 
             __RPC__in IUpdateInstaller4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, Uninstall)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Uninstall )( 
             __RPC__in IUpdateInstaller4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInstallationResult **retval);
+            _Out_  IInstallationResult **retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, get_AllowSourcePrompts)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowSourcePrompts )( 
             __RPC__in IUpdateInstaller4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller, put_AllowSourcePrompts)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowSourcePrompts )( 
@@ -20671,13 +20671,13 @@ EXTERN_C const IID IID_IUpdateInstaller4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RebootRequiredBeforeInstallation )( 
             __RPC__in IUpdateInstaller4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller2, get_ForceQuiet)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ForceQuiet )( 
             __RPC__in IUpdateInstaller4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller2, put_ForceQuiet)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ForceQuiet )( 
@@ -20689,7 +20689,7 @@ EXTERN_C const IID IID_IUpdateInstaller4;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AttemptCloseAppsIfNecessary )( 
             __RPC__in IUpdateInstaller4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateInstaller3, put_AttemptCloseAppsIfNecessary)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AttemptCloseAppsIfNecessary )( 
@@ -20848,7 +20848,7 @@ EXTERN_C const IID IID_IUpdateSession;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ClientApplicationID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ClientApplicationID( 
             /* [annotation][in] */ 
@@ -20856,11 +20856,11 @@ EXTERN_C const IID IID_IUpdateSession;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ReadOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_WebProxy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWebProxy **retval) = 0;
+            _Out_  IWebProxy **retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_WebProxy( 
             /* [annotation][unique][in] */ 
@@ -20868,15 +20868,15 @@ EXTERN_C const IID IID_IUpdateSession;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateUpdateSearcher( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateSearcher **retval) = 0;
+            _Out_  IUpdateSearcher **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateUpdateDownloader( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloader **retval) = 0;
+            _Out_  IUpdateDownloader **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateUpdateInstaller( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateInstaller **retval) = 0;
+            _Out_  IUpdateInstaller **retval) = 0;
         
     };
     
@@ -20956,7 +20956,7 @@ EXTERN_C const IID IID_IUpdateSession;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, put_ClientApplicationID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ClientApplicationID )( 
@@ -20968,13 +20968,13 @@ EXTERN_C const IID IID_IUpdateSession;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReadOnly )( 
             __RPC__in IUpdateSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, get_WebProxy)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_WebProxy )( 
             __RPC__in IUpdateSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWebProxy **retval);
+            _Out_  IWebProxy **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, put_WebProxy)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_WebProxy )( 
@@ -20986,19 +20986,19 @@ EXTERN_C const IID IID_IUpdateSession;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateUpdateSearcher )( 
             __RPC__in IUpdateSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateSearcher **retval);
+            _Out_  IUpdateSearcher **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, CreateUpdateDownloader)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateUpdateDownloader )( 
             __RPC__in IUpdateSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloader **retval);
+            _Out_  IUpdateDownloader **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, CreateUpdateInstaller)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateUpdateInstaller )( 
             __RPC__in IUpdateSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateInstaller **retval);
+            _Out_  IUpdateInstaller **retval);
         
         END_INTERFACE
     } IUpdateSessionVtbl;
@@ -21088,7 +21088,7 @@ EXTERN_C const IID IID_IUpdateSession2;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UserLocale( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LCID *retval) = 0;
+            _Out_  LCID *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_UserLocale( 
             /* [annotation][in] */ 
@@ -21172,7 +21172,7 @@ EXTERN_C const IID IID_IUpdateSession2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, put_ClientApplicationID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ClientApplicationID )( 
@@ -21184,13 +21184,13 @@ EXTERN_C const IID IID_IUpdateSession2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReadOnly )( 
             __RPC__in IUpdateSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, get_WebProxy)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_WebProxy )( 
             __RPC__in IUpdateSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWebProxy **retval);
+            _Out_  IWebProxy **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, put_WebProxy)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_WebProxy )( 
@@ -21202,25 +21202,25 @@ EXTERN_C const IID IID_IUpdateSession2;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateUpdateSearcher )( 
             __RPC__in IUpdateSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateSearcher **retval);
+            _Out_  IUpdateSearcher **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, CreateUpdateDownloader)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateUpdateDownloader )( 
             __RPC__in IUpdateSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloader **retval);
+            _Out_  IUpdateDownloader **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, CreateUpdateInstaller)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateUpdateInstaller )( 
             __RPC__in IUpdateSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateInstaller **retval);
+            _Out_  IUpdateInstaller **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession2, get_UserLocale)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UserLocale )( 
             __RPC__in IUpdateSession2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LCID *retval);
+            _Out_  LCID *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession2, put_UserLocale)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_UserLocale )( 
@@ -21323,7 +21323,7 @@ EXTERN_C const IID IID_IUpdateSession3;
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateUpdateServiceManager( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateServiceManager2 **retval) = 0;
+            _Out_  IUpdateServiceManager2 **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE QueryHistory( 
             /* [annotation][in] */ 
@@ -21333,7 +21333,7 @@ EXTERN_C const IID IID_IUpdateSession3;
             /* [annotation][in] */ 
             _In_  LONG count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateHistoryEntryCollection **retval) = 0;
+            _Out_  IUpdateHistoryEntryCollection **retval) = 0;
         
     };
     
@@ -21413,7 +21413,7 @@ EXTERN_C const IID IID_IUpdateSession3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateSession3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, put_ClientApplicationID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ClientApplicationID )( 
@@ -21425,13 +21425,13 @@ EXTERN_C const IID IID_IUpdateSession3;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReadOnly )( 
             __RPC__in IUpdateSession3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, get_WebProxy)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_WebProxy )( 
             __RPC__in IUpdateSession3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWebProxy **retval);
+            _Out_  IWebProxy **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, put_WebProxy)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_WebProxy )( 
@@ -21443,25 +21443,25 @@ EXTERN_C const IID IID_IUpdateSession3;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateUpdateSearcher )( 
             __RPC__in IUpdateSession3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateSearcher **retval);
+            _Out_  IUpdateSearcher **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, CreateUpdateDownloader)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateUpdateDownloader )( 
             __RPC__in IUpdateSession3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateDownloader **retval);
+            _Out_  IUpdateDownloader **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession, CreateUpdateInstaller)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateUpdateInstaller )( 
             __RPC__in IUpdateSession3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateInstaller **retval);
+            _Out_  IUpdateInstaller **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession2, get_UserLocale)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UserLocale )( 
             __RPC__in IUpdateSession3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LCID *retval);
+            _Out_  LCID *retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession2, put_UserLocale)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_UserLocale )( 
@@ -21473,7 +21473,7 @@ EXTERN_C const IID IID_IUpdateSession3;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateUpdateServiceManager )( 
             __RPC__in IUpdateSession3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateServiceManager2 **retval);
+            _Out_  IUpdateServiceManager2 **retval);
         
         DECLSPEC_XFGVIRT(IUpdateSession3, QueryHistory)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *QueryHistory )( 
@@ -21485,7 +21485,7 @@ EXTERN_C const IID IID_IUpdateSession3;
             /* [annotation][in] */ 
             _In_  LONG count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateHistoryEntryCollection **retval);
+            _Out_  IUpdateHistoryEntryCollection **retval);
         
         END_INTERFACE
     } IUpdateSession3Vtbl;
@@ -21589,55 +21589,55 @@ EXTERN_C const IID IID_IUpdateService;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ContentValidationCert( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval) = 0;
+            _Out_  VARIANT *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ExpirationDate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval) = 0;
+            _Out_  DATE *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsManaged( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsRegisteredWithAU( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IssueDate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval) = 0;
+            _Out_  DATE *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_OffersWindowsUpdates( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RedirectUrls( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval) = 0;
+            _Out_  IStringCollection **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ServiceID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsScanPackageService( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CanRegisterWithAU( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ServiceUrl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_SetupPrefix( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
     };
     
@@ -21717,79 +21717,79 @@ EXTERN_C const IID IID_IUpdateService;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IUpdateService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_ContentValidationCert)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ContentValidationCert )( 
             __RPC__in IUpdateService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_ExpirationDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ExpirationDate )( 
             __RPC__in IUpdateService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_IsManaged)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsManaged )( 
             __RPC__in IUpdateService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_IsRegisteredWithAU)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsRegisteredWithAU )( 
             __RPC__in IUpdateService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_IssueDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IssueDate )( 
             __RPC__in IUpdateService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_OffersWindowsUpdates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_OffersWindowsUpdates )( 
             __RPC__in IUpdateService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_RedirectUrls)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RedirectUrls )( 
             __RPC__in IUpdateService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_ServiceID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceID )( 
             __RPC__in IUpdateService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_IsScanPackageService)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsScanPackageService )( 
             __RPC__in IUpdateService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_CanRegisterWithAU)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRegisterWithAU )( 
             __RPC__in IUpdateService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_ServiceUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceUrl )( 
             __RPC__in IUpdateService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_SetupPrefix)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SetupPrefix )( 
             __RPC__in IUpdateService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         END_INTERFACE
     } IUpdateServiceVtbl;
@@ -21894,7 +21894,7 @@ EXTERN_C const IID IID_IUpdateService2;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsDefaultAUService( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
     };
     
@@ -21974,85 +21974,85 @@ EXTERN_C const IID IID_IUpdateService2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_ContentValidationCert)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ContentValidationCert )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *retval);
+            _Out_  VARIANT *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_ExpirationDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ExpirationDate )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_IsManaged)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsManaged )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_IsRegisteredWithAU)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsRegisteredWithAU )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_IssueDate)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IssueDate )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *retval);
+            _Out_  DATE *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_OffersWindowsUpdates)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_OffersWindowsUpdates )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_RedirectUrls)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RedirectUrls )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStringCollection **retval);
+            _Out_  IStringCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_ServiceID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceID )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_IsScanPackageService)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsScanPackageService )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_CanRegisterWithAU)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CanRegisterWithAU )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_ServiceUrl)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceUrl )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService, get_SetupPrefix)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SetupPrefix )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateService2, get_IsDefaultAUService)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsDefaultAUService )( 
             __RPC__in IUpdateService2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         END_INTERFACE
     } IUpdateService2Vtbl;
@@ -22163,15 +22163,15 @@ EXTERN_C const IID IID_IUpdateServiceCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateService **retval) = 0;
+            _Out_  IUpdateService **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval) = 0;
+            _Out_  LONG *retval) = 0;
         
     };
     
@@ -22253,19 +22253,19 @@ EXTERN_C const IID IID_IUpdateServiceCollection;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateService **retval);
+            _Out_  IUpdateService **retval);
         
         DECLSPEC_XFGVIRT(IUpdateServiceCollection, get__NewEnum)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IUpdateServiceCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(IUpdateServiceCollection, get_Count)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IUpdateServiceCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *retval);
+            _Out_  LONG *retval);
         
         END_INTERFACE
     } IUpdateServiceCollectionVtbl;
@@ -22340,19 +22340,19 @@ EXTERN_C const IID IID_IUpdateServiceRegistration;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RegistrationState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateServiceRegistrationState *retval) = 0;
+            _Out_  UpdateServiceRegistrationState *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ServiceID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsPendingRegistrationWithAU( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval) = 0;
+            _Out_  VARIANT_BOOL *retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Service( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateService2 **retval) = 0;
+            _Out_  IUpdateService2 **retval) = 0;
         
     };
     
@@ -22432,25 +22432,25 @@ EXTERN_C const IID IID_IUpdateServiceRegistration;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RegistrationState )( 
             __RPC__in IUpdateServiceRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UpdateServiceRegistrationState *retval);
+            _Out_  UpdateServiceRegistrationState *retval);
         
         DECLSPEC_XFGVIRT(IUpdateServiceRegistration, get_ServiceID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceID )( 
             __RPC__in IUpdateServiceRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateServiceRegistration, get_IsPendingRegistrationWithAU)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsPendingRegistrationWithAU )( 
             __RPC__in IUpdateServiceRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *retval);
+            _Out_  VARIANT_BOOL *retval);
         
         DECLSPEC_XFGVIRT(IUpdateServiceRegistration, get_Service)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Service )( 
             __RPC__in IUpdateServiceRegistration * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateService2 **retval);
+            _Out_  IUpdateService2 **retval);
         
         END_INTERFACE
     } IUpdateServiceRegistrationVtbl;
@@ -22528,7 +22528,7 @@ EXTERN_C const IID IID_IUpdateServiceManager;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Services( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateServiceCollection **retval) = 0;
+            _Out_  IUpdateServiceCollection **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddService( 
             /* [annotation][in] */ 
@@ -22536,7 +22536,7 @@ EXTERN_C const IID IID_IUpdateServiceManager;
             /* [annotation][in] */ 
             _In_  BSTR authorizationCabPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateService **retval) = 0;
+            _Out_  IUpdateService **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RegisterServiceWithAU( 
             /* [annotation][in] */ 
@@ -22558,7 +22558,7 @@ EXTERN_C const IID IID_IUpdateServiceManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  LONG flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateService **ppService) = 0;
+            _Out_  IUpdateService **ppService) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetOption( 
             /* [annotation][in] */ 
@@ -22644,7 +22644,7 @@ EXTERN_C const IID IID_IUpdateServiceManager;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Services )( 
             __RPC__in IUpdateServiceManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateServiceCollection **retval);
+            _Out_  IUpdateServiceCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateServiceManager, AddService)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddService )( 
@@ -22654,7 +22654,7 @@ EXTERN_C const IID IID_IUpdateServiceManager;
             /* [annotation][in] */ 
             _In_  BSTR authorizationCabPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateService **retval);
+            _Out_  IUpdateService **retval);
         
         DECLSPEC_XFGVIRT(IUpdateServiceManager, RegisterServiceWithAU)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RegisterServiceWithAU )( 
@@ -22684,7 +22684,7 @@ EXTERN_C const IID IID_IUpdateServiceManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  LONG flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateService **ppService);
+            _Out_  IUpdateService **ppService);
         
         DECLSPEC_XFGVIRT(IUpdateServiceManager, SetOption)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetOption )( 
@@ -22779,7 +22779,7 @@ EXTERN_C const IID IID_IUpdateServiceManager2;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ClientApplicationID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval) = 0;
+            _Out_  BSTR *retval) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ClientApplicationID( 
             /* [annotation][in] */ 
@@ -22789,7 +22789,7 @@ EXTERN_C const IID IID_IUpdateServiceManager2;
             /* [annotation][in] */ 
             _In_  BSTR serviceID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateServiceRegistration **retval) = 0;
+            _Out_  IUpdateServiceRegistration **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddService2( 
             /* [annotation][in] */ 
@@ -22799,7 +22799,7 @@ EXTERN_C const IID IID_IUpdateServiceManager2;
             /* [annotation][in] */ 
             _In_  BSTR authorizationCabPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateServiceRegistration **retval) = 0;
+            _Out_  IUpdateServiceRegistration **retval) = 0;
         
     };
     
@@ -22879,7 +22879,7 @@ EXTERN_C const IID IID_IUpdateServiceManager2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Services )( 
             __RPC__in IUpdateServiceManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateServiceCollection **retval);
+            _Out_  IUpdateServiceCollection **retval);
         
         DECLSPEC_XFGVIRT(IUpdateServiceManager, AddService)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddService )( 
@@ -22889,7 +22889,7 @@ EXTERN_C const IID IID_IUpdateServiceManager2;
             /* [annotation][in] */ 
             _In_  BSTR authorizationCabPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateService **retval);
+            _Out_  IUpdateService **retval);
         
         DECLSPEC_XFGVIRT(IUpdateServiceManager, RegisterServiceWithAU)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RegisterServiceWithAU )( 
@@ -22919,7 +22919,7 @@ EXTERN_C const IID IID_IUpdateServiceManager2;
             /* [annotation][defaultvalue][in] */ 
             _In_  LONG flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateService **ppService);
+            _Out_  IUpdateService **ppService);
         
         DECLSPEC_XFGVIRT(IUpdateServiceManager, SetOption)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetOption )( 
@@ -22933,7 +22933,7 @@ EXTERN_C const IID IID_IUpdateServiceManager2;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ClientApplicationID )( 
             __RPC__in IUpdateServiceManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retval);
+            _Out_  BSTR *retval);
         
         DECLSPEC_XFGVIRT(IUpdateServiceManager2, put_ClientApplicationID)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ClientApplicationID )( 
@@ -22947,7 +22947,7 @@ EXTERN_C const IID IID_IUpdateServiceManager2;
             /* [annotation][in] */ 
             _In_  BSTR serviceID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateServiceRegistration **retval);
+            _Out_  IUpdateServiceRegistration **retval);
         
         DECLSPEC_XFGVIRT(IUpdateServiceManager2, AddService2)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddService2 )( 
@@ -22959,7 +22959,7 @@ EXTERN_C const IID IID_IUpdateServiceManager2;
             /* [annotation][in] */ 
             _In_  BSTR authorizationCabPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUpdateServiceRegistration **retval);
+            _Out_  IUpdateServiceRegistration **retval);
         
         END_INTERFACE
     } IUpdateServiceManager2Vtbl;

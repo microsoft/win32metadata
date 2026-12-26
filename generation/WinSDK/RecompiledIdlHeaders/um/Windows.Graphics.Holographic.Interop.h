@@ -88,8 +88,8 @@ extern "C"{
 /* [local] */ 
 
 #pragma warning(push)
-#pragma warning(disable:4668) 
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4668)
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #include <winapifamily.h>
@@ -122,7 +122,7 @@ EXTERN_C const IID IID_IHolographicCameraInterop;
             /* [annotation][in] */ 
             _In_  D3D12_RESOURCE_DESC *pTexture2DDesc,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ID3D12Resource **ppCreatedTexture2DResource) = 0;
+            _Out_  ID3D12Resource **ppCreatedTexture2DResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateDirect3D12HardwareProtectedBackBufferResource( 
             /* [annotation][in] */ 
@@ -132,7 +132,7 @@ EXTERN_C const IID IID_IHolographicCameraInterop;
             /* [annotation][in] */ 
             _In_  ID3D12ProtectedResourceSession *pProtectedResourceSession,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ID3D12Resource **ppCreatedTexture2DResource) = 0;
+            _Out_  ID3D12Resource **ppCreatedTexture2DResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AcquireDirect3D12BufferResource( 
             /* [annotation][in] */ 
@@ -201,7 +201,7 @@ EXTERN_C const IID IID_IHolographicCameraInterop;
             /* [annotation][in] */ 
             _In_  D3D12_RESOURCE_DESC *pTexture2DDesc,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ID3D12Resource **ppCreatedTexture2DResource);
+            _Out_  ID3D12Resource **ppCreatedTexture2DResource);
         
         DECLSPEC_XFGVIRT(IHolographicCameraInterop, CreateDirect3D12HardwareProtectedBackBufferResource)
         HRESULT ( STDMETHODCALLTYPE *CreateDirect3D12HardwareProtectedBackBufferResource )( 
@@ -213,7 +213,7 @@ EXTERN_C const IID IID_IHolographicCameraInterop;
             /* [annotation][in] */ 
             _In_  ID3D12ProtectedResourceSession *pProtectedResourceSession,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ID3D12Resource **ppCreatedTexture2DResource);
+            _Out_  ID3D12Resource **ppCreatedTexture2DResource);
         
         DECLSPEC_XFGVIRT(IHolographicCameraInterop, AcquireDirect3D12BufferResource)
         HRESULT ( STDMETHODCALLTYPE *AcquireDirect3D12BufferResource )( 
@@ -473,7 +473,7 @@ EXTERN_C const IID IID_IHolographicQuadLayerInterop;
             /* [annotation][in] */ 
             _In_  D3D12_RESOURCE_DESC *pTexture2DDesc,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ID3D12Resource **ppTexture2DResource) = 0;
+            _Out_  ID3D12Resource **ppTexture2DResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateDirect3D12HardwareProtectedContentBufferResource( 
             /* [annotation][in] */ 
@@ -483,7 +483,7 @@ EXTERN_C const IID IID_IHolographicQuadLayerInterop;
             /* [annotation][in] */ 
             _In_  ID3D12ProtectedResourceSession *pProtectedResourceSession,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ID3D12Resource **ppCreatedTexture2DResource) = 0;
+            _Out_  ID3D12Resource **ppCreatedTexture2DResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AcquireDirect3D12BufferResource( 
             /* [annotation][in] */ 
@@ -552,7 +552,7 @@ EXTERN_C const IID IID_IHolographicQuadLayerInterop;
             /* [annotation][in] */ 
             _In_  D3D12_RESOURCE_DESC *pTexture2DDesc,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ID3D12Resource **ppTexture2DResource);
+            _Out_  ID3D12Resource **ppTexture2DResource);
         
         DECLSPEC_XFGVIRT(IHolographicQuadLayerInterop, CreateDirect3D12HardwareProtectedContentBufferResource)
         HRESULT ( STDMETHODCALLTYPE *CreateDirect3D12HardwareProtectedContentBufferResource )( 
@@ -564,7 +564,7 @@ EXTERN_C const IID IID_IHolographicQuadLayerInterop;
             /* [annotation][in] */ 
             _In_  ID3D12ProtectedResourceSession *pProtectedResourceSession,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ID3D12Resource **ppCreatedTexture2DResource);
+            _Out_  ID3D12Resource **ppCreatedTexture2DResource);
         
         DECLSPEC_XFGVIRT(IHolographicQuadLayerInterop, AcquireDirect3D12BufferResource)
         HRESULT ( STDMETHODCALLTYPE *AcquireDirect3D12BufferResource )( 

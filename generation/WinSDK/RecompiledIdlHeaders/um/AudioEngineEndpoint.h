@@ -1391,12 +1391,14 @@ EXTERN_C const IID IID_IHardwareAudioEngineBase;
             _In_  IMMDevice *pDevice,
             /* [annotation][in] */ 
             _In_  BOOL _bRequestDeviceFormat,
-            /* [out] */ WAVEFORMATEX **_ppwfxFormat) = 0;
+            /* [annotation][out] */ 
+            _Out_  WAVEFORMATEX **_ppwfxFormat) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetEngineDeviceFormat( 
             /* [annotation][in] */ 
             _In_  IMMDevice *pDevice,
-            /* [in] */ WAVEFORMATEX *_pwfxFormat) = 0;
+            /* [annotation][in] */ 
+            _In_  WAVEFORMATEX *_pwfxFormat) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetGfxState( 
             /* [annotation][in] */ 
@@ -1452,14 +1454,16 @@ EXTERN_C const IID IID_IHardwareAudioEngineBase;
             _In_  IMMDevice *pDevice,
             /* [annotation][in] */ 
             _In_  BOOL _bRequestDeviceFormat,
-            /* [out] */ WAVEFORMATEX **_ppwfxFormat);
+            /* [annotation][out] */ 
+            _Out_  WAVEFORMATEX **_ppwfxFormat);
         
         DECLSPEC_XFGVIRT(IHardwareAudioEngineBase, SetEngineDeviceFormat)
         HRESULT ( STDMETHODCALLTYPE *SetEngineDeviceFormat )( 
             IHardwareAudioEngineBase * This,
             /* [annotation][in] */ 
             _In_  IMMDevice *pDevice,
-            /* [in] */ WAVEFORMATEX *_pwfxFormat);
+            /* [annotation][in] */ 
+            _In_  WAVEFORMATEX *_pwfxFormat);
         
         DECLSPEC_XFGVIRT(IHardwareAudioEngineBase, SetGfxState)
         HRESULT ( STDMETHODCALLTYPE *SetGfxState )( 

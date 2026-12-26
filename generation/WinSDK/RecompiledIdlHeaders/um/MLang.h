@@ -253,8 +253,10 @@ EXTERN_C const IID IID_IMLangStringBufW;
             _Out_opt_  long *pcchBuf) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE LockBuf( 
-            /* [in] */ long cchOffset,
-            /* [in] */ long cchMaxLock,
+            /* [annotation][in] */ 
+            _In_  long cchOffset,
+            /* [annotation][in] */ 
+            _In_  long cchMaxLock,
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_result_buffer_(*pcchBuf)  WCHAR **ppszBuf,
             /* [annotation][out] */ 
@@ -263,12 +265,16 @@ EXTERN_C const IID IID_IMLangStringBufW;
         virtual HRESULT STDMETHODCALLTYPE UnlockBuf( 
             /* [annotation][size_is][in] */ 
             _In_reads_(cchWrite-cchOffset)  const WCHAR *pszBuf,
-            /* [in] */ long cchOffset,
-            /* [in] */ long cchWrite) = 0;
+            /* [annotation][in] */ 
+            _In_  long cchOffset,
+            /* [annotation][in] */ 
+            _In_  long cchWrite) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Insert( 
-            /* [in] */ long cchOffset,
-            /* [in] */ long cchMaxInsert,
+            /* [annotation][in] */ 
+            _In_  long cchOffset,
+            /* [annotation][in] */ 
+            _In_  long cchMaxInsert,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual) = 0;
         
@@ -314,8 +320,10 @@ EXTERN_C const IID IID_IMLangStringBufW;
         DECLSPEC_XFGVIRT(IMLangStringBufW, LockBuf)
         HRESULT ( STDMETHODCALLTYPE *LockBuf )( 
             IMLangStringBufW * This,
-            /* [in] */ long cchOffset,
-            /* [in] */ long cchMaxLock,
+            /* [annotation][in] */ 
+            _In_  long cchOffset,
+            /* [annotation][in] */ 
+            _In_  long cchMaxLock,
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_result_buffer_(*pcchBuf)  WCHAR **ppszBuf,
             /* [annotation][out] */ 
@@ -326,14 +334,18 @@ EXTERN_C const IID IID_IMLangStringBufW;
             IMLangStringBufW * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cchWrite-cchOffset)  const WCHAR *pszBuf,
-            /* [in] */ long cchOffset,
-            /* [in] */ long cchWrite);
+            /* [annotation][in] */ 
+            _In_  long cchOffset,
+            /* [annotation][in] */ 
+            _In_  long cchWrite);
         
         DECLSPEC_XFGVIRT(IMLangStringBufW, Insert)
         HRESULT ( STDMETHODCALLTYPE *Insert )( 
             IMLangStringBufW * This,
-            /* [in] */ long cchOffset,
-            /* [in] */ long cchMaxInsert,
+            /* [annotation][in] */ 
+            _In_  long cchOffset,
+            /* [annotation][in] */ 
+            _In_  long cchMaxInsert,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual);
         
@@ -416,8 +428,10 @@ EXTERN_C const IID IID_IMLangStringBufA;
             _Out_opt_  long *pcchBuf) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE LockBuf( 
-            /* [in] */ long cchOffset,
-            /* [in] */ long cchMaxLock,
+            /* [annotation][in] */ 
+            _In_  long cchOffset,
+            /* [annotation][in] */ 
+            _In_  long cchMaxLock,
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_result_buffer_(*pcchBuf)  CHAR **ppszBuf,
             /* [annotation][out] */ 
@@ -426,12 +440,16 @@ EXTERN_C const IID IID_IMLangStringBufA;
         virtual HRESULT STDMETHODCALLTYPE UnlockBuf( 
             /* [annotation][size_is][in] */ 
             _In_reads_(cchWrite-cchOffset)  const CHAR *pszBuf,
-            /* [in] */ long cchOffset,
-            /* [in] */ long cchWrite) = 0;
+            /* [annotation][in] */ 
+            _In_  long cchOffset,
+            /* [annotation][in] */ 
+            _In_  long cchWrite) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Insert( 
-            /* [in] */ long cchOffset,
-            /* [in] */ long cchMaxInsert,
+            /* [annotation][in] */ 
+            _In_  long cchOffset,
+            /* [annotation][in] */ 
+            _In_  long cchMaxInsert,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual) = 0;
         
@@ -477,8 +495,10 @@ EXTERN_C const IID IID_IMLangStringBufA;
         DECLSPEC_XFGVIRT(IMLangStringBufA, LockBuf)
         HRESULT ( STDMETHODCALLTYPE *LockBuf )( 
             IMLangStringBufA * This,
-            /* [in] */ long cchOffset,
-            /* [in] */ long cchMaxLock,
+            /* [annotation][in] */ 
+            _In_  long cchOffset,
+            /* [annotation][in] */ 
+            _In_  long cchMaxLock,
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_result_buffer_(*pcchBuf)  CHAR **ppszBuf,
             /* [annotation][out] */ 
@@ -489,14 +509,18 @@ EXTERN_C const IID IID_IMLangStringBufA;
             IMLangStringBufA * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cchWrite-cchOffset)  const CHAR *pszBuf,
-            /* [in] */ long cchOffset,
-            /* [in] */ long cchWrite);
+            /* [annotation][in] */ 
+            _In_  long cchOffset,
+            /* [annotation][in] */ 
+            _In_  long cchWrite);
         
         DECLSPEC_XFGVIRT(IMLangStringBufA, Insert)
         HRESULT ( STDMETHODCALLTYPE *Insert )( 
             IMLangStringBufA * This,
-            /* [in] */ long cchOffset,
-            /* [in] */ long cchMaxInsert,
+            /* [annotation][in] */ 
+            _In_  long cchOffset,
+            /* [annotation][in] */ 
+            _In_  long cchMaxInsert,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual);
         
@@ -581,19 +605,26 @@ EXTERN_C const IID IID_IMLangString;
             _Out_opt_  long *plLen) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetMLStr( 
-            /* [in] */ long lDestPos,
-            /* [in] */ long lDestLen,
+            /* [annotation][in] */ 
+            _In_  long lDestPos,
+            /* [annotation][in] */ 
+            _In_  long lDestLen,
             /* [annotation][in] */ 
             _In_  IUnknown *pSrcMLStr,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen) = 0;
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMLStr( 
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
             /* [annotation][in] */ 
             _In_  IUnknown *pUnkOuter,
-            /* [in] */ DWORD dwClsContext,
+            /* [annotation][in] */ 
+            _In_  DWORD dwClsContext,
             /* [annotation][in] */ 
             _In_  const IID *piid,
             /* [annotation][out] */ 
@@ -643,21 +674,28 @@ EXTERN_C const IID IID_IMLangString;
         DECLSPEC_XFGVIRT(IMLangString, SetMLStr)
         HRESULT ( STDMETHODCALLTYPE *SetMLStr )( 
             IMLangString * This,
-            /* [in] */ long lDestPos,
-            /* [in] */ long lDestLen,
+            /* [annotation][in] */ 
+            _In_  long lDestPos,
+            /* [annotation][in] */ 
+            _In_  long lDestLen,
             /* [annotation][in] */ 
             _In_  IUnknown *pSrcMLStr,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen);
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen);
         
         DECLSPEC_XFGVIRT(IMLangString, GetMLStr)
         HRESULT ( STDMETHODCALLTYPE *GetMLStr )( 
             IMLangString * This,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
             /* [annotation][in] */ 
             _In_  IUnknown *pUnkOuter,
-            /* [in] */ DWORD dwClsContext,
+            /* [annotation][in] */ 
+            _In_  DWORD dwClsContext,
             /* [annotation][in] */ 
             _In_  const IID *piid,
             /* [annotation][out] */ 
@@ -729,19 +767,24 @@ EXTERN_C const IID IID_IMLangStringWStr;
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE SetWStr( 
-            /* [in] */ long lDestPos,
-            /* [in] */ long lDestLen,
+            /* [annotation][in] */ 
+            _In_  long lDestPos,
+            /* [annotation][in] */ 
+            _In_  long lDestLen,
             /* [annotation][size_is][string][in] */ 
             _In_reads_(cchSrc)  LPCWSTR pszSrc,
-            /* [in] */ long cchSrc,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual,
             /* [annotation][out] */ 
             _Out_opt_  long *plActualLen) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStrBufW( 
-            /* [in] */ long lDestPos,
-            /* [in] */ long lDestLen,
+            /* [annotation][in] */ 
+            _In_  long lDestPos,
+            /* [annotation][in] */ 
+            _In_  long lDestLen,
             /* [annotation][unique][in] */ 
             _In_opt_  IMLangStringBufW *pSrcBuf,
             /* [annotation][out] */ 
@@ -750,29 +793,38 @@ EXTERN_C const IID IID_IMLangStringWStr;
             _Out_opt_  long *plActualLen) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetWStr( 
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
             /* [annotation][size_is][out] */ 
             _Out_writes_opt_(cchDest)  LPWSTR pszDest,
-            /* [in] */ long cchDest,
+            /* [annotation][in] */ 
+            _In_  long cchDest,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual,
             /* [annotation][out] */ 
             _Out_opt_  long *plActualLen) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStrBufW( 
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcMaxLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcMaxLen,
             /* [annotation][out] */ 
             _Outptr_  IMLangStringBufW **ppDestBuf,
             /* [annotation][out] */ 
             _Out_opt_  long *plDestLen) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE LockWStr( 
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
-            /* [in] */ long lFlags,
-            /* [in] */ long cchRequest,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  long lFlags,
+            /* [annotation][in] */ 
+            _In_  long cchRequest,
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_opt_result_buffer_(*pcchDest)  LPWSTR *ppszDest,
             /* [annotation][out] */ 
@@ -783,7 +835,8 @@ EXTERN_C const IID IID_IMLangStringWStr;
         virtual HRESULT STDMETHODCALLTYPE UnlockWStr( 
             /* [annotation][size_is][string][in] */ 
             _In_reads_(cchSrc)  LPCWSTR pszSrc,
-            /* [in] */ long cchSrc,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual,
             /* [annotation][out] */ 
@@ -798,8 +851,10 @@ EXTERN_C const IID IID_IMLangStringWStr;
             _In_  LCID locale) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetLocale( 
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcMaxLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcMaxLen,
             /* [annotation][out] */ 
             _Out_opt_  LCID *plocale,
             /* [annotation][out] */ 
@@ -847,21 +902,28 @@ EXTERN_C const IID IID_IMLangStringWStr;
         DECLSPEC_XFGVIRT(IMLangString, SetMLStr)
         HRESULT ( STDMETHODCALLTYPE *SetMLStr )( 
             IMLangStringWStr * This,
-            /* [in] */ long lDestPos,
-            /* [in] */ long lDestLen,
+            /* [annotation][in] */ 
+            _In_  long lDestPos,
+            /* [annotation][in] */ 
+            _In_  long lDestLen,
             /* [annotation][in] */ 
             _In_  IUnknown *pSrcMLStr,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen);
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen);
         
         DECLSPEC_XFGVIRT(IMLangString, GetMLStr)
         HRESULT ( STDMETHODCALLTYPE *GetMLStr )( 
             IMLangStringWStr * This,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
             /* [annotation][in] */ 
             _In_  IUnknown *pUnkOuter,
-            /* [in] */ DWORD dwClsContext,
+            /* [annotation][in] */ 
+            _In_  DWORD dwClsContext,
             /* [annotation][in] */ 
             _In_  const IID *piid,
             /* [annotation][out] */ 
@@ -874,11 +936,14 @@ EXTERN_C const IID IID_IMLangStringWStr;
         DECLSPEC_XFGVIRT(IMLangStringWStr, SetWStr)
         HRESULT ( STDMETHODCALLTYPE *SetWStr )( 
             IMLangStringWStr * This,
-            /* [in] */ long lDestPos,
-            /* [in] */ long lDestLen,
+            /* [annotation][in] */ 
+            _In_  long lDestPos,
+            /* [annotation][in] */ 
+            _In_  long lDestLen,
             /* [annotation][size_is][string][in] */ 
             _In_reads_(cchSrc)  LPCWSTR pszSrc,
-            /* [in] */ long cchSrc,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual,
             /* [annotation][out] */ 
@@ -887,8 +952,10 @@ EXTERN_C const IID IID_IMLangStringWStr;
         DECLSPEC_XFGVIRT(IMLangStringWStr, SetStrBufW)
         HRESULT ( STDMETHODCALLTYPE *SetStrBufW )( 
             IMLangStringWStr * This,
-            /* [in] */ long lDestPos,
-            /* [in] */ long lDestLen,
+            /* [annotation][in] */ 
+            _In_  long lDestPos,
+            /* [annotation][in] */ 
+            _In_  long lDestLen,
             /* [annotation][unique][in] */ 
             _In_opt_  IMLangStringBufW *pSrcBuf,
             /* [annotation][out] */ 
@@ -899,11 +966,14 @@ EXTERN_C const IID IID_IMLangStringWStr;
         DECLSPEC_XFGVIRT(IMLangStringWStr, GetWStr)
         HRESULT ( STDMETHODCALLTYPE *GetWStr )( 
             IMLangStringWStr * This,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
             /* [annotation][size_is][out] */ 
             _Out_writes_opt_(cchDest)  LPWSTR pszDest,
-            /* [in] */ long cchDest,
+            /* [annotation][in] */ 
+            _In_  long cchDest,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual,
             /* [annotation][out] */ 
@@ -912,8 +982,10 @@ EXTERN_C const IID IID_IMLangStringWStr;
         DECLSPEC_XFGVIRT(IMLangStringWStr, GetStrBufW)
         HRESULT ( STDMETHODCALLTYPE *GetStrBufW )( 
             IMLangStringWStr * This,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcMaxLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcMaxLen,
             /* [annotation][out] */ 
             _Outptr_  IMLangStringBufW **ppDestBuf,
             /* [annotation][out] */ 
@@ -922,10 +994,14 @@ EXTERN_C const IID IID_IMLangStringWStr;
         DECLSPEC_XFGVIRT(IMLangStringWStr, LockWStr)
         HRESULT ( STDMETHODCALLTYPE *LockWStr )( 
             IMLangStringWStr * This,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
-            /* [in] */ long lFlags,
-            /* [in] */ long cchRequest,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  long lFlags,
+            /* [annotation][in] */ 
+            _In_  long cchRequest,
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_opt_result_buffer_(*pcchDest)  LPWSTR *ppszDest,
             /* [annotation][out] */ 
@@ -938,7 +1014,8 @@ EXTERN_C const IID IID_IMLangStringWStr;
             IMLangStringWStr * This,
             /* [annotation][size_is][string][in] */ 
             _In_reads_(cchSrc)  LPCWSTR pszSrc,
-            /* [in] */ long cchSrc,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual,
             /* [annotation][out] */ 
@@ -957,8 +1034,10 @@ EXTERN_C const IID IID_IMLangStringWStr;
         DECLSPEC_XFGVIRT(IMLangStringWStr, GetLocale)
         HRESULT ( STDMETHODCALLTYPE *GetLocale )( 
             IMLangStringWStr * This,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcMaxLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcMaxLen,
             /* [annotation][out] */ 
             _Out_opt_  LCID *plocale,
             /* [annotation][out] */ 
@@ -1053,21 +1132,28 @@ EXTERN_C const IID IID_IMLangStringAStr;
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE SetAStr( 
-            /* [in] */ long lDestPos,
-            /* [in] */ long lDestLen,
-            /* [in] */ UINT uCodePage,
+            /* [annotation][in] */ 
+            _In_  long lDestPos,
+            /* [annotation][in] */ 
+            _In_  long lDestLen,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePage,
             /* [annotation][size_is][in] */ 
             _In_reads_(cchSrc)  LPCSTR pszSrc,
-            /* [in] */ long cchSrc,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual,
             /* [annotation][out] */ 
             _Out_opt_  long *plActualLen) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStrBufA( 
-            /* [in] */ long lDestPos,
-            /* [in] */ long lDestLen,
-            /* [in] */ UINT uCodePage,
+            /* [annotation][in] */ 
+            _In_  long lDestPos,
+            /* [annotation][in] */ 
+            _In_  long lDestLen,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePage,
             /* [annotation][in] */ 
             _In_opt_  IMLangStringBufA *pSrcBuf,
             /* [annotation][out] */ 
@@ -1076,22 +1162,28 @@ EXTERN_C const IID IID_IMLangStringAStr;
             _Out_opt_  long *plActualLen) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAStr( 
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
-            /* [in] */ UINT uCodePageIn,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePageIn,
             /* [annotation][out] */ 
             _Reserved_  UINT *puCodePageOut,
             /* [annotation][size_is][out] */ 
             _Out_writes_opt_(cchDest)  LPSTR pszDest,
-            /* [in] */ long cchDest,
+            /* [annotation][in] */ 
+            _In_  long cchDest,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual,
             /* [annotation][out] */ 
             _Out_opt_  long *plActualLen) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStrBufA( 
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcMaxLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcMaxLen,
             /* [annotation][out] */ 
             _Out_opt_  UINT *puDestCodePage,
             /* [annotation][out] */ 
@@ -1100,11 +1192,16 @@ EXTERN_C const IID IID_IMLangStringAStr;
             _Out_opt_  long *plDestLen) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE LockAStr( 
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
-            /* [in] */ long lFlags,
-            /* [in] */ UINT uCodePageIn,
-            /* [in] */ long cchRequest,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  long lFlags,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePageIn,
+            /* [annotation][in] */ 
+            _In_  long cchRequest,
             /* [annotation][out] */ 
             _Out_opt_  UINT *puCodePageOut,
             /* [annotation][size_is][size_is][out] */ 
@@ -1117,7 +1214,8 @@ EXTERN_C const IID IID_IMLangStringAStr;
         virtual HRESULT STDMETHODCALLTYPE UnlockAStr( 
             /* [annotation][size_is][in] */ 
             _In_reads_(cchSrc)  LPCSTR pszSrc,
-            /* [in] */ long cchSrc,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual,
             /* [annotation][out] */ 
@@ -1132,8 +1230,10 @@ EXTERN_C const IID IID_IMLangStringAStr;
             _In_  LCID locale) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetLocale( 
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcMaxLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcMaxLen,
             /* [annotation][out] */ 
             _Out_opt_  LCID *plocale,
             /* [annotation][out] */ 
@@ -1181,21 +1281,28 @@ EXTERN_C const IID IID_IMLangStringAStr;
         DECLSPEC_XFGVIRT(IMLangString, SetMLStr)
         HRESULT ( STDMETHODCALLTYPE *SetMLStr )( 
             IMLangStringAStr * This,
-            /* [in] */ long lDestPos,
-            /* [in] */ long lDestLen,
+            /* [annotation][in] */ 
+            _In_  long lDestPos,
+            /* [annotation][in] */ 
+            _In_  long lDestLen,
             /* [annotation][in] */ 
             _In_  IUnknown *pSrcMLStr,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen);
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen);
         
         DECLSPEC_XFGVIRT(IMLangString, GetMLStr)
         HRESULT ( STDMETHODCALLTYPE *GetMLStr )( 
             IMLangStringAStr * This,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
             /* [annotation][in] */ 
             _In_  IUnknown *pUnkOuter,
-            /* [in] */ DWORD dwClsContext,
+            /* [annotation][in] */ 
+            _In_  DWORD dwClsContext,
             /* [annotation][in] */ 
             _In_  const IID *piid,
             /* [annotation][out] */ 
@@ -1208,12 +1315,16 @@ EXTERN_C const IID IID_IMLangStringAStr;
         DECLSPEC_XFGVIRT(IMLangStringAStr, SetAStr)
         HRESULT ( STDMETHODCALLTYPE *SetAStr )( 
             IMLangStringAStr * This,
-            /* [in] */ long lDestPos,
-            /* [in] */ long lDestLen,
-            /* [in] */ UINT uCodePage,
+            /* [annotation][in] */ 
+            _In_  long lDestPos,
+            /* [annotation][in] */ 
+            _In_  long lDestLen,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePage,
             /* [annotation][size_is][in] */ 
             _In_reads_(cchSrc)  LPCSTR pszSrc,
-            /* [in] */ long cchSrc,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual,
             /* [annotation][out] */ 
@@ -1222,9 +1333,12 @@ EXTERN_C const IID IID_IMLangStringAStr;
         DECLSPEC_XFGVIRT(IMLangStringAStr, SetStrBufA)
         HRESULT ( STDMETHODCALLTYPE *SetStrBufA )( 
             IMLangStringAStr * This,
-            /* [in] */ long lDestPos,
-            /* [in] */ long lDestLen,
-            /* [in] */ UINT uCodePage,
+            /* [annotation][in] */ 
+            _In_  long lDestPos,
+            /* [annotation][in] */ 
+            _In_  long lDestLen,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePage,
             /* [annotation][in] */ 
             _In_opt_  IMLangStringBufA *pSrcBuf,
             /* [annotation][out] */ 
@@ -1235,14 +1349,18 @@ EXTERN_C const IID IID_IMLangStringAStr;
         DECLSPEC_XFGVIRT(IMLangStringAStr, GetAStr)
         HRESULT ( STDMETHODCALLTYPE *GetAStr )( 
             IMLangStringAStr * This,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
-            /* [in] */ UINT uCodePageIn,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePageIn,
             /* [annotation][out] */ 
             _Reserved_  UINT *puCodePageOut,
             /* [annotation][size_is][out] */ 
             _Out_writes_opt_(cchDest)  LPSTR pszDest,
-            /* [in] */ long cchDest,
+            /* [annotation][in] */ 
+            _In_  long cchDest,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual,
             /* [annotation][out] */ 
@@ -1251,8 +1369,10 @@ EXTERN_C const IID IID_IMLangStringAStr;
         DECLSPEC_XFGVIRT(IMLangStringAStr, GetStrBufA)
         HRESULT ( STDMETHODCALLTYPE *GetStrBufA )( 
             IMLangStringAStr * This,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcMaxLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcMaxLen,
             /* [annotation][out] */ 
             _Out_opt_  UINT *puDestCodePage,
             /* [annotation][out] */ 
@@ -1263,11 +1383,16 @@ EXTERN_C const IID IID_IMLangStringAStr;
         DECLSPEC_XFGVIRT(IMLangStringAStr, LockAStr)
         HRESULT ( STDMETHODCALLTYPE *LockAStr )( 
             IMLangStringAStr * This,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
-            /* [in] */ long lFlags,
-            /* [in] */ UINT uCodePageIn,
-            /* [in] */ long cchRequest,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  long lFlags,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePageIn,
+            /* [annotation][in] */ 
+            _In_  long cchRequest,
             /* [annotation][out] */ 
             _Out_opt_  UINT *puCodePageOut,
             /* [annotation][size_is][size_is][out] */ 
@@ -1282,7 +1407,8 @@ EXTERN_C const IID IID_IMLangStringAStr;
             IMLangStringAStr * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cchSrc)  LPCSTR pszSrc,
-            /* [in] */ long cchSrc,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchActual,
             /* [annotation][out] */ 
@@ -1301,8 +1427,10 @@ EXTERN_C const IID IID_IMLangStringAStr;
         DECLSPEC_XFGVIRT(IMLangStringAStr, GetLocale)
         HRESULT ( STDMETHODCALLTYPE *GetLocale )( 
             IMLangStringAStr * This,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcMaxLen,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcMaxLen,
             /* [annotation][out] */ 
             _Out_opt_  LCID *plocale,
             /* [annotation][out] */ 
@@ -1399,33 +1527,44 @@ EXTERN_C const IID IID_IMLangLineBreakConsole;
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE BreakLineML( 
             /* [annotation][in] */ 
             _In_  IMLangString *pSrcMLStr,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
-            /* [in] */ long cMinColumns,
-            /* [in] */ long cMaxColumns,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  long cMinColumns,
+            /* [annotation][in] */ 
+            _In_  long cMaxColumns,
             /* [annotation][out] */ 
             _Out_opt_  long *plLineLen,
             /* [annotation][out] */ 
             _Out_opt_  long *plSkipLen) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE BreakLineW( 
-            /* [in] */ LCID locale,
+            /* [annotation][in] */ 
+            _In_  LCID locale,
             /* [annotation][size_is][in] */ 
             _In_reads_(cchSrc)  const WCHAR *pszSrc,
-            /* [in] */ long cchSrc,
-            /* [in] */ long cMaxColumns,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
+            /* [annotation][in] */ 
+            _In_  long cMaxColumns,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchLine,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchSkip) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE BreakLineA( 
-            /* [in] */ LCID locale,
-            /* [in] */ UINT uCodePage,
+            /* [annotation][in] */ 
+            _In_  LCID locale,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePage,
             /* [annotation][size_is][in] */ 
             _In_reads_(cchSrc)  const CHAR *pszSrc,
-            /* [in] */ long cchSrc,
-            /* [in] */ long cMaxColumns,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
+            /* [annotation][in] */ 
+            _In_  long cMaxColumns,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchLine,
             /* [annotation][out] */ 
@@ -1461,10 +1600,14 @@ EXTERN_C const IID IID_IMLangLineBreakConsole;
             IMLangLineBreakConsole * This,
             /* [annotation][in] */ 
             _In_  IMLangString *pSrcMLStr,
-            /* [in] */ long lSrcPos,
-            /* [in] */ long lSrcLen,
-            /* [in] */ long cMinColumns,
-            /* [in] */ long cMaxColumns,
+            /* [annotation][in] */ 
+            _In_  long lSrcPos,
+            /* [annotation][in] */ 
+            _In_  long lSrcLen,
+            /* [annotation][in] */ 
+            _In_  long cMinColumns,
+            /* [annotation][in] */ 
+            _In_  long cMaxColumns,
             /* [annotation][out] */ 
             _Out_opt_  long *plLineLen,
             /* [annotation][out] */ 
@@ -1473,11 +1616,14 @@ EXTERN_C const IID IID_IMLangLineBreakConsole;
         DECLSPEC_XFGVIRT(IMLangLineBreakConsole, BreakLineW)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *BreakLineW )( 
             IMLangLineBreakConsole * This,
-            /* [in] */ LCID locale,
+            /* [annotation][in] */ 
+            _In_  LCID locale,
             /* [annotation][size_is][in] */ 
             _In_reads_(cchSrc)  const WCHAR *pszSrc,
-            /* [in] */ long cchSrc,
-            /* [in] */ long cMaxColumns,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
+            /* [annotation][in] */ 
+            _In_  long cMaxColumns,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchLine,
             /* [annotation][out] */ 
@@ -1486,12 +1632,16 @@ EXTERN_C const IID IID_IMLangLineBreakConsole;
         DECLSPEC_XFGVIRT(IMLangLineBreakConsole, BreakLineA)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *BreakLineA )( 
             IMLangLineBreakConsole * This,
-            /* [in] */ LCID locale,
-            /* [in] */ UINT uCodePage,
+            /* [annotation][in] */ 
+            _In_  LCID locale,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePage,
             /* [annotation][size_is][in] */ 
             _In_reads_(cchSrc)  const CHAR *pszSrc,
-            /* [in] */ long cchSrc,
-            /* [in] */ long cMaxColumns,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
+            /* [annotation][in] */ 
+            _In_  long cMaxColumns,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchLine,
             /* [annotation][out] */ 
@@ -3462,28 +3612,34 @@ EXTERN_C const IID IID_IMLangCodePages;
     {
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetCharCodePages( 
-            /* [in] */ WCHAR chSrc,
+            /* [annotation][in] */ 
+            _In_  WCHAR chSrc,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwCodePages) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetStrCodePages( 
             /* [annotation][size_is][in] */ 
             _In_reads_(cchSrc)  const WCHAR *pszSrc,
-            /* [in] */ long cchSrc,
-            /* [in] */ DWORD dwPriorityCodePages,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
+            /* [annotation][in] */ 
+            _In_  DWORD dwPriorityCodePages,
             /* [annotation][out] */ 
             _Out_opt_  DWORD *pdwCodePages,
             /* [annotation][out] */ 
             _Out_opt_  long *pcchCodePages) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE CodePageToCodePages( 
-            /* [in] */ UINT uCodePage,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePage,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwCodePages) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE CodePagesToCodePage( 
-            /* [in] */ DWORD dwCodePages,
-            /* [in] */ UINT uDefaultCodePage,
+            /* [annotation][in] */ 
+            _In_  DWORD dwCodePages,
+            /* [annotation][in] */ 
+            _In_  UINT uDefaultCodePage,
             /* [annotation][out] */ 
             _Out_  UINT *puCodePage) = 0;
         
@@ -3515,7 +3671,8 @@ EXTERN_C const IID IID_IMLangCodePages;
         DECLSPEC_XFGVIRT(IMLangCodePages, GetCharCodePages)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetCharCodePages )( 
             IMLangCodePages * This,
-            /* [in] */ WCHAR chSrc,
+            /* [annotation][in] */ 
+            _In_  WCHAR chSrc,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwCodePages);
         
@@ -3524,8 +3681,10 @@ EXTERN_C const IID IID_IMLangCodePages;
             IMLangCodePages * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cchSrc)  const WCHAR *pszSrc,
-            /* [in] */ long cchSrc,
-            /* [in] */ DWORD dwPriorityCodePages,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
+            /* [annotation][in] */ 
+            _In_  DWORD dwPriorityCodePages,
             /* [annotation][out] */ 
             _Out_opt_  DWORD *pdwCodePages,
             /* [annotation][out] */ 
@@ -3534,15 +3693,18 @@ EXTERN_C const IID IID_IMLangCodePages;
         DECLSPEC_XFGVIRT(IMLangCodePages, CodePageToCodePages)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CodePageToCodePages )( 
             IMLangCodePages * This,
-            /* [in] */ UINT uCodePage,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePage,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwCodePages);
         
         DECLSPEC_XFGVIRT(IMLangCodePages, CodePagesToCodePage)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CodePagesToCodePage )( 
             IMLangCodePages * This,
-            /* [in] */ DWORD dwCodePages,
-            /* [in] */ UINT uDefaultCodePage,
+            /* [annotation][in] */ 
+            _In_  DWORD dwCodePages,
+            /* [annotation][in] */ 
+            _In_  UINT uDefaultCodePage,
             /* [annotation][out] */ 
             _Out_  UINT *puCodePage);
         
@@ -3610,15 +3772,20 @@ EXTERN_C const IID IID_IMLangFontLink;
     {
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetFontCodePages( 
-            /* [in] */ HDC hDC,
-            /* [in] */ HFONT hFont,
+            /* [annotation][in] */ 
+            _In_  HDC hDC,
+            /* [annotation][in] */ 
+            _In_  HFONT hFont,
             /* [annotation][out] */ 
             _Out_opt_  DWORD *pdwCodePages) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE MapFont( 
-            /* [in] */ HDC hDC,
-            /* [in] */ DWORD dwCodePages,
-            /* [in] */ HFONT hSrcFont,
+            /* [annotation][in] */ 
+            _In_  HDC hDC,
+            /* [annotation][in] */ 
+            _In_  DWORD dwCodePages,
+            /* [annotation][in] */ 
+            _In_  HFONT hSrcFont,
             /* [annotation][out] */ 
             _Out_opt_  HFONT *phDestFont) = 0;
         
@@ -3656,7 +3823,8 @@ EXTERN_C const IID IID_IMLangFontLink;
         DECLSPEC_XFGVIRT(IMLangCodePages, GetCharCodePages)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetCharCodePages )( 
             IMLangFontLink * This,
-            /* [in] */ WCHAR chSrc,
+            /* [annotation][in] */ 
+            _In_  WCHAR chSrc,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwCodePages);
         
@@ -3665,8 +3833,10 @@ EXTERN_C const IID IID_IMLangFontLink;
             IMLangFontLink * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cchSrc)  const WCHAR *pszSrc,
-            /* [in] */ long cchSrc,
-            /* [in] */ DWORD dwPriorityCodePages,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
+            /* [annotation][in] */ 
+            _In_  DWORD dwPriorityCodePages,
             /* [annotation][out] */ 
             _Out_opt_  DWORD *pdwCodePages,
             /* [annotation][out] */ 
@@ -3675,32 +3845,40 @@ EXTERN_C const IID IID_IMLangFontLink;
         DECLSPEC_XFGVIRT(IMLangCodePages, CodePageToCodePages)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CodePageToCodePages )( 
             IMLangFontLink * This,
-            /* [in] */ UINT uCodePage,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePage,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwCodePages);
         
         DECLSPEC_XFGVIRT(IMLangCodePages, CodePagesToCodePage)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CodePagesToCodePage )( 
             IMLangFontLink * This,
-            /* [in] */ DWORD dwCodePages,
-            /* [in] */ UINT uDefaultCodePage,
+            /* [annotation][in] */ 
+            _In_  DWORD dwCodePages,
+            /* [annotation][in] */ 
+            _In_  UINT uDefaultCodePage,
             /* [annotation][out] */ 
             _Out_  UINT *puCodePage);
         
         DECLSPEC_XFGVIRT(IMLangFontLink, GetFontCodePages)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetFontCodePages )( 
             IMLangFontLink * This,
-            /* [in] */ HDC hDC,
-            /* [in] */ HFONT hFont,
+            /* [annotation][in] */ 
+            _In_  HDC hDC,
+            /* [annotation][in] */ 
+            _In_  HFONT hFont,
             /* [annotation][out] */ 
             _Out_opt_  DWORD *pdwCodePages);
         
         DECLSPEC_XFGVIRT(IMLangFontLink, MapFont)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *MapFont )( 
             IMLangFontLink * This,
-            /* [in] */ HDC hDC,
-            /* [in] */ DWORD dwCodePages,
-            /* [in] */ HFONT hSrcFont,
+            /* [annotation][in] */ 
+            _In_  HDC hDC,
+            /* [annotation][in] */ 
+            _In_  DWORD dwCodePages,
+            /* [annotation][in] */ 
+            _In_  HFONT hSrcFont,
             /* [annotation][out] */ 
             _Out_opt_  HFONT *phDestFont);
         
@@ -3797,8 +3975,10 @@ EXTERN_C const IID IID_IMLangFontLink2;
     {
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetFontCodePages( 
-            /* [in] */ HDC hDC,
-            /* [in] */ HFONT hFont,
+            /* [annotation][in] */ 
+            _In_  HDC hDC,
+            /* [annotation][in] */ 
+            _In_  HFONT hFont,
             /* [annotation][out] */ 
             _Out_opt_  DWORD *pdwCodePages) = 0;
         
@@ -3809,29 +3989,36 @@ EXTERN_C const IID IID_IMLangFontLink2;
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE ResetFontMapping( void) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE MapFont( 
-            /* [in] */ HDC hDC,
-            /* [in] */ DWORD dwCodePages,
-            /* [in] */ WCHAR chSrc,
+            /* [annotation][in] */ 
+            _In_  HDC hDC,
+            /* [annotation][in] */ 
+            _In_  DWORD dwCodePages,
+            /* [annotation][in] */ 
+            _In_  WCHAR chSrc,
             /* [annotation][out] */ 
             _Out_opt_  HFONT *pFont) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetFontUnicodeRanges( 
-            /* [in] */ HDC hDC,
+            /* [annotation][in] */ 
+            _In_  HDC hDC,
             /* [annotation][out][in] */ 
             _In_  UINT *puiRanges,
             /* [annotation][out] */ 
             _Out_opt_  UNICODERANGE *pUranges) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetScriptFontInfo( 
-            /* [in] */ SCRIPT_ID sid,
-            /* [in] */ DWORD dwFlags,
+            /* [annotation][in] */ 
+            _In_  SCRIPT_ID sid,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFlags,
             /* [annotation][out][in] */ 
             _Inout_  UINT *puiFonts,
             /* [annotation][out] */ 
             _Out_opt_  SCRIPTFONTINFO *pScriptFont) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE CodePageToScriptID( 
-            /* [in] */ UINT uiCodePage,
+            /* [annotation][in] */ 
+            _In_  UINT uiCodePage,
             /* [annotation][out] */ 
             _Out_  SCRIPT_ID *pSid) = 0;
         
@@ -3863,7 +4050,8 @@ EXTERN_C const IID IID_IMLangFontLink2;
         DECLSPEC_XFGVIRT(IMLangCodePages, GetCharCodePages)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetCharCodePages )( 
             IMLangFontLink2 * This,
-            /* [in] */ WCHAR chSrc,
+            /* [annotation][in] */ 
+            _In_  WCHAR chSrc,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwCodePages);
         
@@ -3872,8 +4060,10 @@ EXTERN_C const IID IID_IMLangFontLink2;
             IMLangFontLink2 * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cchSrc)  const WCHAR *pszSrc,
-            /* [in] */ long cchSrc,
-            /* [in] */ DWORD dwPriorityCodePages,
+            /* [annotation][in] */ 
+            _In_  long cchSrc,
+            /* [annotation][in] */ 
+            _In_  DWORD dwPriorityCodePages,
             /* [annotation][out] */ 
             _Out_opt_  DWORD *pdwCodePages,
             /* [annotation][out] */ 
@@ -3882,23 +4072,28 @@ EXTERN_C const IID IID_IMLangFontLink2;
         DECLSPEC_XFGVIRT(IMLangCodePages, CodePageToCodePages)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CodePageToCodePages )( 
             IMLangFontLink2 * This,
-            /* [in] */ UINT uCodePage,
+            /* [annotation][in] */ 
+            _In_  UINT uCodePage,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwCodePages);
         
         DECLSPEC_XFGVIRT(IMLangCodePages, CodePagesToCodePage)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CodePagesToCodePage )( 
             IMLangFontLink2 * This,
-            /* [in] */ DWORD dwCodePages,
-            /* [in] */ UINT uDefaultCodePage,
+            /* [annotation][in] */ 
+            _In_  DWORD dwCodePages,
+            /* [annotation][in] */ 
+            _In_  UINT uDefaultCodePage,
             /* [annotation][out] */ 
             _Out_  UINT *puCodePage);
         
         DECLSPEC_XFGVIRT(IMLangFontLink2, GetFontCodePages)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetFontCodePages )( 
             IMLangFontLink2 * This,
-            /* [in] */ HDC hDC,
-            /* [in] */ HFONT hFont,
+            /* [annotation][in] */ 
+            _In_  HDC hDC,
+            /* [annotation][in] */ 
+            _In_  HFONT hFont,
             /* [annotation][out] */ 
             _Out_opt_  DWORD *pdwCodePages);
         
@@ -3915,16 +4110,20 @@ EXTERN_C const IID IID_IMLangFontLink2;
         DECLSPEC_XFGVIRT(IMLangFontLink2, MapFont)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *MapFont )( 
             IMLangFontLink2 * This,
-            /* [in] */ HDC hDC,
-            /* [in] */ DWORD dwCodePages,
-            /* [in] */ WCHAR chSrc,
+            /* [annotation][in] */ 
+            _In_  HDC hDC,
+            /* [annotation][in] */ 
+            _In_  DWORD dwCodePages,
+            /* [annotation][in] */ 
+            _In_  WCHAR chSrc,
             /* [annotation][out] */ 
             _Out_opt_  HFONT *pFont);
         
         DECLSPEC_XFGVIRT(IMLangFontLink2, GetFontUnicodeRanges)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetFontUnicodeRanges )( 
             IMLangFontLink2 * This,
-            /* [in] */ HDC hDC,
+            /* [annotation][in] */ 
+            _In_  HDC hDC,
             /* [annotation][out][in] */ 
             _In_  UINT *puiRanges,
             /* [annotation][out] */ 
@@ -3933,8 +4132,10 @@ EXTERN_C const IID IID_IMLangFontLink2;
         DECLSPEC_XFGVIRT(IMLangFontLink2, GetScriptFontInfo)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetScriptFontInfo )( 
             IMLangFontLink2 * This,
-            /* [in] */ SCRIPT_ID sid,
-            /* [in] */ DWORD dwFlags,
+            /* [annotation][in] */ 
+            _In_  SCRIPT_ID sid,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFlags,
             /* [annotation][out][in] */ 
             _Inout_  UINT *puiFonts,
             /* [annotation][out] */ 
@@ -3943,7 +4144,8 @@ EXTERN_C const IID IID_IMLangFontLink2;
         DECLSPEC_XFGVIRT(IMLangFontLink2, CodePageToScriptID)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CodePageToScriptID )( 
             IMLangFontLink2 * This,
-            /* [in] */ UINT uiCodePage,
+            /* [annotation][in] */ 
+            _In_  UINT uiCodePage,
             /* [annotation][out] */ 
             _Out_  SCRIPT_ID *pSid);
         

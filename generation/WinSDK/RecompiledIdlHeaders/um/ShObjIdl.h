@@ -2019,7 +2019,8 @@ EXTERN_C const IID IID_IStreamAsync;
         virtual HRESULT STDMETHODCALLTYPE ReadAsync( 
             /* [annotation][length_is][size_is][out] */ 
             _Out_writes_bytes_to_(cb, *pcbRead)  void *pv,
-            /* [in] */ DWORD cb,
+            /* [annotation][in] */ 
+            _In_  DWORD cb,
             /* [annotation][out] */ 
             _Out_opt_ _Deref_out_range_(0, cb)  LPDWORD pcbRead,
             /* [annotation][in] */ 
@@ -2028,7 +2029,8 @@ EXTERN_C const IID IID_IStreamAsync;
         virtual HRESULT STDMETHODCALLTYPE WriteAsync( 
             /* [annotation][size_is][in] */ 
             _In_reads_bytes_(cb)  const void *lpBuffer,
-            /* [in] */ DWORD cb,
+            /* [annotation][in] */ 
+            _In_  DWORD cb,
             /* [annotation][out] */ 
             _Out_opt_ _Deref_out_range_(0, cb)  LPDWORD pcbWritten,
             /* [annotation][in] */ 
@@ -2166,7 +2168,8 @@ EXTERN_C const IID IID_IStreamAsync;
             IStreamAsync * This,
             /* [annotation][length_is][size_is][out] */ 
             _Out_writes_bytes_to_(cb, *pcbRead)  void *pv,
-            /* [in] */ DWORD cb,
+            /* [annotation][in] */ 
+            _In_  DWORD cb,
             /* [annotation][out] */ 
             _Out_opt_ _Deref_out_range_(0, cb)  LPDWORD pcbRead,
             /* [annotation][in] */ 
@@ -2177,7 +2180,8 @@ EXTERN_C const IID IID_IStreamAsync;
             IStreamAsync * This,
             /* [annotation][size_is][in] */ 
             _In_reads_bytes_(cb)  const void *lpBuffer,
-            /* [in] */ DWORD cb,
+            /* [annotation][in] */ 
+            _In_  DWORD cb,
             /* [annotation][out] */ 
             _Out_opt_ _Deref_out_range_(0, cb)  LPDWORD pcbWritten,
             /* [annotation][in] */ 

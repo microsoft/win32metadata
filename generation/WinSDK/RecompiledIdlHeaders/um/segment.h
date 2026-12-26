@@ -912,7 +912,7 @@ EXTERN_C const IID IID_IMSVidRect;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Top( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *TopVal) = 0;
+            _Out_  LONG *TopVal) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_Top( 
             /* [annotation][in] */ 
@@ -920,7 +920,7 @@ EXTERN_C const IID IID_IMSVidRect;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Left( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *LeftVal) = 0;
+            _Out_  LONG *LeftVal) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_Left( 
             /* [annotation][in] */ 
@@ -928,7 +928,7 @@ EXTERN_C const IID IID_IMSVidRect;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Width( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *WidthVal) = 0;
+            _Out_  LONG *WidthVal) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_Width( 
             /* [annotation][in] */ 
@@ -936,7 +936,7 @@ EXTERN_C const IID IID_IMSVidRect;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Height( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *HeightVal) = 0;
+            _Out_  LONG *HeightVal) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_Height( 
             /* [annotation][in] */ 
@@ -944,7 +944,7 @@ EXTERN_C const IID IID_IMSVidRect;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_HWnd( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *HWndVal) = 0;
+            _Out_  HWND *HWndVal) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_HWnd( 
             /* [annotation][in] */ 
@@ -1032,7 +1032,7 @@ EXTERN_C const IID IID_IMSVidRect;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Top )( 
             __RPC__in IMSVidRect * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *TopVal);
+            _Out_  LONG *TopVal);
         
         DECLSPEC_XFGVIRT(IMSVidRect, put_Top)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Top )( 
@@ -1044,7 +1044,7 @@ EXTERN_C const IID IID_IMSVidRect;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Left )( 
             __RPC__in IMSVidRect * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *LeftVal);
+            _Out_  LONG *LeftVal);
         
         DECLSPEC_XFGVIRT(IMSVidRect, put_Left)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Left )( 
@@ -1056,7 +1056,7 @@ EXTERN_C const IID IID_IMSVidRect;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Width )( 
             __RPC__in IMSVidRect * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *WidthVal);
+            _Out_  LONG *WidthVal);
         
         DECLSPEC_XFGVIRT(IMSVidRect, put_Width)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Width )( 
@@ -1068,7 +1068,7 @@ EXTERN_C const IID IID_IMSVidRect;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Height )( 
             __RPC__in IMSVidRect * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *HeightVal);
+            _Out_  LONG *HeightVal);
         
         DECLSPEC_XFGVIRT(IMSVidRect, put_Height)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Height )( 
@@ -1080,7 +1080,7 @@ EXTERN_C const IID IID_IMSVidRect;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_HWnd )( 
             __RPC__in IMSVidRect * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *HWndVal);
+            _Out_  HWND *HWndVal);
         
         DECLSPEC_XFGVIRT(IMSVidRect, put_HWnd)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_HWnd )( 
@@ -1425,7 +1425,7 @@ EXTERN_C const IID IID_IMSVidGraphSegment;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Init( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pInit) = 0;
+            _Out_  IUnknown **pInit) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_Init( 
             /* [annotation][in] */ 
@@ -1437,7 +1437,7 @@ EXTERN_C const IID IID_IMSVidGraphSegment;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Container( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidGraphSegmentContainer **ppCtl) = 0;
+            _Out_  IMSVidGraphSegmentContainer **ppCtl) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_Container( 
             /* [annotation][in] */ 
@@ -1445,11 +1445,11 @@ EXTERN_C const IID IID_IMSVidGraphSegment;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  MSVidSegmentType *pType) = 0;
+            _Out_  MSVidSegmentType *pType) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Category( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pGuid) = 0;
+            _Out_  GUID *pGuid) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Build( void) = 0;
         
@@ -1505,7 +1505,7 @@ EXTERN_C const IID IID_IMSVidGraphSegment;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Init )( 
             __RPC__in IMSVidGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pInit);
+            _Out_  IUnknown **pInit);
         
         DECLSPEC_XFGVIRT(IMSVidGraphSegment, put_Init)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_Init )( 
@@ -1523,7 +1523,7 @@ EXTERN_C const IID IID_IMSVidGraphSegment;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Container )( 
             __RPC__in IMSVidGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidGraphSegmentContainer **ppCtl);
+            _Out_  IMSVidGraphSegmentContainer **ppCtl);
         
         DECLSPEC_XFGVIRT(IMSVidGraphSegment, put_Container)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Container )( 
@@ -1535,13 +1535,13 @@ EXTERN_C const IID IID_IMSVidGraphSegment;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IMSVidGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  MSVidSegmentType *pType);
+            _Out_  MSVidSegmentType *pType);
         
         DECLSPEC_XFGVIRT(IMSVidGraphSegment, get_Category)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pGuid);
+            _Out_  GUID *pGuid);
         
         DECLSPEC_XFGVIRT(IMSVidGraphSegment, Build)
         HRESULT ( STDMETHODCALLTYPE *Build )( 
@@ -1926,7 +1926,7 @@ EXTERN_C const IID IID_IMSVidCompositionSegment;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Init )( 
             __RPC__in IMSVidCompositionSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pInit);
+            _Out_  IUnknown **pInit);
         
         DECLSPEC_XFGVIRT(IMSVidGraphSegment, put_Init)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_Init )( 
@@ -1944,7 +1944,7 @@ EXTERN_C const IID IID_IMSVidCompositionSegment;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Container )( 
             __RPC__in IMSVidCompositionSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidGraphSegmentContainer **ppCtl);
+            _Out_  IMSVidGraphSegmentContainer **ppCtl);
         
         DECLSPEC_XFGVIRT(IMSVidGraphSegment, put_Container)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Container )( 
@@ -1956,13 +1956,13 @@ EXTERN_C const IID IID_IMSVidCompositionSegment;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IMSVidCompositionSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  MSVidSegmentType *pType);
+            _Out_  MSVidSegmentType *pType);
         
         DECLSPEC_XFGVIRT(IMSVidGraphSegment, get_Category)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidCompositionSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pGuid);
+            _Out_  GUID *pGuid);
         
         DECLSPEC_XFGVIRT(IMSVidGraphSegment, Build)
         HRESULT ( STDMETHODCALLTYPE *Build )( 
@@ -2267,11 +2267,11 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         
         virtual /* [propget][restricted][hidden] */ HRESULT STDMETHODCALLTYPE get_Owner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *Window) = 0;
+            _Out_  HWND *Window) = 0;
         
         virtual /* [propget][restricted][hidden] */ HRESULT STDMETHODCALLTYPE get_UseOverlay( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *UseOverlayVal) = 0;
+            _Out_  VARIANT_BOOL *UseOverlayVal) = 0;
         
         virtual /* [propput][restricted][hidden] */ HRESULT STDMETHODCALLTYPE put_UseOverlay( 
             /* [annotation][in] */ 
@@ -2279,7 +2279,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         
         virtual /* [propget][restricted][hidden] */ HRESULT STDMETHODCALLTYPE get_Visible( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *Visible) = 0;
+            _Out_  VARIANT_BOOL *Visible) = 0;
         
         virtual /* [propput][restricted][hidden] */ HRESULT STDMETHODCALLTYPE put_Visible( 
             /* [annotation][in] */ 
@@ -2287,7 +2287,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         
         virtual /* [restricted][hidden][propget] */ HRESULT STDMETHODCALLTYPE get_ColorKey( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OLE_COLOR *ColorKey) = 0;
+            _Out_  OLE_COLOR *ColorKey) = 0;
         
         virtual /* [restricted][hidden][propput] */ HRESULT STDMETHODCALLTYPE put_ColorKey( 
             /* [annotation][in] */ 
@@ -2295,7 +2295,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         
         virtual /* [restricted][hidden][propget] */ HRESULT STDMETHODCALLTYPE get_Source( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPRECT r) = 0;
+            _Out_  LPRECT r) = 0;
         
         virtual /* [restricted][hidden][propput] */ HRESULT STDMETHODCALLTYPE put_Source( 
             /* [annotation][in] */ 
@@ -2303,7 +2303,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         
         virtual /* [restricted][hidden][propget] */ HRESULT STDMETHODCALLTYPE get_Destination( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPRECT r) = 0;
+            _Out_  LPRECT r) = 0;
         
         virtual /* [restricted][hidden][propput] */ HRESULT STDMETHODCALLTYPE put_Destination( 
             /* [annotation][in] */ 
@@ -2317,7 +2317,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         
         virtual /* [restricted][hidden][propget] */ HRESULT STDMETHODCALLTYPE get_BorderColor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OLE_COLOR *color) = 0;
+            _Out_  OLE_COLOR *color) = 0;
         
         virtual /* [restricted][hidden][propput] */ HRESULT STDMETHODCALLTYPE put_BorderColor( 
             /* [annotation][in] */ 
@@ -2325,7 +2325,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         
         virtual /* [restricted][hidden][propget] */ HRESULT STDMETHODCALLTYPE get_MaintainAspectRatio( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fMaintain) = 0;
+            _Out_  VARIANT_BOOL *fMaintain) = 0;
         
         virtual /* [restricted][hidden][propput] */ HRESULT STDMETHODCALLTYPE put_MaintainAspectRatio( 
             /* [annotation][in] */ 
@@ -2374,7 +2374,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Init )( 
             __RPC__in IMSVidVRGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pInit);
+            _Out_  IUnknown **pInit);
         
         DECLSPEC_XFGVIRT(IMSVidGraphSegment, put_Init)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_Init )( 
@@ -2392,7 +2392,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Container )( 
             __RPC__in IMSVidVRGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidGraphSegmentContainer **ppCtl);
+            _Out_  IMSVidGraphSegmentContainer **ppCtl);
         
         DECLSPEC_XFGVIRT(IMSVidGraphSegment, put_Container)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Container )( 
@@ -2404,13 +2404,13 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IMSVidVRGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  MSVidSegmentType *pType);
+            _Out_  MSVidSegmentType *pType);
         
         DECLSPEC_XFGVIRT(IMSVidGraphSegment, get_Category)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidVRGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pGuid);
+            _Out_  GUID *pGuid);
         
         DECLSPEC_XFGVIRT(IMSVidGraphSegment, Build)
         HRESULT ( STDMETHODCALLTYPE *Build )( 
@@ -2463,13 +2463,13 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         /* [propget][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *get_Owner )( 
             __RPC__in IMSVidVRGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *Window);
+            _Out_  HWND *Window);
         
         DECLSPEC_XFGVIRT(IMSVidVRGraphSegment, get_UseOverlay)
         /* [propget][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *get_UseOverlay )( 
             __RPC__in IMSVidVRGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *UseOverlayVal);
+            _Out_  VARIANT_BOOL *UseOverlayVal);
         
         DECLSPEC_XFGVIRT(IMSVidVRGraphSegment, put_UseOverlay)
         /* [propput][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *put_UseOverlay )( 
@@ -2481,7 +2481,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         /* [propget][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *get_Visible )( 
             __RPC__in IMSVidVRGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *Visible);
+            _Out_  VARIANT_BOOL *Visible);
         
         DECLSPEC_XFGVIRT(IMSVidVRGraphSegment, put_Visible)
         /* [propput][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *put_Visible )( 
@@ -2493,7 +2493,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         /* [restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ColorKey )( 
             __RPC__in IMSVidVRGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OLE_COLOR *ColorKey);
+            _Out_  OLE_COLOR *ColorKey);
         
         DECLSPEC_XFGVIRT(IMSVidVRGraphSegment, put_ColorKey)
         /* [restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ColorKey )( 
@@ -2505,7 +2505,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         /* [restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Source )( 
             __RPC__in IMSVidVRGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPRECT r);
+            _Out_  LPRECT r);
         
         DECLSPEC_XFGVIRT(IMSVidVRGraphSegment, put_Source)
         /* [restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Source )( 
@@ -2517,7 +2517,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         /* [restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Destination )( 
             __RPC__in IMSVidVRGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPRECT r);
+            _Out_  LPRECT r);
         
         DECLSPEC_XFGVIRT(IMSVidVRGraphSegment, put_Destination)
         /* [restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Destination )( 
@@ -2537,7 +2537,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         /* [restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BorderColor )( 
             __RPC__in IMSVidVRGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OLE_COLOR *color);
+            _Out_  OLE_COLOR *color);
         
         DECLSPEC_XFGVIRT(IMSVidVRGraphSegment, put_BorderColor)
         /* [restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BorderColor )( 
@@ -2549,7 +2549,7 @@ EXTERN_C const IID IID_IMSVidVRGraphSegment;
         /* [restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaintainAspectRatio )( 
             __RPC__in IMSVidVRGraphSegment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fMaintain);
+            _Out_  VARIANT_BOOL *fMaintain);
         
         DECLSPEC_XFGVIRT(IMSVidVRGraphSegment, put_MaintainAspectRatio)
         /* [restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaintainAspectRatio )( 
@@ -2735,11 +2735,11 @@ EXTERN_C const IID IID_IMSVidDevice;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name) = 0;
+            _Out_  BSTR *Name) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Status( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status) = 0;
+            _Out_  long *Status) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Power( 
             /* [annotation][in] */ 
@@ -2747,29 +2747,29 @@ EXTERN_C const IID IID_IMSVidDevice;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Power( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power) = 0;
+            _Out_  VARIANT_BOOL *Power) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Category( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid) = 0;
+            _Out_  BSTR *Guid) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ClassID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid) = 0;
+            _Out_  BSTR *Clsid) = 0;
         
         virtual /* [restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__Category( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid) = 0;
+            _Out_  GUID *Guid) = 0;
         
         virtual /* [restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__ClassID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid) = 0;
+            _Out_  GUID *Clsid) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsEqualDevice( 
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual) = 0;
+            _Out_  VARIANT_BOOL *IsEqual) = 0;
         
     };
     
@@ -2849,13 +2849,13 @@ EXTERN_C const IID IID_IMSVidDevice;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -2867,31 +2867,31 @@ EXTERN_C const IID IID_IMSVidDevice;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidDevice * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -2899,7 +2899,7 @@ EXTERN_C const IID IID_IMSVidDevice;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         END_INTERFACE
     } IMSVidDeviceVtbl;
@@ -2992,7 +2992,7 @@ EXTERN_C const IID IID_IMSVidDevice2;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_DevicePath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *DevPath) = 0;
+            _Out_  BSTR *DevPath) = 0;
         
     };
     
@@ -3023,7 +3023,7 @@ EXTERN_C const IID IID_IMSVidDevice2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DevicePath )( 
             __RPC__in IMSVidDevice2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *DevPath);
+            _Out_  BSTR *DevPath);
         
         END_INTERFACE
     } IMSVidDevice2Vtbl;
@@ -3081,7 +3081,7 @@ EXTERN_C const IID IID_IMSVidInputDevice;
             /* [annotation][in] */ 
             _In_  VARIANT *v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfViewable) = 0;
+            _Out_  VARIANT_BOOL *pfViewable) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE View( 
             /* [annotation][in] */ 
@@ -3165,13 +3165,13 @@ EXTERN_C const IID IID_IMSVidInputDevice;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidInputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidInputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -3183,31 +3183,31 @@ EXTERN_C const IID IID_IMSVidInputDevice;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidInputDevice * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidInputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidInputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidInputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidInputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -3215,7 +3215,7 @@ EXTERN_C const IID IID_IMSVidInputDevice;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, IsViewable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsViewable )( 
@@ -3223,7 +3223,7 @@ EXTERN_C const IID IID_IMSVidInputDevice;
             /* [annotation][in] */ 
             _In_  VARIANT *v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfViewable);
+            _Out_  VARIANT_BOOL *pfViewable);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, View)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *View )( 
@@ -3698,13 +3698,13 @@ EXTERN_C const IID IID_IMSVidVideoInputDevice;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidVideoInputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidVideoInputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -3716,31 +3716,31 @@ EXTERN_C const IID IID_IMSVidVideoInputDevice;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidVideoInputDevice * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidVideoInputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidVideoInputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidVideoInputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidVideoInputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -3748,7 +3748,7 @@ EXTERN_C const IID IID_IMSVidVideoInputDevice;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, IsViewable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsViewable )( 
@@ -3756,7 +3756,7 @@ EXTERN_C const IID IID_IMSVidVideoInputDevice;
             /* [annotation][in] */ 
             _In_  VARIANT *v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfViewable);
+            _Out_  VARIANT_BOOL *pfViewable);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, View)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *View )( 
@@ -3863,7 +3863,7 @@ EXTERN_C const IID IID_IMSVidPlayback;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EnableResetOnStop( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_EnableResetOnStop( 
             /* [annotation][in] */ 
@@ -3879,7 +3879,7 @@ EXTERN_C const IID IID_IMSVidPlayback;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fBackwards,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfCan) = 0;
+            _Out_  VARIANT_BOOL *pfCan) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Step( 
             /* [annotation][in] */ 
@@ -3891,7 +3891,7 @@ EXTERN_C const IID IID_IMSVidPlayback;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Rate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *plRate) = 0;
+            _Out_  double *plRate) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CurrentPosition( 
             /* [annotation][in] */ 
@@ -3899,7 +3899,7 @@ EXTERN_C const IID IID_IMSVidPlayback;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentPosition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lPosition) = 0;
+            _Out_  long *lPosition) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PositionMode( 
             /* [annotation][in] */ 
@@ -3907,11 +3907,11 @@ EXTERN_C const IID IID_IMSVidPlayback;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PositionMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PositionModeList *lPositionMode) = 0;
+            _Out_  PositionModeList *lPositionMode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lLength) = 0;
+            _Out_  long *lLength) = 0;
         
     };
     
@@ -3991,13 +3991,13 @@ EXTERN_C const IID IID_IMSVidPlayback;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidPlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidPlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -4009,31 +4009,31 @@ EXTERN_C const IID IID_IMSVidPlayback;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidPlayback * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidPlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidPlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidPlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidPlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -4041,7 +4041,7 @@ EXTERN_C const IID IID_IMSVidPlayback;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, IsViewable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsViewable )( 
@@ -4049,7 +4049,7 @@ EXTERN_C const IID IID_IMSVidPlayback;
             /* [annotation][in] */ 
             _In_  VARIANT *v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfViewable);
+            _Out_  VARIANT_BOOL *pfViewable);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, View)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *View )( 
@@ -4061,7 +4061,7 @@ EXTERN_C const IID IID_IMSVidPlayback;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnableResetOnStop )( 
             __RPC__in IMSVidPlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_EnableResetOnStop)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EnableResetOnStop )( 
@@ -4087,7 +4087,7 @@ EXTERN_C const IID IID_IMSVidPlayback;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fBackwards,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfCan);
+            _Out_  VARIANT_BOOL *pfCan);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, Step)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Step )( 
@@ -4105,7 +4105,7 @@ EXTERN_C const IID IID_IMSVidPlayback;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Rate )( 
             __RPC__in IMSVidPlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *plRate);
+            _Out_  double *plRate);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_CurrentPosition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentPosition )( 
@@ -4117,7 +4117,7 @@ EXTERN_C const IID IID_IMSVidPlayback;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPosition )( 
             __RPC__in IMSVidPlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lPosition);
+            _Out_  long *lPosition);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_PositionMode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PositionMode )( 
@@ -4129,13 +4129,13 @@ EXTERN_C const IID IID_IMSVidPlayback;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PositionMode )( 
             __RPC__in IMSVidPlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PositionModeList *lPositionMode);
+            _Out_  PositionModeList *lPositionMode);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, get_Length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Length )( 
             __RPC__in IMSVidPlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lLength);
+            _Out_  long *lLength);
         
         END_INTERFACE
     } IMSVidPlaybackVtbl;
@@ -4428,7 +4428,7 @@ EXTERN_C const IID IID_IMSVidTuner;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Tune( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **ppTR) = 0;
+            _Out_  ITuneRequest **ppTR) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Tune( 
             /* [annotation][in] */ 
@@ -4436,7 +4436,7 @@ EXTERN_C const IID IID_IMSVidTuner;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_TuningSpace( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **plTS) = 0;
+            _Out_  ITuningSpace **plTS) = 0;
         
         virtual /* [id][propput][restricted][hidden] */ HRESULT STDMETHODCALLTYPE put_TuningSpace( 
             /* [annotation][in] */ 
@@ -4520,13 +4520,13 @@ EXTERN_C const IID IID_IMSVidTuner;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -4538,31 +4538,31 @@ EXTERN_C const IID IID_IMSVidTuner;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidTuner * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -4570,7 +4570,7 @@ EXTERN_C const IID IID_IMSVidTuner;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, IsViewable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsViewable )( 
@@ -4578,7 +4578,7 @@ EXTERN_C const IID IID_IMSVidTuner;
             /* [annotation][in] */ 
             _In_  VARIANT *v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfViewable);
+            _Out_  VARIANT_BOOL *pfViewable);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, View)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *View )( 
@@ -4590,7 +4590,7 @@ EXTERN_C const IID IID_IMSVidTuner;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Tune )( 
             __RPC__in IMSVidTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **ppTR);
+            _Out_  ITuneRequest **ppTR);
         
         DECLSPEC_XFGVIRT(IMSVidTuner, put_Tune)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Tune )( 
@@ -4602,7 +4602,7 @@ EXTERN_C const IID IID_IMSVidTuner;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuningSpace )( 
             __RPC__in IMSVidTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **plTS);
+            _Out_  ITuningSpace **plTS);
         
         DECLSPEC_XFGVIRT(IMSVidTuner, put_TuningSpace)
         /* [id][propput][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *put_TuningSpace )( 
@@ -4872,7 +4872,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Channel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Channel) = 0;
+            _Out_  long *Channel) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Channel( 
             /* [annotation][in] */ 
@@ -4880,15 +4880,15 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_VideoFrequency( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lcc) = 0;
+            _Out_  long *lcc) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_AudioFrequency( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lcc) = 0;
+            _Out_  long *lcc) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_CountryCode( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lcc) = 0;
+            _Out_  long *lcc) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_CountryCode( 
             /* [annotation][in] */ 
@@ -4896,7 +4896,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_SAP( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSapOn) = 0;
+            _Out_  VARIANT_BOOL *pfSapOn) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_SAP( 
             /* [annotation][in] */ 
@@ -4908,7 +4908,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
             /* [annotation][out] */ 
             _Out_  long *SignalStrength,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *fSignalPresent) = 0;
+            _Out_  VARIANT_BOOL *fSignalPresent) = 0;
         
     };
     
@@ -4988,13 +4988,13 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -5006,31 +5006,31 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -5038,7 +5038,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, IsViewable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsViewable )( 
@@ -5046,7 +5046,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
             /* [annotation][in] */ 
             _In_  VARIANT *v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfViewable);
+            _Out_  VARIANT_BOOL *pfViewable);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, View)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *View )( 
@@ -5058,7 +5058,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Tune )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **ppTR);
+            _Out_  ITuneRequest **ppTR);
         
         DECLSPEC_XFGVIRT(IMSVidTuner, put_Tune)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Tune )( 
@@ -5070,7 +5070,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuningSpace )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **plTS);
+            _Out_  ITuningSpace **plTS);
         
         DECLSPEC_XFGVIRT(IMSVidTuner, put_TuningSpace)
         /* [id][propput][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *put_TuningSpace )( 
@@ -5082,7 +5082,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Channel )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Channel);
+            _Out_  long *Channel);
         
         DECLSPEC_XFGVIRT(IMSVidAnalogTuner, put_Channel)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Channel )( 
@@ -5094,19 +5094,19 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VideoFrequency )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lcc);
+            _Out_  long *lcc);
         
         DECLSPEC_XFGVIRT(IMSVidAnalogTuner, get_AudioFrequency)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AudioFrequency )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lcc);
+            _Out_  long *lcc);
         
         DECLSPEC_XFGVIRT(IMSVidAnalogTuner, get_CountryCode)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CountryCode )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lcc);
+            _Out_  long *lcc);
         
         DECLSPEC_XFGVIRT(IMSVidAnalogTuner, put_CountryCode)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CountryCode )( 
@@ -5118,7 +5118,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SAP )( 
             __RPC__in IMSVidAnalogTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSapOn);
+            _Out_  VARIANT_BOOL *pfSapOn);
         
         DECLSPEC_XFGVIRT(IMSVidAnalogTuner, put_SAP)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SAP )( 
@@ -5134,7 +5134,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner;
             /* [annotation][out] */ 
             _Out_  long *SignalStrength,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *fSignalPresent);
+            _Out_  VARIANT_BOOL *fSignalPresent);
         
         END_INTERFACE
     } IMSVidAnalogTunerVtbl;
@@ -5276,15 +5276,15 @@ EXTERN_C const IID IID_IMSVidAnalogTuner2;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_TVFormats( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Formats) = 0;
+            _Out_  long *Formats) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_TunerModes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Modes) = 0;
+            _Out_  long *Modes) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_NumAuxInputs( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Inputs) = 0;
+            _Out_  long *Inputs) = 0;
         
     };
     
@@ -5364,13 +5364,13 @@ EXTERN_C const IID IID_IMSVidAnalogTuner2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -5382,31 +5382,31 @@ EXTERN_C const IID IID_IMSVidAnalogTuner2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -5414,7 +5414,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner2;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, IsViewable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsViewable )( 
@@ -5422,7 +5422,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner2;
             /* [annotation][in] */ 
             _In_  VARIANT *v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfViewable);
+            _Out_  VARIANT_BOOL *pfViewable);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, View)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *View )( 
@@ -5434,7 +5434,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Tune )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **ppTR);
+            _Out_  ITuneRequest **ppTR);
         
         DECLSPEC_XFGVIRT(IMSVidTuner, put_Tune)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Tune )( 
@@ -5446,7 +5446,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuningSpace )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **plTS);
+            _Out_  ITuningSpace **plTS);
         
         DECLSPEC_XFGVIRT(IMSVidTuner, put_TuningSpace)
         /* [id][propput][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *put_TuningSpace )( 
@@ -5458,7 +5458,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Channel )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Channel);
+            _Out_  long *Channel);
         
         DECLSPEC_XFGVIRT(IMSVidAnalogTuner, put_Channel)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Channel )( 
@@ -5470,19 +5470,19 @@ EXTERN_C const IID IID_IMSVidAnalogTuner2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VideoFrequency )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lcc);
+            _Out_  long *lcc);
         
         DECLSPEC_XFGVIRT(IMSVidAnalogTuner, get_AudioFrequency)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AudioFrequency )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lcc);
+            _Out_  long *lcc);
         
         DECLSPEC_XFGVIRT(IMSVidAnalogTuner, get_CountryCode)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CountryCode )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lcc);
+            _Out_  long *lcc);
         
         DECLSPEC_XFGVIRT(IMSVidAnalogTuner, put_CountryCode)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CountryCode )( 
@@ -5494,7 +5494,7 @@ EXTERN_C const IID IID_IMSVidAnalogTuner2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SAP )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSapOn);
+            _Out_  VARIANT_BOOL *pfSapOn);
         
         DECLSPEC_XFGVIRT(IMSVidAnalogTuner, put_SAP)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SAP )( 
@@ -5510,25 +5510,25 @@ EXTERN_C const IID IID_IMSVidAnalogTuner2;
             /* [annotation][out] */ 
             _Out_  long *SignalStrength,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *fSignalPresent);
+            _Out_  VARIANT_BOOL *fSignalPresent);
         
         DECLSPEC_XFGVIRT(IMSVidAnalogTuner2, get_TVFormats)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TVFormats )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Formats);
+            _Out_  long *Formats);
         
         DECLSPEC_XFGVIRT(IMSVidAnalogTuner2, get_TunerModes)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TunerModes )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Modes);
+            _Out_  long *Modes);
         
         DECLSPEC_XFGVIRT(IMSVidAnalogTuner2, get_NumAuxInputs)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NumAuxInputs )( 
             __RPC__in IMSVidAnalogTuner2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Inputs);
+            _Out_  long *Inputs);
         
         END_INTERFACE
     } IMSVidAnalogTuner2Vtbl;
@@ -5827,7 +5827,7 @@ EXTERN_C const IID IID_IMSVidFilePlayback;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_FileName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *FileName) = 0;
+            _Out_  BSTR *FileName) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_FileName( 
             /* [annotation][in] */ 
@@ -5911,13 +5911,13 @@ EXTERN_C const IID IID_IMSVidFilePlayback;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidFilePlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidFilePlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -5929,31 +5929,31 @@ EXTERN_C const IID IID_IMSVidFilePlayback;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidFilePlayback * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidFilePlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidFilePlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidFilePlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidFilePlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -5961,7 +5961,7 @@ EXTERN_C const IID IID_IMSVidFilePlayback;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, IsViewable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsViewable )( 
@@ -5969,7 +5969,7 @@ EXTERN_C const IID IID_IMSVidFilePlayback;
             /* [annotation][in] */ 
             _In_  VARIANT *v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfViewable);
+            _Out_  VARIANT_BOOL *pfViewable);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, View)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *View )( 
@@ -5981,7 +5981,7 @@ EXTERN_C const IID IID_IMSVidFilePlayback;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnableResetOnStop )( 
             __RPC__in IMSVidFilePlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_EnableResetOnStop)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EnableResetOnStop )( 
@@ -6007,7 +6007,7 @@ EXTERN_C const IID IID_IMSVidFilePlayback;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fBackwards,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfCan);
+            _Out_  VARIANT_BOOL *pfCan);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, Step)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Step )( 
@@ -6025,7 +6025,7 @@ EXTERN_C const IID IID_IMSVidFilePlayback;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Rate )( 
             __RPC__in IMSVidFilePlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *plRate);
+            _Out_  double *plRate);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_CurrentPosition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentPosition )( 
@@ -6037,7 +6037,7 @@ EXTERN_C const IID IID_IMSVidFilePlayback;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPosition )( 
             __RPC__in IMSVidFilePlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lPosition);
+            _Out_  long *lPosition);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_PositionMode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PositionMode )( 
@@ -6049,19 +6049,19 @@ EXTERN_C const IID IID_IMSVidFilePlayback;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PositionMode )( 
             __RPC__in IMSVidFilePlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PositionModeList *lPositionMode);
+            _Out_  PositionModeList *lPositionMode);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, get_Length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Length )( 
             __RPC__in IMSVidFilePlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lLength);
+            _Out_  long *lLength);
         
         DECLSPEC_XFGVIRT(IMSVidFilePlayback, get_FileName)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileName )( 
             __RPC__in IMSVidFilePlayback * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *FileName);
+            _Out_  BSTR *FileName);
         
         DECLSPEC_XFGVIRT(IMSVidFilePlayback, put_FileName)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FileName )( 
@@ -6301,13 +6301,13 @@ EXTERN_C const IID IID_IMSVidFilePlayback2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidFilePlayback2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidFilePlayback2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -6319,31 +6319,31 @@ EXTERN_C const IID IID_IMSVidFilePlayback2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidFilePlayback2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidFilePlayback2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidFilePlayback2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidFilePlayback2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidFilePlayback2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -6351,7 +6351,7 @@ EXTERN_C const IID IID_IMSVidFilePlayback2;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, IsViewable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsViewable )( 
@@ -6359,7 +6359,7 @@ EXTERN_C const IID IID_IMSVidFilePlayback2;
             /* [annotation][in] */ 
             _In_  VARIANT *v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfViewable);
+            _Out_  VARIANT_BOOL *pfViewable);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, View)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *View )( 
@@ -6371,7 +6371,7 @@ EXTERN_C const IID IID_IMSVidFilePlayback2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnableResetOnStop )( 
             __RPC__in IMSVidFilePlayback2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_EnableResetOnStop)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EnableResetOnStop )( 
@@ -6397,7 +6397,7 @@ EXTERN_C const IID IID_IMSVidFilePlayback2;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fBackwards,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfCan);
+            _Out_  VARIANT_BOOL *pfCan);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, Step)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Step )( 
@@ -6415,7 +6415,7 @@ EXTERN_C const IID IID_IMSVidFilePlayback2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Rate )( 
             __RPC__in IMSVidFilePlayback2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *plRate);
+            _Out_  double *plRate);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_CurrentPosition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentPosition )( 
@@ -6427,7 +6427,7 @@ EXTERN_C const IID IID_IMSVidFilePlayback2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPosition )( 
             __RPC__in IMSVidFilePlayback2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lPosition);
+            _Out_  long *lPosition);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_PositionMode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PositionMode )( 
@@ -6439,19 +6439,19 @@ EXTERN_C const IID IID_IMSVidFilePlayback2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PositionMode )( 
             __RPC__in IMSVidFilePlayback2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PositionModeList *lPositionMode);
+            _Out_  PositionModeList *lPositionMode);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, get_Length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Length )( 
             __RPC__in IMSVidFilePlayback2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lLength);
+            _Out_  long *lLength);
         
         DECLSPEC_XFGVIRT(IMSVidFilePlayback, get_FileName)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileName )( 
             __RPC__in IMSVidFilePlayback2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *FileName);
+            _Out_  BSTR *FileName);
         
         DECLSPEC_XFGVIRT(IMSVidFilePlayback, put_FileName)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FileName )( 
@@ -6915,7 +6915,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT_BOOL fFormat,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strAudioLang) = 0;
+            _Out_  BSTR *strAudioLang) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ShowMenu( 
             /* [annotation][in] */ 
@@ -6927,11 +6927,11 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ButtonsAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentButton( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SelectAndActivateButton( 
             /* [annotation][in] */ 
@@ -6965,59 +6965,59 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long yPos,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plButton) = 0;
+            _Out_  long *plButton) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NumberOfChapters( 
             /* [annotation][in] */ 
             _In_  long lTitle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TotalTitleTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TitlesAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_VolumesAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentVolume( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentDiscSide( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentDomain( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentChapter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentTitle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DVDTimeCode2bstr( 
             /* [annotation][in] */ 
             _In_  long timeCode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pTimeStr) = 0;
+            _Out_  BSTR *pTimeStr) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DVDDirectory( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DVDDirectory( 
             /* [annotation][in] */ 
@@ -7027,17 +7027,17 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lstream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fEnabled) = 0;
+            _Out_  VARIANT_BOOL *fEnabled) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsAudioStreamEnabled( 
             /* [annotation][in] */ 
             _In_  long lstream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fEnabled) = 0;
+            _Out_  VARIANT_BOOL *fEnabled) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentSubpictureStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CurrentSubpictureStream( 
             /* [annotation][in] */ 
@@ -7046,11 +7046,11 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SubpictureLanguage( 
             long lStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strLanguage) = 0;
+            _Out_  BSTR *strLanguage) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentAudioStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CurrentAudioStream( 
             /* [annotation][in] */ 
@@ -7058,15 +7058,15 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AudioStreamsAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AnglesAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentAngle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CurrentAngle( 
             /* [annotation][in] */ 
@@ -7074,11 +7074,11 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SubpictureStreamsAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SubpictureOn( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SubpictureOn( 
             /* [annotation][in] */ 
@@ -7086,7 +7086,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DVDUniqueID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AcceptParentalLevelChange( 
             /* [annotation][in] */ 
@@ -7120,15 +7120,15 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lTitle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plParentalLevels) = 0;
+            _Out_  long *plParentalLevels) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlayerParentalCountry( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCountryCode) = 0;
+            _Out_  long *plCountryCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PlayerParentalLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plParentalLevel) = 0;
+            _Out_  long *plParentalLevel) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Eject( void) = 0;
         
@@ -7136,19 +7136,19 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lUOP,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfValid) = 0;
+            _Out_  VARIANT_BOOL *pfValid) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SPRM( 
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  short *psSPRM) = 0;
+            _Out_  short *psSPRM) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_GPRM( 
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  short *psSPRM) = 0;
+            _Out_  short *psSPRM) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_GPRM( 
             /* [annotation][in] */ 
@@ -7162,7 +7162,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lStringIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DVDTextStringType *pType) = 0;
+            _Out_  DVDTextStringType *pType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DVDTextString( 
             /* [annotation][in] */ 
@@ -7170,29 +7170,29 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lStringIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pstrText) = 0;
+            _Out_  BSTR *pstrText) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DVDTextNumberOfStrings( 
             /* [annotation][in] */ 
             _In_  long lLangIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plNumOfStrings) = 0;
+            _Out_  long *plNumOfStrings) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DVDTextNumberOfLanguages( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plNumOfLangs) = 0;
+            _Out_  long *plNumOfLangs) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DVDTextLanguageLCID( 
             /* [annotation][in] */ 
             _In_  long lLangIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lcid) = 0;
+            _Out_  long *lcid) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RegionChange( void) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DVDAdm( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **pVal) = 0;
+            _Out_  IDispatch **pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeleteBookmark( void) = 0;
         
@@ -7214,11 +7214,11 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PreferredSubpictureStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DefaultMenuLanguage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lang) = 0;
+            _Out_  long *lang) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DefaultMenuLanguage( 
             /* [annotation][in] */ 
@@ -7226,29 +7226,29 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DefaultSubpictureLanguage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lang) = 0;
+            _Out_  long *lang) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DefaultAudioLanguage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lang) = 0;
+            _Out_  long *lang) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DefaultSubpictureLanguageExt( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DVDSPExt *ext) = 0;
+            _Out_  DVDSPExt *ext) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DefaultAudioLanguageExt( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ext) = 0;
+            _Out_  long *ext) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LanguageFromLCID( 
             /* [annotation][in] */ 
             _In_  long lcid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *lang) = 0;
+            _Out_  BSTR *lang) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_KaraokeAudioPresentationMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_KaraokeAudioPresentationMode( 
             /* [annotation][in] */ 
@@ -7260,13 +7260,13 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lChan,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lContent) = 0;
+            _Out_  long *lContent) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_KaraokeChannelAssignment( 
             /* [annotation][in] */ 
             _In_  long lStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lChannelAssignment) = 0;
+            _Out_  long *lChannelAssignment) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RestorePreferredSettings( void) = 0;
         
@@ -7274,11 +7274,11 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lButton,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **pRect) = 0;
+            _Out_  IMSVidRect **pRect) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DVDScreenInMouseCoordinates( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **ppRect) = 0;
+            _Out_  IMSVidRect **ppRect) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DVDScreenInMouseCoordinates( 
             /* [annotation][in] */ 
@@ -7362,13 +7362,13 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -7380,31 +7380,31 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -7412,7 +7412,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, IsViewable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsViewable )( 
@@ -7420,7 +7420,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  VARIANT *v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfViewable);
+            _Out_  VARIANT_BOOL *pfViewable);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, View)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *View )( 
@@ -7432,7 +7432,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnableResetOnStop )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_EnableResetOnStop)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EnableResetOnStop )( 
@@ -7458,7 +7458,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fBackwards,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfCan);
+            _Out_  VARIANT_BOOL *pfCan);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, Step)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Step )( 
@@ -7476,7 +7476,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Rate )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *plRate);
+            _Out_  double *plRate);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_CurrentPosition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentPosition )( 
@@ -7488,7 +7488,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPosition )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lPosition);
+            _Out_  long *lPosition);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_PositionMode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PositionMode )( 
@@ -7500,13 +7500,13 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PositionMode )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PositionModeList *lPositionMode);
+            _Out_  PositionModeList *lPositionMode);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, get_Length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Length )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lLength);
+            _Out_  long *lLength);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, OnDVDEvent)
         HRESULT ( STDMETHODCALLTYPE *OnDVDEvent )( 
@@ -7596,7 +7596,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT_BOOL fFormat,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strAudioLang);
+            _Out_  BSTR *strAudioLang);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, ShowMenu)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ShowMenu )( 
@@ -7616,13 +7616,13 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ButtonsAvailable )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentButton)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentButton )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, SelectAndActivateButton)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SelectAndActivateButton )( 
@@ -7674,7 +7674,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long yPos,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plButton);
+            _Out_  long *plButton);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_NumberOfChapters)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NumberOfChapters )( 
@@ -7682,61 +7682,61 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lTitle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_TotalTitleTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TotalTitleTime )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_TitlesAvailable)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TitlesAvailable )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_VolumesAvailable)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VolumesAvailable )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentVolume)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentVolume )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentDiscSide)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDiscSide )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentDomain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDomain )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentChapter)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentChapter )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentTitle)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentTitle )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentTime )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, DVDTimeCode2bstr)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DVDTimeCode2bstr )( 
@@ -7744,13 +7744,13 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long timeCode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pTimeStr);
+            _Out_  BSTR *pTimeStr);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DVDDirectory)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDDirectory )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_DVDDirectory)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DVDDirectory )( 
@@ -7764,7 +7764,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lstream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fEnabled);
+            _Out_  VARIANT_BOOL *fEnabled);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, IsAudioStreamEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsAudioStreamEnabled )( 
@@ -7772,13 +7772,13 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lstream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fEnabled);
+            _Out_  VARIANT_BOOL *fEnabled);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentSubpictureStream)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentSubpictureStream )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_CurrentSubpictureStream)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentSubpictureStream )( 
@@ -7791,13 +7791,13 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             __RPC__in IMSVidWebDVD * This,
             long lStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strLanguage);
+            _Out_  BSTR *strLanguage);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentAudioStream)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAudioStream )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_CurrentAudioStream)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentAudioStream )( 
@@ -7809,19 +7809,19 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AudioStreamsAvailable )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_AnglesAvailable)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AnglesAvailable )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentAngle)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAngle )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_CurrentAngle)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentAngle )( 
@@ -7833,13 +7833,13 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SubpictureStreamsAvailable )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_SubpictureOn)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SubpictureOn )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_SubpictureOn)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SubpictureOn )( 
@@ -7851,7 +7851,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDUniqueID )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, AcceptParentalLevelChange)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AcceptParentalLevelChange )( 
@@ -7895,19 +7895,19 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lTitle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plParentalLevels);
+            _Out_  long *plParentalLevels);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_PlayerParentalCountry)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlayerParentalCountry )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCountryCode);
+            _Out_  long *plCountryCode);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_PlayerParentalLevel)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlayerParentalLevel )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plParentalLevel);
+            _Out_  long *plParentalLevel);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, Eject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Eject )( 
@@ -7919,7 +7919,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lUOP,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfValid);
+            _Out_  VARIANT_BOOL *pfValid);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_SPRM)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SPRM )( 
@@ -7927,7 +7927,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  short *psSPRM);
+            _Out_  short *psSPRM);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_GPRM)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_GPRM )( 
@@ -7935,7 +7935,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  short *psSPRM);
+            _Out_  short *psSPRM);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_GPRM)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_GPRM )( 
@@ -7953,7 +7953,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lStringIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DVDTextStringType *pType);
+            _Out_  DVDTextStringType *pType);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DVDTextString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDTextString )( 
@@ -7963,7 +7963,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lStringIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pstrText);
+            _Out_  BSTR *pstrText);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DVDTextNumberOfStrings)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDTextNumberOfStrings )( 
@@ -7971,13 +7971,13 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lLangIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plNumOfStrings);
+            _Out_  long *plNumOfStrings);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DVDTextNumberOfLanguages)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDTextNumberOfLanguages )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plNumOfLangs);
+            _Out_  long *plNumOfLangs);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DVDTextLanguageLCID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDTextLanguageLCID )( 
@@ -7985,7 +7985,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lLangIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lcid);
+            _Out_  long *lcid);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, RegionChange)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RegionChange )( 
@@ -7995,7 +7995,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDAdm )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **pVal);
+            _Out_  IDispatch **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, DeleteBookmark)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteBookmark )( 
@@ -8029,13 +8029,13 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredSubpictureStream )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DefaultMenuLanguage)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultMenuLanguage )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lang);
+            _Out_  long *lang);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_DefaultMenuLanguage)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultMenuLanguage )( 
@@ -8047,25 +8047,25 @@ EXTERN_C const IID IID_IMSVidWebDVD;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultSubpictureLanguage )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lang);
+            _Out_  long *lang);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DefaultAudioLanguage)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultAudioLanguage )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lang);
+            _Out_  long *lang);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DefaultSubpictureLanguageExt)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultSubpictureLanguageExt )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DVDSPExt *ext);
+            _Out_  DVDSPExt *ext);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DefaultAudioLanguageExt)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultAudioLanguageExt )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ext);
+            _Out_  long *ext);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_LanguageFromLCID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LanguageFromLCID )( 
@@ -8073,13 +8073,13 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lcid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *lang);
+            _Out_  BSTR *lang);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_KaraokeAudioPresentationMode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_KaraokeAudioPresentationMode )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_KaraokeAudioPresentationMode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_KaraokeAudioPresentationMode )( 
@@ -8095,7 +8095,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lChan,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lContent);
+            _Out_  long *lContent);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_KaraokeChannelAssignment)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_KaraokeChannelAssignment )( 
@@ -8103,7 +8103,7 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lChannelAssignment);
+            _Out_  long *lChannelAssignment);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, RestorePreferredSettings)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RestorePreferredSettings )( 
@@ -8115,13 +8115,13 @@ EXTERN_C const IID IID_IMSVidWebDVD;
             /* [annotation][in] */ 
             _In_  long lButton,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **pRect);
+            _Out_  IMSVidRect **pRect);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DVDScreenInMouseCoordinates)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDScreenInMouseCoordinates )( 
             __RPC__in IMSVidWebDVD * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **ppRect);
+            _Out_  IMSVidRect **ppRect);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_DVDScreenInMouseCoordinates)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DVDScreenInMouseCoordinates )( 
@@ -8644,13 +8644,13 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -8662,31 +8662,31 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -8694,7 +8694,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, IsViewable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsViewable )( 
@@ -8702,7 +8702,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  VARIANT *v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfViewable);
+            _Out_  VARIANT_BOOL *pfViewable);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, View)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *View )( 
@@ -8714,7 +8714,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnableResetOnStop )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_EnableResetOnStop)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EnableResetOnStop )( 
@@ -8740,7 +8740,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fBackwards,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfCan);
+            _Out_  VARIANT_BOOL *pfCan);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, Step)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Step )( 
@@ -8758,7 +8758,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Rate )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *plRate);
+            _Out_  double *plRate);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_CurrentPosition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentPosition )( 
@@ -8770,7 +8770,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPosition )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lPosition);
+            _Out_  long *lPosition);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_PositionMode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PositionMode )( 
@@ -8782,13 +8782,13 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PositionMode )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PositionModeList *lPositionMode);
+            _Out_  PositionModeList *lPositionMode);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, get_Length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Length )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lLength);
+            _Out_  long *lLength);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, OnDVDEvent)
         HRESULT ( STDMETHODCALLTYPE *OnDVDEvent )( 
@@ -8878,7 +8878,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT_BOOL fFormat,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strAudioLang);
+            _Out_  BSTR *strAudioLang);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, ShowMenu)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ShowMenu )( 
@@ -8898,13 +8898,13 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ButtonsAvailable )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentButton)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentButton )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, SelectAndActivateButton)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SelectAndActivateButton )( 
@@ -8956,7 +8956,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long yPos,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plButton);
+            _Out_  long *plButton);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_NumberOfChapters)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NumberOfChapters )( 
@@ -8964,61 +8964,61 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lTitle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_TotalTitleTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TotalTitleTime )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_TitlesAvailable)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TitlesAvailable )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_VolumesAvailable)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VolumesAvailable )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentVolume)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentVolume )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentDiscSide)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDiscSide )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentDomain)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentDomain )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentChapter)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentChapter )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentTitle)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentTitle )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentTime )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, DVDTimeCode2bstr)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DVDTimeCode2bstr )( 
@@ -9026,13 +9026,13 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long timeCode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pTimeStr);
+            _Out_  BSTR *pTimeStr);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DVDDirectory)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDDirectory )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_DVDDirectory)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DVDDirectory )( 
@@ -9046,7 +9046,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lstream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fEnabled);
+            _Out_  VARIANT_BOOL *fEnabled);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, IsAudioStreamEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsAudioStreamEnabled )( 
@@ -9054,13 +9054,13 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lstream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fEnabled);
+            _Out_  VARIANT_BOOL *fEnabled);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentSubpictureStream)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentSubpictureStream )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_CurrentSubpictureStream)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentSubpictureStream )( 
@@ -9073,13 +9073,13 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             __RPC__in IMSVidWebDVD2 * This,
             long lStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strLanguage);
+            _Out_  BSTR *strLanguage);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentAudioStream)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAudioStream )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_CurrentAudioStream)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentAudioStream )( 
@@ -9091,19 +9091,19 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AudioStreamsAvailable )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_AnglesAvailable)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AnglesAvailable )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_CurrentAngle)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentAngle )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_CurrentAngle)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentAngle )( 
@@ -9115,13 +9115,13 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SubpictureStreamsAvailable )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_SubpictureOn)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SubpictureOn )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_SubpictureOn)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SubpictureOn )( 
@@ -9133,7 +9133,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDUniqueID )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, AcceptParentalLevelChange)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AcceptParentalLevelChange )( 
@@ -9177,19 +9177,19 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lTitle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plParentalLevels);
+            _Out_  long *plParentalLevels);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_PlayerParentalCountry)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlayerParentalCountry )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCountryCode);
+            _Out_  long *plCountryCode);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_PlayerParentalLevel)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PlayerParentalLevel )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plParentalLevel);
+            _Out_  long *plParentalLevel);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, Eject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Eject )( 
@@ -9201,7 +9201,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lUOP,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfValid);
+            _Out_  VARIANT_BOOL *pfValid);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_SPRM)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SPRM )( 
@@ -9209,7 +9209,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  short *psSPRM);
+            _Out_  short *psSPRM);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_GPRM)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_GPRM )( 
@@ -9217,7 +9217,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  short *psSPRM);
+            _Out_  short *psSPRM);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_GPRM)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_GPRM )( 
@@ -9235,7 +9235,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lStringIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DVDTextStringType *pType);
+            _Out_  DVDTextStringType *pType);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DVDTextString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDTextString )( 
@@ -9245,7 +9245,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lStringIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pstrText);
+            _Out_  BSTR *pstrText);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DVDTextNumberOfStrings)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDTextNumberOfStrings )( 
@@ -9253,13 +9253,13 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lLangIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plNumOfStrings);
+            _Out_  long *plNumOfStrings);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DVDTextNumberOfLanguages)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDTextNumberOfLanguages )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plNumOfLangs);
+            _Out_  long *plNumOfLangs);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DVDTextLanguageLCID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDTextLanguageLCID )( 
@@ -9267,7 +9267,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lLangIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lcid);
+            _Out_  long *lcid);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, RegionChange)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RegionChange )( 
@@ -9277,7 +9277,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDAdm )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **pVal);
+            _Out_  IDispatch **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, DeleteBookmark)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteBookmark )( 
@@ -9311,13 +9311,13 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredSubpictureStream )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DefaultMenuLanguage)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultMenuLanguage )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lang);
+            _Out_  long *lang);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_DefaultMenuLanguage)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultMenuLanguage )( 
@@ -9329,25 +9329,25 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultSubpictureLanguage )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lang);
+            _Out_  long *lang);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DefaultAudioLanguage)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultAudioLanguage )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lang);
+            _Out_  long *lang);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DefaultSubpictureLanguageExt)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultSubpictureLanguageExt )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DVDSPExt *ext);
+            _Out_  DVDSPExt *ext);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DefaultAudioLanguageExt)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultAudioLanguageExt )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ext);
+            _Out_  long *ext);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_LanguageFromLCID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LanguageFromLCID )( 
@@ -9355,13 +9355,13 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lcid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *lang);
+            _Out_  BSTR *lang);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_KaraokeAudioPresentationMode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_KaraokeAudioPresentationMode )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_KaraokeAudioPresentationMode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_KaraokeAudioPresentationMode )( 
@@ -9377,7 +9377,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lChan,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lContent);
+            _Out_  long *lContent);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_KaraokeChannelAssignment)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_KaraokeChannelAssignment )( 
@@ -9385,7 +9385,7 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lChannelAssignment);
+            _Out_  long *lChannelAssignment);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, RestorePreferredSettings)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RestorePreferredSettings )( 
@@ -9397,13 +9397,13 @@ EXTERN_C const IID IID_IMSVidWebDVD2;
             /* [annotation][in] */ 
             _In_  long lButton,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **pRect);
+            _Out_  IMSVidRect **pRect);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, get_DVDScreenInMouseCoordinates)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DVDScreenInMouseCoordinates )( 
             __RPC__in IMSVidWebDVD2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **ppRect);
+            _Out_  IMSVidRect **ppRect);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVD, put_DVDScreenInMouseCoordinates)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DVDScreenInMouseCoordinates )( 
@@ -10347,19 +10347,19 @@ EXTERN_C const IID IID_IMSVidWebDVDAdm;
             /* [annotation][in] */ 
             _In_  BSTR strPassword,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetParentalLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lLevel) = 0;
+            _Out_  long *lLevel) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetParentalCountry( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCountry) = 0;
+            _Out_  long *lCountry) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DefaultAudioLCID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DefaultAudioLCID( 
             /* [annotation][in] */ 
@@ -10367,7 +10367,7 @@ EXTERN_C const IID IID_IMSVidWebDVDAdm;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DefaultSubpictureLCID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DefaultSubpictureLCID( 
             /* [annotation][in] */ 
@@ -10375,7 +10375,7 @@ EXTERN_C const IID IID_IMSVidWebDVDAdm;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DefaultMenuLCID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DefaultMenuLCID( 
             /* [annotation][in] */ 
@@ -10383,7 +10383,7 @@ EXTERN_C const IID IID_IMSVidWebDVDAdm;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BookmarkOnStop( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_BookmarkOnStop( 
             /* [annotation][in] */ 
@@ -10501,25 +10501,25 @@ EXTERN_C const IID IID_IMSVidWebDVDAdm;
             /* [annotation][in] */ 
             _In_  BSTR strPassword,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVDAdm, GetParentalLevel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetParentalLevel )( 
             __RPC__in IMSVidWebDVDAdm * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lLevel);
+            _Out_  long *lLevel);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVDAdm, GetParentalCountry)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetParentalCountry )( 
             __RPC__in IMSVidWebDVDAdm * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCountry);
+            _Out_  long *lCountry);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVDAdm, get_DefaultAudioLCID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultAudioLCID )( 
             __RPC__in IMSVidWebDVDAdm * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVDAdm, put_DefaultAudioLCID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultAudioLCID )( 
@@ -10531,7 +10531,7 @@ EXTERN_C const IID IID_IMSVidWebDVDAdm;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultSubpictureLCID )( 
             __RPC__in IMSVidWebDVDAdm * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVDAdm, put_DefaultSubpictureLCID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultSubpictureLCID )( 
@@ -10543,7 +10543,7 @@ EXTERN_C const IID IID_IMSVidWebDVDAdm;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultMenuLCID )( 
             __RPC__in IMSVidWebDVDAdm * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVDAdm, put_DefaultMenuLCID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultMenuLCID )( 
@@ -10555,7 +10555,7 @@ EXTERN_C const IID IID_IMSVidWebDVDAdm;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BookmarkOnStop )( 
             __RPC__in IMSVidWebDVDAdm * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidWebDVDAdm, put_BookmarkOnStop)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BookmarkOnStop )( 
@@ -10745,13 +10745,13 @@ EXTERN_C const IID IID_IMSVidOutputDevice;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidOutputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidOutputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -10763,31 +10763,31 @@ EXTERN_C const IID IID_IMSVidOutputDevice;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidOutputDevice * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidOutputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidOutputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidOutputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidOutputDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -10795,7 +10795,7 @@ EXTERN_C const IID IID_IMSVidOutputDevice;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         END_INTERFACE
     } IMSVidOutputDeviceVtbl;
@@ -11115,13 +11115,13 @@ EXTERN_C const IID IID_IMSVidFeature;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidFeature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidFeature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -11133,31 +11133,31 @@ EXTERN_C const IID IID_IMSVidFeature;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidFeature * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidFeature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidFeature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidFeature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidFeature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -11165,7 +11165,7 @@ EXTERN_C const IID IID_IMSVidFeature;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         END_INTERFACE
     } IMSVidFeatureVtbl;
@@ -11409,11 +11409,11 @@ EXTERN_C const IID IID_IMSVidEncoder;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_VideoEncoderInterface( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppEncInt) = 0;
+            _Out_  IUnknown **ppEncInt) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_AudioEncoderInterface( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppEncInt) = 0;
+            _Out_  IUnknown **ppEncInt) = 0;
         
     };
     
@@ -11493,13 +11493,13 @@ EXTERN_C const IID IID_IMSVidEncoder;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidEncoder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidEncoder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -11511,31 +11511,31 @@ EXTERN_C const IID IID_IMSVidEncoder;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidEncoder * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidEncoder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidEncoder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidEncoder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidEncoder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -11543,19 +11543,19 @@ EXTERN_C const IID IID_IMSVidEncoder;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidEncoder, get_VideoEncoderInterface)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VideoEncoderInterface )( 
             __RPC__in IMSVidEncoder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppEncInt);
+            _Out_  IUnknown **ppEncInt);
         
         DECLSPEC_XFGVIRT(IMSVidEncoder, get_AudioEncoderInterface)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AudioEncoderInterface )( 
             __RPC__in IMSVidEncoder * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppEncInt);
+            _Out_  IUnknown **ppEncInt);
         
         END_INTERFACE
     } IMSVidEncoderVtbl;
@@ -11656,7 +11656,7 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Enable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *On) = 0;
+            _Out_  VARIANT_BOOL *On) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Enable( 
             /* [annotation][in] */ 
@@ -11740,13 +11740,13 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidClosedCaptioning * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidClosedCaptioning * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -11758,31 +11758,31 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidClosedCaptioning * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidClosedCaptioning * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidClosedCaptioning * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidClosedCaptioning * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidClosedCaptioning * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -11790,13 +11790,13 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidClosedCaptioning, get_Enable)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enable )( 
             __RPC__in IMSVidClosedCaptioning * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *On);
+            _Out_  VARIANT_BOOL *On);
         
         DECLSPEC_XFGVIRT(IMSVidClosedCaptioning, put_Enable)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Enable )( 
@@ -11903,7 +11903,7 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning2;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Service( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  MSVidCCService *On) = 0;
+            _Out_  MSVidCCService *On) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Service( 
             /* [annotation][in] */ 
@@ -11987,13 +11987,13 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidClosedCaptioning2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidClosedCaptioning2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -12005,31 +12005,31 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidClosedCaptioning2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidClosedCaptioning2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidClosedCaptioning2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidClosedCaptioning2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidClosedCaptioning2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -12037,13 +12037,13 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning2;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidClosedCaptioning, get_Enable)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enable )( 
             __RPC__in IMSVidClosedCaptioning2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *On);
+            _Out_  VARIANT_BOOL *On);
         
         DECLSPEC_XFGVIRT(IMSVidClosedCaptioning, put_Enable)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Enable )( 
@@ -12055,7 +12055,7 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Service )( 
             __RPC__in IMSVidClosedCaptioning2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  MSVidCCService *On);
+            _Out_  MSVidCCService *On);
         
         DECLSPEC_XFGVIRT(IMSVidClosedCaptioning2, put_Service)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Service )( 
@@ -12169,7 +12169,7 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning3;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_TeleTextFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **punkTTFilter) = 0;
+            _Out_  IUnknown **punkTTFilter) = 0;
         
     };
     
@@ -12249,13 +12249,13 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning3;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidClosedCaptioning3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidClosedCaptioning3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -12267,31 +12267,31 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning3;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidClosedCaptioning3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidClosedCaptioning3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidClosedCaptioning3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidClosedCaptioning3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidClosedCaptioning3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -12299,13 +12299,13 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning3;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidClosedCaptioning, get_Enable)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enable )( 
             __RPC__in IMSVidClosedCaptioning3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *On);
+            _Out_  VARIANT_BOOL *On);
         
         DECLSPEC_XFGVIRT(IMSVidClosedCaptioning, put_Enable)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Enable )( 
@@ -12317,7 +12317,7 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning3;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Service )( 
             __RPC__in IMSVidClosedCaptioning3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  MSVidCCService *On);
+            _Out_  MSVidCCService *On);
         
         DECLSPEC_XFGVIRT(IMSVidClosedCaptioning2, put_Service)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Service )( 
@@ -12329,7 +12329,7 @@ EXTERN_C const IID IID_IMSVidClosedCaptioning3;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TeleTextFilter )( 
             __RPC__in IMSVidClosedCaptioning3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **punkTTFilter);
+            _Out_  IUnknown **punkTTFilter);
         
         END_INTERFACE
     } IMSVidClosedCaptioning3Vtbl;
@@ -12441,7 +12441,7 @@ EXTERN_C const IID IID_IMSVidXDS;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ChannelChangeInterface( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **punkCC) = 0;
+            _Out_  IUnknown **punkCC) = 0;
         
     };
     
@@ -12521,13 +12521,13 @@ EXTERN_C const IID IID_IMSVidXDS;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidXDS * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidXDS * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -12539,31 +12539,31 @@ EXTERN_C const IID IID_IMSVidXDS;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidXDS * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidXDS * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidXDS * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidXDS * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidXDS * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -12571,13 +12571,13 @@ EXTERN_C const IID IID_IMSVidXDS;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidXDS, get_ChannelChangeInterface)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ChannelChangeInterface )( 
             __RPC__in IMSVidXDS * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **punkCC);
+            _Out_  IUnknown **punkCC);
         
         END_INTERFACE
     } IMSVidXDSVtbl;
@@ -12935,13 +12935,13 @@ EXTERN_C const IID IID_IMSVidDataServices;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidDataServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidDataServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -12953,31 +12953,31 @@ EXTERN_C const IID IID_IMSVidDataServices;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidDataServices * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidDataServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidDataServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidDataServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidDataServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -12985,7 +12985,7 @@ EXTERN_C const IID IID_IMSVidDataServices;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         END_INTERFACE
     } IMSVidDataServicesVtbl;
@@ -13246,7 +13246,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_CustomCompositorClass( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *CompositorCLSID) = 0;
+            _Out_  BSTR *CompositorCLSID) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_CustomCompositorClass( 
             /* [annotation][in] */ 
@@ -13254,7 +13254,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         
         virtual /* [id][restricted][hidden][propget] */ HRESULT STDMETHODCALLTYPE get__CustomCompositorClass( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *CompositorCLSID) = 0;
+            _Out_  GUID *CompositorCLSID) = 0;
         
         virtual /* [id][restricted][hidden][propput] */ HRESULT STDMETHODCALLTYPE put__CustomCompositorClass( 
             /* [annotation][in] */ 
@@ -13262,7 +13262,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         
         virtual /* [id][restricted][hidden][propget] */ HRESULT STDMETHODCALLTYPE get__CustomCompositor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVMRImageCompositor **Compositor) = 0;
+            _Out_  IVMRImageCompositor **Compositor) = 0;
         
         virtual /* [id][restricted][hidden][propput] */ HRESULT STDMETHODCALLTYPE put__CustomCompositor( 
             /* [annotation][in] */ 
@@ -13270,11 +13270,11 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_MixerBitmap( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPictureDisp **MixerPictureDisp) = 0;
+            _Out_  IPictureDisp **MixerPictureDisp) = 0;
         
         virtual /* [id][restricted][hidden][propget] */ HRESULT STDMETHODCALLTYPE get__MixerBitmap( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVMRMixerBitmap **MixerPicture) = 0;
+            _Out_  IVMRMixerBitmap **MixerPicture) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_MixerBitmap( 
             /* [annotation][in] */ 
@@ -13286,7 +13286,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_MixerBitmapPositionRect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **rDest) = 0;
+            _Out_  IMSVidRect **rDest) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_MixerBitmapPositionRect( 
             /* [annotation][in] */ 
@@ -13294,7 +13294,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_MixerBitmapOpacity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *opacity) = 0;
+            _Out_  int *opacity) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_MixerBitmapOpacity( 
             /* [annotation][in] */ 
@@ -13310,7 +13310,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_SourceSize( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  SourceSizeList *CurrentSize) = 0;
+            _Out_  SourceSizeList *CurrentSize) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_SourceSize( 
             /* [annotation][in] */ 
@@ -13318,7 +13318,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_OverScan( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *plPercent) = 0;
+            _Out_  long *plPercent) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_OverScan( 
             /* [annotation][in] */ 
@@ -13326,19 +13326,19 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_AvailableSourceRect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **pRect) = 0;
+            _Out_  IMSVidRect **pRect) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_MaxVidRect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **ppVidRect) = 0;
+            _Out_  IMSVidRect **ppVidRect) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_MinVidRect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **ppVidRect) = 0;
+            _Out_  IMSVidRect **ppVidRect) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ClippedSourceRect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **pRect) = 0;
+            _Out_  IMSVidRect **pRect) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_ClippedSourceRect( 
             /* [annotation][in] */ 
@@ -13346,7 +13346,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_UsingOverlay( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *UseOverlayVal) = 0;
+            _Out_  VARIANT_BOOL *UseOverlayVal) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_UsingOverlay( 
             /* [annotation][in] */ 
@@ -13354,15 +13354,15 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Capture( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPictureDisp **currentImage) = 0;
+            _Out_  IPictureDisp **currentImage) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FramesPerSecond( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal) = 0;
+            _Out_  long *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DecimateInput( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pDeci) = 0;
+            _Out_  VARIANT_BOOL *pDeci) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DecimateInput( 
             /* [annotation][in] */ 
@@ -13446,13 +13446,13 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -13464,31 +13464,31 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -13496,13 +13496,13 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_CustomCompositorClass)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CustomCompositorClass )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *CompositorCLSID);
+            _Out_  BSTR *CompositorCLSID);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_CustomCompositorClass)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CustomCompositorClass )( 
@@ -13514,7 +13514,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         /* [id][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get__CustomCompositorClass )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *CompositorCLSID);
+            _Out_  GUID *CompositorCLSID);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put__CustomCompositorClass)
         /* [id][restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put__CustomCompositorClass )( 
@@ -13526,7 +13526,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         /* [id][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get__CustomCompositor )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVMRImageCompositor **Compositor);
+            _Out_  IVMRImageCompositor **Compositor);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put__CustomCompositor)
         /* [id][restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put__CustomCompositor )( 
@@ -13538,13 +13538,13 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MixerBitmap )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPictureDisp **MixerPictureDisp);
+            _Out_  IPictureDisp **MixerPictureDisp);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get__MixerBitmap)
         /* [id][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MixerBitmap )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVMRMixerBitmap **MixerPicture);
+            _Out_  IVMRMixerBitmap **MixerPicture);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_MixerBitmap)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MixerBitmap )( 
@@ -13562,7 +13562,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MixerBitmapPositionRect )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **rDest);
+            _Out_  IMSVidRect **rDest);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_MixerBitmapPositionRect)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MixerBitmapPositionRect )( 
@@ -13574,7 +13574,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MixerBitmapOpacity )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *opacity);
+            _Out_  int *opacity);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_MixerBitmapOpacity)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MixerBitmapOpacity )( 
@@ -13596,7 +13596,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SourceSize )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  SourceSizeList *CurrentSize);
+            _Out_  SourceSizeList *CurrentSize);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_SourceSize)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SourceSize )( 
@@ -13608,7 +13608,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OverScan )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *plPercent);
+            _Out_  long *plPercent);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_OverScan)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OverScan )( 
@@ -13620,25 +13620,25 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AvailableSourceRect )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **pRect);
+            _Out_  IMSVidRect **pRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_MaxVidRect)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxVidRect )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **ppVidRect);
+            _Out_  IMSVidRect **ppVidRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_MinVidRect)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinVidRect )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **ppVidRect);
+            _Out_  IMSVidRect **ppVidRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_ClippedSourceRect)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClippedSourceRect )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **pRect);
+            _Out_  IMSVidRect **pRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_ClippedSourceRect)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ClippedSourceRect )( 
@@ -13650,7 +13650,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UsingOverlay )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *UseOverlayVal);
+            _Out_  VARIANT_BOOL *UseOverlayVal);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_UsingOverlay)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UsingOverlay )( 
@@ -13662,19 +13662,19 @@ EXTERN_C const IID IID_IMSVidVideoRenderer;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Capture )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPictureDisp **currentImage);
+            _Out_  IPictureDisp **currentImage);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_FramesPerSecond)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FramesPerSecond )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_DecimateInput)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DecimateInput )( 
             __RPC__in IMSVidVideoRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pDeci);
+            _Out_  VARIANT_BOOL *pDeci);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_DecimateInput)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DecimateInput )( 
@@ -14028,7 +14028,7 @@ EXTERN_C const IID IID_IMSVidGenericSink;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SinkStreams( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  MSVidSinkStreams *pStreams) = 0;
+            _Out_  MSVidSinkStreams *pStreams) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SinkStreams( 
             /* [annotation][in] */ 
@@ -14112,13 +14112,13 @@ EXTERN_C const IID IID_IMSVidGenericSink;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidGenericSink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidGenericSink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -14130,31 +14130,31 @@ EXTERN_C const IID IID_IMSVidGenericSink;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidGenericSink * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidGenericSink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidGenericSink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidGenericSink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidGenericSink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -14162,7 +14162,7 @@ EXTERN_C const IID IID_IMSVidGenericSink;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidGenericSink, SetSinkFilter)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetSinkFilter )( 
@@ -14173,7 +14173,7 @@ EXTERN_C const IID IID_IMSVidGenericSink;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SinkStreams )( 
             __RPC__in IMSVidGenericSink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  MSVidSinkStreams *pStreams);
+            _Out_  MSVidSinkStreams *pStreams);
         
         DECLSPEC_XFGVIRT(IMSVidGenericSink, put_SinkStreams)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SinkStreams )( 
@@ -14364,13 +14364,13 @@ EXTERN_C const IID IID_IMSVidGenericSink2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidGenericSink2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidGenericSink2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -14382,31 +14382,31 @@ EXTERN_C const IID IID_IMSVidGenericSink2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidGenericSink2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidGenericSink2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidGenericSink2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidGenericSink2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidGenericSink2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -14414,7 +14414,7 @@ EXTERN_C const IID IID_IMSVidGenericSink2;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidGenericSink, SetSinkFilter)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetSinkFilter )( 
@@ -14425,7 +14425,7 @@ EXTERN_C const IID IID_IMSVidGenericSink2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SinkStreams )( 
             __RPC__in IMSVidGenericSink2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  MSVidSinkStreams *pStreams);
+            _Out_  MSVidSinkStreams *pStreams);
         
         DECLSPEC_XFGVIRT(IMSVidGenericSink, put_SinkStreams)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SinkStreams )( 
@@ -14551,7 +14551,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferRecordingControl;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StartTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *rtStart) = 0;
+            _Out_  long *rtStart) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_StartTime( 
             /* [annotation][in] */ 
@@ -14559,7 +14559,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferRecordingControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StopTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *rtStop) = 0;
+            _Out_  long *rtStop) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_StopTime( 
             /* [annotation][in] */ 
@@ -14567,19 +14567,19 @@ EXTERN_C const IID IID_IMSVidStreamBufferRecordingControl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RecordingStopped( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *phResult) = 0;
+            _Out_  VARIANT_BOOL *phResult) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RecordingStarted( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *phResult) = 0;
+            _Out_  VARIANT_BOOL *phResult) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RecordingType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RecordingType *dwType) = 0;
+            _Out_  RecordingType *dwType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RecordingAttribute( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pRecordingAttribute) = 0;
+            _Out_  IUnknown **pRecordingAttribute) = 0;
         
     };
     
@@ -14659,7 +14659,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferRecordingControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StartTime )( 
             __RPC__in IMSVidStreamBufferRecordingControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *rtStart);
+            _Out_  long *rtStart);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferRecordingControl, put_StartTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_StartTime )( 
@@ -14671,7 +14671,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferRecordingControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StopTime )( 
             __RPC__in IMSVidStreamBufferRecordingControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *rtStop);
+            _Out_  long *rtStop);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferRecordingControl, put_StopTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_StopTime )( 
@@ -14683,25 +14683,25 @@ EXTERN_C const IID IID_IMSVidStreamBufferRecordingControl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RecordingStopped )( 
             __RPC__in IMSVidStreamBufferRecordingControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *phResult);
+            _Out_  VARIANT_BOOL *phResult);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferRecordingControl, get_RecordingStarted)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RecordingStarted )( 
             __RPC__in IMSVidStreamBufferRecordingControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *phResult);
+            _Out_  VARIANT_BOOL *phResult);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferRecordingControl, get_RecordingType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RecordingType )( 
             __RPC__in IMSVidStreamBufferRecordingControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RecordingType *dwType);
+            _Out_  RecordingType *dwType);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferRecordingControl, get_RecordingAttribute)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RecordingAttribute )( 
             __RPC__in IMSVidStreamBufferRecordingControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pRecordingAttribute);
+            _Out_  IUnknown **pRecordingAttribute);
         
         END_INTERFACE
     } IMSVidStreamBufferRecordingControlVtbl;
@@ -14793,17 +14793,17 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink;
             /* [annotation][in] */ 
             _In_  BSTR pszFilename,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown) = 0;
+            _Out_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ReferenceRecorder( 
             /* [annotation][in] */ 
             _In_  BSTR pszFilename,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown) = 0;
+            _Out_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SinkName( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *pName) = 0;
+            _Out_  BSTR *pName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SinkName( 
             /* [annotation][in] */ 
@@ -14813,7 +14813,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SBESink( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  IUnknown **sbeConfig) = 0;
+            _Out_  IUnknown **sbeConfig) = 0;
         
     };
     
@@ -14893,13 +14893,13 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidStreamBufferSink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidStreamBufferSink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -14911,31 +14911,31 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidStreamBufferSink * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidStreamBufferSink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidStreamBufferSink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidStreamBufferSink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidStreamBufferSink * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -14943,7 +14943,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink, get_ContentRecorder)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentRecorder )( 
@@ -14951,7 +14951,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink;
             /* [annotation][in] */ 
             _In_  BSTR pszFilename,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown);
+            _Out_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink, get_ReferenceRecorder)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReferenceRecorder )( 
@@ -14959,13 +14959,13 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink;
             /* [annotation][in] */ 
             _In_  BSTR pszFilename,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown);
+            _Out_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink, get_SinkName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SinkName )( 
             __RPC__in IMSVidStreamBufferSink * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *pName);
+            _Out_  BSTR *pName);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink, put_SinkName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SinkName )( 
@@ -14981,7 +14981,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SBESink )( 
             __RPC__in IMSVidStreamBufferSink * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IUnknown **sbeConfig);
+            _Out_  IUnknown **sbeConfig);
         
         END_INTERFACE
     } IMSVidStreamBufferSinkVtbl;
@@ -15172,13 +15172,13 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidStreamBufferSink2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidStreamBufferSink2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -15190,31 +15190,31 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidStreamBufferSink2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidStreamBufferSink2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidStreamBufferSink2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidStreamBufferSink2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidStreamBufferSink2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -15222,7 +15222,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink2;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink, get_ContentRecorder)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentRecorder )( 
@@ -15230,7 +15230,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink2;
             /* [annotation][in] */ 
             _In_  BSTR pszFilename,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown);
+            _Out_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink, get_ReferenceRecorder)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReferenceRecorder )( 
@@ -15238,13 +15238,13 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink2;
             /* [annotation][in] */ 
             _In_  BSTR pszFilename,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown);
+            _Out_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink, get_SinkName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SinkName )( 
             __RPC__in IMSVidStreamBufferSink2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *pName);
+            _Out_  BSTR *pName);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink, put_SinkName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SinkName )( 
@@ -15260,7 +15260,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SBESink )( 
             __RPC__in IMSVidStreamBufferSink2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IUnknown **sbeConfig);
+            _Out_  IUnknown **sbeConfig);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink2, UnlockProfile)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *UnlockProfile )( 
@@ -15381,23 +15381,23 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetMinSeek( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pdwMin) = 0;
+            _Out_  LONG *pdwMin) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AudioCounter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_VideoCounter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CCCounter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WSTCounter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AudioAnalysisFilter( 
             /* [annotation][in] */ 
@@ -15405,7 +15405,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AudioAnalysisFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszCLSID) = 0;
+            _Out_  BSTR *pszCLSID) = 0;
         
         virtual /* [restricted][hidden][helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put__AudioAnalysisFilter( 
             /* [annotation][in] */ 
@@ -15413,7 +15413,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         
         virtual /* [restricted][hidden][helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__AudioAnalysisFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pGuid) = 0;
+            _Out_  GUID *pGuid) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_VideoAnalysisFilter( 
             /* [annotation][in] */ 
@@ -15421,7 +15421,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_VideoAnalysisFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszCLSID) = 0;
+            _Out_  BSTR *pszCLSID) = 0;
         
         virtual /* [restricted][hidden][helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put__VideoAnalysisFilter( 
             /* [annotation][in] */ 
@@ -15429,7 +15429,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         
         virtual /* [restricted][hidden][helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__VideoAnalysisFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pGuid) = 0;
+            _Out_  GUID *pGuid) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DataAnalysisFilter( 
             /* [annotation][in] */ 
@@ -15437,7 +15437,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DataAnalysisFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszCLSID) = 0;
+            _Out_  BSTR *pszCLSID) = 0;
         
         virtual /* [restricted][hidden][helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put__DataAnalysisFilter( 
             /* [annotation][in] */ 
@@ -15445,11 +15445,11 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         
         virtual /* [restricted][hidden][helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__DataAnalysisFilter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pGuid) = 0;
+            _Out_  GUID *pGuid) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LicenseErrorCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *hres) = 0;
+            _Out_  HRESULT *hres) = 0;
         
     };
     
@@ -15529,13 +15529,13 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -15547,31 +15547,31 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -15579,7 +15579,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink, get_ContentRecorder)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentRecorder )( 
@@ -15587,7 +15587,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
             /* [annotation][in] */ 
             _In_  BSTR pszFilename,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown);
+            _Out_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink, get_ReferenceRecorder)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReferenceRecorder )( 
@@ -15595,13 +15595,13 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
             /* [annotation][in] */ 
             _In_  BSTR pszFilename,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown);
+            _Out_  IMSVidStreamBufferRecordingControl **pRecordingIUnknown);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink, get_SinkName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SinkName )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *pName);
+            _Out_  BSTR *pName);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink, put_SinkName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SinkName )( 
@@ -15617,7 +15617,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SBESink )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IUnknown **sbeConfig);
+            _Out_  IUnknown **sbeConfig);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink2, UnlockProfile)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *UnlockProfile )( 
@@ -15627,31 +15627,31 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetMinSeek )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pdwMin);
+            _Out_  LONG *pdwMin);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink3, get_AudioCounter)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AudioCounter )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink3, get_VideoCounter)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VideoCounter )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink3, get_CCCounter)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CCCounter )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink3, get_WSTCounter)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WSTCounter )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink3, put_AudioAnalysisFilter)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AudioAnalysisFilter )( 
@@ -15663,7 +15663,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AudioAnalysisFilter )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszCLSID);
+            _Out_  BSTR *pszCLSID);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink3, put__AudioAnalysisFilter)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__AudioAnalysisFilter )( 
@@ -15675,7 +15675,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__AudioAnalysisFilter )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pGuid);
+            _Out_  GUID *pGuid);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink3, put_VideoAnalysisFilter)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_VideoAnalysisFilter )( 
@@ -15687,7 +15687,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VideoAnalysisFilter )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszCLSID);
+            _Out_  BSTR *pszCLSID);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink3, put__VideoAnalysisFilter)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__VideoAnalysisFilter )( 
@@ -15699,7 +15699,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__VideoAnalysisFilter )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pGuid);
+            _Out_  GUID *pGuid);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink3, put_DataAnalysisFilter)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DataAnalysisFilter )( 
@@ -15711,7 +15711,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataAnalysisFilter )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszCLSID);
+            _Out_  BSTR *pszCLSID);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink3, put__DataAnalysisFilter)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__DataAnalysisFilter )( 
@@ -15723,13 +15723,13 @@ EXTERN_C const IID IID_IMSVidStreamBufferSink3;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__DataAnalysisFilter )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pGuid);
+            _Out_  GUID *pGuid);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSink3, get_LicenseErrorCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LicenseErrorCode )( 
             __RPC__in IMSVidStreamBufferSink3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *hres);
+            _Out_  HRESULT *hres);
         
         END_INTERFACE
     } IMSVidStreamBufferSink3Vtbl;
@@ -16678,11 +16678,11 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Start( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lStart) = 0;
+            _Out_  long *lStart) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RecordingAttribute( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pRecordingAttribute) = 0;
+            _Out_  IUnknown **pRecordingAttribute) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CurrentRatings( 
             /* [annotation][out] */ 
@@ -16710,7 +16710,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SBESource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **sbeFilter) = 0;
+            _Out_  IUnknown **sbeFilter) = 0;
         
     };
     
@@ -16790,13 +16790,13 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -16808,31 +16808,31 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -16840,7 +16840,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, IsViewable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsViewable )( 
@@ -16848,7 +16848,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource;
             /* [annotation][in] */ 
             _In_  VARIANT *v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfViewable);
+            _Out_  VARIANT_BOOL *pfViewable);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, View)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *View )( 
@@ -16860,7 +16860,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnableResetOnStop )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_EnableResetOnStop)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EnableResetOnStop )( 
@@ -16886,7 +16886,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fBackwards,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfCan);
+            _Out_  VARIANT_BOOL *pfCan);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, Step)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Step )( 
@@ -16904,7 +16904,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Rate )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *plRate);
+            _Out_  double *plRate);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_CurrentPosition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentPosition )( 
@@ -16916,7 +16916,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPosition )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lPosition);
+            _Out_  long *lPosition);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_PositionMode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PositionMode )( 
@@ -16928,19 +16928,19 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PositionMode )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PositionModeList *lPositionMode);
+            _Out_  PositionModeList *lPositionMode);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, get_Length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Length )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lLength);
+            _Out_  long *lLength);
         
         DECLSPEC_XFGVIRT(IMSVidFilePlayback, get_FileName)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileName )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *FileName);
+            _Out_  BSTR *FileName);
         
         DECLSPEC_XFGVIRT(IMSVidFilePlayback, put_FileName)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FileName )( 
@@ -16952,13 +16952,13 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Start )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lStart);
+            _Out_  long *lStart);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSource, get_RecordingAttribute)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RecordingAttribute )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pRecordingAttribute);
+            _Out_  IUnknown **pRecordingAttribute);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSource, CurrentRatings)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CurrentRatings )( 
@@ -16996,7 +16996,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SBESource )( 
             __RPC__in IMSVidStreamBufferSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **sbeFilter);
+            _Out_  IUnknown **sbeFilter);
         
         END_INTERFACE
     } IMSVidStreamBufferSourceVtbl;
@@ -17174,19 +17174,19 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource2;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AudioCounter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_VideoCounter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CCCounter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WSTCounter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
     };
     
@@ -17266,13 +17266,13 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -17284,31 +17284,31 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -17316,7 +17316,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource2;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, IsViewable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsViewable )( 
@@ -17324,7 +17324,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource2;
             /* [annotation][in] */ 
             _In_  VARIANT *v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfViewable);
+            _Out_  VARIANT_BOOL *pfViewable);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevice, View)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *View )( 
@@ -17336,7 +17336,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnableResetOnStop )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_EnableResetOnStop)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EnableResetOnStop )( 
@@ -17362,7 +17362,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource2;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fBackwards,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfCan);
+            _Out_  VARIANT_BOOL *pfCan);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, Step)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Step )( 
@@ -17380,7 +17380,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Rate )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *plRate);
+            _Out_  double *plRate);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_CurrentPosition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CurrentPosition )( 
@@ -17392,7 +17392,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentPosition )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lPosition);
+            _Out_  long *lPosition);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, put_PositionMode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PositionMode )( 
@@ -17404,19 +17404,19 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PositionMode )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PositionModeList *lPositionMode);
+            _Out_  PositionModeList *lPositionMode);
         
         DECLSPEC_XFGVIRT(IMSVidPlayback, get_Length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Length )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lLength);
+            _Out_  long *lLength);
         
         DECLSPEC_XFGVIRT(IMSVidFilePlayback, get_FileName)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileName )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *FileName);
+            _Out_  BSTR *FileName);
         
         DECLSPEC_XFGVIRT(IMSVidFilePlayback, put_FileName)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FileName )( 
@@ -17428,13 +17428,13 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Start )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lStart);
+            _Out_  long *lStart);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSource, get_RecordingAttribute)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RecordingAttribute )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pRecordingAttribute);
+            _Out_  IUnknown **pRecordingAttribute);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSource, CurrentRatings)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CurrentRatings )( 
@@ -17472,7 +17472,7 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SBESource )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **sbeFilter);
+            _Out_  IUnknown **sbeFilter);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSource2, put_RateEx)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_RateEx )( 
@@ -17486,25 +17486,25 @@ EXTERN_C const IID IID_IMSVidStreamBufferSource2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AudioCounter )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSource2, get_VideoCounter)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VideoCounter )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSource2, get_CCCounter)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CCCounter )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         DECLSPEC_XFGVIRT(IMSVidStreamBufferSource2, get_WSTCounter)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WSTCounter )( 
             __RPC__in IMSVidStreamBufferSource2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         END_INTERFACE
     } IMSVidStreamBufferSource2Vtbl;
@@ -18728,15 +18728,15 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Allocator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **AllocPresent) = 0;
+            _Out_  IUnknown **AllocPresent) = 0;
         
         virtual /* [restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__Allocator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVMRSurfaceAllocator **AllocPresent) = 0;
+            _Out_  IVMRSurfaceAllocator **AllocPresent) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Allocator_ID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ID) = 0;
+            _Out_  long *ID) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetAllocator( 
             /* [annotation][in] */ 
@@ -18756,7 +18756,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_SuppressEffects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bSuppress) = 0;
+            _Out_  VARIANT_BOOL *bSuppress) = 0;
         
     };
     
@@ -18836,13 +18836,13 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -18854,31 +18854,31 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -18886,13 +18886,13 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_CustomCompositorClass)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CustomCompositorClass )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *CompositorCLSID);
+            _Out_  BSTR *CompositorCLSID);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_CustomCompositorClass)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CustomCompositorClass )( 
@@ -18904,7 +18904,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [id][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get__CustomCompositorClass )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *CompositorCLSID);
+            _Out_  GUID *CompositorCLSID);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put__CustomCompositorClass)
         /* [id][restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put__CustomCompositorClass )( 
@@ -18916,7 +18916,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [id][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get__CustomCompositor )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVMRImageCompositor **Compositor);
+            _Out_  IVMRImageCompositor **Compositor);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put__CustomCompositor)
         /* [id][restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put__CustomCompositor )( 
@@ -18928,13 +18928,13 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MixerBitmap )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPictureDisp **MixerPictureDisp);
+            _Out_  IPictureDisp **MixerPictureDisp);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get__MixerBitmap)
         /* [id][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MixerBitmap )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVMRMixerBitmap **MixerPicture);
+            _Out_  IVMRMixerBitmap **MixerPicture);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_MixerBitmap)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MixerBitmap )( 
@@ -18952,7 +18952,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MixerBitmapPositionRect )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **rDest);
+            _Out_  IMSVidRect **rDest);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_MixerBitmapPositionRect)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MixerBitmapPositionRect )( 
@@ -18964,7 +18964,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MixerBitmapOpacity )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *opacity);
+            _Out_  int *opacity);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_MixerBitmapOpacity)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MixerBitmapOpacity )( 
@@ -18986,7 +18986,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SourceSize )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  SourceSizeList *CurrentSize);
+            _Out_  SourceSizeList *CurrentSize);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_SourceSize)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SourceSize )( 
@@ -18998,7 +18998,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OverScan )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *plPercent);
+            _Out_  long *plPercent);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_OverScan)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OverScan )( 
@@ -19010,25 +19010,25 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AvailableSourceRect )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **pRect);
+            _Out_  IMSVidRect **pRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_MaxVidRect)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxVidRect )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **ppVidRect);
+            _Out_  IMSVidRect **ppVidRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_MinVidRect)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinVidRect )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **ppVidRect);
+            _Out_  IMSVidRect **ppVidRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_ClippedSourceRect)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClippedSourceRect )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **pRect);
+            _Out_  IMSVidRect **pRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_ClippedSourceRect)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ClippedSourceRect )( 
@@ -19040,7 +19040,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UsingOverlay )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *UseOverlayVal);
+            _Out_  VARIANT_BOOL *UseOverlayVal);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_UsingOverlay)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UsingOverlay )( 
@@ -19052,19 +19052,19 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Capture )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPictureDisp **currentImage);
+            _Out_  IPictureDisp **currentImage);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_FramesPerSecond)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FramesPerSecond )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_DecimateInput)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DecimateInput )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pDeci);
+            _Out_  VARIANT_BOOL *pDeci);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_DecimateInput)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DecimateInput )( 
@@ -19076,19 +19076,19 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Allocator )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **AllocPresent);
+            _Out_  IUnknown **AllocPresent);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer2, get__Allocator)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Allocator )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVMRSurfaceAllocator **AllocPresent);
+            _Out_  IVMRSurfaceAllocator **AllocPresent);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer2, get_Allocator_ID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Allocator_ID )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ID);
+            _Out_  long *ID);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer2, SetAllocator)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetAllocator )( 
@@ -19116,7 +19116,7 @@ EXTERN_C const IID IID_IMSVidVideoRenderer2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SuppressEffects )( 
             __RPC__in IMSVidVideoRenderer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bSuppress);
+            _Out_  VARIANT_BOOL *bSuppress);
         
         END_INTERFACE
     } IMSVidVideoRenderer2Vtbl;
@@ -19483,7 +19483,7 @@ EXTERN_C const IID IID_IMSVidVMR9;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Allocator_ID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ID) = 0;
+            _Out_  long *ID) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetAllocator( 
             /* [annotation][in] */ 
@@ -19497,11 +19497,11 @@ EXTERN_C const IID IID_IMSVidVMR9;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_SuppressEffects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bSuppress) = 0;
+            _Out_  VARIANT_BOOL *bSuppress) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Allocator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **AllocPresent) = 0;
+            _Out_  IUnknown **AllocPresent) = 0;
         
     };
     
@@ -19581,13 +19581,13 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -19599,31 +19599,31 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -19631,13 +19631,13 @@ EXTERN_C const IID IID_IMSVidVMR9;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_CustomCompositorClass)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CustomCompositorClass )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *CompositorCLSID);
+            _Out_  BSTR *CompositorCLSID);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_CustomCompositorClass)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CustomCompositorClass )( 
@@ -19649,7 +19649,7 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [id][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get__CustomCompositorClass )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *CompositorCLSID);
+            _Out_  GUID *CompositorCLSID);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put__CustomCompositorClass)
         /* [id][restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put__CustomCompositorClass )( 
@@ -19661,7 +19661,7 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [id][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get__CustomCompositor )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVMRImageCompositor **Compositor);
+            _Out_  IVMRImageCompositor **Compositor);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put__CustomCompositor)
         /* [id][restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put__CustomCompositor )( 
@@ -19673,13 +19673,13 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MixerBitmap )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPictureDisp **MixerPictureDisp);
+            _Out_  IPictureDisp **MixerPictureDisp);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get__MixerBitmap)
         /* [id][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MixerBitmap )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVMRMixerBitmap **MixerPicture);
+            _Out_  IVMRMixerBitmap **MixerPicture);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_MixerBitmap)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MixerBitmap )( 
@@ -19697,7 +19697,7 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MixerBitmapPositionRect )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **rDest);
+            _Out_  IMSVidRect **rDest);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_MixerBitmapPositionRect)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MixerBitmapPositionRect )( 
@@ -19709,7 +19709,7 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MixerBitmapOpacity )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *opacity);
+            _Out_  int *opacity);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_MixerBitmapOpacity)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MixerBitmapOpacity )( 
@@ -19731,7 +19731,7 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SourceSize )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  SourceSizeList *CurrentSize);
+            _Out_  SourceSizeList *CurrentSize);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_SourceSize)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SourceSize )( 
@@ -19743,7 +19743,7 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OverScan )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *plPercent);
+            _Out_  long *plPercent);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_OverScan)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OverScan )( 
@@ -19755,25 +19755,25 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AvailableSourceRect )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **pRect);
+            _Out_  IMSVidRect **pRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_MaxVidRect)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxVidRect )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **ppVidRect);
+            _Out_  IMSVidRect **ppVidRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_MinVidRect)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinVidRect )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **ppVidRect);
+            _Out_  IMSVidRect **ppVidRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_ClippedSourceRect)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClippedSourceRect )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **pRect);
+            _Out_  IMSVidRect **pRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_ClippedSourceRect)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ClippedSourceRect )( 
@@ -19785,7 +19785,7 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UsingOverlay )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *UseOverlayVal);
+            _Out_  VARIANT_BOOL *UseOverlayVal);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_UsingOverlay)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UsingOverlay )( 
@@ -19797,19 +19797,19 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Capture )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPictureDisp **currentImage);
+            _Out_  IPictureDisp **currentImage);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_FramesPerSecond)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FramesPerSecond )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_DecimateInput)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DecimateInput )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pDeci);
+            _Out_  VARIANT_BOOL *pDeci);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_DecimateInput)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DecimateInput )( 
@@ -19821,7 +19821,7 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Allocator_ID )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ID);
+            _Out_  long *ID);
         
         DECLSPEC_XFGVIRT(IMSVidVMR9, SetAllocator)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetAllocator )( 
@@ -19841,13 +19841,13 @@ EXTERN_C const IID IID_IMSVidVMR9;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SuppressEffects )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bSuppress);
+            _Out_  VARIANT_BOOL *bSuppress);
         
         DECLSPEC_XFGVIRT(IMSVidVMR9, get_Allocator)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Allocator )( 
             __RPC__in IMSVidVMR9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **AllocPresent);
+            _Out_  IUnknown **AllocPresent);
         
         END_INTERFACE
     } IMSVidVMR9Vtbl;
@@ -20048,7 +20048,7 @@ EXTERN_C const IID IID_IMSVidEVR;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Presenter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMFVideoPresenter **ppAllocPresent) = 0;
+            _Out_  IMFVideoPresenter **ppAllocPresent) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Presenter( 
             /* [annotation][in] */ 
@@ -20060,7 +20060,7 @@ EXTERN_C const IID IID_IMSVidEVR;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_SuppressEffects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bSuppress) = 0;
+            _Out_  VARIANT_BOOL *bSuppress) = 0;
         
     };
     
@@ -20140,13 +20140,13 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -20158,31 +20158,31 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -20190,13 +20190,13 @@ EXTERN_C const IID IID_IMSVidEVR;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_CustomCompositorClass)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CustomCompositorClass )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *CompositorCLSID);
+            _Out_  BSTR *CompositorCLSID);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_CustomCompositorClass)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CustomCompositorClass )( 
@@ -20208,7 +20208,7 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [id][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get__CustomCompositorClass )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *CompositorCLSID);
+            _Out_  GUID *CompositorCLSID);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put__CustomCompositorClass)
         /* [id][restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put__CustomCompositorClass )( 
@@ -20220,7 +20220,7 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [id][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get__CustomCompositor )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVMRImageCompositor **Compositor);
+            _Out_  IVMRImageCompositor **Compositor);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put__CustomCompositor)
         /* [id][restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put__CustomCompositor )( 
@@ -20232,13 +20232,13 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MixerBitmap )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPictureDisp **MixerPictureDisp);
+            _Out_  IPictureDisp **MixerPictureDisp);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get__MixerBitmap)
         /* [id][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MixerBitmap )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVMRMixerBitmap **MixerPicture);
+            _Out_  IVMRMixerBitmap **MixerPicture);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_MixerBitmap)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MixerBitmap )( 
@@ -20256,7 +20256,7 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MixerBitmapPositionRect )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **rDest);
+            _Out_  IMSVidRect **rDest);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_MixerBitmapPositionRect)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MixerBitmapPositionRect )( 
@@ -20268,7 +20268,7 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MixerBitmapOpacity )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *opacity);
+            _Out_  int *opacity);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_MixerBitmapOpacity)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MixerBitmapOpacity )( 
@@ -20290,7 +20290,7 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SourceSize )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  SourceSizeList *CurrentSize);
+            _Out_  SourceSizeList *CurrentSize);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_SourceSize)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SourceSize )( 
@@ -20302,7 +20302,7 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OverScan )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *plPercent);
+            _Out_  long *plPercent);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_OverScan)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OverScan )( 
@@ -20314,25 +20314,25 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AvailableSourceRect )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **pRect);
+            _Out_  IMSVidRect **pRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_MaxVidRect)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxVidRect )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **ppVidRect);
+            _Out_  IMSVidRect **ppVidRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_MinVidRect)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinVidRect )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **ppVidRect);
+            _Out_  IMSVidRect **ppVidRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_ClippedSourceRect)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClippedSourceRect )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidRect **pRect);
+            _Out_  IMSVidRect **pRect);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_ClippedSourceRect)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ClippedSourceRect )( 
@@ -20344,7 +20344,7 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UsingOverlay )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *UseOverlayVal);
+            _Out_  VARIANT_BOOL *UseOverlayVal);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_UsingOverlay)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UsingOverlay )( 
@@ -20356,19 +20356,19 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Capture )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IPictureDisp **currentImage);
+            _Out_  IPictureDisp **currentImage);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_FramesPerSecond)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FramesPerSecond )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pVal);
+            _Out_  long *pVal);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, get_DecimateInput)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DecimateInput )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pDeci);
+            _Out_  VARIANT_BOOL *pDeci);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRenderer, put_DecimateInput)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DecimateInput )( 
@@ -20380,7 +20380,7 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Presenter )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMFVideoPresenter **ppAllocPresent);
+            _Out_  IMFVideoPresenter **ppAllocPresent);
         
         DECLSPEC_XFGVIRT(IMSVidEVR, put_Presenter)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Presenter )( 
@@ -20398,7 +20398,7 @@ EXTERN_C const IID IID_IMSVidEVR;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SuppressEffects )( 
             __RPC__in IMSVidEVR * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *bSuppress);
+            _Out_  VARIANT_BOOL *bSuppress);
         
         END_INTERFACE
     } IMSVidEVRVtbl;
@@ -20764,7 +20764,7 @@ EXTERN_C const IID IID_IMSVidAudioRenderer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Volume( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lVol) = 0;
+            _Out_  long *lVol) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Balance( 
             /* [annotation][in] */ 
@@ -20772,7 +20772,7 @@ EXTERN_C const IID IID_IMSVidAudioRenderer;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Balance( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lBal) = 0;
+            _Out_  long *lBal) = 0;
         
     };
     
@@ -20852,13 +20852,13 @@ EXTERN_C const IID IID_IMSVidAudioRenderer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IMSVidAudioRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Status)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMSVidAudioRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, put_Power)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Power )( 
@@ -20870,31 +20870,31 @@ EXTERN_C const IID IID_IMSVidAudioRenderer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Power )( 
             __RPC__in IMSVidAudioRenderer * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *Power);
+            _Out_  VARIANT_BOOL *Power);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_Category)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMSVidAudioRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Guid);
+            _Out_  BSTR *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get_ClassID)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassID )( 
             __RPC__in IMSVidAudioRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Clsid);
+            _Out_  BSTR *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__Category)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__Category )( 
             __RPC__in IMSVidAudioRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Guid);
+            _Out_  GUID *Guid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, get__ClassID)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__ClassID )( 
             __RPC__in IMSVidAudioRenderer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *Clsid);
+            _Out_  GUID *Clsid);
         
         DECLSPEC_XFGVIRT(IMSVidDevice, IsEqualDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsEqualDevice )( 
@@ -20902,7 +20902,7 @@ EXTERN_C const IID IID_IMSVidAudioRenderer;
             /* [annotation][in] */ 
             _In_  IMSVidDevice *Device,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *IsEqual);
+            _Out_  VARIANT_BOOL *IsEqual);
         
         DECLSPEC_XFGVIRT(IMSVidAudioRenderer, put_Volume)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Volume )( 
@@ -20914,7 +20914,7 @@ EXTERN_C const IID IID_IMSVidAudioRenderer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Volume )( 
             __RPC__in IMSVidAudioRenderer * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lVol);
+            _Out_  long *lVol);
         
         DECLSPEC_XFGVIRT(IMSVidAudioRenderer, put_Balance)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Balance )( 
@@ -20926,7 +20926,7 @@ EXTERN_C const IID IID_IMSVidAudioRenderer;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Balance )( 
             __RPC__in IMSVidAudioRenderer * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lBal);
+            _Out_  long *lBal);
         
         END_INTERFACE
     } IMSVidAudioRendererVtbl;
@@ -21408,17 +21408,17 @@ EXTERN_C const IID IID_IMSVidInputDevices;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount) = 0;
+            _Out_  long *lCount) = 0;
         
         virtual /* [restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pD) = 0;
+            _Out_  IEnumVARIANT **pD) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidInputDevice **pDB) = 0;
+            _Out_  IMSVidInputDevice **pDB) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -21506,13 +21506,13 @@ EXTERN_C const IID IID_IMSVidInputDevices;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IMSVidInputDevices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount);
+            _Out_  long *lCount);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevices, get__NewEnum)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IMSVidInputDevices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pD);
+            _Out_  IEnumVARIANT **pD);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevices, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -21520,7 +21520,7 @@ EXTERN_C const IID IID_IMSVidInputDevices;
             /* [annotation][in] */ 
             _In_  VARIANT v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidInputDevice **pDB);
+            _Out_  IMSVidInputDevice **pDB);
         
         DECLSPEC_XFGVIRT(IMSVidInputDevices, Add)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -21613,17 +21613,17 @@ EXTERN_C const IID IID_IMSVidOutputDevices;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount) = 0;
+            _Out_  long *lCount) = 0;
         
         virtual /* [restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pD) = 0;
+            _Out_  IEnumVARIANT **pD) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidOutputDevice **pDB) = 0;
+            _Out_  IMSVidOutputDevice **pDB) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -21711,13 +21711,13 @@ EXTERN_C const IID IID_IMSVidOutputDevices;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IMSVidOutputDevices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount);
+            _Out_  long *lCount);
         
         DECLSPEC_XFGVIRT(IMSVidOutputDevices, get__NewEnum)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IMSVidOutputDevices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pD);
+            _Out_  IEnumVARIANT **pD);
         
         DECLSPEC_XFGVIRT(IMSVidOutputDevices, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -21725,7 +21725,7 @@ EXTERN_C const IID IID_IMSVidOutputDevices;
             /* [annotation][in] */ 
             _In_  VARIANT v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidOutputDevice **pDB);
+            _Out_  IMSVidOutputDevice **pDB);
         
         DECLSPEC_XFGVIRT(IMSVidOutputDevices, Add)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -21818,17 +21818,17 @@ EXTERN_C const IID IID_IMSVidVideoRendererDevices;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount) = 0;
+            _Out_  long *lCount) = 0;
         
         virtual /* [restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pD) = 0;
+            _Out_  IEnumVARIANT **pD) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidVideoRenderer **pDB) = 0;
+            _Out_  IMSVidVideoRenderer **pDB) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -21916,13 +21916,13 @@ EXTERN_C const IID IID_IMSVidVideoRendererDevices;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IMSVidVideoRendererDevices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount);
+            _Out_  long *lCount);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRendererDevices, get__NewEnum)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IMSVidVideoRendererDevices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pD);
+            _Out_  IEnumVARIANT **pD);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRendererDevices, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -21930,7 +21930,7 @@ EXTERN_C const IID IID_IMSVidVideoRendererDevices;
             /* [annotation][in] */ 
             _In_  VARIANT v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidVideoRenderer **pDB);
+            _Out_  IMSVidVideoRenderer **pDB);
         
         DECLSPEC_XFGVIRT(IMSVidVideoRendererDevices, Add)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -22023,17 +22023,17 @@ EXTERN_C const IID IID_IMSVidAudioRendererDevices;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount) = 0;
+            _Out_  long *lCount) = 0;
         
         virtual /* [restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pD) = 0;
+            _Out_  IEnumVARIANT **pD) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidAudioRenderer **pDB) = 0;
+            _Out_  IMSVidAudioRenderer **pDB) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -22121,13 +22121,13 @@ EXTERN_C const IID IID_IMSVidAudioRendererDevices;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IMSVidAudioRendererDevices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount);
+            _Out_  long *lCount);
         
         DECLSPEC_XFGVIRT(IMSVidAudioRendererDevices, get__NewEnum)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IMSVidAudioRendererDevices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pD);
+            _Out_  IEnumVARIANT **pD);
         
         DECLSPEC_XFGVIRT(IMSVidAudioRendererDevices, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -22135,7 +22135,7 @@ EXTERN_C const IID IID_IMSVidAudioRendererDevices;
             /* [annotation][in] */ 
             _In_  VARIANT v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidAudioRenderer **pDB);
+            _Out_  IMSVidAudioRenderer **pDB);
         
         DECLSPEC_XFGVIRT(IMSVidAudioRendererDevices, Add)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -22228,17 +22228,17 @@ EXTERN_C const IID IID_IMSVidFeatures;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount) = 0;
+            _Out_  long *lCount) = 0;
         
         virtual /* [restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pD) = 0;
+            _Out_  IEnumVARIANT **pD) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidFeature **pDB) = 0;
+            _Out_  IMSVidFeature **pDB) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -22326,13 +22326,13 @@ EXTERN_C const IID IID_IMSVidFeatures;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IMSVidFeatures * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lCount);
+            _Out_  long *lCount);
         
         DECLSPEC_XFGVIRT(IMSVidFeatures, get__NewEnum)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IMSVidFeatures * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **pD);
+            _Out_  IEnumVARIANT **pD);
         
         DECLSPEC_XFGVIRT(IMSVidFeatures, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -22340,7 +22340,7 @@ EXTERN_C const IID IID_IMSVidFeatures;
             /* [annotation][in] */ 
             _In_  VARIANT v,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidFeature **pDB);
+            _Out_  IMSVidFeature **pDB);
         
         DECLSPEC_XFGVIRT(IMSVidFeatures, Add)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 

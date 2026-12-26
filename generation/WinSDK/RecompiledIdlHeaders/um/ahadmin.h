@@ -709,19 +709,19 @@ EXTERN_C const IID IID_IAppHostMappingExtension;
             /* [annotation][in] */ 
             _In_  DWORD dwSiteId,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  BSTR *pbstrSiteName) = 0;
+            _Out_  BSTR *pbstrSiteName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSiteIdFromSiteName( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrSiteName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwSiteId) = 0;
+            _Out_  DWORD *pdwSiteId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSiteElementFromSiteId( 
             /* [annotation][in] */ 
             _In_  DWORD dwSiteId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppSiteElement) = 0;
+            _Out_  IAppHostElement **ppSiteElement) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MapPath( 
             /* [annotation][string][in] */ 
@@ -766,7 +766,7 @@ EXTERN_C const IID IID_IAppHostMappingExtension;
             /* [annotation][in] */ 
             _In_  DWORD dwSiteId,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  BSTR *pbstrSiteName);
+            _Out_  BSTR *pbstrSiteName);
         
         DECLSPEC_XFGVIRT(IAppHostMappingExtension, GetSiteIdFromSiteName)
         HRESULT ( STDMETHODCALLTYPE *GetSiteIdFromSiteName )( 
@@ -774,7 +774,7 @@ EXTERN_C const IID IID_IAppHostMappingExtension;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrSiteName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwSiteId);
+            _Out_  DWORD *pdwSiteId);
         
         DECLSPEC_XFGVIRT(IAppHostMappingExtension, GetSiteElementFromSiteId)
         HRESULT ( STDMETHODCALLTYPE *GetSiteElementFromSiteId )( 
@@ -782,7 +782,7 @@ EXTERN_C const IID IID_IAppHostMappingExtension;
             /* [annotation][in] */ 
             _In_  DWORD dwSiteId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppSiteElement);
+            _Out_  IAppHostElement **ppSiteElement);
         
         DECLSPEC_XFGVIRT(IAppHostMappingExtension, MapPath)
         HRESULT ( STDMETHODCALLTYPE *MapPath )( 
@@ -861,13 +861,13 @@ EXTERN_C const IID IID_IAppHostChildElementCollection;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount) = 0;
+            _Out_  DWORD *pcCount) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppElement) = 0;
+            _Out_  IAppHostElement **ppElement) = 0;
         
     };
     
@@ -898,7 +898,7 @@ EXTERN_C const IID IID_IAppHostChildElementCollection;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IAppHostChildElementCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount);
+            _Out_  DWORD *pcCount);
         
         DECLSPEC_XFGVIRT(IAppHostChildElementCollection, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -906,7 +906,7 @@ EXTERN_C const IID IID_IAppHostChildElementCollection;
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppElement);
+            _Out_  IAppHostElement **ppElement);
         
         END_INTERFACE
     } IAppHostChildElementCollectionVtbl;
@@ -965,13 +965,13 @@ EXTERN_C const IID IID_IAppHostPropertyCollection;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount) = 0;
+            _Out_  DWORD *pcCount) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostProperty **ppProperty) = 0;
+            _Out_  IAppHostProperty **ppProperty) = 0;
         
     };
     
@@ -1002,7 +1002,7 @@ EXTERN_C const IID IID_IAppHostPropertyCollection;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IAppHostPropertyCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount);
+            _Out_  DWORD *pcCount);
         
         DECLSPEC_XFGVIRT(IAppHostPropertyCollection, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -1010,7 +1010,7 @@ EXTERN_C const IID IID_IAppHostPropertyCollection;
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostProperty **ppProperty);
+            _Out_  IAppHostProperty **ppProperty);
         
         END_INTERFACE
     } IAppHostPropertyCollectionVtbl;
@@ -1069,19 +1069,19 @@ EXTERN_C const IID IID_IAppHostConfigLocationCollection;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount) = 0;
+            _Out_  DWORD *pcCount) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConfigLocation **ppLocation) = 0;
+            _Out_  IAppHostConfigLocation **ppLocation) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AddLocation( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrLocationPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConfigLocation **ppNewLocation) = 0;
+            _Out_  IAppHostConfigLocation **ppNewLocation) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DeleteLocation( 
             /* [annotation][in] */ 
@@ -1122,7 +1122,7 @@ EXTERN_C const IID IID_IAppHostConfigLocationCollection;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IAppHostConfigLocationCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount);
+            _Out_  DWORD *pcCount);
         
         DECLSPEC_XFGVIRT(IAppHostConfigLocationCollection, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -1130,7 +1130,7 @@ EXTERN_C const IID IID_IAppHostConfigLocationCollection;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConfigLocation **ppLocation);
+            _Out_  IAppHostConfigLocation **ppLocation);
         
         DECLSPEC_XFGVIRT(IAppHostConfigLocationCollection, AddLocation)
         HRESULT ( STDMETHODCALLTYPE *AddLocation )( 
@@ -1138,7 +1138,7 @@ EXTERN_C const IID IID_IAppHostConfigLocationCollection;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrLocationPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConfigLocation **ppNewLocation);
+            _Out_  IAppHostConfigLocation **ppNewLocation);
         
         DECLSPEC_XFGVIRT(IAppHostConfigLocationCollection, DeleteLocation)
         HRESULT ( STDMETHODCALLTYPE *DeleteLocation )( 
@@ -1220,13 +1220,13 @@ EXTERN_C const IID IID_IAppHostMethodCollection;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount) = 0;
+            _Out_  DWORD *pcCount) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostMethod **ppMethod) = 0;
+            _Out_  IAppHostMethod **ppMethod) = 0;
         
     };
     
@@ -1257,7 +1257,7 @@ EXTERN_C const IID IID_IAppHostMethodCollection;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IAppHostMethodCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount);
+            _Out_  DWORD *pcCount);
         
         DECLSPEC_XFGVIRT(IAppHostMethodCollection, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -1265,7 +1265,7 @@ EXTERN_C const IID IID_IAppHostMethodCollection;
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostMethod **ppMethod);
+            _Out_  IAppHostMethod **ppMethod);
         
         END_INTERFACE
     } IAppHostMethodCollectionVtbl;
@@ -1324,13 +1324,13 @@ EXTERN_C const IID IID_IAppHostElementSchemaCollection;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount) = 0;
+            _Out_  DWORD *pcCount) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppElementSchema) = 0;
+            _Out_  IAppHostElementSchema **ppElementSchema) = 0;
         
     };
     
@@ -1361,7 +1361,7 @@ EXTERN_C const IID IID_IAppHostElementSchemaCollection;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IAppHostElementSchemaCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount);
+            _Out_  DWORD *pcCount);
         
         DECLSPEC_XFGVIRT(IAppHostElementSchemaCollection, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -1369,7 +1369,7 @@ EXTERN_C const IID IID_IAppHostElementSchemaCollection;
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppElementSchema);
+            _Out_  IAppHostElementSchema **ppElementSchema);
         
         END_INTERFACE
     } IAppHostElementSchemaCollectionVtbl;
@@ -1428,13 +1428,13 @@ EXTERN_C const IID IID_IAppHostPropertySchemaCollection;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount) = 0;
+            _Out_  DWORD *pcCount) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostPropertySchema **ppPropertySchema) = 0;
+            _Out_  IAppHostPropertySchema **ppPropertySchema) = 0;
         
     };
     
@@ -1465,7 +1465,7 @@ EXTERN_C const IID IID_IAppHostPropertySchemaCollection;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IAppHostPropertySchemaCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount);
+            _Out_  DWORD *pcCount);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchemaCollection, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -1473,7 +1473,7 @@ EXTERN_C const IID IID_IAppHostPropertySchemaCollection;
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostPropertySchema **ppPropertySchema);
+            _Out_  IAppHostPropertySchema **ppPropertySchema);
         
         END_INTERFACE
     } IAppHostPropertySchemaCollectionVtbl;
@@ -1532,13 +1532,13 @@ EXTERN_C const IID IID_IAppHostConstantValueCollection;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount) = 0;
+            _Out_  DWORD *pcCount) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConstantValue **ppConstantValue) = 0;
+            _Out_  IAppHostConstantValue **ppConstantValue) = 0;
         
     };
     
@@ -1569,7 +1569,7 @@ EXTERN_C const IID IID_IAppHostConstantValueCollection;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IAppHostConstantValueCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount);
+            _Out_  DWORD *pcCount);
         
         DECLSPEC_XFGVIRT(IAppHostConstantValueCollection, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -1577,7 +1577,7 @@ EXTERN_C const IID IID_IAppHostConstantValueCollection;
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConstantValue **ppConstantValue);
+            _Out_  IAppHostConstantValue **ppConstantValue);
         
         END_INTERFACE
     } IAppHostConstantValueCollectionVtbl;
@@ -1636,11 +1636,11 @@ EXTERN_C const IID IID_IAppHostConstantValue;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwValue) = 0;
+            _Out_  DWORD *pdwValue) = 0;
         
     };
     
@@ -1671,13 +1671,13 @@ EXTERN_C const IID IID_IAppHostConstantValue;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IAppHostConstantValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IAppHostConstantValue, get_Value)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             __RPC__in IAppHostConstantValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwValue);
+            _Out_  DWORD *pdwValue);
         
         END_INTERFACE
     } IAppHostConstantValueVtbl;
@@ -1736,65 +1736,65 @@ EXTERN_C const IID IID_IAppHostPropertySchema;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrType) = 0;
+            _Out_  BSTR *pbstrType) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DefaultValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pDefaultValue) = 0;
+            _Out_  VARIANT *pDefaultValue) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsRequired( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsRequired) = 0;
+            _Out_  VARIANT_BOOL *pfIsRequired) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsUniqueKey( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsUniqueKey) = 0;
+            _Out_  VARIANT_BOOL *pfIsUniqueKey) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsCombinedKey( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsCombinedKey) = 0;
+            _Out_  VARIANT_BOOL *pfIsCombinedKey) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsExpanded( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsExpanded) = 0;
+            _Out_  VARIANT_BOOL *pfIsExpanded) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ValidationType( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValidationType) = 0;
+            _Out_  BSTR *pbstrValidationType) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ValidationParameter( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValidationParameter) = 0;
+            _Out_  BSTR *pbstrValidationParameter) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMetadata( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue) = 0;
+            _Out_  VARIANT *pValue) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsCaseSensitive( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsCaseSensitive) = 0;
+            _Out_  VARIANT_BOOL *pfIsCaseSensitive) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_PossibleValues( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConstantValueCollection **ppValues) = 0;
+            _Out_  IAppHostConstantValueCollection **ppValues) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DoesAllowInfinite( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfAllowInfinite) = 0;
+            _Out_  VARIANT_BOOL *pfAllowInfinite) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsEncrypted( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsEncrypted) = 0;
+            _Out_  VARIANT_BOOL *pfIsEncrypted) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_TimeSpanFormat( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrTimeSpanFormat) = 0;
+            _Out_  BSTR *pbstrTimeSpanFormat) = 0;
         
     };
     
@@ -1825,55 +1825,55 @@ EXTERN_C const IID IID_IAppHostPropertySchema;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, get_Type)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrType);
+            _Out_  BSTR *pbstrType);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, get_DefaultValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultValue )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pDefaultValue);
+            _Out_  VARIANT *pDefaultValue);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, get_IsRequired)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsRequired )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsRequired);
+            _Out_  VARIANT_BOOL *pfIsRequired);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, get_IsUniqueKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsUniqueKey )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsUniqueKey);
+            _Out_  VARIANT_BOOL *pfIsUniqueKey);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, get_IsCombinedKey)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsCombinedKey )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsCombinedKey);
+            _Out_  VARIANT_BOOL *pfIsCombinedKey);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, get_IsExpanded)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsExpanded )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsExpanded);
+            _Out_  VARIANT_BOOL *pfIsExpanded);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, get_ValidationType)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ValidationType )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValidationType);
+            _Out_  BSTR *pbstrValidationType);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, get_ValidationParameter)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ValidationParameter )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValidationParameter);
+            _Out_  BSTR *pbstrValidationParameter);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, GetMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetMetadata )( 
@@ -1881,37 +1881,37 @@ EXTERN_C const IID IID_IAppHostPropertySchema;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, get_IsCaseSensitive)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsCaseSensitive )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsCaseSensitive);
+            _Out_  VARIANT_BOOL *pfIsCaseSensitive);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, get_PossibleValues)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PossibleValues )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConstantValueCollection **ppValues);
+            _Out_  IAppHostConstantValueCollection **ppValues);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, get_DoesAllowInfinite)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DoesAllowInfinite )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfAllowInfinite);
+            _Out_  VARIANT_BOOL *pfAllowInfinite);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, get_IsEncrypted)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsEncrypted )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsEncrypted);
+            _Out_  VARIANT_BOOL *pfIsEncrypted);
         
         DECLSPEC_XFGVIRT(IAppHostPropertySchema, get_TimeSpanFormat)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_TimeSpanFormat )( 
             __RPC__in IAppHostPropertySchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrTimeSpanFormat);
+            _Out_  BSTR *pbstrTimeSpanFormat);
         
         END_INTERFACE
     } IAppHostPropertySchemaVtbl;
@@ -2009,35 +2009,35 @@ EXTERN_C const IID IID_IAppHostCollectionSchema;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AddElementNames( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrElementName) = 0;
+            _Out_  BSTR *pbstrElementName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAddElementSchema( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrElementName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppSchema) = 0;
+            _Out_  IAppHostElementSchema **ppSchema) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_RemoveElementSchema( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppSchema) = 0;
+            _Out_  IAppHostElementSchema **ppSchema) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ClearElementSchema( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppSchema) = 0;
+            _Out_  IAppHostElementSchema **ppSchema) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsMergeAppend( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsMergeAppend) = 0;
+            _Out_  VARIANT_BOOL *pfIsMergeAppend) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMetadata( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue) = 0;
+            _Out_  VARIANT *pValue) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DoesAllowDuplicates( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfAllowDuplicates) = 0;
+            _Out_  VARIANT_BOOL *pfAllowDuplicates) = 0;
         
     };
     
@@ -2068,7 +2068,7 @@ EXTERN_C const IID IID_IAppHostCollectionSchema;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AddElementNames )( 
             __RPC__in IAppHostCollectionSchema * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrElementName);
+            _Out_  BSTR *pbstrElementName);
         
         DECLSPEC_XFGVIRT(IAppHostCollectionSchema, GetAddElementSchema)
         HRESULT ( STDMETHODCALLTYPE *GetAddElementSchema )( 
@@ -2076,25 +2076,25 @@ EXTERN_C const IID IID_IAppHostCollectionSchema;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrElementName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppSchema);
+            _Out_  IAppHostElementSchema **ppSchema);
         
         DECLSPEC_XFGVIRT(IAppHostCollectionSchema, get_RemoveElementSchema)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RemoveElementSchema )( 
             __RPC__in IAppHostCollectionSchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppSchema);
+            _Out_  IAppHostElementSchema **ppSchema);
         
         DECLSPEC_XFGVIRT(IAppHostCollectionSchema, get_ClearElementSchema)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClearElementSchema )( 
             __RPC__in IAppHostCollectionSchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppSchema);
+            _Out_  IAppHostElementSchema **ppSchema);
         
         DECLSPEC_XFGVIRT(IAppHostCollectionSchema, get_IsMergeAppend)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsMergeAppend )( 
             __RPC__in IAppHostCollectionSchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsMergeAppend);
+            _Out_  VARIANT_BOOL *pfIsMergeAppend);
         
         DECLSPEC_XFGVIRT(IAppHostCollectionSchema, GetMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetMetadata )( 
@@ -2102,13 +2102,13 @@ EXTERN_C const IID IID_IAppHostCollectionSchema;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IAppHostCollectionSchema, get_DoesAllowDuplicates)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DoesAllowDuplicates )( 
             __RPC__in IAppHostCollectionSchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfAllowDuplicates);
+            _Out_  VARIANT_BOOL *pfAllowDuplicates);
         
         END_INTERFACE
     } IAppHostCollectionSchemaVtbl;
@@ -2182,33 +2182,33 @@ EXTERN_C const IID IID_IAppHostElementSchema;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DoesAllowUnschematizedProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfAllowUnschematized) = 0;
+            _Out_  VARIANT_BOOL *pfAllowUnschematized) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMetadata( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue) = 0;
+            _Out_  VARIANT *pValue) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CollectionSchema( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostCollectionSchema **ppCollectionSchema) = 0;
+            _Out_  IAppHostCollectionSchema **ppCollectionSchema) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ChildElementSchemas( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchemaCollection **ppChildSchemas) = 0;
+            _Out_  IAppHostElementSchemaCollection **ppChildSchemas) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_PropertySchemas( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostPropertySchemaCollection **ppPropertySchemas) = 0;
+            _Out_  IAppHostPropertySchemaCollection **ppPropertySchemas) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsCollectionDefault( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsCollectionDefault) = 0;
+            _Out_  VARIANT_BOOL *pfIsCollectionDefault) = 0;
         
     };
     
@@ -2239,13 +2239,13 @@ EXTERN_C const IID IID_IAppHostElementSchema;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IAppHostElementSchema * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IAppHostElementSchema, get_DoesAllowUnschematizedProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DoesAllowUnschematizedProperties )( 
             __RPC__in IAppHostElementSchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfAllowUnschematized);
+            _Out_  VARIANT_BOOL *pfAllowUnschematized);
         
         DECLSPEC_XFGVIRT(IAppHostElementSchema, GetMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetMetadata )( 
@@ -2253,31 +2253,31 @@ EXTERN_C const IID IID_IAppHostElementSchema;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IAppHostElementSchema, get_CollectionSchema)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CollectionSchema )( 
             __RPC__in IAppHostElementSchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostCollectionSchema **ppCollectionSchema);
+            _Out_  IAppHostCollectionSchema **ppCollectionSchema);
         
         DECLSPEC_XFGVIRT(IAppHostElementSchema, get_ChildElementSchemas)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ChildElementSchemas )( 
             __RPC__in IAppHostElementSchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchemaCollection **ppChildSchemas);
+            _Out_  IAppHostElementSchemaCollection **ppChildSchemas);
         
         DECLSPEC_XFGVIRT(IAppHostElementSchema, get_PropertySchemas)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PropertySchemas )( 
             __RPC__in IAppHostElementSchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostPropertySchemaCollection **ppPropertySchemas);
+            _Out_  IAppHostPropertySchemaCollection **ppPropertySchemas);
         
         DECLSPEC_XFGVIRT(IAppHostElementSchema, get_IsCollectionDefault)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsCollectionDefault )( 
             __RPC__in IAppHostElementSchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfIsCollectionDefault);
+            _Out_  VARIANT_BOOL *pfIsCollectionDefault);
         
         END_INTERFACE
     } IAppHostElementSchemaVtbl;
@@ -2351,21 +2351,21 @@ EXTERN_C const IID IID_IAppHostMethodSchema;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_InputSchema( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppInputSchema) = 0;
+            _Out_  IAppHostElementSchema **ppInputSchema) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_OutputSchema( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppOutputSchema) = 0;
+            _Out_  IAppHostElementSchema **ppOutputSchema) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMetadata( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue) = 0;
+            _Out_  VARIANT *pValue) = 0;
         
     };
     
@@ -2396,19 +2396,19 @@ EXTERN_C const IID IID_IAppHostMethodSchema;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IAppHostMethodSchema * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IAppHostMethodSchema, get_InputSchema)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_InputSchema )( 
             __RPC__in IAppHostMethodSchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppInputSchema);
+            _Out_  IAppHostElementSchema **ppInputSchema);
         
         DECLSPEC_XFGVIRT(IAppHostMethodSchema, get_OutputSchema)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_OutputSchema )( 
             __RPC__in IAppHostMethodSchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppOutputSchema);
+            _Out_  IAppHostElementSchema **ppOutputSchema);
         
         DECLSPEC_XFGVIRT(IAppHostMethodSchema, GetMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetMetadata )( 
@@ -2416,7 +2416,7 @@ EXTERN_C const IID IID_IAppHostMethodSchema;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         END_INTERFACE
     } IAppHostMethodSchemaVtbl;
@@ -2481,11 +2481,11 @@ EXTERN_C const IID IID_IAppHostMethodInstance;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Input( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppInputElement) = 0;
+            _Out_  IAppHostElement **ppInputElement) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Output( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppOutputElement) = 0;
+            _Out_  IAppHostElement **ppOutputElement) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Execute( void) = 0;
         
@@ -2493,7 +2493,7 @@ EXTERN_C const IID IID_IAppHostMethodInstance;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue) = 0;
+            _Out_  VARIANT *pValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetMetadata( 
             /* [annotation][string][in] */ 
@@ -2530,13 +2530,13 @@ EXTERN_C const IID IID_IAppHostMethodInstance;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Input )( 
             __RPC__in IAppHostMethodInstance * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppInputElement);
+            _Out_  IAppHostElement **ppInputElement);
         
         DECLSPEC_XFGVIRT(IAppHostMethodInstance, get_Output)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Output )( 
             __RPC__in IAppHostMethodInstance * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppOutputElement);
+            _Out_  IAppHostElement **ppOutputElement);
         
         DECLSPEC_XFGVIRT(IAppHostMethodInstance, Execute)
         HRESULT ( STDMETHODCALLTYPE *Execute )( 
@@ -2548,7 +2548,7 @@ EXTERN_C const IID IID_IAppHostMethodInstance;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IAppHostMethodInstance, SetMetadata)
         HRESULT ( STDMETHODCALLTYPE *SetMetadata )( 
@@ -2624,15 +2624,15 @@ EXTERN_C const IID IID_IAppHostMethod;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Schema( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostMethodSchema **ppMethodSchema) = 0;
+            _Out_  IAppHostMethodSchema **ppMethodSchema) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateInstance( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostMethodInstance **ppMethodInstance) = 0;
+            _Out_  IAppHostMethodInstance **ppMethodInstance) = 0;
         
     };
     
@@ -2663,19 +2663,19 @@ EXTERN_C const IID IID_IAppHostMethod;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IAppHostMethod * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IAppHostMethod, get_Schema)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Schema )( 
             __RPC__in IAppHostMethod * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostMethodSchema **ppMethodSchema);
+            _Out_  IAppHostMethodSchema **ppMethodSchema);
         
         DECLSPEC_XFGVIRT(IAppHostMethod, CreateInstance)
         HRESULT ( STDMETHODCALLTYPE *CreateInstance )( 
             __RPC__in IAppHostMethod * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostMethodInstance **ppMethodInstance);
+            _Out_  IAppHostMethodInstance **ppMethodInstance);
         
         END_INTERFACE
     } IAppHostMethodVtbl;
@@ -2737,31 +2737,31 @@ EXTERN_C const IID IID_IAppHostConfigException;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_LineNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pcLineNumber) = 0;
+            _Out_  ULONG *pcLineNumber) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_FileName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFileName) = 0;
+            _Out_  BSTR *pbstrFileName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ConfigPath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrConfigPath) = 0;
+            _Out_  BSTR *pbstrConfigPath) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ErrorLine( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrErrorLine) = 0;
+            _Out_  BSTR *pbstrErrorLine) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_PreErrorLine( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPreErrorLine) = 0;
+            _Out_  BSTR *pbstrPreErrorLine) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_PostErrorLine( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPostErrorLine) = 0;
+            _Out_  BSTR *pbstrPostErrorLine) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ErrorString( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrErrorString) = 0;
+            _Out_  BSTR *pbstrErrorString) = 0;
         
     };
     
@@ -2792,43 +2792,43 @@ EXTERN_C const IID IID_IAppHostConfigException;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_LineNumber )( 
             __RPC__in IAppHostConfigException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pcLineNumber);
+            _Out_  ULONG *pcLineNumber);
         
         DECLSPEC_XFGVIRT(IAppHostConfigException, get_FileName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileName )( 
             __RPC__in IAppHostConfigException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFileName);
+            _Out_  BSTR *pbstrFileName);
         
         DECLSPEC_XFGVIRT(IAppHostConfigException, get_ConfigPath)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConfigPath )( 
             __RPC__in IAppHostConfigException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrConfigPath);
+            _Out_  BSTR *pbstrConfigPath);
         
         DECLSPEC_XFGVIRT(IAppHostConfigException, get_ErrorLine)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ErrorLine )( 
             __RPC__in IAppHostConfigException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrErrorLine);
+            _Out_  BSTR *pbstrErrorLine);
         
         DECLSPEC_XFGVIRT(IAppHostConfigException, get_PreErrorLine)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreErrorLine )( 
             __RPC__in IAppHostConfigException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPreErrorLine);
+            _Out_  BSTR *pbstrPreErrorLine);
         
         DECLSPEC_XFGVIRT(IAppHostConfigException, get_PostErrorLine)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PostErrorLine )( 
             __RPC__in IAppHostConfigException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPostErrorLine);
+            _Out_  BSTR *pbstrPostErrorLine);
         
         DECLSPEC_XFGVIRT(IAppHostConfigException, get_ErrorString)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ErrorString )( 
             __RPC__in IAppHostConfigException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrErrorString);
+            _Out_  BSTR *pbstrErrorString);
         
         END_INTERFACE
     } IAppHostConfigExceptionVtbl;
@@ -2902,15 +2902,15 @@ EXTERN_C const IID IID_IAppHostPropertyException;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_InvalidValue( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrValue) = 0;
+            _Out_  BSTR *pbstrValue) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ValidationFailureReason( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrValidationReason) = 0;
+            _Out_  BSTR *pbstrValidationReason) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ValidationFailureParameters( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pParameterArray) = 0;
+            _Out_  SAFEARRAY * *pParameterArray) = 0;
         
     };
     
@@ -2941,61 +2941,61 @@ EXTERN_C const IID IID_IAppHostPropertyException;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_LineNumber )( 
             __RPC__in IAppHostPropertyException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pcLineNumber);
+            _Out_  ULONG *pcLineNumber);
         
         DECLSPEC_XFGVIRT(IAppHostConfigException, get_FileName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileName )( 
             __RPC__in IAppHostPropertyException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFileName);
+            _Out_  BSTR *pbstrFileName);
         
         DECLSPEC_XFGVIRT(IAppHostConfigException, get_ConfigPath)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConfigPath )( 
             __RPC__in IAppHostPropertyException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrConfigPath);
+            _Out_  BSTR *pbstrConfigPath);
         
         DECLSPEC_XFGVIRT(IAppHostConfigException, get_ErrorLine)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ErrorLine )( 
             __RPC__in IAppHostPropertyException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrErrorLine);
+            _Out_  BSTR *pbstrErrorLine);
         
         DECLSPEC_XFGVIRT(IAppHostConfigException, get_PreErrorLine)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreErrorLine )( 
             __RPC__in IAppHostPropertyException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPreErrorLine);
+            _Out_  BSTR *pbstrPreErrorLine);
         
         DECLSPEC_XFGVIRT(IAppHostConfigException, get_PostErrorLine)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_PostErrorLine )( 
             __RPC__in IAppHostPropertyException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrPostErrorLine);
+            _Out_  BSTR *pbstrPostErrorLine);
         
         DECLSPEC_XFGVIRT(IAppHostConfigException, get_ErrorString)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ErrorString )( 
             __RPC__in IAppHostPropertyException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrErrorString);
+            _Out_  BSTR *pbstrErrorString);
         
         DECLSPEC_XFGVIRT(IAppHostPropertyException, get_InvalidValue)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_InvalidValue )( 
             __RPC__in IAppHostPropertyException * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrValue);
+            _Out_  BSTR *pbstrValue);
         
         DECLSPEC_XFGVIRT(IAppHostPropertyException, get_ValidationFailureReason)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ValidationFailureReason )( 
             __RPC__in IAppHostPropertyException * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrValidationReason);
+            _Out_  BSTR *pbstrValidationReason);
         
         DECLSPEC_XFGVIRT(IAppHostPropertyException, get_ValidationFailureParameters)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ValidationFailureParameters )( 
             __RPC__in IAppHostPropertyException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pParameterArray);
+            _Out_  SAFEARRAY * *pParameterArray);
         
         END_INTERFACE
     } IAppHostPropertyExceptionVtbl;
@@ -3079,13 +3079,13 @@ EXTERN_C const IID IID_IAppHostElementCollection;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcElementCount) = 0;
+            _Out_  DWORD *pcElementCount) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppElement) = 0;
+            _Out_  IAppHostElement **ppElement) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AddElement( 
             /* [annotation][in] */ 
@@ -3103,11 +3103,11 @@ EXTERN_C const IID IID_IAppHostElementCollection;
             /* [annotation][defaultvalue][string][in] */ 
             _In_  BSTR bstrElementName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppElement) = 0;
+            _Out_  IAppHostElement **ppElement) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Schema( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostCollectionSchema **ppSchema) = 0;
+            _Out_  IAppHostCollectionSchema **ppSchema) = 0;
         
     };
     
@@ -3138,7 +3138,7 @@ EXTERN_C const IID IID_IAppHostElementCollection;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IAppHostElementCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcElementCount);
+            _Out_  DWORD *pcElementCount);
         
         DECLSPEC_XFGVIRT(IAppHostElementCollection, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -3146,7 +3146,7 @@ EXTERN_C const IID IID_IAppHostElementCollection;
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppElement);
+            _Out_  IAppHostElement **ppElement);
         
         DECLSPEC_XFGVIRT(IAppHostElementCollection, AddElement)
         HRESULT ( STDMETHODCALLTYPE *AddElement )( 
@@ -3172,13 +3172,13 @@ EXTERN_C const IID IID_IAppHostElementCollection;
             /* [annotation][defaultvalue][string][in] */ 
             _In_  BSTR bstrElementName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppElement);
+            _Out_  IAppHostElement **ppElement);
         
         DECLSPEC_XFGVIRT(IAppHostElementCollection, get_Schema)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Schema )( 
             __RPC__in IAppHostElementCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostCollectionSchema **ppSchema);
+            _Out_  IAppHostCollectionSchema **ppSchema);
         
         END_INTERFACE
     } IAppHostElementCollectionVtbl;
@@ -3252,25 +3252,25 @@ EXTERN_C const IID IID_IAppHostElement;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Collection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementCollection **ppCollection) = 0;
+            _Out_  IAppHostElementCollection **ppCollection) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Properties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostPropertyCollection **ppProperties) = 0;
+            _Out_  IAppHostPropertyCollection **ppProperties) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ChildElements( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostChildElementCollection **ppElements) = 0;
+            _Out_  IAppHostChildElementCollection **ppElements) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMetadata( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue) = 0;
+            _Out_  VARIANT *pValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetMetadata( 
             /* [annotation][string][in] */ 
@@ -3280,25 +3280,25 @@ EXTERN_C const IID IID_IAppHostElement;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Schema( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppSchema) = 0;
+            _Out_  IAppHostElementSchema **ppSchema) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetElementByName( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrSubName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppElement) = 0;
+            _Out_  IAppHostElement **ppElement) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPropertyByName( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrSubName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostProperty **ppProperty) = 0;
+            _Out_  IAppHostProperty **ppProperty) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clear( void) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Methods( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostMethodCollection **ppMethods) = 0;
+            _Out_  IAppHostMethodCollection **ppMethods) = 0;
         
     };
     
@@ -3329,25 +3329,25 @@ EXTERN_C const IID IID_IAppHostElement;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IAppHostElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IAppHostElement, get_Collection)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Collection )( 
             __RPC__in IAppHostElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementCollection **ppCollection);
+            _Out_  IAppHostElementCollection **ppCollection);
         
         DECLSPEC_XFGVIRT(IAppHostElement, get_Properties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Properties )( 
             __RPC__in IAppHostElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostPropertyCollection **ppProperties);
+            _Out_  IAppHostPropertyCollection **ppProperties);
         
         DECLSPEC_XFGVIRT(IAppHostElement, get_ChildElements)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ChildElements )( 
             __RPC__in IAppHostElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostChildElementCollection **ppElements);
+            _Out_  IAppHostChildElementCollection **ppElements);
         
         DECLSPEC_XFGVIRT(IAppHostElement, GetMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetMetadata )( 
@@ -3355,7 +3355,7 @@ EXTERN_C const IID IID_IAppHostElement;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IAppHostElement, SetMetadata)
         HRESULT ( STDMETHODCALLTYPE *SetMetadata )( 
@@ -3369,7 +3369,7 @@ EXTERN_C const IID IID_IAppHostElement;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Schema )( 
             __RPC__in IAppHostElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElementSchema **ppSchema);
+            _Out_  IAppHostElementSchema **ppSchema);
         
         DECLSPEC_XFGVIRT(IAppHostElement, GetElementByName)
         HRESULT ( STDMETHODCALLTYPE *GetElementByName )( 
@@ -3377,7 +3377,7 @@ EXTERN_C const IID IID_IAppHostElement;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrSubName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppElement);
+            _Out_  IAppHostElement **ppElement);
         
         DECLSPEC_XFGVIRT(IAppHostElement, GetPropertyByName)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyByName )( 
@@ -3385,7 +3385,7 @@ EXTERN_C const IID IID_IAppHostElement;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrSubName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostProperty **ppProperty);
+            _Out_  IAppHostProperty **ppProperty);
         
         DECLSPEC_XFGVIRT(IAppHostElement, Clear)
         HRESULT ( STDMETHODCALLTYPE *Clear )( 
@@ -3395,7 +3395,7 @@ EXTERN_C const IID IID_IAppHostElement;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Methods )( 
             __RPC__in IAppHostElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostMethodCollection **ppMethods);
+            _Out_  IAppHostMethodCollection **ppMethods);
         
         END_INTERFACE
     } IAppHostElementVtbl;
@@ -3481,11 +3481,11 @@ EXTERN_C const IID IID_IAppHostProperty;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant) = 0;
+            _Out_  VARIANT *pVariant) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_Value( 
             /* [annotation][in] */ 
@@ -3495,17 +3495,17 @@ EXTERN_C const IID IID_IAppHostProperty;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_StringValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue) = 0;
+            _Out_  BSTR *pbstrValue) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Exception( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostPropertyException **ppException) = 0;
+            _Out_  IAppHostPropertyException **ppException) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMetadata( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue) = 0;
+            _Out_  VARIANT *pValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetMetadata( 
             /* [annotation][string][in] */ 
@@ -3515,7 +3515,7 @@ EXTERN_C const IID IID_IAppHostProperty;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Schema( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostPropertySchema **ppSchema) = 0;
+            _Out_  IAppHostPropertySchema **ppSchema) = 0;
         
     };
     
@@ -3546,13 +3546,13 @@ EXTERN_C const IID IID_IAppHostProperty;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IAppHostProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IAppHostProperty, get_Value)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             __RPC__in IAppHostProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVariant);
+            _Out_  VARIANT *pVariant);
         
         DECLSPEC_XFGVIRT(IAppHostProperty, put_Value)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_Value )( 
@@ -3568,13 +3568,13 @@ EXTERN_C const IID IID_IAppHostProperty;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_StringValue )( 
             __RPC__in IAppHostProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue);
+            _Out_  BSTR *pbstrValue);
         
         DECLSPEC_XFGVIRT(IAppHostProperty, get_Exception)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Exception )( 
             __RPC__in IAppHostProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostPropertyException **ppException);
+            _Out_  IAppHostPropertyException **ppException);
         
         DECLSPEC_XFGVIRT(IAppHostProperty, GetMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetMetadata )( 
@@ -3582,7 +3582,7 @@ EXTERN_C const IID IID_IAppHostProperty;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IAppHostProperty, SetMetadata)
         HRESULT ( STDMETHODCALLTYPE *SetMetadata )( 
@@ -3596,7 +3596,7 @@ EXTERN_C const IID IID_IAppHostProperty;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Schema )( 
             __RPC__in IAppHostProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostPropertySchema **ppSchema);
+            _Out_  IAppHostPropertySchema **ppSchema);
         
         END_INTERFACE
     } IAppHostPropertyVtbl;
@@ -3676,23 +3676,23 @@ EXTERN_C const IID IID_IAppHostConfigLocation;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Path( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrLocationPath) = 0;
+            _Out_  BSTR *pbstrLocationPath) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount) = 0;
+            _Out_  DWORD *pcCount) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppSection) = 0;
+            _Out_  IAppHostElement **ppSection) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AddConfigSection( 
             /* [annotation][in] */ 
             _In_  BSTR bstrSectionName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppAdminElement) = 0;
+            _Out_  IAppHostElement **ppAdminElement) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DeleteConfigSection( 
             /* [annotation][in] */ 
@@ -3727,13 +3727,13 @@ EXTERN_C const IID IID_IAppHostConfigLocation;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IAppHostConfigLocation * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrLocationPath);
+            _Out_  BSTR *pbstrLocationPath);
         
         DECLSPEC_XFGVIRT(IAppHostConfigLocation, get_Count)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IAppHostConfigLocation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pcCount);
+            _Out_  DWORD *pcCount);
         
         DECLSPEC_XFGVIRT(IAppHostConfigLocation, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -3741,7 +3741,7 @@ EXTERN_C const IID IID_IAppHostConfigLocation;
             /* [annotation][in] */ 
             _In_  VARIANT cIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppSection);
+            _Out_  IAppHostElement **ppSection);
         
         DECLSPEC_XFGVIRT(IAppHostConfigLocation, AddConfigSection)
         HRESULT ( STDMETHODCALLTYPE *AddConfigSection )( 
@@ -3749,7 +3749,7 @@ EXTERN_C const IID IID_IAppHostConfigLocation;
             /* [annotation][in] */ 
             _In_  BSTR bstrSectionName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppAdminElement);
+            _Out_  IAppHostElement **ppAdminElement);
         
         DECLSPEC_XFGVIRT(IAppHostConfigLocation, DeleteConfigSection)
         HRESULT ( STDMETHODCALLTYPE *DeleteConfigSection )( 
@@ -3823,11 +3823,11 @@ EXTERN_C const IID IID_IAppHostSectionDefinition;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrType) = 0;
+            _Out_  BSTR *pbstrType) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_Type( 
             /* [annotation][in] */ 
@@ -3835,7 +3835,7 @@ EXTERN_C const IID IID_IAppHostSectionDefinition;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_OverrideModeDefault( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrOverrideModeDefault) = 0;
+            _Out_  BSTR *pbstrOverrideModeDefault) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_OverrideModeDefault( 
             /* [annotation][in] */ 
@@ -3843,7 +3843,7 @@ EXTERN_C const IID IID_IAppHostSectionDefinition;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AllowDefinition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrAllowDefinition) = 0;
+            _Out_  BSTR *pbstrAllowDefinition) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_AllowDefinition( 
             /* [annotation][in] */ 
@@ -3851,7 +3851,7 @@ EXTERN_C const IID IID_IAppHostSectionDefinition;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AllowLocation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrAllowLocation) = 0;
+            _Out_  BSTR *pbstrAllowLocation) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_AllowLocation( 
             /* [annotation][in] */ 
@@ -3859,7 +3859,7 @@ EXTERN_C const IID IID_IAppHostSectionDefinition;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_RequirePermission( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfRequirePermission) = 0;
+            _Out_  VARIANT_BOOL *pfRequirePermission) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_RequirePermission( 
             /* [annotation][in] */ 
@@ -3894,13 +3894,13 @@ EXTERN_C const IID IID_IAppHostSectionDefinition;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IAppHostSectionDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IAppHostSectionDefinition, get_Type)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IAppHostSectionDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrType);
+            _Out_  BSTR *pbstrType);
         
         DECLSPEC_XFGVIRT(IAppHostSectionDefinition, put_Type)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_Type )( 
@@ -3912,7 +3912,7 @@ EXTERN_C const IID IID_IAppHostSectionDefinition;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_OverrideModeDefault )( 
             __RPC__in IAppHostSectionDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrOverrideModeDefault);
+            _Out_  BSTR *pbstrOverrideModeDefault);
         
         DECLSPEC_XFGVIRT(IAppHostSectionDefinition, put_OverrideModeDefault)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_OverrideModeDefault )( 
@@ -3924,7 +3924,7 @@ EXTERN_C const IID IID_IAppHostSectionDefinition;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AllowDefinition )( 
             __RPC__in IAppHostSectionDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrAllowDefinition);
+            _Out_  BSTR *pbstrAllowDefinition);
         
         DECLSPEC_XFGVIRT(IAppHostSectionDefinition, put_AllowDefinition)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AllowDefinition )( 
@@ -3936,7 +3936,7 @@ EXTERN_C const IID IID_IAppHostSectionDefinition;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AllowLocation )( 
             __RPC__in IAppHostSectionDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrAllowLocation);
+            _Out_  BSTR *pbstrAllowLocation);
         
         DECLSPEC_XFGVIRT(IAppHostSectionDefinition, put_AllowLocation)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_AllowLocation )( 
@@ -3948,7 +3948,7 @@ EXTERN_C const IID IID_IAppHostSectionDefinition;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RequirePermission )( 
             __RPC__in IAppHostSectionDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfRequirePermission);
+            _Out_  VARIANT_BOOL *pfRequirePermission);
         
         DECLSPEC_XFGVIRT(IAppHostSectionDefinition, put_RequirePermission)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_RequirePermission )( 
@@ -4040,19 +4040,19 @@ EXTERN_C const IID IID_IAppHostSectionDefinitionCollection;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pcCount) = 0;
+            _Out_  ULONG *pcCount) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostSectionDefinition **ppConfigSection) = 0;
+            _Out_  IAppHostSectionDefinition **ppConfigSection) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AddSection( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrSectionName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostSectionDefinition **ppConfigSection) = 0;
+            _Out_  IAppHostSectionDefinition **ppConfigSection) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DeleteSection( 
             /* [annotation][in] */ 
@@ -4087,7 +4087,7 @@ EXTERN_C const IID IID_IAppHostSectionDefinitionCollection;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IAppHostSectionDefinitionCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pcCount);
+            _Out_  ULONG *pcCount);
         
         DECLSPEC_XFGVIRT(IAppHostSectionDefinitionCollection, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -4095,7 +4095,7 @@ EXTERN_C const IID IID_IAppHostSectionDefinitionCollection;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostSectionDefinition **ppConfigSection);
+            _Out_  IAppHostSectionDefinition **ppConfigSection);
         
         DECLSPEC_XFGVIRT(IAppHostSectionDefinitionCollection, AddSection)
         HRESULT ( STDMETHODCALLTYPE *AddSection )( 
@@ -4103,7 +4103,7 @@ EXTERN_C const IID IID_IAppHostSectionDefinitionCollection;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrSectionName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostSectionDefinition **ppConfigSection);
+            _Out_  IAppHostSectionDefinition **ppConfigSection);
         
         DECLSPEC_XFGVIRT(IAppHostSectionDefinitionCollection, DeleteSection)
         HRESULT ( STDMETHODCALLTYPE *DeleteSection )( 
@@ -4174,23 +4174,23 @@ EXTERN_C const IID IID_IAppHostSectionGroup;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pcSectionGroup) = 0;
+            _Out_  ULONG *pcSectionGroup) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostSectionGroup **ppSectionGroup) = 0;
+            _Out_  IAppHostSectionGroup **ppSectionGroup) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Sections( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostSectionDefinitionCollection **ppSections) = 0;
+            _Out_  IAppHostSectionDefinitionCollection **ppSections) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AddSectionGroup( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrSectionGroupName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostSectionGroup **ppSectionGroup) = 0;
+            _Out_  IAppHostSectionGroup **ppSectionGroup) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DeleteSectionGroup( 
             /* [annotation][in] */ 
@@ -4198,11 +4198,11 @@ EXTERN_C const IID IID_IAppHostSectionGroup;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrType) = 0;
+            _Out_  BSTR *pbstrType) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_Type( 
             /* [annotation][in] */ 
@@ -4237,7 +4237,7 @@ EXTERN_C const IID IID_IAppHostSectionGroup;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IAppHostSectionGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pcSectionGroup);
+            _Out_  ULONG *pcSectionGroup);
         
         DECLSPEC_XFGVIRT(IAppHostSectionGroup, get_Item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -4245,13 +4245,13 @@ EXTERN_C const IID IID_IAppHostSectionGroup;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostSectionGroup **ppSectionGroup);
+            _Out_  IAppHostSectionGroup **ppSectionGroup);
         
         DECLSPEC_XFGVIRT(IAppHostSectionGroup, get_Sections)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Sections )( 
             __RPC__in IAppHostSectionGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostSectionDefinitionCollection **ppSections);
+            _Out_  IAppHostSectionDefinitionCollection **ppSections);
         
         DECLSPEC_XFGVIRT(IAppHostSectionGroup, AddSectionGroup)
         HRESULT ( STDMETHODCALLTYPE *AddSectionGroup )( 
@@ -4259,7 +4259,7 @@ EXTERN_C const IID IID_IAppHostSectionGroup;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrSectionGroupName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostSectionGroup **ppSectionGroup);
+            _Out_  IAppHostSectionGroup **ppSectionGroup);
         
         DECLSPEC_XFGVIRT(IAppHostSectionGroup, DeleteSectionGroup)
         HRESULT ( STDMETHODCALLTYPE *DeleteSectionGroup )( 
@@ -4271,13 +4271,13 @@ EXTERN_C const IID IID_IAppHostSectionGroup;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IAppHostSectionGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IAppHostSectionGroup, get_Type)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IAppHostSectionGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrType);
+            _Out_  BSTR *pbstrType);
         
         DECLSPEC_XFGVIRT(IAppHostSectionGroup, put_Type)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_Type )( 
@@ -4360,15 +4360,15 @@ EXTERN_C const IID IID_IAppHostConfigFile;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ConfigPath( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrConfigPath) = 0;
+            _Out_  BSTR *pbstrConfigPath) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_FilePath( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrFilePath) = 0;
+            _Out_  BSTR *pbstrFilePath) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Locations( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConfigLocationCollection **ppLocations) = 0;
+            _Out_  IAppHostConfigLocationCollection **ppLocations) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAdminSection( 
             /* [annotation][string][in] */ 
@@ -4376,13 +4376,13 @@ EXTERN_C const IID IID_IAppHostConfigFile;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppAdminSection) = 0;
+            _Out_  IAppHostElement **ppAdminSection) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMetadata( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue) = 0;
+            _Out_  VARIANT *pValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetMetadata( 
             /* [annotation][string][in] */ 
@@ -4394,7 +4394,7 @@ EXTERN_C const IID IID_IAppHostConfigFile;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_RootSectionGroup( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostSectionGroup **ppSectionGroups) = 0;
+            _Out_  IAppHostSectionGroup **ppSectionGroups) = 0;
         
     };
     
@@ -4425,19 +4425,19 @@ EXTERN_C const IID IID_IAppHostConfigFile;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConfigPath )( 
             __RPC__in IAppHostConfigFile * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrConfigPath);
+            _Out_  BSTR *pbstrConfigPath);
         
         DECLSPEC_XFGVIRT(IAppHostConfigFile, get_FilePath)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_FilePath )( 
             __RPC__in IAppHostConfigFile * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrFilePath);
+            _Out_  BSTR *pbstrFilePath);
         
         DECLSPEC_XFGVIRT(IAppHostConfigFile, get_Locations)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Locations )( 
             __RPC__in IAppHostConfigFile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConfigLocationCollection **ppLocations);
+            _Out_  IAppHostConfigLocationCollection **ppLocations);
         
         DECLSPEC_XFGVIRT(IAppHostConfigFile, GetAdminSection)
         HRESULT ( STDMETHODCALLTYPE *GetAdminSection )( 
@@ -4447,7 +4447,7 @@ EXTERN_C const IID IID_IAppHostConfigFile;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppAdminSection);
+            _Out_  IAppHostElement **ppAdminSection);
         
         DECLSPEC_XFGVIRT(IAppHostConfigFile, GetMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetMetadata )( 
@@ -4455,7 +4455,7 @@ EXTERN_C const IID IID_IAppHostConfigFile;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IAppHostConfigFile, SetMetadata)
         HRESULT ( STDMETHODCALLTYPE *SetMetadata )( 
@@ -4473,7 +4473,7 @@ EXTERN_C const IID IID_IAppHostConfigFile;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RootSectionGroup )( 
             __RPC__in IAppHostConfigFile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostSectionGroup **ppSectionGroups);
+            _Out_  IAppHostSectionGroup **ppSectionGroups);
         
         END_INTERFACE
     } IAppHostConfigFileVtbl;
@@ -4554,7 +4554,7 @@ EXTERN_C const IID IID_IAppHostPathMapper;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMappedPhysicalPath,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrNewPhysicalPath) = 0;
+            _Out_  BSTR *pbstrNewPhysicalPath) = 0;
         
     };
     
@@ -4589,7 +4589,7 @@ EXTERN_C const IID IID_IAppHostPathMapper;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMappedPhysicalPath,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  BSTR *pbstrNewPhysicalPath);
+            _Out_  BSTR *pbstrNewPhysicalPath);
         
         END_INTERFACE
     } IAppHostPathMapperVtbl;
@@ -4839,13 +4839,13 @@ EXTERN_C const IID IID_IAppHostAdminManager;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppAdminSection) = 0;
+            _Out_  IAppHostElement **ppAdminSection) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMetadata( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue) = 0;
+            _Out_  VARIANT *pValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetMetadata( 
             /* [annotation][string][in] */ 
@@ -4855,7 +4855,7 @@ EXTERN_C const IID IID_IAppHostAdminManager;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ConfigManager( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConfigManager **ppConfigManager) = 0;
+            _Out_  IAppHostConfigManager **ppConfigManager) = 0;
         
     };
     
@@ -4890,7 +4890,7 @@ EXTERN_C const IID IID_IAppHostAdminManager;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppAdminSection);
+            _Out_  IAppHostElement **ppAdminSection);
         
         DECLSPEC_XFGVIRT(IAppHostAdminManager, GetMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetMetadata )( 
@@ -4898,7 +4898,7 @@ EXTERN_C const IID IID_IAppHostAdminManager;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IAppHostAdminManager, SetMetadata)
         HRESULT ( STDMETHODCALLTYPE *SetMetadata )( 
@@ -4912,7 +4912,7 @@ EXTERN_C const IID IID_IAppHostAdminManager;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConfigManager )( 
             __RPC__in IAppHostAdminManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConfigManager **ppConfigManager);
+            _Out_  IAppHostConfigManager **ppConfigManager);
         
         END_INTERFACE
     } IAppHostAdminManagerVtbl;
@@ -4979,7 +4979,7 @@ EXTERN_C const IID IID_IAppHostWritableAdminManager;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CommitPath( 
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  BSTR *pbstrCommitPath) = 0;
+            _Out_  BSTR *pbstrCommitPath) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_CommitPath( 
             /* [annotation][string][in] */ 
@@ -5018,7 +5018,7 @@ EXTERN_C const IID IID_IAppHostWritableAdminManager;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostElement **ppAdminSection);
+            _Out_  IAppHostElement **ppAdminSection);
         
         DECLSPEC_XFGVIRT(IAppHostAdminManager, GetMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetMetadata )( 
@@ -5026,7 +5026,7 @@ EXTERN_C const IID IID_IAppHostWritableAdminManager;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrMetadataType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IAppHostAdminManager, SetMetadata)
         HRESULT ( STDMETHODCALLTYPE *SetMetadata )( 
@@ -5040,7 +5040,7 @@ EXTERN_C const IID IID_IAppHostWritableAdminManager;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConfigManager )( 
             __RPC__in IAppHostWritableAdminManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConfigManager **ppConfigManager);
+            _Out_  IAppHostConfigManager **ppConfigManager);
         
         DECLSPEC_XFGVIRT(IAppHostWritableAdminManager, CommitChanges)
         HRESULT ( STDMETHODCALLTYPE *CommitChanges )( 
@@ -5050,7 +5050,7 @@ EXTERN_C const IID IID_IAppHostWritableAdminManager;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommitPath )( 
             __RPC__in IAppHostWritableAdminManager * This,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  BSTR *pbstrCommitPath);
+            _Out_  BSTR *pbstrCommitPath);
         
         DECLSPEC_XFGVIRT(IAppHostWritableAdminManager, put_CommitPath)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_CommitPath )( 
@@ -5133,13 +5133,13 @@ EXTERN_C const IID IID_IAppHostConfigManager;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrConfigPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConfigFile **ppConfigFile) = 0;
+            _Out_  IAppHostConfigFile **ppConfigFile) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetUniqueConfigPath( 
             /* [annotation][string][in] */ 
             _In_  BSTR bstrConfigPath,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUniquePath) = 0;
+            _Out_  BSTR *pbstrUniquePath) = 0;
         
     };
     
@@ -5172,7 +5172,7 @@ EXTERN_C const IID IID_IAppHostConfigManager;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrConfigPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppHostConfigFile **ppConfigFile);
+            _Out_  IAppHostConfigFile **ppConfigFile);
         
         DECLSPEC_XFGVIRT(IAppHostConfigManager, GetUniqueConfigPath)
         HRESULT ( STDMETHODCALLTYPE *GetUniqueConfigPath )( 
@@ -5180,7 +5180,7 @@ EXTERN_C const IID IID_IAppHostConfigManager;
             /* [annotation][string][in] */ 
             _In_  BSTR bstrConfigPath,
             /* [annotation][string][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUniquePath);
+            _Out_  BSTR *pbstrUniquePath);
         
         END_INTERFACE
     } IAppHostConfigManagerVtbl;

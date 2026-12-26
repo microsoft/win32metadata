@@ -127,25 +127,25 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WorkspacesCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal) = 0;
+            _Out_  LONG *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WorkspaceName( 
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVl) = 0;
+            _Out_  BSTR *pVl) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WorkspaceId( 
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WorkspaceFoldersCount( 
             /* [annotation][in] */ 
             _In_  BSTR WkspId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal) = 0;
+            _Out_  LONG *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WorkspaceFolderName( 
             /* [annotation][in] */ 
@@ -153,7 +153,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WorkspaceFolderContentsCount( 
             /* [annotation][in] */ 
@@ -161,7 +161,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  BSTR WkspFolder,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal) = 0;
+            _Out_  LONG *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WorkspaceFolderImageData( 
             /* [annotation][in] */ 
@@ -171,7 +171,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WorkspaceFolderItemName( 
             /* [annotation][in] */ 
@@ -181,7 +181,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WorkspaceFolderItemFileExtension( 
             /* [annotation][in] */ 
@@ -191,7 +191,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_IsWorkspaceFolderItemRemoteDesktop( 
             /* [annotation][in] */ 
@@ -201,7 +201,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE LaunchWorkspaceItem( 
             /* [annotation][in] */ 
@@ -311,7 +311,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspacesCount )( 
             __RPC__in IWorkspaceBrokerAx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceName )( 
@@ -319,7 +319,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVl);
+            _Out_  BSTR *pVl);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceId )( 
@@ -327,7 +327,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceFoldersCount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceFoldersCount )( 
@@ -335,7 +335,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  BSTR WkspId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceFolderName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceFolderName )( 
@@ -345,7 +345,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceFolderContentsCount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceFolderContentsCount )( 
@@ -355,7 +355,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  BSTR WkspFolder,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceFolderImageData)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceFolderImageData )( 
@@ -367,7 +367,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceFolderItemName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceFolderItemName )( 
@@ -379,7 +379,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceFolderItemFileExtension)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceFolderItemFileExtension )( 
@@ -391,7 +391,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_IsWorkspaceFolderItemRemoteDesktop)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsWorkspaceFolderItemRemoteDesktop )( 
@@ -403,7 +403,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, LaunchWorkspaceItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *LaunchWorkspaceItem )( 
@@ -552,25 +552,25 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  BSTR bstrWorkspaceGUID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrMessage) = 0;
+            _Out_  BSTR *pbstrMessage) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WorkspaceURL( 
             /* [annotation][in] */ 
             _In_  BSTR bstrWorkspaceGUID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrMessage) = 0;
+            _Out_  BSTR *pbstrMessage) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WorkspaceLastUpdateDescription( 
             /* [annotation][in] */ 
             _In_  BSTR bstrWorkspaceGUID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrMessage) = 0;
+            _Out_  BSTR *pbstrMessage) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_IsDefaultWorkspace( 
             /* [annotation][in] */ 
             _In_  BSTR bstrWorkspaceGUID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
     };
     
@@ -658,7 +658,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspacesCount )( 
             __RPC__in IWorkspaceBrokerAx2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceName )( 
@@ -666,7 +666,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVl);
+            _Out_  BSTR *pVl);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceId )( 
@@ -674,7 +674,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceFoldersCount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceFoldersCount )( 
@@ -682,7 +682,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  BSTR WkspId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceFolderName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceFolderName )( 
@@ -692,7 +692,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceFolderContentsCount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceFolderContentsCount )( 
@@ -702,7 +702,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  BSTR WkspFolder,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceFolderImageData)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceFolderImageData )( 
@@ -714,7 +714,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceFolderItemName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceFolderItemName )( 
@@ -726,7 +726,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_WorkspaceFolderItemFileExtension)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceFolderItemFileExtension )( 
@@ -738,7 +738,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, get_IsWorkspaceFolderItemRemoteDesktop)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsWorkspaceFolderItemRemoteDesktop )( 
@@ -750,7 +750,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  LONG itr,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx, LaunchWorkspaceItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *LaunchWorkspaceItem )( 
@@ -798,7 +798,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  BSTR bstrWorkspaceGUID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrMessage);
+            _Out_  BSTR *pbstrMessage);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx2, get_WorkspaceURL)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceURL )( 
@@ -806,7 +806,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  BSTR bstrWorkspaceGUID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrMessage);
+            _Out_  BSTR *pbstrMessage);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx2, get_WorkspaceLastUpdateDescription)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkspaceLastUpdateDescription )( 
@@ -814,7 +814,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  BSTR bstrWorkspaceGUID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrMessage);
+            _Out_  BSTR *pbstrMessage);
         
         DECLSPEC_XFGVIRT(IWorkspaceBrokerAx2, get_IsDefaultWorkspace)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsDefaultWorkspace )( 
@@ -822,7 +822,7 @@ EXTERN_C const IID IID_IWorkspaceBrokerAx2;
             /* [annotation][in] */ 
             _In_  BSTR bstrWorkspaceGUID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         END_INTERFACE
     } IWorkspaceBrokerAx2Vtbl;

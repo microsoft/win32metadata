@@ -178,7 +178,7 @@ EXTERN_C const IID IID_IWorkspace;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetProcessId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulProcessId) = 0;
+            _Out_  ULONG *pulProcessId) = 0;
         
     };
     
@@ -223,7 +223,7 @@ EXTERN_C const IID IID_IWorkspace;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetProcessId )( 
             __RPC__in IWorkspace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulProcessId);
+            _Out_  ULONG *pulProcessId);
         
         END_INTERFACE
     } IWorkspaceVtbl;
@@ -340,7 +340,7 @@ EXTERN_C const IID IID_IWorkspace2;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetProcessId )( 
             __RPC__in IWorkspace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulProcessId);
+            _Out_  ULONG *pulProcessId);
         
         DECLSPEC_XFGVIRT(IWorkspace2, StartRemoteApplicationEx)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *StartRemoteApplicationEx )( 
@@ -432,7 +432,7 @@ EXTERN_C const IID IID_IWorkspace3;
             /* [annotation][in] */ 
             _In_  RECT rectCredUiParent,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrAccessToken) = 0;
+            _Out_  BSTR *pbstrAccessToken) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetClaimsToken( 
             /* [annotation][in] */ 
@@ -485,7 +485,7 @@ EXTERN_C const IID IID_IWorkspace3;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetProcessId )( 
             __RPC__in IWorkspace3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulProcessId);
+            _Out_  ULONG *pulProcessId);
         
         DECLSPEC_XFGVIRT(IWorkspace2, StartRemoteApplicationEx)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *StartRemoteApplicationEx )( 
@@ -517,7 +517,7 @@ EXTERN_C const IID IID_IWorkspace3;
             /* [annotation][in] */ 
             _In_  RECT rectCredUiParent,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrAccessToken);
+            _Out_  BSTR *pbstrAccessToken);
         
         DECLSPEC_XFGVIRT(IWorkspace3, SetClaimsToken)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetClaimsToken )( 
@@ -863,11 +863,11 @@ EXTERN_C const IID IID_IWorkspaceScriptable;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bCountUnauthenticatedCredentials,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbCredExist) = 0;
+            _Out_  VARIANT_BOOL *pbCredExist) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsWorkspaceSSOEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbSSOEnabled) = 0;
+            _Out_  VARIANT_BOOL *pbSSOEnabled) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ClearWorkspaceCredential( 
             /* [annotation][in] */ 
@@ -987,13 +987,13 @@ EXTERN_C const IID IID_IWorkspaceScriptable;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bCountUnauthenticatedCredentials,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbCredExist);
+            _Out_  VARIANT_BOOL *pbCredExist);
         
         DECLSPEC_XFGVIRT(IWorkspaceScriptable, IsWorkspaceSSOEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsWorkspaceSSOEnabled )( 
             __RPC__in IWorkspaceScriptable * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbSSOEnabled);
+            _Out_  VARIANT_BOOL *pbSSOEnabled);
         
         DECLSPEC_XFGVIRT(IWorkspaceScriptable, ClearWorkspaceCredential)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ClearWorkspaceCredential )( 
@@ -1228,13 +1228,13 @@ EXTERN_C const IID IID_IWorkspaceScriptable2;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bCountUnauthenticatedCredentials,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbCredExist);
+            _Out_  VARIANT_BOOL *pbCredExist);
         
         DECLSPEC_XFGVIRT(IWorkspaceScriptable, IsWorkspaceSSOEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsWorkspaceSSOEnabled )( 
             __RPC__in IWorkspaceScriptable2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbSSOEnabled);
+            _Out_  VARIANT_BOOL *pbSSOEnabled);
         
         DECLSPEC_XFGVIRT(IWorkspaceScriptable, ClearWorkspaceCredential)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ClearWorkspaceCredential )( 
@@ -1504,13 +1504,13 @@ EXTERN_C const IID IID_IWorkspaceScriptable3;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bCountUnauthenticatedCredentials,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbCredExist);
+            _Out_  VARIANT_BOOL *pbCredExist);
         
         DECLSPEC_XFGVIRT(IWorkspaceScriptable, IsWorkspaceSSOEnabled)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsWorkspaceSSOEnabled )( 
             __RPC__in IWorkspaceScriptable3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbSSOEnabled);
+            _Out_  VARIANT_BOOL *pbSSOEnabled);
         
         DECLSPEC_XFGVIRT(IWorkspaceScriptable, ClearWorkspaceCredential)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ClearWorkspaceCredential )( 
@@ -1696,7 +1696,7 @@ EXTERN_C const IID IID_IWorkspaceReportMessage;
             /* [annotation][in] */ 
             _In_  DWORD dwErrorCode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfErrorExist) = 0;
+            _Out_  VARIANT_BOOL *pfErrorExist) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE RegisterErrorEvent( 
             /* [annotation][in] */ 
@@ -1751,7 +1751,7 @@ EXTERN_C const IID IID_IWorkspaceReportMessage;
             /* [annotation][in] */ 
             _In_  DWORD dwErrorCode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfErrorExist);
+            _Out_  VARIANT_BOOL *pfErrorExist);
         
         DECLSPEC_XFGVIRT(IWorkspaceReportMessage, RegisterErrorEvent)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RegisterErrorEvent )( 

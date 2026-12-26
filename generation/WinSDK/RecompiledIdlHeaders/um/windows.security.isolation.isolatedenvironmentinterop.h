@@ -67,8 +67,8 @@ extern "C"{
 /* [local] */ 
 
 #pragma warning(push)
-#pragma warning(disable:4668) 
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4668)
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #include <winapifamily.h>
@@ -98,7 +98,7 @@ EXTERN_C const IID IID_IIsolatedEnvironmentInterop;
             /* [annotation][in] */ 
             _In_  HWND containerHwnd,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *hostHwnd) = 0;
+            _Out_  HWND *hostHwnd) = 0;
         
     };
     
@@ -131,7 +131,7 @@ EXTERN_C const IID IID_IIsolatedEnvironmentInterop;
             /* [annotation][in] */ 
             _In_  HWND containerHwnd,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *hostHwnd);
+            _Out_  HWND *hostHwnd);
         
         END_INTERFACE
     } IIsolatedEnvironmentInteropVtbl;

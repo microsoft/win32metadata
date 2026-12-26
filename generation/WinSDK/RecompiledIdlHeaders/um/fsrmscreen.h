@@ -185,7 +185,7 @@ EXTERN_C const IID IID_IFsrmFileGroup;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -193,7 +193,7 @@ EXTERN_C const IID IID_IFsrmFileGroup;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Members( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **members) = 0;
+            _Out_  IFsrmMutableCollection **members) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Members( 
             /* [annotation][in] */ 
@@ -201,7 +201,7 @@ EXTERN_C const IID IID_IFsrmFileGroup;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NonMembers( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **nonMembers) = 0;
+            _Out_  IFsrmMutableCollection **nonMembers) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_NonMembers( 
             /* [annotation][in] */ 
@@ -285,13 +285,13 @@ EXTERN_C const IID IID_IFsrmFileGroup;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmFileGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmFileGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -311,7 +311,7 @@ EXTERN_C const IID IID_IFsrmFileGroup;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmFileGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmFileGroup, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -323,7 +323,7 @@ EXTERN_C const IID IID_IFsrmFileGroup;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Members )( 
             __RPC__in IFsrmFileGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **members);
+            _Out_  IFsrmMutableCollection **members);
         
         DECLSPEC_XFGVIRT(IFsrmFileGroup, put_Members)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Members )( 
@@ -335,7 +335,7 @@ EXTERN_C const IID IID_IFsrmFileGroup;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NonMembers )( 
             __RPC__in IFsrmFileGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **nonMembers);
+            _Out_  IFsrmMutableCollection **nonMembers);
         
         DECLSPEC_XFGVIRT(IFsrmFileGroup, put_NonMembers)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NonMembers )( 
@@ -441,7 +441,7 @@ EXTERN_C const IID IID_IFsrmFileGroupImported;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_OverwriteOnCommit( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *overwrite) = 0;
+            _Out_  VARIANT_BOOL *overwrite) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_OverwriteOnCommit( 
             /* [annotation][in] */ 
@@ -525,13 +525,13 @@ EXTERN_C const IID IID_IFsrmFileGroupImported;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmFileGroupImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmFileGroupImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -551,7 +551,7 @@ EXTERN_C const IID IID_IFsrmFileGroupImported;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmFileGroupImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmFileGroup, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -563,7 +563,7 @@ EXTERN_C const IID IID_IFsrmFileGroupImported;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Members )( 
             __RPC__in IFsrmFileGroupImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **members);
+            _Out_  IFsrmMutableCollection **members);
         
         DECLSPEC_XFGVIRT(IFsrmFileGroup, put_Members)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Members )( 
@@ -575,7 +575,7 @@ EXTERN_C const IID IID_IFsrmFileGroupImported;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NonMembers )( 
             __RPC__in IFsrmFileGroupImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **nonMembers);
+            _Out_  IFsrmMutableCollection **nonMembers);
         
         DECLSPEC_XFGVIRT(IFsrmFileGroup, put_NonMembers)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NonMembers )( 
@@ -587,7 +587,7 @@ EXTERN_C const IID IID_IFsrmFileGroupImported;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OverwriteOnCommit )( 
             __RPC__in IFsrmFileGroupImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *overwrite);
+            _Out_  VARIANT_BOOL *overwrite);
         
         DECLSPEC_XFGVIRT(IFsrmFileGroupImported, put_OverwriteOnCommit)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OverwriteOnCommit )( 
@@ -700,25 +700,25 @@ EXTERN_C const IID IID_IFsrmFileGroupManager;
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateFileGroup( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileGroup **fileGroup) = 0;
+            _Out_  IFsrmFileGroup **fileGroup) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetFileGroup( 
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileGroup **fileGroup) = 0;
+            _Out_  IFsrmFileGroup **fileGroup) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumFileGroups( 
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileGroups) = 0;
+            _Out_  IFsrmCommittableCollection **fileGroups) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExportFileGroups( 
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT *fileGroupNamesArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *serializedFileGroups) = 0;
+            _Out_  BSTR *serializedFileGroups) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ImportFileGroups( 
             /* [annotation][in] */ 
@@ -726,7 +726,7 @@ EXTERN_C const IID IID_IFsrmFileGroupManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT *fileGroupNamesArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileGroups) = 0;
+            _Out_  IFsrmCommittableCollection **fileGroups) = 0;
         
     };
     
@@ -806,7 +806,7 @@ EXTERN_C const IID IID_IFsrmFileGroupManager;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateFileGroup )( 
             __RPC__in IFsrmFileGroupManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileGroup **fileGroup);
+            _Out_  IFsrmFileGroup **fileGroup);
         
         DECLSPEC_XFGVIRT(IFsrmFileGroupManager, GetFileGroup)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetFileGroup )( 
@@ -814,7 +814,7 @@ EXTERN_C const IID IID_IFsrmFileGroupManager;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileGroup **fileGroup);
+            _Out_  IFsrmFileGroup **fileGroup);
         
         DECLSPEC_XFGVIRT(IFsrmFileGroupManager, EnumFileGroups)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumFileGroups )( 
@@ -822,7 +822,7 @@ EXTERN_C const IID IID_IFsrmFileGroupManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileGroups);
+            _Out_  IFsrmCommittableCollection **fileGroups);
         
         DECLSPEC_XFGVIRT(IFsrmFileGroupManager, ExportFileGroups)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExportFileGroups )( 
@@ -830,7 +830,7 @@ EXTERN_C const IID IID_IFsrmFileGroupManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT *fileGroupNamesArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *serializedFileGroups);
+            _Out_  BSTR *serializedFileGroups);
         
         DECLSPEC_XFGVIRT(IFsrmFileGroupManager, ImportFileGroups)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ImportFileGroups )( 
@@ -840,7 +840,7 @@ EXTERN_C const IID IID_IFsrmFileGroupManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT *fileGroupNamesArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileGroups);
+            _Out_  IFsrmCommittableCollection **fileGroups);
         
         END_INTERFACE
     } IFsrmFileGroupManagerVtbl;
@@ -921,7 +921,7 @@ EXTERN_C const IID IID_IFsrmFileScreenBase;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BlockedFileGroups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **blockList) = 0;
+            _Out_  IFsrmMutableCollection **blockList) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_BlockedFileGroups( 
             /* [annotation][in] */ 
@@ -929,7 +929,7 @@ EXTERN_C const IID IID_IFsrmFileScreenBase;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FileScreenFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *fileScreenFlags) = 0;
+            _Out_  long *fileScreenFlags) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_FileScreenFlags( 
             /* [annotation][in] */ 
@@ -939,11 +939,11 @@ EXTERN_C const IID IID_IFsrmFileScreenBase;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAction **action) = 0;
+            _Out_  IFsrmAction **action) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumActions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **actions) = 0;
+            _Out_  IFsrmCollection **actions) = 0;
         
     };
     
@@ -1023,13 +1023,13 @@ EXTERN_C const IID IID_IFsrmFileScreenBase;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmFileScreenBase * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmFileScreenBase * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -1049,7 +1049,7 @@ EXTERN_C const IID IID_IFsrmFileScreenBase;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockedFileGroups )( 
             __RPC__in IFsrmFileScreenBase * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **blockList);
+            _Out_  IFsrmMutableCollection **blockList);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenBase, put_BlockedFileGroups)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockedFileGroups )( 
@@ -1061,7 +1061,7 @@ EXTERN_C const IID IID_IFsrmFileScreenBase;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileScreenFlags )( 
             __RPC__in IFsrmFileScreenBase * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *fileScreenFlags);
+            _Out_  long *fileScreenFlags);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenBase, put_FileScreenFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FileScreenFlags )( 
@@ -1075,13 +1075,13 @@ EXTERN_C const IID IID_IFsrmFileScreenBase;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAction **action);
+            _Out_  IFsrmAction **action);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenBase, EnumActions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumActions )( 
             __RPC__in IFsrmFileScreenBase * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **actions);
+            _Out_  IFsrmCollection **actions);
         
         END_INTERFACE
     } IFsrmFileScreenBaseVtbl;
@@ -1181,23 +1181,23 @@ EXTERN_C const IID IID_IFsrmFileScreen;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Path( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path) = 0;
+            _Out_  BSTR *path) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SourceTemplateName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *fileScreenTemplateName) = 0;
+            _Out_  BSTR *fileScreenTemplateName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MatchesSourceTemplate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *matches) = 0;
+            _Out_  VARIANT_BOOL *matches) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UserSid( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userSid) = 0;
+            _Out_  BSTR *userSid) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UserAccount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userAccount) = 0;
+            _Out_  BSTR *userAccount) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ApplyTemplate( 
             /* [annotation][in] */ 
@@ -1281,13 +1281,13 @@ EXTERN_C const IID IID_IFsrmFileScreen;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmFileScreen * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmFileScreen * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -1307,7 +1307,7 @@ EXTERN_C const IID IID_IFsrmFileScreen;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockedFileGroups )( 
             __RPC__in IFsrmFileScreen * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **blockList);
+            _Out_  IFsrmMutableCollection **blockList);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenBase, put_BlockedFileGroups)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockedFileGroups )( 
@@ -1319,7 +1319,7 @@ EXTERN_C const IID IID_IFsrmFileScreen;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileScreenFlags )( 
             __RPC__in IFsrmFileScreen * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *fileScreenFlags);
+            _Out_  long *fileScreenFlags);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenBase, put_FileScreenFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FileScreenFlags )( 
@@ -1333,43 +1333,43 @@ EXTERN_C const IID IID_IFsrmFileScreen;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAction **action);
+            _Out_  IFsrmAction **action);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenBase, EnumActions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumActions )( 
             __RPC__in IFsrmFileScreen * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **actions);
+            _Out_  IFsrmCollection **actions);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreen, get_Path)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IFsrmFileScreen * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path);
+            _Out_  BSTR *path);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreen, get_SourceTemplateName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SourceTemplateName )( 
             __RPC__in IFsrmFileScreen * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *fileScreenTemplateName);
+            _Out_  BSTR *fileScreenTemplateName);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreen, get_MatchesSourceTemplate)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MatchesSourceTemplate )( 
             __RPC__in IFsrmFileScreen * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *matches);
+            _Out_  VARIANT_BOOL *matches);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreen, get_UserSid)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserSid )( 
             __RPC__in IFsrmFileScreen * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userSid);
+            _Out_  BSTR *userSid);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreen, get_UserAccount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserAccount )( 
             __RPC__in IFsrmFileScreen * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userAccount);
+            _Out_  BSTR *userAccount);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreen, ApplyTemplate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ApplyTemplate )( 
@@ -1494,11 +1494,11 @@ EXTERN_C const IID IID_IFsrmFileScreenException;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Path( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path) = 0;
+            _Out_  BSTR *path) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AllowedFileGroups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **allowList) = 0;
+            _Out_  IFsrmMutableCollection **allowList) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AllowedFileGroups( 
             /* [annotation][in] */ 
@@ -1582,13 +1582,13 @@ EXTERN_C const IID IID_IFsrmFileScreenException;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmFileScreenException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmFileScreenException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -1608,13 +1608,13 @@ EXTERN_C const IID IID_IFsrmFileScreenException;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IFsrmFileScreenException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path);
+            _Out_  BSTR *path);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenException, get_AllowedFileGroups)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AllowedFileGroups )( 
             __RPC__in IFsrmFileScreenException * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **allowList);
+            _Out_  IFsrmMutableCollection **allowList);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenException, put_AllowedFileGroups)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AllowedFileGroups )( 
@@ -1711,23 +1711,23 @@ EXTERN_C const IID IID_IFsrmFileScreenManager;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ActionVariables( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *variables) = 0;
+            _Out_  SAFEARRAY * *variables) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ActionVariableDescriptions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *descriptions) = 0;
+            _Out_  SAFEARRAY * *descriptions) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateFileScreen( 
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileScreen **fileScreen) = 0;
+            _Out_  IFsrmFileScreen **fileScreen) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetFileScreen( 
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileScreen **fileScreen) = 0;
+            _Out_  IFsrmFileScreen **fileScreen) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumFileScreens( 
             /* [annotation][defaultvalue][in] */ 
@@ -1735,19 +1735,19 @@ EXTERN_C const IID IID_IFsrmFileScreenManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileScreens) = 0;
+            _Out_  IFsrmCommittableCollection **fileScreens) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateFileScreenException( 
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileScreenException **fileScreenException) = 0;
+            _Out_  IFsrmFileScreenException **fileScreenException) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetFileScreenException( 
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileScreenException **fileScreenException) = 0;
+            _Out_  IFsrmFileScreenException **fileScreenException) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumFileScreenExceptions( 
             /* [annotation][defaultvalue][in] */ 
@@ -1755,11 +1755,11 @@ EXTERN_C const IID IID_IFsrmFileScreenManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileScreenExceptions) = 0;
+            _Out_  IFsrmCommittableCollection **fileScreenExceptions) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateFileScreenCollection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **collection) = 0;
+            _Out_  IFsrmCommittableCollection **collection) = 0;
         
     };
     
@@ -1839,13 +1839,13 @@ EXTERN_C const IID IID_IFsrmFileScreenManager;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActionVariables )( 
             __RPC__in IFsrmFileScreenManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *variables);
+            _Out_  SAFEARRAY * *variables);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenManager, get_ActionVariableDescriptions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActionVariableDescriptions )( 
             __RPC__in IFsrmFileScreenManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *descriptions);
+            _Out_  SAFEARRAY * *descriptions);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenManager, CreateFileScreen)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateFileScreen )( 
@@ -1853,7 +1853,7 @@ EXTERN_C const IID IID_IFsrmFileScreenManager;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileScreen **fileScreen);
+            _Out_  IFsrmFileScreen **fileScreen);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenManager, GetFileScreen)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetFileScreen )( 
@@ -1861,7 +1861,7 @@ EXTERN_C const IID IID_IFsrmFileScreenManager;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileScreen **fileScreen);
+            _Out_  IFsrmFileScreen **fileScreen);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenManager, EnumFileScreens)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumFileScreens )( 
@@ -1871,7 +1871,7 @@ EXTERN_C const IID IID_IFsrmFileScreenManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileScreens);
+            _Out_  IFsrmCommittableCollection **fileScreens);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenManager, CreateFileScreenException)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateFileScreenException )( 
@@ -1879,7 +1879,7 @@ EXTERN_C const IID IID_IFsrmFileScreenManager;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileScreenException **fileScreenException);
+            _Out_  IFsrmFileScreenException **fileScreenException);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenManager, GetFileScreenException)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetFileScreenException )( 
@@ -1887,7 +1887,7 @@ EXTERN_C const IID IID_IFsrmFileScreenManager;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileScreenException **fileScreenException);
+            _Out_  IFsrmFileScreenException **fileScreenException);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenManager, EnumFileScreenExceptions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumFileScreenExceptions )( 
@@ -1897,13 +1897,13 @@ EXTERN_C const IID IID_IFsrmFileScreenManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileScreenExceptions);
+            _Out_  IFsrmCommittableCollection **fileScreenExceptions);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenManager, CreateFileScreenCollection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateFileScreenCollection )( 
             __RPC__in IFsrmFileScreenManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **collection);
+            _Out_  IFsrmCommittableCollection **collection);
         
         END_INTERFACE
     } IFsrmFileScreenManagerVtbl;
@@ -1996,7 +1996,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplate;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -2012,7 +2012,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplate;
             /* [annotation][in] */ 
             _In_  FsrmTemplateApplyOptions applyOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmDerivedObjectsResult **derivedObjectsResult) = 0;
+            _Out_  IFsrmDerivedObjectsResult **derivedObjectsResult) = 0;
         
     };
     
@@ -2092,13 +2092,13 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplate;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmFileScreenTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmFileScreenTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -2118,7 +2118,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplate;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockedFileGroups )( 
             __RPC__in IFsrmFileScreenTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **blockList);
+            _Out_  IFsrmMutableCollection **blockList);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenBase, put_BlockedFileGroups)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockedFileGroups )( 
@@ -2130,7 +2130,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplate;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileScreenFlags )( 
             __RPC__in IFsrmFileScreenTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *fileScreenFlags);
+            _Out_  long *fileScreenFlags);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenBase, put_FileScreenFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FileScreenFlags )( 
@@ -2144,19 +2144,19 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplate;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAction **action);
+            _Out_  IFsrmAction **action);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenBase, EnumActions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumActions )( 
             __RPC__in IFsrmFileScreenTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **actions);
+            _Out_  IFsrmCollection **actions);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenTemplate, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmFileScreenTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenTemplate, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -2178,7 +2178,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplate;
             /* [annotation][in] */ 
             _In_  FsrmTemplateApplyOptions applyOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmDerivedObjectsResult **derivedObjectsResult);
+            _Out_  IFsrmDerivedObjectsResult **derivedObjectsResult);
         
         END_INTERFACE
     } IFsrmFileScreenTemplateVtbl;
@@ -2291,7 +2291,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplateImported;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_OverwriteOnCommit( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *overwrite) = 0;
+            _Out_  VARIANT_BOOL *overwrite) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_OverwriteOnCommit( 
             /* [annotation][in] */ 
@@ -2375,13 +2375,13 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplateImported;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmFileScreenTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmFileScreenTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -2401,7 +2401,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplateImported;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockedFileGroups )( 
             __RPC__in IFsrmFileScreenTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **blockList);
+            _Out_  IFsrmMutableCollection **blockList);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenBase, put_BlockedFileGroups)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockedFileGroups )( 
@@ -2413,7 +2413,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplateImported;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileScreenFlags )( 
             __RPC__in IFsrmFileScreenTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *fileScreenFlags);
+            _Out_  long *fileScreenFlags);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenBase, put_FileScreenFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FileScreenFlags )( 
@@ -2427,19 +2427,19 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplateImported;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAction **action);
+            _Out_  IFsrmAction **action);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenBase, EnumActions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumActions )( 
             __RPC__in IFsrmFileScreenTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **actions);
+            _Out_  IFsrmCollection **actions);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenTemplate, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmFileScreenTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenTemplate, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -2461,13 +2461,13 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplateImported;
             /* [annotation][in] */ 
             _In_  FsrmTemplateApplyOptions applyOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmDerivedObjectsResult **derivedObjectsResult);
+            _Out_  IFsrmDerivedObjectsResult **derivedObjectsResult);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenTemplateImported, get_OverwriteOnCommit)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OverwriteOnCommit )( 
             __RPC__in IFsrmFileScreenTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *overwrite);
+            _Out_  VARIANT_BOOL *overwrite);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenTemplateImported, put_OverwriteOnCommit)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OverwriteOnCommit )( 
@@ -2593,25 +2593,25 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplateManager;
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateTemplate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileScreenTemplate **fileScreenTemplate) = 0;
+            _Out_  IFsrmFileScreenTemplate **fileScreenTemplate) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetTemplate( 
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileScreenTemplate **fileScreenTemplate) = 0;
+            _Out_  IFsrmFileScreenTemplate **fileScreenTemplate) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumTemplates( 
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileScreenTemplates) = 0;
+            _Out_  IFsrmCommittableCollection **fileScreenTemplates) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExportTemplates( 
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT *fileScreenTemplateNamesArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *serializedFileScreenTemplates) = 0;
+            _Out_  BSTR *serializedFileScreenTemplates) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ImportTemplates( 
             /* [annotation][in] */ 
@@ -2619,7 +2619,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplateManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT *fileScreenTemplateNamesArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileScreenTemplates) = 0;
+            _Out_  IFsrmCommittableCollection **fileScreenTemplates) = 0;
         
     };
     
@@ -2699,7 +2699,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplateManager;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTemplate )( 
             __RPC__in IFsrmFileScreenTemplateManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileScreenTemplate **fileScreenTemplate);
+            _Out_  IFsrmFileScreenTemplate **fileScreenTemplate);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenTemplateManager, GetTemplate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetTemplate )( 
@@ -2707,7 +2707,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplateManager;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmFileScreenTemplate **fileScreenTemplate);
+            _Out_  IFsrmFileScreenTemplate **fileScreenTemplate);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenTemplateManager, EnumTemplates)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumTemplates )( 
@@ -2715,7 +2715,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplateManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileScreenTemplates);
+            _Out_  IFsrmCommittableCollection **fileScreenTemplates);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenTemplateManager, ExportTemplates)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExportTemplates )( 
@@ -2723,7 +2723,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplateManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT *fileScreenTemplateNamesArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *serializedFileScreenTemplates);
+            _Out_  BSTR *serializedFileScreenTemplates);
         
         DECLSPEC_XFGVIRT(IFsrmFileScreenTemplateManager, ImportTemplates)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ImportTemplates )( 
@@ -2733,7 +2733,7 @@ EXTERN_C const IID IID_IFsrmFileScreenTemplateManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT *fileScreenTemplateNamesArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileScreenTemplates);
+            _Out_  IFsrmCommittableCollection **fileScreenTemplates);
         
         END_INTERFACE
     } IFsrmFileScreenTemplateManagerVtbl;

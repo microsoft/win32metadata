@@ -450,7 +450,7 @@ EXTERN_C const IID IID_IHomePage;
             /* [annotation][in] */ 
             _In_  BSTR bstrURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *p) = 0;
+            _Out_  VARIANT_BOOL *p) = 0;
         
     };
     
@@ -542,7 +542,7 @@ EXTERN_C const IID IID_IHomePage;
             /* [annotation][in] */ 
             _In_  BSTR bstrURL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *p);
+            _Out_  VARIANT_BOOL *p);
         
         END_INTERFACE
     } IHomePageVtbl;
@@ -617,7 +617,7 @@ EXTERN_C const IID IID_IIntelliForms;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_enabled( 
             /* [annotation][in] */ 
@@ -701,7 +701,7 @@ EXTERN_C const IID IID_IIntelliForms;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_enabled )( 
             __RPC__in IIntelliForms * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(IIntelliForms, put_enabled)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_enabled )( 
@@ -781,7 +781,7 @@ EXTERN_C const IID IID_Iwfolders;
             /* [annotation][in] */ 
             _In_  BSTR bstrUrl,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *pbstrRetVal) = 0;
+            _Out_  BSTR *pbstrRetVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE navigateFrame( 
             /* [annotation][in] */ 
@@ -789,7 +789,7 @@ EXTERN_C const IID IID_Iwfolders;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFrame,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *pbstrRetVal) = 0;
+            _Out_  BSTR *pbstrRetVal) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE navigateNoSite( 
             /* [annotation][in] */ 
@@ -881,7 +881,7 @@ EXTERN_C const IID IID_Iwfolders;
             /* [annotation][in] */ 
             _In_  BSTR bstrUrl,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *pbstrRetVal);
+            _Out_  BSTR *pbstrRetVal);
         
         DECLSPEC_XFGVIRT(Iwfolders, navigateFrame)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *navigateFrame )( 
@@ -891,7 +891,7 @@ EXTERN_C const IID IID_Iwfolders;
             /* [annotation][in] */ 
             _In_  BSTR bstrTargetFrame,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *pbstrRetVal);
+            _Out_  BSTR *pbstrRetVal);
         
         DECLSPEC_XFGVIRT(Iwfolders, navigateNoSite)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *navigateNoSite )( 
@@ -1123,7 +1123,7 @@ EXTERN_C const IID IID_IHTMLUserDataOM;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_XMLDocument( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  IDispatch **p) = 0;
+            _Out_  IDispatch **p) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE save( 
             /* [annotation][in] */ 
@@ -1137,7 +1137,7 @@ EXTERN_C const IID IID_IHTMLUserDataOM;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *pValue) = 0;
+            _Out_  VARIANT *pValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE setAttribute( 
             /* [annotation][in] */ 
@@ -1155,7 +1155,7 @@ EXTERN_C const IID IID_IHTMLUserDataOM;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_expires( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *pbstr) = 0;
+            _Out_  BSTR *pbstr) = 0;
         
     };
     
@@ -1235,7 +1235,7 @@ EXTERN_C const IID IID_IHTMLUserDataOM;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XMLDocument )( 
             __RPC__in IHTMLUserDataOM * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IDispatch **p);
+            _Out_  IDispatch **p);
         
         DECLSPEC_XFGVIRT(IHTMLUserDataOM, save)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *save )( 
@@ -1255,7 +1255,7 @@ EXTERN_C const IID IID_IHTMLUserDataOM;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IHTMLUserDataOM, setAttribute)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *setAttribute )( 
@@ -1281,7 +1281,7 @@ EXTERN_C const IID IID_IHTMLUserDataOM;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_expires )( 
             __RPC__in IHTMLUserDataOM * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *pbstr);
+            _Out_  BSTR *pbstr);
         
         END_INTERFACE
     } IHTMLUserDataOMVtbl;
@@ -1371,13 +1371,13 @@ EXTERN_C const IID IID_IHTMLPersistDataOM;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_XMLDocument( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  IDispatch **p) = 0;
+            _Out_  IDispatch **p) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getAttribute( 
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *pValue) = 0;
+            _Out_  VARIANT *pValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE setAttribute( 
             /* [annotation][in] */ 
@@ -1467,7 +1467,7 @@ EXTERN_C const IID IID_IHTMLPersistDataOM;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XMLDocument )( 
             __RPC__in IHTMLPersistDataOM * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IDispatch **p);
+            _Out_  IDispatch **p);
         
         DECLSPEC_XFGVIRT(IHTMLPersistDataOM, getAttribute)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getAttribute )( 
@@ -1475,7 +1475,7 @@ EXTERN_C const IID IID_IHTMLPersistDataOM;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IHTMLPersistDataOM, setAttribute)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *setAttribute )( 
@@ -1571,7 +1571,7 @@ EXTERN_C const IID IID_IHTMLPersistData;
             /* [annotation][in] */ 
             _In_  long lType,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *fContinueBroacast) = 0;
+            _Out_  VARIANT_BOOL *fContinueBroacast) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE load( 
             /* [annotation][in] */ 
@@ -1579,13 +1579,13 @@ EXTERN_C const IID IID_IHTMLPersistData;
             /* [annotation][in] */ 
             _In_  long lType,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *fDoDefault) = 0;
+            _Out_  VARIANT_BOOL *fDoDefault) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE queryType( 
             /* [annotation][in] */ 
             _In_  long lType,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *pfSupportsType) = 0;
+            _Out_  VARIANT_BOOL *pfSupportsType) = 0;
         
     };
     
@@ -1620,7 +1620,7 @@ EXTERN_C const IID IID_IHTMLPersistData;
             /* [annotation][in] */ 
             _In_  long lType,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *fContinueBroacast);
+            _Out_  VARIANT_BOOL *fContinueBroacast);
         
         DECLSPEC_XFGVIRT(IHTMLPersistData, load)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *load )( 
@@ -1630,7 +1630,7 @@ EXTERN_C const IID IID_IHTMLPersistData;
             /* [annotation][in] */ 
             _In_  long lType,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *fDoDefault);
+            _Out_  VARIANT_BOOL *fDoDefault);
         
         DECLSPEC_XFGVIRT(IHTMLPersistData, queryType)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *queryType )( 
@@ -1638,7 +1638,7 @@ EXTERN_C const IID IID_IHTMLPersistData;
             /* [annotation][in] */ 
             _In_  long lType,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *pfSupportsType);
+            _Out_  VARIANT_BOOL *pfSupportsType);
         
         END_INTERFACE
     } IHTMLPersistDataVtbl;
@@ -1857,7 +1857,7 @@ EXTERN_C const IID IID_ILayoutRect;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_nextRect( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *pbstrElementId) = 0;
+            _Out_  BSTR *pbstrElementId) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_contentSrc( 
             /* [annotation][in] */ 
@@ -1865,7 +1865,7 @@ EXTERN_C const IID IID_ILayoutRect;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_contentSrc( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *pvarContentSrc) = 0;
+            _Out_  VARIANT *pvarContentSrc) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_honorPageBreaks( 
             /* [annotation][in] */ 
@@ -1873,7 +1873,7 @@ EXTERN_C const IID IID_ILayoutRect;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_honorPageBreaks( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *p) = 0;
+            _Out_  VARIANT_BOOL *p) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_honorPageRules( 
             /* [annotation][in] */ 
@@ -1881,7 +1881,7 @@ EXTERN_C const IID IID_ILayoutRect;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_honorPageRules( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *p) = 0;
+            _Out_  VARIANT_BOOL *p) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_nextRectElement( 
             /* [annotation][in] */ 
@@ -1889,11 +1889,11 @@ EXTERN_C const IID IID_ILayoutRect;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_nextRectElement( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  IDispatch **ppElem) = 0;
+            _Out_  IDispatch **ppElem) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_contentDocument( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  IDispatch **pDoc) = 0;
+            _Out_  IDispatch **pDoc) = 0;
         
     };
     
@@ -1979,7 +1979,7 @@ EXTERN_C const IID IID_ILayoutRect;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextRect )( 
             __RPC__in ILayoutRect * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *pbstrElementId);
+            _Out_  BSTR *pbstrElementId);
         
         DECLSPEC_XFGVIRT(ILayoutRect, put_contentSrc)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_contentSrc )( 
@@ -1991,7 +1991,7 @@ EXTERN_C const IID IID_ILayoutRect;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_contentSrc )( 
             __RPC__in ILayoutRect * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *pvarContentSrc);
+            _Out_  VARIANT *pvarContentSrc);
         
         DECLSPEC_XFGVIRT(ILayoutRect, put_honorPageBreaks)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_honorPageBreaks )( 
@@ -2003,7 +2003,7 @@ EXTERN_C const IID IID_ILayoutRect;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_honorPageBreaks )( 
             __RPC__in ILayoutRect * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *p);
+            _Out_  VARIANT_BOOL *p);
         
         DECLSPEC_XFGVIRT(ILayoutRect, put_honorPageRules)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_honorPageRules )( 
@@ -2015,7 +2015,7 @@ EXTERN_C const IID IID_ILayoutRect;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_honorPageRules )( 
             __RPC__in ILayoutRect * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *p);
+            _Out_  VARIANT_BOOL *p);
         
         DECLSPEC_XFGVIRT(ILayoutRect, put_nextRectElement)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nextRectElement )( 
@@ -2027,13 +2027,13 @@ EXTERN_C const IID IID_ILayoutRect;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextRectElement )( 
             __RPC__in ILayoutRect * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IDispatch **ppElem);
+            _Out_  IDispatch **ppElem);
         
         DECLSPEC_XFGVIRT(ILayoutRect, get_contentDocument)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_contentDocument )( 
             __RPC__in ILayoutRect * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IDispatch **pDoc);
+            _Out_  IDispatch **pDoc);
         
         END_INTERFACE
     } ILayoutRectVtbl;
@@ -2268,11 +2268,11 @@ EXTERN_C const IID IID_IHeaderFooter;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_htmlHead( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p) = 0;
+            _Out_  BSTR *p) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_htmlFoot( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p) = 0;
+            _Out_  BSTR *p) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_textHead( 
             /* [annotation][in] */ 
@@ -2280,7 +2280,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_textHead( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p) = 0;
+            _Out_  BSTR *p) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_textFoot( 
             /* [annotation][in] */ 
@@ -2288,7 +2288,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_textFoot( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p) = 0;
+            _Out_  BSTR *p) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_page( 
             /* [annotation][in] */ 
@@ -2296,7 +2296,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_page( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  DWORD *p) = 0;
+            _Out_  DWORD *p) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_pageTotal( 
             /* [annotation][in] */ 
@@ -2304,7 +2304,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_pageTotal( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  DWORD *p) = 0;
+            _Out_  DWORD *p) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_URL( 
             /* [annotation][in] */ 
@@ -2312,7 +2312,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_URL( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p) = 0;
+            _Out_  BSTR *p) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_title( 
             /* [annotation][in] */ 
@@ -2320,7 +2320,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_title( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p) = 0;
+            _Out_  BSTR *p) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_dateShort( 
             /* [annotation][in] */ 
@@ -2328,7 +2328,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_dateShort( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p) = 0;
+            _Out_  BSTR *p) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_dateLong( 
             /* [annotation][in] */ 
@@ -2336,7 +2336,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_dateLong( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p) = 0;
+            _Out_  BSTR *p) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_timeShort( 
             /* [annotation][in] */ 
@@ -2344,7 +2344,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_timeShort( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p) = 0;
+            _Out_  BSTR *p) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_timeLong( 
             /* [annotation][in] */ 
@@ -2352,7 +2352,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_timeLong( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p) = 0;
+            _Out_  BSTR *p) = 0;
         
     };
     
@@ -2432,13 +2432,13 @@ EXTERN_C const IID IID_IHeaderFooter;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_htmlHead )( 
             __RPC__in IHeaderFooter * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, get_htmlFoot)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_htmlFoot )( 
             __RPC__in IHeaderFooter * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_textHead)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_textHead )( 
@@ -2450,7 +2450,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_textHead )( 
             __RPC__in IHeaderFooter * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_textFoot)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_textFoot )( 
@@ -2462,7 +2462,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_textFoot )( 
             __RPC__in IHeaderFooter * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_page)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_page )( 
@@ -2474,7 +2474,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_page )( 
             __RPC__in IHeaderFooter * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  DWORD *p);
+            _Out_  DWORD *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_pageTotal)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_pageTotal )( 
@@ -2486,7 +2486,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_pageTotal )( 
             __RPC__in IHeaderFooter * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  DWORD *p);
+            _Out_  DWORD *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_URL)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_URL )( 
@@ -2498,7 +2498,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_URL )( 
             __RPC__in IHeaderFooter * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_title)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_title )( 
@@ -2510,7 +2510,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_title )( 
             __RPC__in IHeaderFooter * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_dateShort)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dateShort )( 
@@ -2522,7 +2522,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dateShort )( 
             __RPC__in IHeaderFooter * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_dateLong)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dateLong )( 
@@ -2534,7 +2534,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dateLong )( 
             __RPC__in IHeaderFooter * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_timeShort)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_timeShort )( 
@@ -2546,7 +2546,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_timeShort )( 
             __RPC__in IHeaderFooter * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_timeLong)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_timeLong )( 
@@ -2558,7 +2558,7 @@ EXTERN_C const IID IID_IHeaderFooter;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_timeLong )( 
             __RPC__in IHeaderFooter * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         END_INTERFACE
     } IHeaderFooterVtbl;
@@ -2694,7 +2694,7 @@ EXTERN_C const IID IID_IHeaderFooter2;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_font( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p) = 0;
+            _Out_  BSTR *p) = 0;
         
     };
     
@@ -2774,13 +2774,13 @@ EXTERN_C const IID IID_IHeaderFooter2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_htmlHead )( 
             __RPC__in IHeaderFooter2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, get_htmlFoot)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_htmlFoot )( 
             __RPC__in IHeaderFooter2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_textHead)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_textHead )( 
@@ -2792,7 +2792,7 @@ EXTERN_C const IID IID_IHeaderFooter2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_textHead )( 
             __RPC__in IHeaderFooter2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_textFoot)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_textFoot )( 
@@ -2804,7 +2804,7 @@ EXTERN_C const IID IID_IHeaderFooter2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_textFoot )( 
             __RPC__in IHeaderFooter2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_page)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_page )( 
@@ -2816,7 +2816,7 @@ EXTERN_C const IID IID_IHeaderFooter2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_page )( 
             __RPC__in IHeaderFooter2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  DWORD *p);
+            _Out_  DWORD *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_pageTotal)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_pageTotal )( 
@@ -2828,7 +2828,7 @@ EXTERN_C const IID IID_IHeaderFooter2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_pageTotal )( 
             __RPC__in IHeaderFooter2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  DWORD *p);
+            _Out_  DWORD *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_URL)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_URL )( 
@@ -2840,7 +2840,7 @@ EXTERN_C const IID IID_IHeaderFooter2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_URL )( 
             __RPC__in IHeaderFooter2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_title)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_title )( 
@@ -2852,7 +2852,7 @@ EXTERN_C const IID IID_IHeaderFooter2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_title )( 
             __RPC__in IHeaderFooter2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_dateShort)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dateShort )( 
@@ -2864,7 +2864,7 @@ EXTERN_C const IID IID_IHeaderFooter2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dateShort )( 
             __RPC__in IHeaderFooter2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_dateLong)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dateLong )( 
@@ -2876,7 +2876,7 @@ EXTERN_C const IID IID_IHeaderFooter2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dateLong )( 
             __RPC__in IHeaderFooter2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_timeShort)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_timeShort )( 
@@ -2888,7 +2888,7 @@ EXTERN_C const IID IID_IHeaderFooter2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_timeShort )( 
             __RPC__in IHeaderFooter2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter, put_timeLong)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_timeLong )( 
@@ -2900,7 +2900,7 @@ EXTERN_C const IID IID_IHeaderFooter2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_timeLong )( 
             __RPC__in IHeaderFooter2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         DECLSPEC_XFGVIRT(IHeaderFooter2, put_font)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_font )( 
@@ -2912,7 +2912,7 @@ EXTERN_C const IID IID_IHeaderFooter2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_font )( 
             __RPC__in IHeaderFooter2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *p);
+            _Out_  BSTR *p);
         
         END_INTERFACE
     } IHeaderFooter2Vtbl;

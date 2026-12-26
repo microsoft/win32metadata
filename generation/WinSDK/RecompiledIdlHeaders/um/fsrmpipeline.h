@@ -259,7 +259,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -267,7 +267,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmPropertyDefinitionType *type) = 0;
+            _Out_  FsrmPropertyDefinitionType *type) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Type( 
             /* [annotation][in] */ 
@@ -275,7 +275,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PossibleValues( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *possibleValues) = 0;
+            _Out_  SAFEARRAY * *possibleValues) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PossibleValues( 
             /* [annotation][in] */ 
@@ -283,7 +283,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ValueDescriptions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *valueDescriptions) = 0;
+            _Out_  SAFEARRAY * *valueDescriptions) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ValueDescriptions( 
             /* [annotation][in] */ 
@@ -291,7 +291,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Parameters( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *parameters) = 0;
+            _Out_  SAFEARRAY * *parameters) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Parameters( 
             /* [annotation][in] */ 
@@ -375,13 +375,13 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmPropertyDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmPropertyDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -401,7 +401,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmPropertyDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinition, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -413,7 +413,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IFsrmPropertyDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmPropertyDefinitionType *type);
+            _Out_  FsrmPropertyDefinitionType *type);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinition, put_Type)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Type )( 
@@ -425,7 +425,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PossibleValues )( 
             __RPC__in IFsrmPropertyDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *possibleValues);
+            _Out_  SAFEARRAY * *possibleValues);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinition, put_PossibleValues)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PossibleValues )( 
@@ -437,7 +437,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ValueDescriptions )( 
             __RPC__in IFsrmPropertyDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *valueDescriptions);
+            _Out_  SAFEARRAY * *valueDescriptions);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinition, put_ValueDescriptions)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ValueDescriptions )( 
@@ -449,7 +449,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Parameters )( 
             __RPC__in IFsrmPropertyDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *parameters);
+            _Out_  SAFEARRAY * *parameters);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinition, put_Parameters)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Parameters )( 
@@ -567,11 +567,11 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PropertyDefinitionFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *propertyDefinitionFlags) = 0;
+            _Out_  long *propertyDefinitionFlags) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DisplayName( 
             /* [annotation][in] */ 
@@ -579,11 +579,11 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition2;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AppliesTo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *appliesTo) = 0;
+            _Out_  long *appliesTo) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ValueDefinitions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **valueDefinitions) = 0;
+            _Out_  IFsrmCollection **valueDefinitions) = 0;
         
     };
     
@@ -663,13 +663,13 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmPropertyDefinition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmPropertyDefinition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -689,7 +689,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmPropertyDefinition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinition, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -701,7 +701,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IFsrmPropertyDefinition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmPropertyDefinitionType *type);
+            _Out_  FsrmPropertyDefinitionType *type);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinition, put_Type)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Type )( 
@@ -713,7 +713,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PossibleValues )( 
             __RPC__in IFsrmPropertyDefinition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *possibleValues);
+            _Out_  SAFEARRAY * *possibleValues);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinition, put_PossibleValues)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PossibleValues )( 
@@ -725,7 +725,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ValueDescriptions )( 
             __RPC__in IFsrmPropertyDefinition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *valueDescriptions);
+            _Out_  SAFEARRAY * *valueDescriptions);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinition, put_ValueDescriptions)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ValueDescriptions )( 
@@ -737,7 +737,7 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Parameters )( 
             __RPC__in IFsrmPropertyDefinition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *parameters);
+            _Out_  SAFEARRAY * *parameters);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinition, put_Parameters)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Parameters )( 
@@ -749,13 +749,13 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PropertyDefinitionFlags )( 
             __RPC__in IFsrmPropertyDefinition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *propertyDefinitionFlags);
+            _Out_  long *propertyDefinitionFlags);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinition2, get_DisplayName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IFsrmPropertyDefinition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinition2, put_DisplayName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DisplayName )( 
@@ -767,13 +767,13 @@ EXTERN_C const IID IID_IFsrmPropertyDefinition2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AppliesTo )( 
             __RPC__in IFsrmPropertyDefinition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *appliesTo);
+            _Out_  long *appliesTo);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinition2, get_ValueDefinitions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ValueDefinitions )( 
             __RPC__in IFsrmPropertyDefinition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **valueDefinitions);
+            _Out_  IFsrmCollection **valueDefinitions);
         
         END_INTERFACE
     } IFsrmPropertyDefinition2Vtbl;
@@ -901,19 +901,19 @@ EXTERN_C const IID IID_IFsrmPropertyDefinitionValue;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *displayName) = 0;
+            _Out_  BSTR *displayName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description) = 0;
+            _Out_  BSTR *description) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UniqueID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *uniqueID) = 0;
+            _Out_  BSTR *uniqueID) = 0;
         
     };
     
@@ -993,25 +993,25 @@ EXTERN_C const IID IID_IFsrmPropertyDefinitionValue;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmPropertyDefinitionValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinitionValue, get_DisplayName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in IFsrmPropertyDefinitionValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *displayName);
+            _Out_  BSTR *displayName);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinitionValue, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmPropertyDefinitionValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyDefinitionValue, get_UniqueID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UniqueID )( 
             __RPC__in IFsrmPropertyDefinitionValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *uniqueID);
+            _Out_  BSTR *uniqueID);
         
         END_INTERFACE
     } IFsrmPropertyDefinitionValueVtbl;
@@ -1089,19 +1089,19 @@ EXTERN_C const IID IID_IFsrmProperty;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value) = 0;
+            _Out_  BSTR *value) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Sources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *sources) = 0;
+            _Out_  SAFEARRAY * *sources) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PropertyFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags) = 0;
+            _Out_  long *flags) = 0;
         
     };
     
@@ -1181,25 +1181,25 @@ EXTERN_C const IID IID_IFsrmProperty;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmProperty, get_Value)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             __RPC__in IFsrmProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         DECLSPEC_XFGVIRT(IFsrmProperty, get_Sources)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Sources )( 
             __RPC__in IFsrmProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *sources);
+            _Out_  SAFEARRAY * *sources);
         
         DECLSPEC_XFGVIRT(IFsrmProperty, get_PropertyFlags)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PropertyFlags )( 
             __RPC__in IFsrmProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *flags);
+            _Out_  long *flags);
         
         END_INTERFACE
     } IFsrmPropertyVtbl;
@@ -1277,7 +1277,7 @@ EXTERN_C const IID IID_IFsrmRule;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -1285,11 +1285,11 @@ EXTERN_C const IID IID_IFsrmRule;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RuleType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmRuleType *ruleType) = 0;
+            _Out_  FsrmRuleType *ruleType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ModuleDefinitionName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *moduleDefinitionName) = 0;
+            _Out_  BSTR *moduleDefinitionName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ModuleDefinitionName( 
             /* [annotation][in] */ 
@@ -1297,7 +1297,7 @@ EXTERN_C const IID IID_IFsrmRule;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NamespaceRoots( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *namespaceRoots) = 0;
+            _Out_  SAFEARRAY * *namespaceRoots) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_NamespaceRoots( 
             /* [annotation][in] */ 
@@ -1305,7 +1305,7 @@ EXTERN_C const IID IID_IFsrmRule;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RuleFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ruleFlags) = 0;
+            _Out_  long *ruleFlags) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_RuleFlags( 
             /* [annotation][in] */ 
@@ -1313,7 +1313,7 @@ EXTERN_C const IID IID_IFsrmRule;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Parameters( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *parameters) = 0;
+            _Out_  SAFEARRAY * *parameters) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Parameters( 
             /* [annotation][in] */ 
@@ -1321,7 +1321,7 @@ EXTERN_C const IID IID_IFsrmRule;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LastModified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *lastModified) = 0;
+            _Out_  VARIANT *lastModified) = 0;
         
     };
     
@@ -1401,13 +1401,13 @@ EXTERN_C const IID IID_IFsrmRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -1427,7 +1427,7 @@ EXTERN_C const IID IID_IFsrmRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmRule, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -1439,13 +1439,13 @@ EXTERN_C const IID IID_IFsrmRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RuleType )( 
             __RPC__in IFsrmRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmRuleType *ruleType);
+            _Out_  FsrmRuleType *ruleType);
         
         DECLSPEC_XFGVIRT(IFsrmRule, get_ModuleDefinitionName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModuleDefinitionName )( 
             __RPC__in IFsrmRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *moduleDefinitionName);
+            _Out_  BSTR *moduleDefinitionName);
         
         DECLSPEC_XFGVIRT(IFsrmRule, put_ModuleDefinitionName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ModuleDefinitionName )( 
@@ -1457,7 +1457,7 @@ EXTERN_C const IID IID_IFsrmRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceRoots )( 
             __RPC__in IFsrmRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *namespaceRoots);
+            _Out_  SAFEARRAY * *namespaceRoots);
         
         DECLSPEC_XFGVIRT(IFsrmRule, put_NamespaceRoots)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NamespaceRoots )( 
@@ -1469,7 +1469,7 @@ EXTERN_C const IID IID_IFsrmRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RuleFlags )( 
             __RPC__in IFsrmRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ruleFlags);
+            _Out_  long *ruleFlags);
         
         DECLSPEC_XFGVIRT(IFsrmRule, put_RuleFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_RuleFlags )( 
@@ -1481,7 +1481,7 @@ EXTERN_C const IID IID_IFsrmRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Parameters )( 
             __RPC__in IFsrmRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *parameters);
+            _Out_  SAFEARRAY * *parameters);
         
         DECLSPEC_XFGVIRT(IFsrmRule, put_Parameters)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Parameters )( 
@@ -1493,7 +1493,7 @@ EXTERN_C const IID IID_IFsrmRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastModified )( 
             __RPC__in IFsrmRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *lastModified);
+            _Out_  VARIANT *lastModified);
         
         END_INTERFACE
     } IFsrmRuleVtbl;
@@ -1611,7 +1611,7 @@ EXTERN_C const IID IID_IFsrmClassificationRule;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ExecutionOption( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmExecutionOption *executionOption) = 0;
+            _Out_  FsrmExecutionOption *executionOption) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ExecutionOption( 
             /* [annotation][in] */ 
@@ -1619,7 +1619,7 @@ EXTERN_C const IID IID_IFsrmClassificationRule;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PropertyAffected( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *property) = 0;
+            _Out_  BSTR *property) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PropertyAffected( 
             /* [annotation][in] */ 
@@ -1627,7 +1627,7 @@ EXTERN_C const IID IID_IFsrmClassificationRule;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value) = 0;
+            _Out_  BSTR *value) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Value( 
             /* [annotation][in] */ 
@@ -1711,13 +1711,13 @@ EXTERN_C const IID IID_IFsrmClassificationRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmClassificationRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmClassificationRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -1737,7 +1737,7 @@ EXTERN_C const IID IID_IFsrmClassificationRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmClassificationRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmRule, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -1749,13 +1749,13 @@ EXTERN_C const IID IID_IFsrmClassificationRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RuleType )( 
             __RPC__in IFsrmClassificationRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmRuleType *ruleType);
+            _Out_  FsrmRuleType *ruleType);
         
         DECLSPEC_XFGVIRT(IFsrmRule, get_ModuleDefinitionName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModuleDefinitionName )( 
             __RPC__in IFsrmClassificationRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *moduleDefinitionName);
+            _Out_  BSTR *moduleDefinitionName);
         
         DECLSPEC_XFGVIRT(IFsrmRule, put_ModuleDefinitionName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ModuleDefinitionName )( 
@@ -1767,7 +1767,7 @@ EXTERN_C const IID IID_IFsrmClassificationRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceRoots )( 
             __RPC__in IFsrmClassificationRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *namespaceRoots);
+            _Out_  SAFEARRAY * *namespaceRoots);
         
         DECLSPEC_XFGVIRT(IFsrmRule, put_NamespaceRoots)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NamespaceRoots )( 
@@ -1779,7 +1779,7 @@ EXTERN_C const IID IID_IFsrmClassificationRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RuleFlags )( 
             __RPC__in IFsrmClassificationRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ruleFlags);
+            _Out_  long *ruleFlags);
         
         DECLSPEC_XFGVIRT(IFsrmRule, put_RuleFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_RuleFlags )( 
@@ -1791,7 +1791,7 @@ EXTERN_C const IID IID_IFsrmClassificationRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Parameters )( 
             __RPC__in IFsrmClassificationRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *parameters);
+            _Out_  SAFEARRAY * *parameters);
         
         DECLSPEC_XFGVIRT(IFsrmRule, put_Parameters)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Parameters )( 
@@ -1803,13 +1803,13 @@ EXTERN_C const IID IID_IFsrmClassificationRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastModified )( 
             __RPC__in IFsrmClassificationRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *lastModified);
+            _Out_  VARIANT *lastModified);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationRule, get_ExecutionOption)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExecutionOption )( 
             __RPC__in IFsrmClassificationRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmExecutionOption *executionOption);
+            _Out_  FsrmExecutionOption *executionOption);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationRule, put_ExecutionOption)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ExecutionOption )( 
@@ -1821,7 +1821,7 @@ EXTERN_C const IID IID_IFsrmClassificationRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PropertyAffected )( 
             __RPC__in IFsrmClassificationRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *property);
+            _Out_  BSTR *property);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationRule, put_PropertyAffected)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PropertyAffected )( 
@@ -1833,7 +1833,7 @@ EXTERN_C const IID IID_IFsrmClassificationRule;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             __RPC__in IFsrmClassificationRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationRule, put_Value)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Value )( 
@@ -1976,7 +1976,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ModuleClsid( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *moduleClsid) = 0;
+            _Out_  BSTR *moduleClsid) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ModuleClsid( 
             /* [annotation][in] */ 
@@ -1984,7 +1984,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -1992,7 +1992,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Company( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *company) = 0;
+            _Out_  BSTR *company) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Company( 
             /* [annotation][in] */ 
@@ -2000,7 +2000,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Version( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *version) = 0;
+            _Out_  BSTR *version) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Version( 
             /* [annotation][in] */ 
@@ -2008,11 +2008,11 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ModuleType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmPipelineModuleType *moduleType) = 0;
+            _Out_  FsrmPipelineModuleType *moduleType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled) = 0;
+            _Out_  VARIANT_BOOL *enabled) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Enabled( 
             /* [annotation][in] */ 
@@ -2020,7 +2020,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NeedsFileContent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *needsFileContent) = 0;
+            _Out_  VARIANT_BOOL *needsFileContent) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_NeedsFileContent( 
             /* [annotation][in] */ 
@@ -2028,7 +2028,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Account( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmAccountType *retrievalAccount) = 0;
+            _Out_  FsrmAccountType *retrievalAccount) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Account( 
             /* [annotation][in] */ 
@@ -2036,7 +2036,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SupportedExtensions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *supportedExtensions) = 0;
+            _Out_  SAFEARRAY * *supportedExtensions) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SupportedExtensions( 
             /* [annotation][in] */ 
@@ -2044,7 +2044,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Parameters( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *parameters) = 0;
+            _Out_  SAFEARRAY * *parameters) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Parameters( 
             /* [annotation][in] */ 
@@ -2128,13 +2128,13 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmPipelineModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmPipelineModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -2154,7 +2154,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModuleClsid )( 
             __RPC__in IFsrmPipelineModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *moduleClsid);
+            _Out_  BSTR *moduleClsid);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_ModuleClsid)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ModuleClsid )( 
@@ -2166,7 +2166,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmPipelineModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -2178,7 +2178,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Company )( 
             __RPC__in IFsrmPipelineModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *company);
+            _Out_  BSTR *company);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Company)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Company )( 
@@ -2190,7 +2190,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Version )( 
             __RPC__in IFsrmPipelineModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *version);
+            _Out_  BSTR *version);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Version)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Version )( 
@@ -2202,13 +2202,13 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModuleType )( 
             __RPC__in IFsrmPipelineModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmPipelineModuleType *moduleType);
+            _Out_  FsrmPipelineModuleType *moduleType);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, get_Enabled)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in IFsrmPipelineModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Enabled)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
@@ -2220,7 +2220,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NeedsFileContent )( 
             __RPC__in IFsrmPipelineModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *needsFileContent);
+            _Out_  VARIANT_BOOL *needsFileContent);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_NeedsFileContent)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NeedsFileContent )( 
@@ -2232,7 +2232,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Account )( 
             __RPC__in IFsrmPipelineModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmAccountType *retrievalAccount);
+            _Out_  FsrmAccountType *retrievalAccount);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Account)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Account )( 
@@ -2244,7 +2244,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SupportedExtensions )( 
             __RPC__in IFsrmPipelineModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *supportedExtensions);
+            _Out_  SAFEARRAY * *supportedExtensions);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_SupportedExtensions)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SupportedExtensions )( 
@@ -2256,7 +2256,7 @@ EXTERN_C const IID IID_IFsrmPipelineModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Parameters )( 
             __RPC__in IFsrmPipelineModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *parameters);
+            _Out_  SAFEARRAY * *parameters);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Parameters)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Parameters )( 
@@ -2401,7 +2401,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PropertiesAffected( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *propertiesAffected) = 0;
+            _Out_  SAFEARRAY * *propertiesAffected) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PropertiesAffected( 
             /* [annotation][in] */ 
@@ -2409,7 +2409,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PropertiesUsed( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *propertiesUsed) = 0;
+            _Out_  SAFEARRAY * *propertiesUsed) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PropertiesUsed( 
             /* [annotation][in] */ 
@@ -2417,7 +2417,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NeedsExplicitValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *needsExplicitValue) = 0;
+            _Out_  VARIANT_BOOL *needsExplicitValue) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_NeedsExplicitValue( 
             /* [annotation][in] */ 
@@ -2501,13 +2501,13 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -2527,7 +2527,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModuleClsid )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *moduleClsid);
+            _Out_  BSTR *moduleClsid);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_ModuleClsid)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ModuleClsid )( 
@@ -2539,7 +2539,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -2551,7 +2551,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Company )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *company);
+            _Out_  BSTR *company);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Company)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Company )( 
@@ -2563,7 +2563,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Version )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *version);
+            _Out_  BSTR *version);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Version)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Version )( 
@@ -2575,13 +2575,13 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModuleType )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmPipelineModuleType *moduleType);
+            _Out_  FsrmPipelineModuleType *moduleType);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, get_Enabled)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Enabled)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
@@ -2593,7 +2593,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NeedsFileContent )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *needsFileContent);
+            _Out_  VARIANT_BOOL *needsFileContent);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_NeedsFileContent)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NeedsFileContent )( 
@@ -2605,7 +2605,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Account )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmAccountType *retrievalAccount);
+            _Out_  FsrmAccountType *retrievalAccount);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Account)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Account )( 
@@ -2617,7 +2617,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SupportedExtensions )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *supportedExtensions);
+            _Out_  SAFEARRAY * *supportedExtensions);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_SupportedExtensions)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SupportedExtensions )( 
@@ -2629,7 +2629,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Parameters )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *parameters);
+            _Out_  SAFEARRAY * *parameters);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Parameters)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Parameters )( 
@@ -2641,7 +2641,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PropertiesAffected )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *propertiesAffected);
+            _Out_  SAFEARRAY * *propertiesAffected);
         
         DECLSPEC_XFGVIRT(IFsrmClassifierModuleDefinition, put_PropertiesAffected)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PropertiesAffected )( 
@@ -2653,7 +2653,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PropertiesUsed )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *propertiesUsed);
+            _Out_  SAFEARRAY * *propertiesUsed);
         
         DECLSPEC_XFGVIRT(IFsrmClassifierModuleDefinition, put_PropertiesUsed)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PropertiesUsed )( 
@@ -2665,7 +2665,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NeedsExplicitValue )( 
             __RPC__in IFsrmClassifierModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *needsExplicitValue);
+            _Out_  VARIANT_BOOL *needsExplicitValue);
         
         DECLSPEC_XFGVIRT(IFsrmClassifierModuleDefinition, put_NeedsExplicitValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NeedsExplicitValue )( 
@@ -2829,7 +2829,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Capabilities( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmStorageModuleCaps *capabilities) = 0;
+            _Out_  FsrmStorageModuleCaps *capabilities) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Capabilities( 
             /* [annotation][in] */ 
@@ -2837,7 +2837,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StorageType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmStorageModuleType *storageType) = 0;
+            _Out_  FsrmStorageModuleType *storageType) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_StorageType( 
             /* [annotation][in] */ 
@@ -2845,7 +2845,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UpdatesFileContent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *updatesFileContent) = 0;
+            _Out_  VARIANT_BOOL *updatesFileContent) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_UpdatesFileContent( 
             /* [annotation][in] */ 
@@ -2929,13 +2929,13 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -2955,7 +2955,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModuleClsid )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *moduleClsid);
+            _Out_  BSTR *moduleClsid);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_ModuleClsid)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ModuleClsid )( 
@@ -2967,7 +2967,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -2979,7 +2979,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Company )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *company);
+            _Out_  BSTR *company);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Company)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Company )( 
@@ -2991,7 +2991,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Version )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *version);
+            _Out_  BSTR *version);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Version)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Version )( 
@@ -3003,13 +3003,13 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModuleType )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmPipelineModuleType *moduleType);
+            _Out_  FsrmPipelineModuleType *moduleType);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, get_Enabled)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Enabled)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
@@ -3021,7 +3021,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NeedsFileContent )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *needsFileContent);
+            _Out_  VARIANT_BOOL *needsFileContent);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_NeedsFileContent)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NeedsFileContent )( 
@@ -3033,7 +3033,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Account )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmAccountType *retrievalAccount);
+            _Out_  FsrmAccountType *retrievalAccount);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Account)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Account )( 
@@ -3045,7 +3045,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SupportedExtensions )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *supportedExtensions);
+            _Out_  SAFEARRAY * *supportedExtensions);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_SupportedExtensions)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SupportedExtensions )( 
@@ -3057,7 +3057,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Parameters )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *parameters);
+            _Out_  SAFEARRAY * *parameters);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleDefinition, put_Parameters)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Parameters )( 
@@ -3069,7 +3069,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Capabilities )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmStorageModuleCaps *capabilities);
+            _Out_  FsrmStorageModuleCaps *capabilities);
         
         DECLSPEC_XFGVIRT(IFsrmStorageModuleDefinition, put_Capabilities)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Capabilities )( 
@@ -3081,7 +3081,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StorageType )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmStorageModuleType *storageType);
+            _Out_  FsrmStorageModuleType *storageType);
         
         DECLSPEC_XFGVIRT(IFsrmStorageModuleDefinition, put_StorageType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_StorageType )( 
@@ -3093,7 +3093,7 @@ EXTERN_C const IID IID_IFsrmStorageModuleDefinition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UpdatesFileContent )( 
             __RPC__in IFsrmStorageModuleDefinition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *updatesFileContent);
+            _Out_  VARIANT_BOOL *updatesFileContent);
         
         DECLSPEC_XFGVIRT(IFsrmStorageModuleDefinition, put_UpdatesFileContent)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UpdatesFileContent )( 
@@ -3257,7 +3257,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ClassificationReportFormats( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *formats) = 0;
+            _Out_  SAFEARRAY * *formats) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ClassificationReportFormats( 
             /* [annotation][in] */ 
@@ -3265,7 +3265,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Logging( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *logging) = 0;
+            _Out_  long *logging) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Logging( 
             /* [annotation][in] */ 
@@ -3273,7 +3273,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ClassificationReportMailTo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailTo) = 0;
+            _Out_  BSTR *mailTo) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ClassificationReportMailTo( 
             /* [annotation][in] */ 
@@ -3281,7 +3281,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ClassificationReportEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *reportEnabled) = 0;
+            _Out_  VARIANT_BOOL *reportEnabled) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ClassificationReportEnabled( 
             /* [annotation][in] */ 
@@ -3289,31 +3289,31 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ClassificationLastReportPathWithoutExtension( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *lastReportPath) = 0;
+            _Out_  BSTR *lastReportPath) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ClassificationLastError( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *lastError) = 0;
+            _Out_  BSTR *lastError) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ClassificationRunningStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmReportRunningStatus *runningStatus) = 0;
+            _Out_  FsrmReportRunningStatus *runningStatus) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumPropertyDefinitions( 
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **propertyDefinitions) = 0;
+            _Out_  IFsrmCollection **propertyDefinitions) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreatePropertyDefinition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPropertyDefinition **propertyDefinition) = 0;
+            _Out_  IFsrmPropertyDefinition **propertyDefinition) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetPropertyDefinition( 
             /* [annotation][in] */ 
             _In_  BSTR propertyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPropertyDefinition **propertyDefinition) = 0;
+            _Out_  IFsrmPropertyDefinition **propertyDefinition) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumRules( 
             /* [annotation][in] */ 
@@ -3321,13 +3321,13 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **Rules) = 0;
+            _Out_  IFsrmCollection **Rules) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateRule( 
             /* [annotation][in] */ 
             _In_  FsrmRuleType ruleType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmRule **Rule) = 0;
+            _Out_  IFsrmRule **Rule) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetRule( 
             /* [annotation][in] */ 
@@ -3335,7 +3335,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][in] */ 
             _In_  FsrmRuleType ruleType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmRule **Rule) = 0;
+            _Out_  IFsrmRule **Rule) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumModuleDefinitions( 
             /* [annotation][in] */ 
@@ -3343,13 +3343,13 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **moduleDefinitions) = 0;
+            _Out_  IFsrmCollection **moduleDefinitions) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateModuleDefinition( 
             /* [annotation][in] */ 
             _In_  FsrmPipelineModuleType moduleType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPipelineModuleDefinition **moduleDefinition) = 0;
+            _Out_  IFsrmPipelineModuleDefinition **moduleDefinition) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetModuleDefinition( 
             /* [annotation][in] */ 
@@ -3357,7 +3357,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][in] */ 
             _In_  FsrmPipelineModuleType moduleType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPipelineModuleDefinition **moduleDefinition) = 0;
+            _Out_  IFsrmPipelineModuleDefinition **moduleDefinition) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RunClassification( 
             /* [annotation][in] */ 
@@ -3369,7 +3369,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][in] */ 
             _In_  long waitSeconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *completed) = 0;
+            _Out_  VARIANT_BOOL *completed) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CancelClassification( void) = 0;
         
@@ -3379,7 +3379,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmGetFilePropertyOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **fileProperties) = 0;
+            _Out_  IFsrmCollection **fileProperties) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetFileProperty( 
             /* [annotation][in] */ 
@@ -3389,7 +3389,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmGetFilePropertyOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmProperty **property) = 0;
+            _Out_  IFsrmProperty **property) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetFileProperty( 
             /* [annotation][in] */ 
@@ -3483,7 +3483,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassificationReportFormats )( 
             __RPC__in IFsrmClassificationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *formats);
+            _Out_  SAFEARRAY * *formats);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, put_ClassificationReportFormats)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ClassificationReportFormats )( 
@@ -3495,7 +3495,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Logging )( 
             __RPC__in IFsrmClassificationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *logging);
+            _Out_  long *logging);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, put_Logging)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Logging )( 
@@ -3507,7 +3507,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassificationReportMailTo )( 
             __RPC__in IFsrmClassificationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailTo);
+            _Out_  BSTR *mailTo);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, put_ClassificationReportMailTo)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ClassificationReportMailTo )( 
@@ -3519,7 +3519,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassificationReportEnabled )( 
             __RPC__in IFsrmClassificationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *reportEnabled);
+            _Out_  VARIANT_BOOL *reportEnabled);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, put_ClassificationReportEnabled)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ClassificationReportEnabled )( 
@@ -3531,19 +3531,19 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassificationLastReportPathWithoutExtension )( 
             __RPC__in IFsrmClassificationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *lastReportPath);
+            _Out_  BSTR *lastReportPath);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, get_ClassificationLastError)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassificationLastError )( 
             __RPC__in IFsrmClassificationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *lastError);
+            _Out_  BSTR *lastError);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, get_ClassificationRunningStatus)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassificationRunningStatus )( 
             __RPC__in IFsrmClassificationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmReportRunningStatus *runningStatus);
+            _Out_  FsrmReportRunningStatus *runningStatus);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, EnumPropertyDefinitions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumPropertyDefinitions )( 
@@ -3551,13 +3551,13 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **propertyDefinitions);
+            _Out_  IFsrmCollection **propertyDefinitions);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, CreatePropertyDefinition)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreatePropertyDefinition )( 
             __RPC__in IFsrmClassificationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPropertyDefinition **propertyDefinition);
+            _Out_  IFsrmPropertyDefinition **propertyDefinition);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, GetPropertyDefinition)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetPropertyDefinition )( 
@@ -3565,7 +3565,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][in] */ 
             _In_  BSTR propertyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPropertyDefinition **propertyDefinition);
+            _Out_  IFsrmPropertyDefinition **propertyDefinition);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, EnumRules)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumRules )( 
@@ -3575,7 +3575,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **Rules);
+            _Out_  IFsrmCollection **Rules);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, CreateRule)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateRule )( 
@@ -3583,7 +3583,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][in] */ 
             _In_  FsrmRuleType ruleType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmRule **Rule);
+            _Out_  IFsrmRule **Rule);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, GetRule)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetRule )( 
@@ -3593,7 +3593,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][in] */ 
             _In_  FsrmRuleType ruleType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmRule **Rule);
+            _Out_  IFsrmRule **Rule);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, EnumModuleDefinitions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumModuleDefinitions )( 
@@ -3603,7 +3603,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **moduleDefinitions);
+            _Out_  IFsrmCollection **moduleDefinitions);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, CreateModuleDefinition)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateModuleDefinition )( 
@@ -3611,7 +3611,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][in] */ 
             _In_  FsrmPipelineModuleType moduleType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPipelineModuleDefinition **moduleDefinition);
+            _Out_  IFsrmPipelineModuleDefinition **moduleDefinition);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, GetModuleDefinition)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetModuleDefinition )( 
@@ -3621,7 +3621,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][in] */ 
             _In_  FsrmPipelineModuleType moduleType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPipelineModuleDefinition **moduleDefinition);
+            _Out_  IFsrmPipelineModuleDefinition **moduleDefinition);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, RunClassification)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RunClassification )( 
@@ -3637,7 +3637,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][in] */ 
             _In_  long waitSeconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *completed);
+            _Out_  VARIANT_BOOL *completed);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, CancelClassification)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CancelClassification )( 
@@ -3651,7 +3651,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmGetFilePropertyOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **fileProperties);
+            _Out_  IFsrmCollection **fileProperties);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, GetFileProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetFileProperty )( 
@@ -3663,7 +3663,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmGetFilePropertyOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmProperty **property);
+            _Out_  IFsrmProperty **property);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, SetFileProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetFileProperty )( 
@@ -3914,7 +3914,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassificationReportFormats )( 
             __RPC__in IFsrmClassificationManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *formats);
+            _Out_  SAFEARRAY * *formats);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, put_ClassificationReportFormats)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ClassificationReportFormats )( 
@@ -3926,7 +3926,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Logging )( 
             __RPC__in IFsrmClassificationManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *logging);
+            _Out_  long *logging);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, put_Logging)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Logging )( 
@@ -3938,7 +3938,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassificationReportMailTo )( 
             __RPC__in IFsrmClassificationManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailTo);
+            _Out_  BSTR *mailTo);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, put_ClassificationReportMailTo)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ClassificationReportMailTo )( 
@@ -3950,7 +3950,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassificationReportEnabled )( 
             __RPC__in IFsrmClassificationManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *reportEnabled);
+            _Out_  VARIANT_BOOL *reportEnabled);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, put_ClassificationReportEnabled)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ClassificationReportEnabled )( 
@@ -3962,19 +3962,19 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassificationLastReportPathWithoutExtension )( 
             __RPC__in IFsrmClassificationManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *lastReportPath);
+            _Out_  BSTR *lastReportPath);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, get_ClassificationLastError)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassificationLastError )( 
             __RPC__in IFsrmClassificationManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *lastError);
+            _Out_  BSTR *lastError);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, get_ClassificationRunningStatus)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassificationRunningStatus )( 
             __RPC__in IFsrmClassificationManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmReportRunningStatus *runningStatus);
+            _Out_  FsrmReportRunningStatus *runningStatus);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, EnumPropertyDefinitions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumPropertyDefinitions )( 
@@ -3982,13 +3982,13 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **propertyDefinitions);
+            _Out_  IFsrmCollection **propertyDefinitions);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, CreatePropertyDefinition)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreatePropertyDefinition )( 
             __RPC__in IFsrmClassificationManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPropertyDefinition **propertyDefinition);
+            _Out_  IFsrmPropertyDefinition **propertyDefinition);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, GetPropertyDefinition)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetPropertyDefinition )( 
@@ -3996,7 +3996,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
             /* [annotation][in] */ 
             _In_  BSTR propertyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPropertyDefinition **propertyDefinition);
+            _Out_  IFsrmPropertyDefinition **propertyDefinition);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, EnumRules)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumRules )( 
@@ -4006,7 +4006,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **Rules);
+            _Out_  IFsrmCollection **Rules);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, CreateRule)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateRule )( 
@@ -4014,7 +4014,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
             /* [annotation][in] */ 
             _In_  FsrmRuleType ruleType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmRule **Rule);
+            _Out_  IFsrmRule **Rule);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, GetRule)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetRule )( 
@@ -4024,7 +4024,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
             /* [annotation][in] */ 
             _In_  FsrmRuleType ruleType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmRule **Rule);
+            _Out_  IFsrmRule **Rule);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, EnumModuleDefinitions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumModuleDefinitions )( 
@@ -4034,7 +4034,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **moduleDefinitions);
+            _Out_  IFsrmCollection **moduleDefinitions);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, CreateModuleDefinition)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateModuleDefinition )( 
@@ -4042,7 +4042,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
             /* [annotation][in] */ 
             _In_  FsrmPipelineModuleType moduleType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPipelineModuleDefinition **moduleDefinition);
+            _Out_  IFsrmPipelineModuleDefinition **moduleDefinition);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, GetModuleDefinition)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetModuleDefinition )( 
@@ -4052,7 +4052,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
             /* [annotation][in] */ 
             _In_  FsrmPipelineModuleType moduleType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPipelineModuleDefinition **moduleDefinition);
+            _Out_  IFsrmPipelineModuleDefinition **moduleDefinition);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, RunClassification)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RunClassification )( 
@@ -4068,7 +4068,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
             /* [annotation][in] */ 
             _In_  long waitSeconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *completed);
+            _Out_  VARIANT_BOOL *completed);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, CancelClassification)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CancelClassification )( 
@@ -4082,7 +4082,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmGetFilePropertyOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **fileProperties);
+            _Out_  IFsrmCollection **fileProperties);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, GetFileProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetFileProperty )( 
@@ -4094,7 +4094,7 @@ EXTERN_C const IID IID_IFsrmClassificationManager2;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmGetFilePropertyOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmProperty **property);
+            _Out_  IFsrmProperty **property);
         
         DECLSPEC_XFGVIRT(IFsrmClassificationManager, SetFileProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetFileProperty )( 
@@ -4277,77 +4277,77 @@ EXTERN_C const IID IID_IFsrmPropertyBag;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RelativePath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path) = 0;
+            _Out_  BSTR *path) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_VolumeName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *volumeName) = 0;
+            _Out_  BSTR *volumeName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RelativeNamespaceRoot( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *relativeNamespaceRoot) = 0;
+            _Out_  BSTR *relativeNamespaceRoot) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_VolumeIndex( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *volumeId) = 0;
+            _Out_  unsigned long *volumeId) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FileId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *fileId) = 0;
+            _Out_  VARIANT *fileId) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ParentDirectoryId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *parentDirectoryId) = 0;
+            _Out_  VARIANT *parentDirectoryId) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Size( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *size) = 0;
+            _Out_  VARIANT *size) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SizeAllocated( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *sizeAllocated) = 0;
+            _Out_  VARIANT *sizeAllocated) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CreationTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *creationTime) = 0;
+            _Out_  VARIANT *creationTime) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LastAccessTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *lastAccessTime) = 0;
+            _Out_  VARIANT *lastAccessTime) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LastModificationTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *lastModificationTime) = 0;
+            _Out_  VARIANT *lastModificationTime) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Attributes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *attributes) = 0;
+            _Out_  unsigned long *attributes) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_OwnerSid( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ownerSid) = 0;
+            _Out_  BSTR *ownerSid) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FilePropertyNames( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *filePropertyNames) = 0;
+            _Out_  SAFEARRAY * *filePropertyNames) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Messages( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *messages) = 0;
+            _Out_  SAFEARRAY * *messages) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PropertyBagFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *flags) = 0;
+            _Out_  unsigned long *flags) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetFileProperty( 
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmProperty **fileProperty) = 0;
+            _Out_  IFsrmProperty **fileProperty) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetFileProperty( 
             /* [annotation][in] */ 
@@ -4365,7 +4365,7 @@ EXTERN_C const IID IID_IFsrmPropertyBag;
             /* [annotation][in] */ 
             _In_  FsrmFileStreamingInterfaceType interfaceType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pStreamInterface) = 0;
+            _Out_  VARIANT *pStreamInterface) = 0;
         
     };
     
@@ -4445,103 +4445,103 @@ EXTERN_C const IID IID_IFsrmPropertyBag;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_RelativePath)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RelativePath )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path);
+            _Out_  BSTR *path);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_VolumeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VolumeName )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *volumeName);
+            _Out_  BSTR *volumeName);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_RelativeNamespaceRoot)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RelativeNamespaceRoot )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *relativeNamespaceRoot);
+            _Out_  BSTR *relativeNamespaceRoot);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_VolumeIndex)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VolumeIndex )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *volumeId);
+            _Out_  unsigned long *volumeId);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_FileId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileId )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *fileId);
+            _Out_  VARIANT *fileId);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_ParentDirectoryId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ParentDirectoryId )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *parentDirectoryId);
+            _Out_  VARIANT *parentDirectoryId);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_Size)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Size )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *size);
+            _Out_  VARIANT *size);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_SizeAllocated)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SizeAllocated )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *sizeAllocated);
+            _Out_  VARIANT *sizeAllocated);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_CreationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CreationTime )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *creationTime);
+            _Out_  VARIANT *creationTime);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_LastAccessTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastAccessTime )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *lastAccessTime);
+            _Out_  VARIANT *lastAccessTime);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_LastModificationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastModificationTime )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *lastModificationTime);
+            _Out_  VARIANT *lastModificationTime);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_Attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Attributes )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *attributes);
+            _Out_  unsigned long *attributes);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_OwnerSid)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OwnerSid )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ownerSid);
+            _Out_  BSTR *ownerSid);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_FilePropertyNames)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FilePropertyNames )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *filePropertyNames);
+            _Out_  SAFEARRAY * *filePropertyNames);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_Messages)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Messages )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *messages);
+            _Out_  SAFEARRAY * *messages);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_PropertyBagFlags)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PropertyBagFlags )( 
             __RPC__in IFsrmPropertyBag * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *flags);
+            _Out_  unsigned long *flags);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, GetFileProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetFileProperty )( 
@@ -4549,7 +4549,7 @@ EXTERN_C const IID IID_IFsrmPropertyBag;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmProperty **fileProperty);
+            _Out_  IFsrmProperty **fileProperty);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, SetFileProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetFileProperty )( 
@@ -4573,7 +4573,7 @@ EXTERN_C const IID IID_IFsrmPropertyBag;
             /* [annotation][in] */ 
             _In_  FsrmFileStreamingInterfaceType interfaceType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pStreamInterface);
+            _Out_  VARIANT *pStreamInterface);
         
         END_INTERFACE
     } IFsrmPropertyBagVtbl;
@@ -4704,11 +4704,11 @@ EXTERN_C const IID IID_IFsrmPropertyBag2;
             /* [annotation][in] */ 
             _In_  FsrmPropertyBagField field,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value) = 0;
+            _Out_  VARIANT *value) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetUntrustedInFileProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **props) = 0;
+            _Out_  IFsrmCollection **props) = 0;
         
     };
     
@@ -4788,103 +4788,103 @@ EXTERN_C const IID IID_IFsrmPropertyBag2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_RelativePath)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RelativePath )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path);
+            _Out_  BSTR *path);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_VolumeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VolumeName )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *volumeName);
+            _Out_  BSTR *volumeName);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_RelativeNamespaceRoot)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RelativeNamespaceRoot )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *relativeNamespaceRoot);
+            _Out_  BSTR *relativeNamespaceRoot);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_VolumeIndex)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VolumeIndex )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *volumeId);
+            _Out_  unsigned long *volumeId);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_FileId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileId )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *fileId);
+            _Out_  VARIANT *fileId);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_ParentDirectoryId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ParentDirectoryId )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *parentDirectoryId);
+            _Out_  VARIANT *parentDirectoryId);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_Size)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Size )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *size);
+            _Out_  VARIANT *size);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_SizeAllocated)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SizeAllocated )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *sizeAllocated);
+            _Out_  VARIANT *sizeAllocated);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_CreationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CreationTime )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *creationTime);
+            _Out_  VARIANT *creationTime);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_LastAccessTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastAccessTime )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *lastAccessTime);
+            _Out_  VARIANT *lastAccessTime);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_LastModificationTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastModificationTime )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *lastModificationTime);
+            _Out_  VARIANT *lastModificationTime);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_Attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Attributes )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *attributes);
+            _Out_  unsigned long *attributes);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_OwnerSid)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OwnerSid )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ownerSid);
+            _Out_  BSTR *ownerSid);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_FilePropertyNames)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FilePropertyNames )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *filePropertyNames);
+            _Out_  SAFEARRAY * *filePropertyNames);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_Messages)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Messages )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *messages);
+            _Out_  SAFEARRAY * *messages);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, get_PropertyBagFlags)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PropertyBagFlags )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *flags);
+            _Out_  unsigned long *flags);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, GetFileProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetFileProperty )( 
@@ -4892,7 +4892,7 @@ EXTERN_C const IID IID_IFsrmPropertyBag2;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmProperty **fileProperty);
+            _Out_  IFsrmProperty **fileProperty);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag, SetFileProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetFileProperty )( 
@@ -4916,7 +4916,7 @@ EXTERN_C const IID IID_IFsrmPropertyBag2;
             /* [annotation][in] */ 
             _In_  FsrmFileStreamingInterfaceType interfaceType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pStreamInterface);
+            _Out_  VARIANT *pStreamInterface);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag2, GetFieldValue)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetFieldValue )( 
@@ -4924,13 +4924,13 @@ EXTERN_C const IID IID_IFsrmPropertyBag2;
             /* [annotation][in] */ 
             _In_  FsrmPropertyBagField field,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IFsrmPropertyBag2, GetUntrustedInFileProperties)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetUntrustedInFileProperties )( 
             __RPC__in IFsrmPropertyBag2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **props);
+            _Out_  IFsrmCollection **props);
         
         END_INTERFACE
     } IFsrmPropertyBag2Vtbl;
@@ -5230,7 +5230,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleImplementation;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LastModified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *lastModified) = 0;
+            _Out_  VARIANT *lastModified) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE UseRulesAndDefinitions( 
             /* [annotation][in] */ 
@@ -5358,7 +5358,7 @@ EXTERN_C const IID IID_IFsrmClassifierModuleImplementation;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastModified )( 
             __RPC__in IFsrmClassifierModuleImplementation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *lastModified);
+            _Out_  VARIANT *lastModified);
         
         DECLSPEC_XFGVIRT(IFsrmClassifierModuleImplementation, UseRulesAndDefinitions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *UseRulesAndDefinitions )( 
@@ -5689,19 +5689,19 @@ EXTERN_C const IID IID_IFsrmPipelineModuleConnector;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ModuleImplementation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPipelineModuleImplementation **pipelineModuleImplementation) = 0;
+            _Out_  IFsrmPipelineModuleImplementation **pipelineModuleImplementation) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ModuleName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userName) = 0;
+            _Out_  BSTR *userName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_HostingUserAccount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userAccount) = 0;
+            _Out_  BSTR *userAccount) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_HostingProcessPid( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pid) = 0;
+            _Out_  long *pid) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Bind( 
             /* [annotation][in] */ 
@@ -5787,25 +5787,25 @@ EXTERN_C const IID IID_IFsrmPipelineModuleConnector;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModuleImplementation )( 
             __RPC__in IFsrmPipelineModuleConnector * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmPipelineModuleImplementation **pipelineModuleImplementation);
+            _Out_  IFsrmPipelineModuleImplementation **pipelineModuleImplementation);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleConnector, get_ModuleName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ModuleName )( 
             __RPC__in IFsrmPipelineModuleConnector * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userName);
+            _Out_  BSTR *userName);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleConnector, get_HostingUserAccount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_HostingUserAccount )( 
             __RPC__in IFsrmPipelineModuleConnector * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userAccount);
+            _Out_  BSTR *userAccount);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleConnector, get_HostingProcessPid)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_HostingProcessPid )( 
             __RPC__in IFsrmPipelineModuleConnector * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pid);
+            _Out_  long *pid);
         
         DECLSPEC_XFGVIRT(IFsrmPipelineModuleConnector, Bind)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Bind )( 

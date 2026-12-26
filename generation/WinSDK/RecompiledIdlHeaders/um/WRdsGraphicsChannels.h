@@ -426,7 +426,7 @@ EXTERN_C const IID IID_IWRdsGraphicsChannelManager;
             /* [annotation][in] */ 
             _In_  WRdsGraphicsChannelType channelType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWRdsGraphicsChannel **ppVirtualChannel) = 0;
+            _Out_  IWRdsGraphicsChannel **ppVirtualChannel) = 0;
         
     };
     
@@ -461,7 +461,7 @@ EXTERN_C const IID IID_IWRdsGraphicsChannelManager;
             /* [annotation][in] */ 
             _In_  WRdsGraphicsChannelType channelType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWRdsGraphicsChannel **ppVirtualChannel);
+            _Out_  IWRdsGraphicsChannel **ppVirtualChannel);
         
         END_INTERFACE
     } IWRdsGraphicsChannelManagerVtbl;

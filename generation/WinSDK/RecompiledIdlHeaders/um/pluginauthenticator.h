@@ -301,13 +301,13 @@ EXTERN_C const IID IID_IPluginAuthenticator;
             /* [annotation][in] */ 
             _In_  PCWEBAUTHN_PLUGIN_OPERATION_REQUEST request,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PWEBAUTHN_PLUGIN_OPERATION_RESPONSE response) = 0;
+            _Out_  PWEBAUTHN_PLUGIN_OPERATION_RESPONSE response) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAssertion( 
             /* [annotation][in] */ 
             _In_  PCWEBAUTHN_PLUGIN_OPERATION_REQUEST request,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PWEBAUTHN_PLUGIN_OPERATION_RESPONSE response) = 0;
+            _Out_  PWEBAUTHN_PLUGIN_OPERATION_RESPONSE response) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CancelOperation( 
             /* [annotation][in] */ 
@@ -315,7 +315,7 @@ EXTERN_C const IID IID_IPluginAuthenticator;
         
         virtual HRESULT STDMETHODCALLTYPE GetLockStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLUGIN_LOCK_STATUS *lockStatus) = 0;
+            _Out_  PLUGIN_LOCK_STATUS *lockStatus) = 0;
         
     };
     
@@ -348,7 +348,7 @@ EXTERN_C const IID IID_IPluginAuthenticator;
             /* [annotation][in] */ 
             _In_  PCWEBAUTHN_PLUGIN_OPERATION_REQUEST request,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PWEBAUTHN_PLUGIN_OPERATION_RESPONSE response);
+            _Out_  PWEBAUTHN_PLUGIN_OPERATION_RESPONSE response);
         
         DECLSPEC_XFGVIRT(IPluginAuthenticator, GetAssertion)
         HRESULT ( STDMETHODCALLTYPE *GetAssertion )( 
@@ -356,7 +356,7 @@ EXTERN_C const IID IID_IPluginAuthenticator;
             /* [annotation][in] */ 
             _In_  PCWEBAUTHN_PLUGIN_OPERATION_REQUEST request,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PWEBAUTHN_PLUGIN_OPERATION_RESPONSE response);
+            _Out_  PWEBAUTHN_PLUGIN_OPERATION_RESPONSE response);
         
         DECLSPEC_XFGVIRT(IPluginAuthenticator, CancelOperation)
         HRESULT ( STDMETHODCALLTYPE *CancelOperation )( 
@@ -368,7 +368,7 @@ EXTERN_C const IID IID_IPluginAuthenticator;
         HRESULT ( STDMETHODCALLTYPE *GetLockStatus )( 
             __RPC__in IPluginAuthenticator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLUGIN_LOCK_STATUS *lockStatus);
+            _Out_  PLUGIN_LOCK_STATUS *lockStatus);
         
         END_INTERFACE
     } IPluginAuthenticatorVtbl;

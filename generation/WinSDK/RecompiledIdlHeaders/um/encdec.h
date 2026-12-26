@@ -216,10 +216,10 @@ extern "C"{
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)
@@ -1228,7 +1228,7 @@ EXTERN_C const IID IID_IETFilter;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EvalRatObjOK( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *pHrCoCreateRetVal) = 0;
+            _Out_  HRESULT *pHrCoCreateRetVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetCurrRating( 
             /* [annotation][out] */ 
@@ -1278,7 +1278,7 @@ EXTERN_C const IID IID_IETFilter;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EvalRatObjOK )( 
             __RPC__in IETFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *pHrCoCreateRetVal);
+            _Out_  HRESULT *pHrCoCreateRetVal);
         
         DECLSPEC_XFGVIRT(IETFilter, GetCurrRating)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetCurrRating )( 
@@ -1512,7 +1512,7 @@ EXTERN_C const IID IID_IDTFilter;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EvalRatObjOK( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *pHrCoCreateRetVal) = 0;
+            _Out_  HRESULT *pHrCoCreateRetVal) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetCurrRating( 
             /* [annotation][out] */ 
@@ -1528,7 +1528,7 @@ EXTERN_C const IID IID_IDTFilter;
             /* [annotation][in] */ 
             _In_  EnTvRat_GenericLevel enLevel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plbfEnAttr) = 0;
+            _Out_  LONG *plbfEnAttr) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_BlockedRatingAttributes( 
             /* [annotation][in] */ 
@@ -1540,7 +1540,7 @@ EXTERN_C const IID IID_IDTFilter;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BlockUnRated( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfBlockUnRatedShows) = 0;
+            _Out_  BOOL *pfBlockUnRatedShows) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_BlockUnRated( 
             /* [annotation][in] */ 
@@ -1548,7 +1548,7 @@ EXTERN_C const IID IID_IDTFilter;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BlockUnRatedDelay( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pmsecsDelayBeforeBlock) = 0;
+            _Out_  LONG *pmsecsDelayBeforeBlock) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_BlockUnRatedDelay( 
             /* [annotation][in] */ 
@@ -1583,7 +1583,7 @@ EXTERN_C const IID IID_IDTFilter;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EvalRatObjOK )( 
             __RPC__in IDTFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *pHrCoCreateRetVal);
+            _Out_  HRESULT *pHrCoCreateRetVal);
         
         DECLSPEC_XFGVIRT(IDTFilter, GetCurrRating)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetCurrRating )( 
@@ -1603,7 +1603,7 @@ EXTERN_C const IID IID_IDTFilter;
             /* [annotation][in] */ 
             _In_  EnTvRat_GenericLevel enLevel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plbfEnAttr);
+            _Out_  LONG *plbfEnAttr);
         
         DECLSPEC_XFGVIRT(IDTFilter, put_BlockedRatingAttributes)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockedRatingAttributes )( 
@@ -1619,7 +1619,7 @@ EXTERN_C const IID IID_IDTFilter;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockUnRated )( 
             __RPC__in IDTFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfBlockUnRatedShows);
+            _Out_  BOOL *pfBlockUnRatedShows);
         
         DECLSPEC_XFGVIRT(IDTFilter, put_BlockUnRated)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockUnRated )( 
@@ -1631,7 +1631,7 @@ EXTERN_C const IID IID_IDTFilter;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockUnRatedDelay )( 
             __RPC__in IDTFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pmsecsDelayBeforeBlock);
+            _Out_  LONG *pmsecsDelayBeforeBlock);
         
         DECLSPEC_XFGVIRT(IDTFilter, put_BlockUnRatedDelay)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockUnRatedDelay )( 
@@ -1753,7 +1753,7 @@ EXTERN_C const IID IID_IDTFilter2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EvalRatObjOK )( 
             __RPC__in IDTFilter2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *pHrCoCreateRetVal);
+            _Out_  HRESULT *pHrCoCreateRetVal);
         
         DECLSPEC_XFGVIRT(IDTFilter, GetCurrRating)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetCurrRating )( 
@@ -1773,7 +1773,7 @@ EXTERN_C const IID IID_IDTFilter2;
             /* [annotation][in] */ 
             _In_  EnTvRat_GenericLevel enLevel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plbfEnAttr);
+            _Out_  LONG *plbfEnAttr);
         
         DECLSPEC_XFGVIRT(IDTFilter, put_BlockedRatingAttributes)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockedRatingAttributes )( 
@@ -1789,7 +1789,7 @@ EXTERN_C const IID IID_IDTFilter2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockUnRated )( 
             __RPC__in IDTFilter2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfBlockUnRatedShows);
+            _Out_  BOOL *pfBlockUnRatedShows);
         
         DECLSPEC_XFGVIRT(IDTFilter, put_BlockUnRated)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockUnRated )( 
@@ -1801,7 +1801,7 @@ EXTERN_C const IID IID_IDTFilter2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockUnRatedDelay )( 
             __RPC__in IDTFilter2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pmsecsDelayBeforeBlock);
+            _Out_  LONG *pmsecsDelayBeforeBlock);
         
         DECLSPEC_XFGVIRT(IDTFilter, put_BlockUnRatedDelay)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockUnRatedDelay )( 
@@ -1951,7 +1951,7 @@ EXTERN_C const IID IID_IDTFilter3;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EvalRatObjOK )( 
             __RPC__in IDTFilter3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *pHrCoCreateRetVal);
+            _Out_  HRESULT *pHrCoCreateRetVal);
         
         DECLSPEC_XFGVIRT(IDTFilter, GetCurrRating)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetCurrRating )( 
@@ -1971,7 +1971,7 @@ EXTERN_C const IID IID_IDTFilter3;
             /* [annotation][in] */ 
             _In_  EnTvRat_GenericLevel enLevel,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plbfEnAttr);
+            _Out_  LONG *plbfEnAttr);
         
         DECLSPEC_XFGVIRT(IDTFilter, put_BlockedRatingAttributes)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockedRatingAttributes )( 
@@ -1987,7 +1987,7 @@ EXTERN_C const IID IID_IDTFilter3;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockUnRated )( 
             __RPC__in IDTFilter3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfBlockUnRatedShows);
+            _Out_  BOOL *pfBlockUnRatedShows);
         
         DECLSPEC_XFGVIRT(IDTFilter, put_BlockUnRated)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockUnRated )( 
@@ -1999,7 +1999,7 @@ EXTERN_C const IID IID_IDTFilter3;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockUnRatedDelay )( 
             __RPC__in IDTFilter3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pmsecsDelayBeforeBlock);
+            _Out_  LONG *pmsecsDelayBeforeBlock);
         
         DECLSPEC_XFGVIRT(IDTFilter, put_BlockUnRatedDelay)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BlockUnRatedDelay )( 
@@ -2277,7 +2277,7 @@ EXTERN_C const IID IID_IXDSCodec;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_XDSToRatObjOK( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *pHrCoCreateRetVal) = 0;
+            _Out_  HRESULT *pHrCoCreateRetVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CCSubstreamService( 
             /* [annotation][in] */ 
@@ -2285,7 +2285,7 @@ EXTERN_C const IID IID_IXDSCodec;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CCSubstreamService( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pSubstreamMask) = 0;
+            _Out_  long *pSubstreamMask) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetContentAdvisoryRating( 
             /* [annotation][out] */ 
@@ -2352,7 +2352,7 @@ EXTERN_C const IID IID_IXDSCodec;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_XDSToRatObjOK )( 
             __RPC__in IXDSCodec * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *pHrCoCreateRetVal);
+            _Out_  HRESULT *pHrCoCreateRetVal);
         
         DECLSPEC_XFGVIRT(IXDSCodec, put_CCSubstreamService)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CCSubstreamService )( 
@@ -2364,7 +2364,7 @@ EXTERN_C const IID IID_IXDSCodec;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CCSubstreamService )( 
             __RPC__in IXDSCodec * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pSubstreamMask);
+            _Out_  long *pSubstreamMask);
         
         DECLSPEC_XFGVIRT(IXDSCodec, GetContentAdvisoryRating)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetContentAdvisoryRating )( 

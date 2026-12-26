@@ -92,8 +92,8 @@ extern "C"{
 //
 //--------------------------------------------------------------------------
 #pragma warning(push)
-#pragma warning(disable:4668) 
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4668)
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #if (NTDDI_VERSION >= NTDDI_WIN8)

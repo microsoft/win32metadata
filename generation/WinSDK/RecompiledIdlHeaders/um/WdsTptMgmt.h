@@ -668,7 +668,7 @@ EXTERN_C const IID IID_IWdsTransportCacheable;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Dirty( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbDirty) = 0;
+            _Out_  VARIANT_BOOL *pbDirty) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Discard( void) = 0;
         
@@ -754,7 +754,7 @@ EXTERN_C const IID IID_IWdsTransportCacheable;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Dirty )( 
             __RPC__in IWdsTransportCacheable * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbDirty);
+            _Out_  VARIANT_BOOL *pbDirty);
         
         DECLSPEC_XFGVIRT(IWdsTransportCacheable, Discard)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Discard )( 
@@ -844,17 +844,17 @@ EXTERN_C const IID IID_IWdsTransportCollection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulCount) = 0;
+            _Out_  ULONG *pulCount) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  ULONG ulIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppVal) = 0;
+            _Out_  IDispatch **ppVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppVal) = 0;
+            _Out_  IUnknown **ppVal) = 0;
         
     };
     
@@ -934,7 +934,7 @@ EXTERN_C const IID IID_IWdsTransportCollection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IWdsTransportCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulCount);
+            _Out_  ULONG *pulCount);
         
         DECLSPEC_XFGVIRT(IWdsTransportCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -942,13 +942,13 @@ EXTERN_C const IID IID_IWdsTransportCollection;
             /* [annotation][in] */ 
             _In_  ULONG ulIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppVal);
+            _Out_  IDispatch **ppVal);
         
         DECLSPEC_XFGVIRT(IWdsTransportCollection, get__NewEnum)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IWdsTransportCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppVal);
+            _Out_  IUnknown **ppVal);
         
         END_INTERFACE
     } IWdsTransportCollectionVtbl;
@@ -1025,7 +1025,7 @@ EXTERN_C const IID IID_IWdsTransportManager;
             /* [annotation][in] */ 
             _In_  BSTR bszServerName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportServer **ppWdsTransportServer) = 0;
+            _Out_  IWdsTransportServer **ppWdsTransportServer) = 0;
         
     };
     
@@ -1107,7 +1107,7 @@ EXTERN_C const IID IID_IWdsTransportManager;
             /* [annotation][in] */ 
             _In_  BSTR bszServerName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportServer **ppWdsTransportServer);
+            _Out_  IWdsTransportServer **ppWdsTransportServer);
         
         END_INTERFACE
     } IWdsTransportManagerVtbl;
@@ -1176,19 +1176,19 @@ EXTERN_C const IID IID_IWdsTransportServer;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName) = 0;
+            _Out_  BSTR *pbszName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SetupManager( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportSetupManager **ppWdsTransportSetupManager) = 0;
+            _Out_  IWdsTransportSetupManager **ppWdsTransportSetupManager) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ConfigurationManager( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportConfigurationManager **ppWdsTransportConfigurationManager) = 0;
+            _Out_  IWdsTransportConfigurationManager **ppWdsTransportConfigurationManager) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NamespaceManager( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespaceManager **ppWdsTransportNamespaceManager) = 0;
+            _Out_  IWdsTransportNamespaceManager **ppWdsTransportNamespaceManager) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DisconnectClient( 
             /* [annotation][in] */ 
@@ -1273,25 +1273,25 @@ EXTERN_C const IID IID_IWdsTransportServer;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IWdsTransportServer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName);
+            _Out_  BSTR *pbszName);
         
         DECLSPEC_XFGVIRT(IWdsTransportServer, get_SetupManager)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SetupManager )( 
             __RPC__in IWdsTransportServer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportSetupManager **ppWdsTransportSetupManager);
+            _Out_  IWdsTransportSetupManager **ppWdsTransportSetupManager);
         
         DECLSPEC_XFGVIRT(IWdsTransportServer, get_ConfigurationManager)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConfigurationManager )( 
             __RPC__in IWdsTransportServer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportConfigurationManager **ppWdsTransportConfigurationManager);
+            _Out_  IWdsTransportConfigurationManager **ppWdsTransportConfigurationManager);
         
         DECLSPEC_XFGVIRT(IWdsTransportServer, get_NamespaceManager)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceManager )( 
             __RPC__in IWdsTransportServer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespaceManager **ppWdsTransportNamespaceManager);
+            _Out_  IWdsTransportNamespaceManager **ppWdsTransportNamespaceManager);
         
         DECLSPEC_XFGVIRT(IWdsTransportServer, DisconnectClient)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DisconnectClient )( 
@@ -1379,7 +1379,7 @@ EXTERN_C const IID IID_IWdsTransportServer2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TftpManager( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportTftpManager **ppWdsTransportTftpManager) = 0;
+            _Out_  IWdsTransportTftpManager **ppWdsTransportTftpManager) = 0;
         
     };
     
@@ -1459,25 +1459,25 @@ EXTERN_C const IID IID_IWdsTransportServer2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IWdsTransportServer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName);
+            _Out_  BSTR *pbszName);
         
         DECLSPEC_XFGVIRT(IWdsTransportServer, get_SetupManager)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SetupManager )( 
             __RPC__in IWdsTransportServer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportSetupManager **ppWdsTransportSetupManager);
+            _Out_  IWdsTransportSetupManager **ppWdsTransportSetupManager);
         
         DECLSPEC_XFGVIRT(IWdsTransportServer, get_ConfigurationManager)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ConfigurationManager )( 
             __RPC__in IWdsTransportServer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportConfigurationManager **ppWdsTransportConfigurationManager);
+            _Out_  IWdsTransportConfigurationManager **ppWdsTransportConfigurationManager);
         
         DECLSPEC_XFGVIRT(IWdsTransportServer, get_NamespaceManager)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NamespaceManager )( 
             __RPC__in IWdsTransportServer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespaceManager **ppWdsTransportNamespaceManager);
+            _Out_  IWdsTransportNamespaceManager **ppWdsTransportNamespaceManager);
         
         DECLSPEC_XFGVIRT(IWdsTransportServer, DisconnectClient)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DisconnectClient )( 
@@ -1490,7 +1490,7 @@ EXTERN_C const IID IID_IWdsTransportServer2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TftpManager )( 
             __RPC__in IWdsTransportServer2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportTftpManager **ppWdsTransportTftpManager);
+            _Out_  IWdsTransportTftpManager **ppWdsTransportTftpManager);
         
         END_INTERFACE
     } IWdsTransportServer2Vtbl;
@@ -1575,15 +1575,15 @@ EXTERN_C const IID IID_IWdsTransportSetupManager;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Version( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONGLONG *pullVersion) = 0;
+            _Out_  ULONGLONG *pullVersion) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InstalledFeatures( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulInstalledFeatures) = 0;
+            _Out_  ULONG *pulInstalledFeatures) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Protocols( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulProtocols) = 0;
+            _Out_  ULONG *pulProtocols) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RegisterContentProvider( 
             /* [annotation][in] */ 
@@ -1677,19 +1677,19 @@ EXTERN_C const IID IID_IWdsTransportSetupManager;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Version )( 
             __RPC__in IWdsTransportSetupManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONGLONG *pullVersion);
+            _Out_  ULONGLONG *pullVersion);
         
         DECLSPEC_XFGVIRT(IWdsTransportSetupManager, get_InstalledFeatures)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InstalledFeatures )( 
             __RPC__in IWdsTransportSetupManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulInstalledFeatures);
+            _Out_  ULONG *pulInstalledFeatures);
         
         DECLSPEC_XFGVIRT(IWdsTransportSetupManager, get_Protocols)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Protocols )( 
             __RPC__in IWdsTransportSetupManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulProtocols);
+            _Out_  ULONG *pulProtocols);
         
         DECLSPEC_XFGVIRT(IWdsTransportSetupManager, RegisterContentProvider)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RegisterContentProvider )( 
@@ -1788,11 +1788,11 @@ EXTERN_C const IID IID_IWdsTransportSetupManager2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TftpCapabilities( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulTftpCapabilities) = 0;
+            _Out_  ULONG *pulTftpCapabilities) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ContentProviders( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppProviderCollection) = 0;
+            _Out_  IWdsTransportCollection **ppProviderCollection) = 0;
         
     };
     
@@ -1872,19 +1872,19 @@ EXTERN_C const IID IID_IWdsTransportSetupManager2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Version )( 
             __RPC__in IWdsTransportSetupManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONGLONG *pullVersion);
+            _Out_  ULONGLONG *pullVersion);
         
         DECLSPEC_XFGVIRT(IWdsTransportSetupManager, get_InstalledFeatures)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InstalledFeatures )( 
             __RPC__in IWdsTransportSetupManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulInstalledFeatures);
+            _Out_  ULONG *pulInstalledFeatures);
         
         DECLSPEC_XFGVIRT(IWdsTransportSetupManager, get_Protocols)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Protocols )( 
             __RPC__in IWdsTransportSetupManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulProtocols);
+            _Out_  ULONG *pulProtocols);
         
         DECLSPEC_XFGVIRT(IWdsTransportSetupManager, RegisterContentProvider)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RegisterContentProvider )( 
@@ -1908,13 +1908,13 @@ EXTERN_C const IID IID_IWdsTransportSetupManager2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TftpCapabilities )( 
             __RPC__in IWdsTransportSetupManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulTftpCapabilities);
+            _Out_  ULONG *pulTftpCapabilities);
         
         DECLSPEC_XFGVIRT(IWdsTransportSetupManager2, get_ContentProviders)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentProviders )( 
             __RPC__in IWdsTransportSetupManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppProviderCollection);
+            _Out_  IWdsTransportCollection **ppProviderCollection);
         
         END_INTERFACE
     } IWdsTransportSetupManager2Vtbl;
@@ -2002,17 +2002,17 @@ EXTERN_C const IID IID_IWdsTransportConfigurationManager;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ServicePolicy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportServicePolicy **ppWdsTransportServicePolicy) = 0;
+            _Out_  IWdsTransportServicePolicy **ppWdsTransportServicePolicy) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DiagnosticsPolicy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportDiagnosticsPolicy **ppWdsTransportDiagnosticsPolicy) = 0;
+            _Out_  IWdsTransportDiagnosticsPolicy **ppWdsTransportDiagnosticsPolicy) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WdsTransportServicesRunning( 
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bRealtimeStatus,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbServicesRunning) = 0;
+            _Out_  VARIANT_BOOL *pbServicesRunning) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnableWdsTransportServices( void) = 0;
         
@@ -2106,13 +2106,13 @@ EXTERN_C const IID IID_IWdsTransportConfigurationManager;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ServicePolicy )( 
             __RPC__in IWdsTransportConfigurationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportServicePolicy **ppWdsTransportServicePolicy);
+            _Out_  IWdsTransportServicePolicy **ppWdsTransportServicePolicy);
         
         DECLSPEC_XFGVIRT(IWdsTransportConfigurationManager, get_DiagnosticsPolicy)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DiagnosticsPolicy )( 
             __RPC__in IWdsTransportConfigurationManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportDiagnosticsPolicy **ppWdsTransportDiagnosticsPolicy);
+            _Out_  IWdsTransportDiagnosticsPolicy **ppWdsTransportDiagnosticsPolicy);
         
         DECLSPEC_XFGVIRT(IWdsTransportConfigurationManager, get_WdsTransportServicesRunning)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WdsTransportServicesRunning )( 
@@ -2120,7 +2120,7 @@ EXTERN_C const IID IID_IWdsTransportConfigurationManager;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bRealtimeStatus,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbServicesRunning);
+            _Out_  VARIANT_BOOL *pbServicesRunning);
         
         DECLSPEC_XFGVIRT(IWdsTransportConfigurationManager, EnableWdsTransportServices)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnableWdsTransportServices )( 
@@ -2239,7 +2239,7 @@ EXTERN_C const IID IID_IWdsTransportConfigurationManager2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MulticastSessionPolicy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportMulticastSessionPolicy **ppWdsTransportMulticastSessionPolicy) = 0;
+            _Out_  IWdsTransportMulticastSessionPolicy **ppWdsTransportMulticastSessionPolicy) = 0;
         
     };
     
@@ -2319,13 +2319,13 @@ EXTERN_C const IID IID_IWdsTransportConfigurationManager2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ServicePolicy )( 
             __RPC__in IWdsTransportConfigurationManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportServicePolicy **ppWdsTransportServicePolicy);
+            _Out_  IWdsTransportServicePolicy **ppWdsTransportServicePolicy);
         
         DECLSPEC_XFGVIRT(IWdsTransportConfigurationManager, get_DiagnosticsPolicy)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DiagnosticsPolicy )( 
             __RPC__in IWdsTransportConfigurationManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportDiagnosticsPolicy **ppWdsTransportDiagnosticsPolicy);
+            _Out_  IWdsTransportDiagnosticsPolicy **ppWdsTransportDiagnosticsPolicy);
         
         DECLSPEC_XFGVIRT(IWdsTransportConfigurationManager, get_WdsTransportServicesRunning)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WdsTransportServicesRunning )( 
@@ -2333,7 +2333,7 @@ EXTERN_C const IID IID_IWdsTransportConfigurationManager2;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bRealtimeStatus,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbServicesRunning);
+            _Out_  VARIANT_BOOL *pbServicesRunning);
         
         DECLSPEC_XFGVIRT(IWdsTransportConfigurationManager, EnableWdsTransportServices)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnableWdsTransportServices )( 
@@ -2365,7 +2365,7 @@ EXTERN_C const IID IID_IWdsTransportConfigurationManager2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MulticastSessionPolicy )( 
             __RPC__in IWdsTransportConfigurationManager2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportMulticastSessionPolicy **ppWdsTransportMulticastSessionPolicy);
+            _Out_  IWdsTransportMulticastSessionPolicy **ppWdsTransportMulticastSessionPolicy);
         
         END_INTERFACE
     } IWdsTransportConfigurationManager2Vtbl;
@@ -2470,13 +2470,13 @@ EXTERN_C const IID IID_IWdsTransportNamespaceManager;
             /* [annotation][in] */ 
             _In_  BSTR bszConfiguration,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespace **ppWdsTransportNamespace) = 0;
+            _Out_  IWdsTransportNamespace **ppWdsTransportNamespace) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RetrieveNamespace( 
             /* [annotation][in] */ 
             _In_  BSTR bszNamespaceName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespace **ppWdsTransportNamespace) = 0;
+            _Out_  IWdsTransportNamespace **ppWdsTransportNamespace) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RetrieveNamespaces( 
             /* [annotation][in] */ 
@@ -2486,7 +2486,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceManager;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bIncludeTombstones,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportNamespaces) = 0;
+            _Out_  IWdsTransportCollection **ppWdsTransportNamespaces) = 0;
         
     };
     
@@ -2574,7 +2574,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceManager;
             /* [annotation][in] */ 
             _In_  BSTR bszConfiguration,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespace **ppWdsTransportNamespace);
+            _Out_  IWdsTransportNamespace **ppWdsTransportNamespace);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespaceManager, RetrieveNamespace)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RetrieveNamespace )( 
@@ -2582,7 +2582,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceManager;
             /* [annotation][in] */ 
             _In_  BSTR bszNamespaceName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespace **ppWdsTransportNamespace);
+            _Out_  IWdsTransportNamespace **ppWdsTransportNamespace);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespaceManager, RetrieveNamespaces)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RetrieveNamespaces )( 
@@ -2594,7 +2594,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceManager;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bIncludeTombstones,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportNamespaces);
+            _Out_  IWdsTransportCollection **ppWdsTransportNamespaces);
         
         END_INTERFACE
     } IWdsTransportNamespaceManagerVtbl;
@@ -2669,7 +2669,7 @@ EXTERN_C const IID IID_IWdsTransportTftpManager;
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RetrieveTftpClients( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportTftpClients) = 0;
+            _Out_  IWdsTransportCollection **ppWdsTransportTftpClients) = 0;
         
     };
     
@@ -2749,7 +2749,7 @@ EXTERN_C const IID IID_IWdsTransportTftpManager;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RetrieveTftpClients )( 
             __RPC__in IWdsTransportTftpManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportTftpClients);
+            _Out_  IWdsTransportCollection **ppWdsTransportTftpClients);
         
         END_INTERFACE
     } IWdsTransportTftpManagerVtbl;
@@ -2820,7 +2820,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy;
             /* [annotation][in] */ 
             _In_  WDSTRANSPORT_IP_ADDRESS_TYPE AddressType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE *pSourceType) = 0;
+            _Out_  WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE *pSourceType) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_IpAddressSource( 
             /* [annotation][in] */ 
@@ -2832,7 +2832,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy;
             /* [annotation][in] */ 
             _In_  WDSTRANSPORT_IP_ADDRESS_TYPE AddressType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszStartIpAddress) = 0;
+            _Out_  BSTR *pbszStartIpAddress) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_StartIpAddress( 
             /* [annotation][in] */ 
@@ -2844,7 +2844,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy;
             /* [annotation][in] */ 
             _In_  WDSTRANSPORT_IP_ADDRESS_TYPE AddressType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszEndIpAddress) = 0;
+            _Out_  BSTR *pbszEndIpAddress) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_EndIpAddress( 
             /* [annotation][in] */ 
@@ -2854,7 +2854,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StartPort( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulStartPort) = 0;
+            _Out_  ULONG *pulStartPort) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_StartPort( 
             /* [annotation][in] */ 
@@ -2862,7 +2862,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EndPort( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulEndPort) = 0;
+            _Out_  ULONG *pulEndPort) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_EndPort( 
             /* [annotation][in] */ 
@@ -2870,7 +2870,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NetworkProfile( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_NETWORK_PROFILE_TYPE *pProfileType) = 0;
+            _Out_  WDSTRANSPORT_NETWORK_PROFILE_TYPE *pProfileType) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_NetworkProfile( 
             /* [annotation][in] */ 
@@ -2954,7 +2954,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Dirty )( 
             __RPC__in IWdsTransportServicePolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbDirty);
+            _Out_  VARIANT_BOOL *pbDirty);
         
         DECLSPEC_XFGVIRT(IWdsTransportCacheable, Discard)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Discard )( 
@@ -2974,7 +2974,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy;
             /* [annotation][in] */ 
             _In_  WDSTRANSPORT_IP_ADDRESS_TYPE AddressType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE *pSourceType);
+            _Out_  WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE *pSourceType);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy, put_IpAddressSource)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_IpAddressSource )( 
@@ -2990,7 +2990,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy;
             /* [annotation][in] */ 
             _In_  WDSTRANSPORT_IP_ADDRESS_TYPE AddressType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszStartIpAddress);
+            _Out_  BSTR *pbszStartIpAddress);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy, put_StartIpAddress)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_StartIpAddress )( 
@@ -3006,7 +3006,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy;
             /* [annotation][in] */ 
             _In_  WDSTRANSPORT_IP_ADDRESS_TYPE AddressType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszEndIpAddress);
+            _Out_  BSTR *pbszEndIpAddress);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy, put_EndIpAddress)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EndIpAddress )( 
@@ -3020,7 +3020,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StartPort )( 
             __RPC__in IWdsTransportServicePolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulStartPort);
+            _Out_  ULONG *pulStartPort);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy, put_StartPort)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_StartPort )( 
@@ -3032,7 +3032,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EndPort )( 
             __RPC__in IWdsTransportServicePolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulEndPort);
+            _Out_  ULONG *pulEndPort);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy, put_EndPort)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EndPort )( 
@@ -3044,7 +3044,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkProfile )( 
             __RPC__in IWdsTransportServicePolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_NETWORK_PROFILE_TYPE *pProfileType);
+            _Out_  WDSTRANSPORT_NETWORK_PROFILE_TYPE *pProfileType);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy, put_NetworkProfile)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkProfile )( 
@@ -3165,7 +3165,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UdpPortPolicy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_UDP_PORT_POLICY *pUdpPortPolicy) = 0;
+            _Out_  WDSTRANSPORT_UDP_PORT_POLICY *pUdpPortPolicy) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_UdpPortPolicy( 
             /* [annotation][in] */ 
@@ -3173,7 +3173,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy2;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TftpMaximumBlockSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulTftpMaximumBlockSize) = 0;
+            _Out_  ULONG *pulTftpMaximumBlockSize) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_TftpMaximumBlockSize( 
             /* [annotation][in] */ 
@@ -3181,7 +3181,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy2;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EnableTftpVariableWindowExtension( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEnableTftpVariableWindowExtension) = 0;
+            _Out_  VARIANT_BOOL *pbEnableTftpVariableWindowExtension) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_EnableTftpVariableWindowExtension( 
             /* [annotation][in] */ 
@@ -3265,7 +3265,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Dirty )( 
             __RPC__in IWdsTransportServicePolicy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbDirty);
+            _Out_  VARIANT_BOOL *pbDirty);
         
         DECLSPEC_XFGVIRT(IWdsTransportCacheable, Discard)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Discard )( 
@@ -3285,7 +3285,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy2;
             /* [annotation][in] */ 
             _In_  WDSTRANSPORT_IP_ADDRESS_TYPE AddressType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE *pSourceType);
+            _Out_  WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE *pSourceType);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy, put_IpAddressSource)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_IpAddressSource )( 
@@ -3301,7 +3301,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy2;
             /* [annotation][in] */ 
             _In_  WDSTRANSPORT_IP_ADDRESS_TYPE AddressType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszStartIpAddress);
+            _Out_  BSTR *pbszStartIpAddress);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy, put_StartIpAddress)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_StartIpAddress )( 
@@ -3317,7 +3317,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy2;
             /* [annotation][in] */ 
             _In_  WDSTRANSPORT_IP_ADDRESS_TYPE AddressType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszEndIpAddress);
+            _Out_  BSTR *pbszEndIpAddress);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy, put_EndIpAddress)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EndIpAddress )( 
@@ -3331,7 +3331,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StartPort )( 
             __RPC__in IWdsTransportServicePolicy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulStartPort);
+            _Out_  ULONG *pulStartPort);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy, put_StartPort)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_StartPort )( 
@@ -3343,7 +3343,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EndPort )( 
             __RPC__in IWdsTransportServicePolicy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulEndPort);
+            _Out_  ULONG *pulEndPort);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy, put_EndPort)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EndPort )( 
@@ -3355,7 +3355,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkProfile )( 
             __RPC__in IWdsTransportServicePolicy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_NETWORK_PROFILE_TYPE *pProfileType);
+            _Out_  WDSTRANSPORT_NETWORK_PROFILE_TYPE *pProfileType);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy, put_NetworkProfile)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkProfile )( 
@@ -3367,7 +3367,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UdpPortPolicy )( 
             __RPC__in IWdsTransportServicePolicy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_UDP_PORT_POLICY *pUdpPortPolicy);
+            _Out_  WDSTRANSPORT_UDP_PORT_POLICY *pUdpPortPolicy);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy2, put_UdpPortPolicy)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UdpPortPolicy )( 
@@ -3379,7 +3379,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TftpMaximumBlockSize )( 
             __RPC__in IWdsTransportServicePolicy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulTftpMaximumBlockSize);
+            _Out_  ULONG *pulTftpMaximumBlockSize);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy2, put_TftpMaximumBlockSize)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TftpMaximumBlockSize )( 
@@ -3391,7 +3391,7 @@ EXTERN_C const IID IID_IWdsTransportServicePolicy2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnableTftpVariableWindowExtension )( 
             __RPC__in IWdsTransportServicePolicy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEnableTftpVariableWindowExtension);
+            _Out_  VARIANT_BOOL *pbEnableTftpVariableWindowExtension);
         
         DECLSPEC_XFGVIRT(IWdsTransportServicePolicy2, put_EnableTftpVariableWindowExtension)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EnableTftpVariableWindowExtension )( 
@@ -3531,7 +3531,7 @@ EXTERN_C const IID IID_IWdsTransportDiagnosticsPolicy;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEnabled) = 0;
+            _Out_  VARIANT_BOOL *pbEnabled) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Enabled( 
             /* [annotation][in] */ 
@@ -3539,7 +3539,7 @@ EXTERN_C const IID IID_IWdsTransportDiagnosticsPolicy;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Components( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulComponents) = 0;
+            _Out_  ULONG *pulComponents) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Components( 
             /* [annotation][in] */ 
@@ -3623,7 +3623,7 @@ EXTERN_C const IID IID_IWdsTransportDiagnosticsPolicy;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Dirty )( 
             __RPC__in IWdsTransportDiagnosticsPolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbDirty);
+            _Out_  VARIANT_BOOL *pbDirty);
         
         DECLSPEC_XFGVIRT(IWdsTransportCacheable, Discard)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Discard )( 
@@ -3641,7 +3641,7 @@ EXTERN_C const IID IID_IWdsTransportDiagnosticsPolicy;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in IWdsTransportDiagnosticsPolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEnabled);
+            _Out_  VARIANT_BOOL *pbEnabled);
         
         DECLSPEC_XFGVIRT(IWdsTransportDiagnosticsPolicy, put_Enabled)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
@@ -3653,7 +3653,7 @@ EXTERN_C const IID IID_IWdsTransportDiagnosticsPolicy;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Components )( 
             __RPC__in IWdsTransportDiagnosticsPolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulComponents);
+            _Out_  ULONG *pulComponents);
         
         DECLSPEC_XFGVIRT(IWdsTransportDiagnosticsPolicy, put_Components)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Components )( 
@@ -3750,7 +3750,7 @@ EXTERN_C const IID IID_IWdsTransportMulticastSessionPolicy;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SlowClientHandling( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_SLOW_CLIENT_HANDLING_TYPE *pSlowClientHandling) = 0;
+            _Out_  WDSTRANSPORT_SLOW_CLIENT_HANDLING_TYPE *pSlowClientHandling) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SlowClientHandling( 
             /* [annotation][in] */ 
@@ -3758,7 +3758,7 @@ EXTERN_C const IID IID_IWdsTransportMulticastSessionPolicy;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AutoDisconnectThreshold( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulThreshold) = 0;
+            _Out_  ULONG *pulThreshold) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AutoDisconnectThreshold( 
             /* [annotation][in] */ 
@@ -3766,7 +3766,7 @@ EXTERN_C const IID IID_IWdsTransportMulticastSessionPolicy;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MultistreamStreamCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulStreamCount) = 0;
+            _Out_  ULONG *pulStreamCount) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MultistreamStreamCount( 
             /* [annotation][in] */ 
@@ -3774,7 +3774,7 @@ EXTERN_C const IID IID_IWdsTransportMulticastSessionPolicy;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SlowClientFallback( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbClientFallback) = 0;
+            _Out_  VARIANT_BOOL *pbClientFallback) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SlowClientFallback( 
             /* [annotation][in] */ 
@@ -3858,7 +3858,7 @@ EXTERN_C const IID IID_IWdsTransportMulticastSessionPolicy;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Dirty )( 
             __RPC__in IWdsTransportMulticastSessionPolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbDirty);
+            _Out_  VARIANT_BOOL *pbDirty);
         
         DECLSPEC_XFGVIRT(IWdsTransportCacheable, Discard)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Discard )( 
@@ -3876,7 +3876,7 @@ EXTERN_C const IID IID_IWdsTransportMulticastSessionPolicy;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SlowClientHandling )( 
             __RPC__in IWdsTransportMulticastSessionPolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_SLOW_CLIENT_HANDLING_TYPE *pSlowClientHandling);
+            _Out_  WDSTRANSPORT_SLOW_CLIENT_HANDLING_TYPE *pSlowClientHandling);
         
         DECLSPEC_XFGVIRT(IWdsTransportMulticastSessionPolicy, put_SlowClientHandling)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SlowClientHandling )( 
@@ -3888,7 +3888,7 @@ EXTERN_C const IID IID_IWdsTransportMulticastSessionPolicy;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoDisconnectThreshold )( 
             __RPC__in IWdsTransportMulticastSessionPolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulThreshold);
+            _Out_  ULONG *pulThreshold);
         
         DECLSPEC_XFGVIRT(IWdsTransportMulticastSessionPolicy, put_AutoDisconnectThreshold)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoDisconnectThreshold )( 
@@ -3900,7 +3900,7 @@ EXTERN_C const IID IID_IWdsTransportMulticastSessionPolicy;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MultistreamStreamCount )( 
             __RPC__in IWdsTransportMulticastSessionPolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulStreamCount);
+            _Out_  ULONG *pulStreamCount);
         
         DECLSPEC_XFGVIRT(IWdsTransportMulticastSessionPolicy, put_MultistreamStreamCount)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MultistreamStreamCount )( 
@@ -3912,7 +3912,7 @@ EXTERN_C const IID IID_IWdsTransportMulticastSessionPolicy;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SlowClientFallback )( 
             __RPC__in IWdsTransportMulticastSessionPolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbClientFallback);
+            _Out_  VARIANT_BOOL *pbClientFallback);
         
         DECLSPEC_XFGVIRT(IWdsTransportMulticastSessionPolicy, put_SlowClientFallback)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SlowClientFallback )( 
@@ -4021,15 +4021,15 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_NAMESPACE_TYPE *pType) = 0;
+            _Out_  WDSTRANSPORT_NAMESPACE_TYPE *pType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulId) = 0;
+            _Out_  ULONG *pulId) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName) = 0;
+            _Out_  BSTR *pbszName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -4037,7 +4037,7 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FriendlyName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszFriendlyName) = 0;
+            _Out_  BSTR *pbszFriendlyName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_FriendlyName( 
             /* [annotation][in] */ 
@@ -4045,7 +4045,7 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszDescription) = 0;
+            _Out_  BSTR *pbszDescription) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Description( 
             /* [annotation][in] */ 
@@ -4053,7 +4053,7 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ContentProvider( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszContentProvider) = 0;
+            _Out_  BSTR *pbszContentProvider) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ContentProvider( 
             /* [annotation][in] */ 
@@ -4061,7 +4061,7 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Configuration( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszConfiguration) = 0;
+            _Out_  BSTR *pbszConfiguration) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Configuration( 
             /* [annotation][in] */ 
@@ -4069,19 +4069,19 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Registered( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRegistered) = 0;
+            _Out_  VARIANT_BOOL *pbRegistered) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Tombstoned( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbTombstoned) = 0;
+            _Out_  VARIANT_BOOL *pbTombstoned) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TombstoneTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pTombstoneTime) = 0;
+            _Out_  DATE *pTombstoneTime) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TransmissionStarted( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbTransmissionStarted) = 0;
+            _Out_  VARIANT_BOOL *pbTransmissionStarted) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Register( void) = 0;
         
@@ -4091,13 +4091,13 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespace **ppWdsTransportNamespaceClone) = 0;
+            _Out_  IWdsTransportNamespace **ppWdsTransportNamespaceClone) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RetrieveContents( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportContents) = 0;
+            _Out_  IWdsTransportCollection **ppWdsTransportContents) = 0;
         
     };
     
@@ -4177,19 +4177,19 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IWdsTransportNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_NAMESPACE_TYPE *pType);
+            _Out_  WDSTRANSPORT_NAMESPACE_TYPE *pType);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Id)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IWdsTransportNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulId);
+            _Out_  ULONG *pulId);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IWdsTransportNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName);
+            _Out_  BSTR *pbszName);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -4201,7 +4201,7 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IWdsTransportNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszFriendlyName);
+            _Out_  BSTR *pbszFriendlyName);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -4213,7 +4213,7 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IWdsTransportNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszDescription);
+            _Out_  BSTR *pbszDescription);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -4225,7 +4225,7 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentProvider )( 
             __RPC__in IWdsTransportNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszContentProvider);
+            _Out_  BSTR *pbszContentProvider);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_ContentProvider)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ContentProvider )( 
@@ -4237,7 +4237,7 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Configuration )( 
             __RPC__in IWdsTransportNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszConfiguration);
+            _Out_  BSTR *pbszConfiguration);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Configuration)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Configuration )( 
@@ -4249,25 +4249,25 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Registered )( 
             __RPC__in IWdsTransportNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRegistered);
+            _Out_  VARIANT_BOOL *pbRegistered);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Tombstoned)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Tombstoned )( 
             __RPC__in IWdsTransportNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbTombstoned);
+            _Out_  VARIANT_BOOL *pbTombstoned);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_TombstoneTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TombstoneTime )( 
             __RPC__in IWdsTransportNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pTombstoneTime);
+            _Out_  DATE *pTombstoneTime);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_TransmissionStarted)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TransmissionStarted )( 
             __RPC__in IWdsTransportNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbTransmissionStarted);
+            _Out_  VARIANT_BOOL *pbTransmissionStarted);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, Register)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Register )( 
@@ -4283,7 +4283,7 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IWdsTransportNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespace **ppWdsTransportNamespaceClone);
+            _Out_  IWdsTransportNamespace **ppWdsTransportNamespaceClone);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -4293,7 +4293,7 @@ EXTERN_C const IID IID_IWdsTransportNamespace;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RetrieveContents )( 
             __RPC__in IWdsTransportNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportContents);
+            _Out_  IWdsTransportCollection **ppWdsTransportContents);
         
         END_INTERFACE
     } IWdsTransportNamespaceVtbl;
@@ -4498,19 +4498,19 @@ EXTERN_C const IID IID_IWdsTransportNamespaceAutoCast;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IWdsTransportNamespaceAutoCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_NAMESPACE_TYPE *pType);
+            _Out_  WDSTRANSPORT_NAMESPACE_TYPE *pType);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Id)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IWdsTransportNamespaceAutoCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulId);
+            _Out_  ULONG *pulId);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IWdsTransportNamespaceAutoCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName);
+            _Out_  BSTR *pbszName);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -4522,7 +4522,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceAutoCast;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IWdsTransportNamespaceAutoCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszFriendlyName);
+            _Out_  BSTR *pbszFriendlyName);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -4534,7 +4534,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceAutoCast;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IWdsTransportNamespaceAutoCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszDescription);
+            _Out_  BSTR *pbszDescription);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -4546,7 +4546,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceAutoCast;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentProvider )( 
             __RPC__in IWdsTransportNamespaceAutoCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszContentProvider);
+            _Out_  BSTR *pbszContentProvider);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_ContentProvider)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ContentProvider )( 
@@ -4558,7 +4558,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceAutoCast;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Configuration )( 
             __RPC__in IWdsTransportNamespaceAutoCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszConfiguration);
+            _Out_  BSTR *pbszConfiguration);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Configuration)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Configuration )( 
@@ -4570,25 +4570,25 @@ EXTERN_C const IID IID_IWdsTransportNamespaceAutoCast;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Registered )( 
             __RPC__in IWdsTransportNamespaceAutoCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRegistered);
+            _Out_  VARIANT_BOOL *pbRegistered);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Tombstoned)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Tombstoned )( 
             __RPC__in IWdsTransportNamespaceAutoCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbTombstoned);
+            _Out_  VARIANT_BOOL *pbTombstoned);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_TombstoneTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TombstoneTime )( 
             __RPC__in IWdsTransportNamespaceAutoCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pTombstoneTime);
+            _Out_  DATE *pTombstoneTime);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_TransmissionStarted)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TransmissionStarted )( 
             __RPC__in IWdsTransportNamespaceAutoCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbTransmissionStarted);
+            _Out_  VARIANT_BOOL *pbTransmissionStarted);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, Register)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Register )( 
@@ -4604,7 +4604,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceAutoCast;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IWdsTransportNamespaceAutoCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespace **ppWdsTransportNamespaceClone);
+            _Out_  IWdsTransportNamespace **ppWdsTransportNamespaceClone);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -4614,7 +4614,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceAutoCast;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RetrieveContents )( 
             __RPC__in IWdsTransportNamespaceAutoCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportContents);
+            _Out_  IWdsTransportCollection **ppWdsTransportContents);
         
         END_INTERFACE
     } IWdsTransportNamespaceAutoCastVtbl;
@@ -4822,19 +4822,19 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCast;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IWdsTransportNamespaceScheduledCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_NAMESPACE_TYPE *pType);
+            _Out_  WDSTRANSPORT_NAMESPACE_TYPE *pType);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Id)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IWdsTransportNamespaceScheduledCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulId);
+            _Out_  ULONG *pulId);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IWdsTransportNamespaceScheduledCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName);
+            _Out_  BSTR *pbszName);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -4846,7 +4846,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCast;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IWdsTransportNamespaceScheduledCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszFriendlyName);
+            _Out_  BSTR *pbszFriendlyName);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -4858,7 +4858,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCast;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IWdsTransportNamespaceScheduledCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszDescription);
+            _Out_  BSTR *pbszDescription);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -4870,7 +4870,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCast;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentProvider )( 
             __RPC__in IWdsTransportNamespaceScheduledCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszContentProvider);
+            _Out_  BSTR *pbszContentProvider);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_ContentProvider)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ContentProvider )( 
@@ -4882,7 +4882,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCast;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Configuration )( 
             __RPC__in IWdsTransportNamespaceScheduledCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszConfiguration);
+            _Out_  BSTR *pbszConfiguration);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Configuration)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Configuration )( 
@@ -4894,25 +4894,25 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCast;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Registered )( 
             __RPC__in IWdsTransportNamespaceScheduledCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRegistered);
+            _Out_  VARIANT_BOOL *pbRegistered);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Tombstoned)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Tombstoned )( 
             __RPC__in IWdsTransportNamespaceScheduledCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbTombstoned);
+            _Out_  VARIANT_BOOL *pbTombstoned);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_TombstoneTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TombstoneTime )( 
             __RPC__in IWdsTransportNamespaceScheduledCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pTombstoneTime);
+            _Out_  DATE *pTombstoneTime);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_TransmissionStarted)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TransmissionStarted )( 
             __RPC__in IWdsTransportNamespaceScheduledCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbTransmissionStarted);
+            _Out_  VARIANT_BOOL *pbTransmissionStarted);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, Register)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Register )( 
@@ -4928,7 +4928,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCast;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IWdsTransportNamespaceScheduledCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespace **ppWdsTransportNamespaceClone);
+            _Out_  IWdsTransportNamespace **ppWdsTransportNamespaceClone);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -4938,7 +4938,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCast;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RetrieveContents )( 
             __RPC__in IWdsTransportNamespaceScheduledCast * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportContents);
+            _Out_  IWdsTransportCollection **ppWdsTransportContents);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespaceScheduledCast, StartTransmission)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *StartTransmission )( 
@@ -5151,19 +5151,19 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastManualStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IWdsTransportNamespaceScheduledCastManualStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_NAMESPACE_TYPE *pType);
+            _Out_  WDSTRANSPORT_NAMESPACE_TYPE *pType);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Id)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IWdsTransportNamespaceScheduledCastManualStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulId);
+            _Out_  ULONG *pulId);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IWdsTransportNamespaceScheduledCastManualStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName);
+            _Out_  BSTR *pbszName);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -5175,7 +5175,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastManualStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IWdsTransportNamespaceScheduledCastManualStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszFriendlyName);
+            _Out_  BSTR *pbszFriendlyName);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -5187,7 +5187,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastManualStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IWdsTransportNamespaceScheduledCastManualStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszDescription);
+            _Out_  BSTR *pbszDescription);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -5199,7 +5199,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastManualStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentProvider )( 
             __RPC__in IWdsTransportNamespaceScheduledCastManualStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszContentProvider);
+            _Out_  BSTR *pbszContentProvider);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_ContentProvider)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ContentProvider )( 
@@ -5211,7 +5211,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastManualStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Configuration )( 
             __RPC__in IWdsTransportNamespaceScheduledCastManualStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszConfiguration);
+            _Out_  BSTR *pbszConfiguration);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Configuration)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Configuration )( 
@@ -5223,25 +5223,25 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastManualStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Registered )( 
             __RPC__in IWdsTransportNamespaceScheduledCastManualStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRegistered);
+            _Out_  VARIANT_BOOL *pbRegistered);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Tombstoned)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Tombstoned )( 
             __RPC__in IWdsTransportNamespaceScheduledCastManualStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbTombstoned);
+            _Out_  VARIANT_BOOL *pbTombstoned);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_TombstoneTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TombstoneTime )( 
             __RPC__in IWdsTransportNamespaceScheduledCastManualStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pTombstoneTime);
+            _Out_  DATE *pTombstoneTime);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_TransmissionStarted)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TransmissionStarted )( 
             __RPC__in IWdsTransportNamespaceScheduledCastManualStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbTransmissionStarted);
+            _Out_  VARIANT_BOOL *pbTransmissionStarted);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, Register)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Register )( 
@@ -5257,7 +5257,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastManualStart;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IWdsTransportNamespaceScheduledCastManualStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespace **ppWdsTransportNamespaceClone);
+            _Out_  IWdsTransportNamespace **ppWdsTransportNamespaceClone);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -5267,7 +5267,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastManualStart;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RetrieveContents )( 
             __RPC__in IWdsTransportNamespaceScheduledCastManualStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportContents);
+            _Out_  IWdsTransportCollection **ppWdsTransportContents);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespaceScheduledCast, StartTransmission)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *StartTransmission )( 
@@ -5405,7 +5405,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastAutoStart;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MinimumClients( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulMinimumClients) = 0;
+            _Out_  ULONG *pulMinimumClients) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MinimumClients( 
             /* [annotation][in] */ 
@@ -5413,7 +5413,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastAutoStart;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StartTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pStartTime) = 0;
+            _Out_  DATE *pStartTime) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_StartTime( 
             /* [annotation][in] */ 
@@ -5497,19 +5497,19 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastAutoStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WDSTRANSPORT_NAMESPACE_TYPE *pType);
+            _Out_  WDSTRANSPORT_NAMESPACE_TYPE *pType);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Id)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulId);
+            _Out_  ULONG *pulId);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName);
+            _Out_  BSTR *pbszName);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -5521,7 +5521,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastAutoStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszFriendlyName);
+            _Out_  BSTR *pbszFriendlyName);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -5533,7 +5533,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastAutoStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszDescription);
+            _Out_  BSTR *pbszDescription);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -5545,7 +5545,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastAutoStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContentProvider )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszContentProvider);
+            _Out_  BSTR *pbszContentProvider);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_ContentProvider)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ContentProvider )( 
@@ -5557,7 +5557,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastAutoStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Configuration )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszConfiguration);
+            _Out_  BSTR *pbszConfiguration);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, put_Configuration)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Configuration )( 
@@ -5569,25 +5569,25 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastAutoStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Registered )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRegistered);
+            _Out_  VARIANT_BOOL *pbRegistered);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_Tombstoned)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Tombstoned )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbTombstoned);
+            _Out_  VARIANT_BOOL *pbTombstoned);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_TombstoneTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TombstoneTime )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pTombstoneTime);
+            _Out_  DATE *pTombstoneTime);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, get_TransmissionStarted)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TransmissionStarted )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbTransmissionStarted);
+            _Out_  VARIANT_BOOL *pbTransmissionStarted);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, Register)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Register )( 
@@ -5603,7 +5603,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastAutoStart;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespace **ppWdsTransportNamespaceClone);
+            _Out_  IWdsTransportNamespace **ppWdsTransportNamespaceClone);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespace, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -5613,7 +5613,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastAutoStart;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RetrieveContents )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportContents);
+            _Out_  IWdsTransportCollection **ppWdsTransportContents);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespaceScheduledCast, StartTransmission)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *StartTransmission )( 
@@ -5623,7 +5623,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastAutoStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinimumClients )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulMinimumClients);
+            _Out_  ULONG *pulMinimumClients);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespaceScheduledCastAutoStart, put_MinimumClients)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinimumClients )( 
@@ -5635,7 +5635,7 @@ EXTERN_C const IID IID_IWdsTransportNamespaceScheduledCastAutoStart;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StartTime )( 
             __RPC__in IWdsTransportNamespaceScheduledCastAutoStart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *pStartTime);
+            _Out_  DATE *pStartTime);
         
         DECLSPEC_XFGVIRT(IWdsTransportNamespaceScheduledCastAutoStart, put_StartTime)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_StartTime )( 
@@ -5787,19 +5787,19 @@ EXTERN_C const IID IID_IWdsTransportContent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Namespace( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespace **ppWdsTransportNamespace) = 0;
+            _Out_  IWdsTransportNamespace **ppWdsTransportNamespace) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulId) = 0;
+            _Out_  ULONG *pulId) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName) = 0;
+            _Out_  BSTR *pbszName) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RetrieveSessions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportSessions) = 0;
+            _Out_  IWdsTransportCollection **ppWdsTransportSessions) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Terminate( void) = 0;
         
@@ -5881,25 +5881,25 @@ EXTERN_C const IID IID_IWdsTransportContent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Namespace )( 
             __RPC__in IWdsTransportContent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportNamespace **ppWdsTransportNamespace);
+            _Out_  IWdsTransportNamespace **ppWdsTransportNamespace);
         
         DECLSPEC_XFGVIRT(IWdsTransportContent, get_Id)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IWdsTransportContent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulId);
+            _Out_  ULONG *pulId);
         
         DECLSPEC_XFGVIRT(IWdsTransportContent, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IWdsTransportContent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName);
+            _Out_  BSTR *pbszName);
         
         DECLSPEC_XFGVIRT(IWdsTransportContent, RetrieveSessions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RetrieveSessions )( 
             __RPC__in IWdsTransportContent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportSessions);
+            _Out_  IWdsTransportCollection **ppWdsTransportSessions);
         
         DECLSPEC_XFGVIRT(IWdsTransportContent, Terminate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Terminate )( 
@@ -5984,31 +5984,31 @@ EXTERN_C const IID IID_IWdsTransportSession;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Content( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportContent **ppWdsTransportContent) = 0;
+            _Out_  IWdsTransportContent **ppWdsTransportContent) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulId) = 0;
+            _Out_  ULONG *pulId) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NetworkInterfaceName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszNetworkInterfaceName) = 0;
+            _Out_  BSTR *pbszNetworkInterfaceName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NetworkInterfaceAddress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszNetworkInterfaceAddress) = 0;
+            _Out_  BSTR *pbszNetworkInterfaceAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TransferRate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulTransferRate) = 0;
+            _Out_  ULONG *pulTransferRate) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MasterClientId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulMasterClientId) = 0;
+            _Out_  ULONG *pulMasterClientId) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RetrieveClients( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportClients) = 0;
+            _Out_  IWdsTransportCollection **ppWdsTransportClients) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Terminate( void) = 0;
         
@@ -6090,43 +6090,43 @@ EXTERN_C const IID IID_IWdsTransportSession;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Content )( 
             __RPC__in IWdsTransportSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportContent **ppWdsTransportContent);
+            _Out_  IWdsTransportContent **ppWdsTransportContent);
         
         DECLSPEC_XFGVIRT(IWdsTransportSession, get_Id)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IWdsTransportSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulId);
+            _Out_  ULONG *pulId);
         
         DECLSPEC_XFGVIRT(IWdsTransportSession, get_NetworkInterfaceName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkInterfaceName )( 
             __RPC__in IWdsTransportSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszNetworkInterfaceName);
+            _Out_  BSTR *pbszNetworkInterfaceName);
         
         DECLSPEC_XFGVIRT(IWdsTransportSession, get_NetworkInterfaceAddress)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkInterfaceAddress )( 
             __RPC__in IWdsTransportSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszNetworkInterfaceAddress);
+            _Out_  BSTR *pbszNetworkInterfaceAddress);
         
         DECLSPEC_XFGVIRT(IWdsTransportSession, get_TransferRate)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TransferRate )( 
             __RPC__in IWdsTransportSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulTransferRate);
+            _Out_  ULONG *pulTransferRate);
         
         DECLSPEC_XFGVIRT(IWdsTransportSession, get_MasterClientId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MasterClientId )( 
             __RPC__in IWdsTransportSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulMasterClientId);
+            _Out_  ULONG *pulMasterClientId);
         
         DECLSPEC_XFGVIRT(IWdsTransportSession, RetrieveClients)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RetrieveClients )( 
             __RPC__in IWdsTransportSession * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportCollection **ppWdsTransportClients);
+            _Out_  IWdsTransportCollection **ppWdsTransportClients);
         
         DECLSPEC_XFGVIRT(IWdsTransportSession, Terminate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Terminate )( 
@@ -6220,47 +6220,47 @@ EXTERN_C const IID IID_IWdsTransportClient;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Session( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportSession **ppWdsTransportSession) = 0;
+            _Out_  IWdsTransportSession **ppWdsTransportSession) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulId) = 0;
+            _Out_  ULONG *pulId) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName) = 0;
+            _Out_  BSTR *pbszName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MacAddress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszMacAddress) = 0;
+            _Out_  BSTR *pbszMacAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_IpAddress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszIpAddress) = 0;
+            _Out_  BSTR *pbszIpAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PercentCompletion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulPercentCompletion) = 0;
+            _Out_  ULONG *pulPercentCompletion) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_JoinDuration( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulJoinDuration) = 0;
+            _Out_  ULONG *pulJoinDuration) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CpuUtilization( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulCpuUtilization) = 0;
+            _Out_  ULONG *pulCpuUtilization) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MemoryUtilization( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulMemoryUtilization) = 0;
+            _Out_  ULONG *pulMemoryUtilization) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NetworkUtilization( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulNetworkUtilization) = 0;
+            _Out_  ULONG *pulNetworkUtilization) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UserIdentity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszUserIdentity) = 0;
+            _Out_  BSTR *pbszUserIdentity) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Disconnect( 
             /* [annotation][in] */ 
@@ -6344,67 +6344,67 @@ EXTERN_C const IID IID_IWdsTransportClient;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Session )( 
             __RPC__in IWdsTransportClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWdsTransportSession **ppWdsTransportSession);
+            _Out_  IWdsTransportSession **ppWdsTransportSession);
         
         DECLSPEC_XFGVIRT(IWdsTransportClient, get_Id)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IWdsTransportClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulId);
+            _Out_  ULONG *pulId);
         
         DECLSPEC_XFGVIRT(IWdsTransportClient, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IWdsTransportClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName);
+            _Out_  BSTR *pbszName);
         
         DECLSPEC_XFGVIRT(IWdsTransportClient, get_MacAddress)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MacAddress )( 
             __RPC__in IWdsTransportClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszMacAddress);
+            _Out_  BSTR *pbszMacAddress);
         
         DECLSPEC_XFGVIRT(IWdsTransportClient, get_IpAddress)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IpAddress )( 
             __RPC__in IWdsTransportClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszIpAddress);
+            _Out_  BSTR *pbszIpAddress);
         
         DECLSPEC_XFGVIRT(IWdsTransportClient, get_PercentCompletion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PercentCompletion )( 
             __RPC__in IWdsTransportClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulPercentCompletion);
+            _Out_  ULONG *pulPercentCompletion);
         
         DECLSPEC_XFGVIRT(IWdsTransportClient, get_JoinDuration)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_JoinDuration )( 
             __RPC__in IWdsTransportClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulJoinDuration);
+            _Out_  ULONG *pulJoinDuration);
         
         DECLSPEC_XFGVIRT(IWdsTransportClient, get_CpuUtilization)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CpuUtilization )( 
             __RPC__in IWdsTransportClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulCpuUtilization);
+            _Out_  ULONG *pulCpuUtilization);
         
         DECLSPEC_XFGVIRT(IWdsTransportClient, get_MemoryUtilization)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MemoryUtilization )( 
             __RPC__in IWdsTransportClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulMemoryUtilization);
+            _Out_  ULONG *pulMemoryUtilization);
         
         DECLSPEC_XFGVIRT(IWdsTransportClient, get_NetworkUtilization)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkUtilization )( 
             __RPC__in IWdsTransportClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulNetworkUtilization);
+            _Out_  ULONG *pulNetworkUtilization);
         
         DECLSPEC_XFGVIRT(IWdsTransportClient, get_UserIdentity)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserIdentity )( 
             __RPC__in IWdsTransportClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszUserIdentity);
+            _Out_  BSTR *pbszUserIdentity);
         
         DECLSPEC_XFGVIRT(IWdsTransportClient, Disconnect)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Disconnect )( 
@@ -6512,31 +6512,31 @@ EXTERN_C const IID IID_IWdsTransportTftpClient;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FileName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszFileName) = 0;
+            _Out_  BSTR *pbszFileName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_IpAddress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszIpAddress) = 0;
+            _Out_  BSTR *pbszIpAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Timeout( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulTimeout) = 0;
+            _Out_  ULONG *pulTimeout) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CurrentFileOffset( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG64 *pul64CurrentOffset) = 0;
+            _Out_  ULONG64 *pul64CurrentOffset) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FileSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG64 *pul64FileSize) = 0;
+            _Out_  ULONG64 *pul64FileSize) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BlockSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulBlockSize) = 0;
+            _Out_  ULONG *pulBlockSize) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WindowSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulWindowSize) = 0;
+            _Out_  ULONG *pulWindowSize) = 0;
         
     };
     
@@ -6616,43 +6616,43 @@ EXTERN_C const IID IID_IWdsTransportTftpClient;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileName )( 
             __RPC__in IWdsTransportTftpClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszFileName);
+            _Out_  BSTR *pbszFileName);
         
         DECLSPEC_XFGVIRT(IWdsTransportTftpClient, get_IpAddress)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_IpAddress )( 
             __RPC__in IWdsTransportTftpClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszIpAddress);
+            _Out_  BSTR *pbszIpAddress);
         
         DECLSPEC_XFGVIRT(IWdsTransportTftpClient, get_Timeout)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Timeout )( 
             __RPC__in IWdsTransportTftpClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulTimeout);
+            _Out_  ULONG *pulTimeout);
         
         DECLSPEC_XFGVIRT(IWdsTransportTftpClient, get_CurrentFileOffset)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentFileOffset )( 
             __RPC__in IWdsTransportTftpClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG64 *pul64CurrentOffset);
+            _Out_  ULONG64 *pul64CurrentOffset);
         
         DECLSPEC_XFGVIRT(IWdsTransportTftpClient, get_FileSize)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileSize )( 
             __RPC__in IWdsTransportTftpClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG64 *pul64FileSize);
+            _Out_  ULONG64 *pul64FileSize);
         
         DECLSPEC_XFGVIRT(IWdsTransportTftpClient, get_BlockSize)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BlockSize )( 
             __RPC__in IWdsTransportTftpClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulBlockSize);
+            _Out_  ULONG *pulBlockSize);
         
         DECLSPEC_XFGVIRT(IWdsTransportTftpClient, get_WindowSize)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WindowSize )( 
             __RPC__in IWdsTransportTftpClient * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *pulWindowSize);
+            _Out_  ULONG *pulWindowSize);
         
         END_INTERFACE
     } IWdsTransportTftpClientVtbl;
@@ -6739,19 +6739,19 @@ EXTERN_C const IID IID_IWdsTransportContentProvider;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName) = 0;
+            _Out_  BSTR *pbszName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszDescription) = 0;
+            _Out_  BSTR *pbszDescription) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FilePath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszFilePath) = 0;
+            _Out_  BSTR *pbszFilePath) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InitializationRoutine( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszInitializationRoutine) = 0;
+            _Out_  BSTR *pbszInitializationRoutine) = 0;
         
     };
     
@@ -6831,25 +6831,25 @@ EXTERN_C const IID IID_IWdsTransportContentProvider;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IWdsTransportContentProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszName);
+            _Out_  BSTR *pbszName);
         
         DECLSPEC_XFGVIRT(IWdsTransportContentProvider, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IWdsTransportContentProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszDescription);
+            _Out_  BSTR *pbszDescription);
         
         DECLSPEC_XFGVIRT(IWdsTransportContentProvider, get_FilePath)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FilePath )( 
             __RPC__in IWdsTransportContentProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszFilePath);
+            _Out_  BSTR *pbszFilePath);
         
         DECLSPEC_XFGVIRT(IWdsTransportContentProvider, get_InitializationRoutine)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InitializationRoutine )( 
             __RPC__in IWdsTransportContentProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbszInitializationRoutine);
+            _Out_  BSTR *pbszInitializationRoutine);
         
         END_INTERFACE
     } IWdsTransportContentProviderVtbl;

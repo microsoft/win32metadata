@@ -826,7 +826,7 @@ extern "C"{
 #define _CLUSTER_API_TYPES_
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4668) 
+#pragma warning(disable: 4668)
 #pragma once
 #pragma region Input Buffer SAL 1 compatibility macros
 #pragma endregion Input Buffer SAL 1 compatibility macros
@@ -835,10 +835,10 @@ extern "C"{
 #pragma warning(pop)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)
@@ -2826,19 +2826,19 @@ EXTERN_C const IID IID_ISClusApplication;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DomainNames( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISDomainNames **ppDomains) = 0;
+            _Out_  ISDomainNames **ppDomains) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ClusterNames( 
             /* [annotation][in] */ 
             _In_  BSTR bstrDomainName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusterNames **ppClusters) = 0;
+            _Out_  ISClusterNames **ppClusters) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE OpenCluster( 
             /* [annotation][in] */ 
             _In_  BSTR bstrClusterName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **pCluster) = 0;
+            _Out_  ISCluster **pCluster) = 0;
         
     };
     
@@ -2918,7 +2918,7 @@ EXTERN_C const IID IID_ISClusApplication;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DomainNames )( 
             __RPC__in ISClusApplication * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISDomainNames **ppDomains);
+            _Out_  ISDomainNames **ppDomains);
         
         DECLSPEC_XFGVIRT(ISClusApplication, get_ClusterNames)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClusterNames )( 
@@ -2926,7 +2926,7 @@ EXTERN_C const IID IID_ISClusApplication;
             /* [annotation][in] */ 
             _In_  BSTR bstrDomainName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusterNames **ppClusters);
+            _Out_  ISClusterNames **ppClusters);
         
         DECLSPEC_XFGVIRT(ISClusApplication, OpenCluster)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *OpenCluster )( 
@@ -2934,7 +2934,7 @@ EXTERN_C const IID IID_ISClusApplication;
             /* [annotation][in] */ 
             _In_  BSTR bstrClusterName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **pCluster);
+            _Out_  ISCluster **pCluster);
         
         END_INTERFACE
     } ISClusApplicationVtbl;
@@ -3009,11 +3009,11 @@ EXTERN_C const IID IID_ISDomainNames;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -3021,7 +3021,7 @@ EXTERN_C const IID IID_ISDomainNames;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDomainName) = 0;
+            _Out_  BSTR *pbstrDomainName) = 0;
         
     };
     
@@ -3101,13 +3101,13 @@ EXTERN_C const IID IID_ISDomainNames;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISDomainNames * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISDomainNames, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISDomainNames * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISDomainNames, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -3119,7 +3119,7 @@ EXTERN_C const IID IID_ISDomainNames;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDomainName);
+            _Out_  BSTR *pbstrDomainName);
         
         END_INTERFACE
     } ISDomainNamesVtbl;
@@ -3197,11 +3197,11 @@ EXTERN_C const IID IID_ISClusterNames;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -3209,11 +3209,11 @@ EXTERN_C const IID IID_ISClusterNames;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrClusterName) = 0;
+            _Out_  BSTR *pbstrClusterName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DomainName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDomainName) = 0;
+            _Out_  BSTR *pbstrDomainName) = 0;
         
     };
     
@@ -3293,13 +3293,13 @@ EXTERN_C const IID IID_ISClusterNames;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusterNames * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusterNames, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusterNames * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusterNames, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -3311,13 +3311,13 @@ EXTERN_C const IID IID_ISClusterNames;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrClusterName);
+            _Out_  BSTR *pbstrClusterName);
         
         DECLSPEC_XFGVIRT(ISClusterNames, get_DomainName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DomainName )( 
             __RPC__in ISClusterNames * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDomainName);
+            _Out_  BSTR *pbstrDomainName);
         
         END_INTERFACE
     } ISClusterNamesVtbl;
@@ -3398,7 +3398,7 @@ EXTERN_C const IID IID_ISClusRefObject;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Handle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle) = 0;
+            _Out_  ULONG_PTR *phandle) = 0;
         
     };
     
@@ -3478,7 +3478,7 @@ EXTERN_C const IID IID_ISClusRefObject;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Handle )( 
             __RPC__in ISClusRefObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle);
+            _Out_  ULONG_PTR *phandle);
         
         END_INTERFACE
     } ISClusRefObjectVtbl;
@@ -3547,43 +3547,43 @@ EXTERN_C const IID IID_ISClusVersion;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrClusterName) = 0;
+            _Out_  BSTR *pbstrClusterName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MajorVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pnMajorVersion) = 0;
+            _Out_  long *pnMajorVersion) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MinorVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pnMinorVersion) = 0;
+            _Out_  long *pnMinorVersion) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_BuildNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SHORT *pnBuildNumber) = 0;
+            _Out_  SHORT *pnBuildNumber) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_VendorId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrVendorId) = 0;
+            _Out_  BSTR *pbstrVendorId) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CSDVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrCSDVersion) = 0;
+            _Out_  BSTR *pbstrCSDVersion) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ClusterHighestVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pnClusterHighestVersion) = 0;
+            _Out_  long *pnClusterHighestVersion) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ClusterLowestVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pnClusterLowestVersion) = 0;
+            _Out_  long *pnClusterLowestVersion) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Flags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pnFlags) = 0;
+            _Out_  long *pnFlags) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MixedVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarMixedVersion) = 0;
+            _Out_  VARIANT *pvarMixedVersion) = 0;
         
     };
     
@@ -3663,61 +3663,61 @@ EXTERN_C const IID IID_ISClusVersion;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ISClusVersion * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrClusterName);
+            _Out_  BSTR *pbstrClusterName);
         
         DECLSPEC_XFGVIRT(ISClusVersion, get_MajorVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MajorVersion )( 
             __RPC__in ISClusVersion * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pnMajorVersion);
+            _Out_  long *pnMajorVersion);
         
         DECLSPEC_XFGVIRT(ISClusVersion, get_MinorVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinorVersion )( 
             __RPC__in ISClusVersion * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pnMinorVersion);
+            _Out_  long *pnMinorVersion);
         
         DECLSPEC_XFGVIRT(ISClusVersion, get_BuildNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BuildNumber )( 
             __RPC__in ISClusVersion * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SHORT *pnBuildNumber);
+            _Out_  SHORT *pnBuildNumber);
         
         DECLSPEC_XFGVIRT(ISClusVersion, get_VendorId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VendorId )( 
             __RPC__in ISClusVersion * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrVendorId);
+            _Out_  BSTR *pbstrVendorId);
         
         DECLSPEC_XFGVIRT(ISClusVersion, get_CSDVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CSDVersion )( 
             __RPC__in ISClusVersion * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrCSDVersion);
+            _Out_  BSTR *pbstrCSDVersion);
         
         DECLSPEC_XFGVIRT(ISClusVersion, get_ClusterHighestVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClusterHighestVersion )( 
             __RPC__in ISClusVersion * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pnClusterHighestVersion);
+            _Out_  long *pnClusterHighestVersion);
         
         DECLSPEC_XFGVIRT(ISClusVersion, get_ClusterLowestVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClusterLowestVersion )( 
             __RPC__in ISClusVersion * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pnClusterLowestVersion);
+            _Out_  long *pnClusterLowestVersion);
         
         DECLSPEC_XFGVIRT(ISClusVersion, get_Flags)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Flags )( 
             __RPC__in ISClusVersion * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pnFlags);
+            _Out_  long *pnFlags);
         
         DECLSPEC_XFGVIRT(ISClusVersion, get_MixedVersion)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MixedVersion )( 
             __RPC__in ISClusVersion * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarMixedVersion);
+            _Out_  VARIANT *pvarMixedVersion);
         
         END_INTERFACE
     } ISClusVersionVtbl;
@@ -3813,23 +3813,23 @@ EXTERN_C const IID IID_ISCluster;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][hidden][propget] */ HRESULT STDMETHODCALLTYPE get_Handle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle) = 0;
+            _Out_  ULONG_PTR *phandle) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Open( 
             /* [annotation][in] */ 
@@ -3837,7 +3837,7 @@ EXTERN_C const IID IID_ISCluster;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -3845,7 +3845,7 @@ EXTERN_C const IID IID_ISCluster;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Version( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusVersion **ppClusVersion) = 0;
+            _Out_  ISClusVersion **ppClusVersion) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_QuorumResource( 
             /* [annotation][in] */ 
@@ -3853,11 +3853,11 @@ EXTERN_C const IID IID_ISCluster;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_QuorumResource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **pClusterResource) = 0;
+            _Out_  ISClusResource **pClusterResource) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_QuorumLogSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pnLogSize) = 0;
+            _Out_  long *pnLogSize) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_QuorumLogSize( 
             /* [annotation][in] */ 
@@ -3865,34 +3865,34 @@ EXTERN_C const IID IID_ISCluster;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_QuorumPath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppPath) = 0;
+            _Out_  BSTR *ppPath) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_QuorumPath( 
             __RPC__in BSTR pPath) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Nodes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNodes **ppNodes) = 0;
+            _Out_  ISClusNodes **ppNodes) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ResourceGroups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroups **ppClusterResourceGroups) = 0;
+            _Out_  ISClusResGroups **ppClusterResourceGroups) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Resources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResources **ppClusterResources) = 0;
+            _Out_  ISClusResources **ppClusterResources) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ResourceTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResTypes **ppResourceTypes) = 0;
+            _Out_  ISClusResTypes **ppResourceTypes) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Networks( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetworks **ppNetworks) = 0;
+            _Out_  ISClusNetworks **ppNetworks) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NetInterfaces( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetInterfaces **ppNetInterfaces) = 0;
+            _Out_  ISClusNetInterfaces **ppNetInterfaces) = 0;
         
     };
     
@@ -3972,31 +3972,31 @@ EXTERN_C const IID IID_ISCluster;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonProperties )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISCluster, get_PrivateProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateProperties )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISCluster, get_CommonROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonROProperties )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISCluster, get_PrivateROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateROProperties )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISCluster, get_Handle)
         /* [helpstring][id][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Handle )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle);
+            _Out_  ULONG_PTR *phandle);
         
         DECLSPEC_XFGVIRT(ISCluster, Open)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Open )( 
@@ -4008,7 +4008,7 @@ EXTERN_C const IID IID_ISCluster;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(ISCluster, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -4020,7 +4020,7 @@ EXTERN_C const IID IID_ISCluster;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Version )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusVersion **ppClusVersion);
+            _Out_  ISClusVersion **ppClusVersion);
         
         DECLSPEC_XFGVIRT(ISCluster, put_QuorumResource)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuorumResource )( 
@@ -4032,13 +4032,13 @@ EXTERN_C const IID IID_ISCluster;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuorumResource )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **pClusterResource);
+            _Out_  ISClusResource **pClusterResource);
         
         DECLSPEC_XFGVIRT(ISCluster, get_QuorumLogSize)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuorumLogSize )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pnLogSize);
+            _Out_  long *pnLogSize);
         
         DECLSPEC_XFGVIRT(ISCluster, put_QuorumLogSize)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuorumLogSize )( 
@@ -4050,7 +4050,7 @@ EXTERN_C const IID IID_ISCluster;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuorumPath )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ppPath);
+            _Out_  BSTR *ppPath);
         
         DECLSPEC_XFGVIRT(ISCluster, put_QuorumPath)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuorumPath )( 
@@ -4061,37 +4061,37 @@ EXTERN_C const IID IID_ISCluster;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Nodes )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNodes **ppNodes);
+            _Out_  ISClusNodes **ppNodes);
         
         DECLSPEC_XFGVIRT(ISCluster, get_ResourceGroups)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ResourceGroups )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroups **ppClusterResourceGroups);
+            _Out_  ISClusResGroups **ppClusterResourceGroups);
         
         DECLSPEC_XFGVIRT(ISCluster, get_Resources)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Resources )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResources **ppClusterResources);
+            _Out_  ISClusResources **ppClusterResources);
         
         DECLSPEC_XFGVIRT(ISCluster, get_ResourceTypes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ResourceTypes )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResTypes **ppResourceTypes);
+            _Out_  ISClusResTypes **ppResourceTypes);
         
         DECLSPEC_XFGVIRT(ISCluster, get_Networks)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Networks )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetworks **ppNetworks);
+            _Out_  ISClusNetworks **ppNetworks);
         
         DECLSPEC_XFGVIRT(ISCluster, get_NetInterfaces)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetInterfaces )( 
             __RPC__in ISCluster * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetInterfaces **ppNetInterfaces);
+            _Out_  ISClusNetInterfaces **ppNetInterfaces);
         
         END_INTERFACE
     } ISClusterVtbl;
@@ -4220,35 +4220,35 @@ EXTERN_C const IID IID_ISClusNode;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][id][hidden][propget] */ HRESULT STDMETHODCALLTYPE get_Handle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle) = 0;
+            _Out_  ULONG_PTR *phandle) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NodeID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNodeID) = 0;
+            _Out_  BSTR *pbstrNodeID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_NODE_STATE *dwState) = 0;
+            _Out_  CLUSTER_NODE_STATE *dwState) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Pause( void) = 0;
         
@@ -4258,15 +4258,15 @@ EXTERN_C const IID IID_ISClusNode;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ResourceGroups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroups **ppResourceGroups) = 0;
+            _Out_  ISClusResGroups **ppResourceGroups) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Cluster( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **ppCluster) = 0;
+            _Out_  ISCluster **ppCluster) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NetInterfaces( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNodeNetInterfaces **ppClusNetInterfaces) = 0;
+            _Out_  ISClusNodeNetInterfaces **ppClusNetInterfaces) = 0;
         
     };
     
@@ -4346,49 +4346,49 @@ EXTERN_C const IID IID_ISClusNode;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonProperties )( 
             __RPC__in ISClusNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusNode, get_PrivateProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateProperties )( 
             __RPC__in ISClusNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusNode, get_CommonROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonROProperties )( 
             __RPC__in ISClusNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusNode, get_PrivateROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateROProperties )( 
             __RPC__in ISClusNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusNode, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ISClusNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(ISClusNode, get_Handle)
         /* [helpstring][id][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Handle )( 
             __RPC__in ISClusNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle);
+            _Out_  ULONG_PTR *phandle);
         
         DECLSPEC_XFGVIRT(ISClusNode, get_NodeID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NodeID )( 
             __RPC__in ISClusNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNodeID);
+            _Out_  BSTR *pbstrNodeID);
         
         DECLSPEC_XFGVIRT(ISClusNode, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in ISClusNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_NODE_STATE *dwState);
+            _Out_  CLUSTER_NODE_STATE *dwState);
         
         DECLSPEC_XFGVIRT(ISClusNode, Pause)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Pause )( 
@@ -4406,19 +4406,19 @@ EXTERN_C const IID IID_ISClusNode;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ResourceGroups )( 
             __RPC__in ISClusNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroups **ppResourceGroups);
+            _Out_  ISClusResGroups **ppResourceGroups);
         
         DECLSPEC_XFGVIRT(ISClusNode, get_Cluster)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cluster )( 
             __RPC__in ISClusNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **ppCluster);
+            _Out_  ISCluster **ppCluster);
         
         DECLSPEC_XFGVIRT(ISClusNode, get_NetInterfaces)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetInterfaces )( 
             __RPC__in ISClusNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNodeNetInterfaces **ppClusNetInterfaces);
+            _Out_  ISClusNodeNetInterfaces **ppClusNetInterfaces);
         
         END_INTERFACE
     } ISClusNodeVtbl;
@@ -4526,11 +4526,11 @@ EXTERN_C const IID IID_ISClusNodes;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -4538,7 +4538,7 @@ EXTERN_C const IID IID_ISClusNodes;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNode **ppNode) = 0;
+            _Out_  ISClusNode **ppNode) = 0;
         
     };
     
@@ -4618,13 +4618,13 @@ EXTERN_C const IID IID_ISClusNodes;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusNodes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusNodes, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusNodes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusNodes, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -4636,7 +4636,7 @@ EXTERN_C const IID IID_ISClusNodes;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNode **ppNode);
+            _Out_  ISClusNode **ppNode);
         
         END_INTERFACE
     } ISClusNodesVtbl;
@@ -4714,27 +4714,27 @@ EXTERN_C const IID IID_ISClusNetwork;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][hidden][propget] */ HRESULT STDMETHODCALLTYPE get_Handle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle) = 0;
+            _Out_  ULONG_PTR *phandle) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -4742,19 +4742,19 @@ EXTERN_C const IID IID_ISClusNetwork;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NetworkID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNetworkID) = 0;
+            _Out_  BSTR *pbstrNetworkID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_NETWORK_STATE *dwState) = 0;
+            _Out_  CLUSTER_NETWORK_STATE *dwState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NetInterfaces( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetworkNetInterfaces **ppClusNetInterfaces) = 0;
+            _Out_  ISClusNetworkNetInterfaces **ppClusNetInterfaces) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Cluster( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **ppCluster) = 0;
+            _Out_  ISCluster **ppCluster) = 0;
         
     };
     
@@ -4834,37 +4834,37 @@ EXTERN_C const IID IID_ISClusNetwork;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonProperties )( 
             __RPC__in ISClusNetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusNetwork, get_PrivateProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateProperties )( 
             __RPC__in ISClusNetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusNetwork, get_CommonROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonROProperties )( 
             __RPC__in ISClusNetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusNetwork, get_PrivateROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateROProperties )( 
             __RPC__in ISClusNetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusNetwork, get_Handle)
         /* [helpstring][id][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Handle )( 
             __RPC__in ISClusNetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle);
+            _Out_  ULONG_PTR *phandle);
         
         DECLSPEC_XFGVIRT(ISClusNetwork, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ISClusNetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(ISClusNetwork, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -4876,25 +4876,25 @@ EXTERN_C const IID IID_ISClusNetwork;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkID )( 
             __RPC__in ISClusNetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrNetworkID);
+            _Out_  BSTR *pbstrNetworkID);
         
         DECLSPEC_XFGVIRT(ISClusNetwork, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in ISClusNetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_NETWORK_STATE *dwState);
+            _Out_  CLUSTER_NETWORK_STATE *dwState);
         
         DECLSPEC_XFGVIRT(ISClusNetwork, get_NetInterfaces)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetInterfaces )( 
             __RPC__in ISClusNetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetworkNetInterfaces **ppClusNetInterfaces);
+            _Out_  ISClusNetworkNetInterfaces **ppClusNetInterfaces);
         
         DECLSPEC_XFGVIRT(ISClusNetwork, get_Cluster)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cluster )( 
             __RPC__in ISClusNetwork * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **ppCluster);
+            _Out_  ISCluster **ppCluster);
         
         END_INTERFACE
     } ISClusNetworkVtbl;
@@ -4993,11 +4993,11 @@ EXTERN_C const IID IID_ISClusNetworks;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -5005,7 +5005,7 @@ EXTERN_C const IID IID_ISClusNetworks;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetwork **ppClusNetwork) = 0;
+            _Out_  ISClusNetwork **ppClusNetwork) = 0;
         
     };
     
@@ -5085,13 +5085,13 @@ EXTERN_C const IID IID_ISClusNetworks;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusNetworks * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusNetworks, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusNetworks * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusNetworks, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -5103,7 +5103,7 @@ EXTERN_C const IID IID_ISClusNetworks;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetwork **ppClusNetwork);
+            _Out_  ISClusNetwork **ppClusNetwork);
         
         END_INTERFACE
     } ISClusNetworksVtbl;
@@ -5181,35 +5181,35 @@ EXTERN_C const IID IID_ISClusNetInterface;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][id][hidden][propget] */ HRESULT STDMETHODCALLTYPE get_Handle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle) = 0;
+            _Out_  ULONG_PTR *phandle) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_NETINTERFACE_STATE *dwState) = 0;
+            _Out_  CLUSTER_NETINTERFACE_STATE *dwState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Cluster( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **ppCluster) = 0;
+            _Out_  ISCluster **ppCluster) = 0;
         
     };
     
@@ -5289,49 +5289,49 @@ EXTERN_C const IID IID_ISClusNetInterface;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonProperties )( 
             __RPC__in ISClusNetInterface * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusNetInterface, get_PrivateProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateProperties )( 
             __RPC__in ISClusNetInterface * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusNetInterface, get_CommonROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonROProperties )( 
             __RPC__in ISClusNetInterface * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusNetInterface, get_PrivateROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateROProperties )( 
             __RPC__in ISClusNetInterface * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusNetInterface, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ISClusNetInterface * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(ISClusNetInterface, get_Handle)
         /* [helpstring][id][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Handle )( 
             __RPC__in ISClusNetInterface * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle);
+            _Out_  ULONG_PTR *phandle);
         
         DECLSPEC_XFGVIRT(ISClusNetInterface, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in ISClusNetInterface * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_NETINTERFACE_STATE *dwState);
+            _Out_  CLUSTER_NETINTERFACE_STATE *dwState);
         
         DECLSPEC_XFGVIRT(ISClusNetInterface, get_Cluster)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cluster )( 
             __RPC__in ISClusNetInterface * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **ppCluster);
+            _Out_  ISCluster **ppCluster);
         
         END_INTERFACE
     } ISClusNetInterfaceVtbl;
@@ -5421,11 +5421,11 @@ EXTERN_C const IID IID_ISClusNetInterfaces;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -5433,7 +5433,7 @@ EXTERN_C const IID IID_ISClusNetInterfaces;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetInterface **ppClusNetInterface) = 0;
+            _Out_  ISClusNetInterface **ppClusNetInterface) = 0;
         
     };
     
@@ -5513,13 +5513,13 @@ EXTERN_C const IID IID_ISClusNetInterfaces;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusNetInterfaces * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusNetInterfaces, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusNetInterfaces * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusNetInterfaces, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -5531,7 +5531,7 @@ EXTERN_C const IID IID_ISClusNetInterfaces;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetInterface **ppClusNetInterface);
+            _Out_  ISClusNetInterface **ppClusNetInterface);
         
         END_INTERFACE
     } ISClusNetInterfacesVtbl;
@@ -5609,11 +5609,11 @@ EXTERN_C const IID IID_ISClusNodeNetInterfaces;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -5621,7 +5621,7 @@ EXTERN_C const IID IID_ISClusNodeNetInterfaces;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetInterface **ppClusNetInterface) = 0;
+            _Out_  ISClusNetInterface **ppClusNetInterface) = 0;
         
     };
     
@@ -5701,13 +5701,13 @@ EXTERN_C const IID IID_ISClusNodeNetInterfaces;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusNodeNetInterfaces * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusNodeNetInterfaces, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusNodeNetInterfaces * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusNodeNetInterfaces, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -5719,7 +5719,7 @@ EXTERN_C const IID IID_ISClusNodeNetInterfaces;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetInterface **ppClusNetInterface);
+            _Out_  ISClusNetInterface **ppClusNetInterface);
         
         END_INTERFACE
     } ISClusNodeNetInterfacesVtbl;
@@ -5797,11 +5797,11 @@ EXTERN_C const IID IID_ISClusNetworkNetInterfaces;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -5809,7 +5809,7 @@ EXTERN_C const IID IID_ISClusNetworkNetInterfaces;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetInterface **ppClusNetInterface) = 0;
+            _Out_  ISClusNetInterface **ppClusNetInterface) = 0;
         
     };
     
@@ -5889,13 +5889,13 @@ EXTERN_C const IID IID_ISClusNetworkNetInterfaces;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusNetworkNetInterfaces * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusNetworkNetInterfaces, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusNetworkNetInterfaces * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusNetworkNetInterfaces, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -5907,7 +5907,7 @@ EXTERN_C const IID IID_ISClusNetworkNetInterfaces;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNetInterface **ppClusNetInterface);
+            _Out_  ISClusNetInterface **ppClusNetInterface);
         
         END_INTERFACE
     } ISClusNetworkNetInterfacesVtbl;
@@ -5985,27 +5985,27 @@ EXTERN_C const IID IID_ISClusResGroup;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][hidden][propget] */ HRESULT STDMETHODCALLTYPE get_Handle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle) = 0;
+            _Out_  ULONG_PTR *phandle) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -6013,19 +6013,19 @@ EXTERN_C const IID IID_ISClusResGroup;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_GROUP_STATE *dwState) = 0;
+            _Out_  CLUSTER_GROUP_STATE *dwState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_OwnerNode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNode **ppOwnerNode) = 0;
+            _Out_  ISClusNode **ppOwnerNode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Resources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroupResources **ppClusterGroupResources) = 0;
+            _Out_  ISClusResGroupResources **ppClusterGroupResources) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PreferredOwnerNodes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroupPreferredOwnerNodes **ppOwnerNodes) = 0;
+            _Out_  ISClusResGroupPreferredOwnerNodes **ppOwnerNodes) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Delete( void) = 0;
         
@@ -6034,24 +6034,24 @@ EXTERN_C const IID IID_ISClusResGroup;
             _In_  VARIANT varTimeout,
             /* [optional][in] */ VARIANT varNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPending) = 0;
+            _Out_  VARIANT *pvarPending) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Move( 
             /* [annotation][in] */ 
             _In_  VARIANT varTimeout,
             /* [optional][in] */ VARIANT varNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPending) = 0;
+            _Out_  VARIANT *pvarPending) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Offline( 
             /* [annotation][in] */ 
             _In_  VARIANT varTimeout,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPending) = 0;
+            _Out_  VARIANT *pvarPending) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Cluster( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **ppCluster) = 0;
+            _Out_  ISCluster **ppCluster) = 0;
         
     };
     
@@ -6131,37 +6131,37 @@ EXTERN_C const IID IID_ISClusResGroup;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonProperties )( 
             __RPC__in ISClusResGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusResGroup, get_PrivateProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateProperties )( 
             __RPC__in ISClusResGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusResGroup, get_CommonROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonROProperties )( 
             __RPC__in ISClusResGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusResGroup, get_PrivateROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateROProperties )( 
             __RPC__in ISClusResGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusResGroup, get_Handle)
         /* [helpstring][id][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Handle )( 
             __RPC__in ISClusResGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle);
+            _Out_  ULONG_PTR *phandle);
         
         DECLSPEC_XFGVIRT(ISClusResGroup, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ISClusResGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(ISClusResGroup, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -6173,25 +6173,25 @@ EXTERN_C const IID IID_ISClusResGroup;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in ISClusResGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_GROUP_STATE *dwState);
+            _Out_  CLUSTER_GROUP_STATE *dwState);
         
         DECLSPEC_XFGVIRT(ISClusResGroup, get_OwnerNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OwnerNode )( 
             __RPC__in ISClusResGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNode **ppOwnerNode);
+            _Out_  ISClusNode **ppOwnerNode);
         
         DECLSPEC_XFGVIRT(ISClusResGroup, get_Resources)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Resources )( 
             __RPC__in ISClusResGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroupResources **ppClusterGroupResources);
+            _Out_  ISClusResGroupResources **ppClusterGroupResources);
         
         DECLSPEC_XFGVIRT(ISClusResGroup, get_PreferredOwnerNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredOwnerNodes )( 
             __RPC__in ISClusResGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroupPreferredOwnerNodes **ppOwnerNodes);
+            _Out_  ISClusResGroupPreferredOwnerNodes **ppOwnerNodes);
         
         DECLSPEC_XFGVIRT(ISClusResGroup, Delete)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -6204,7 +6204,7 @@ EXTERN_C const IID IID_ISClusResGroup;
             _In_  VARIANT varTimeout,
             /* [optional][in] */ VARIANT varNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPending);
+            _Out_  VARIANT *pvarPending);
         
         DECLSPEC_XFGVIRT(ISClusResGroup, Move)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Move )( 
@@ -6213,7 +6213,7 @@ EXTERN_C const IID IID_ISClusResGroup;
             _In_  VARIANT varTimeout,
             /* [optional][in] */ VARIANT varNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPending);
+            _Out_  VARIANT *pvarPending);
         
         DECLSPEC_XFGVIRT(ISClusResGroup, Offline)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Offline )( 
@@ -6221,13 +6221,13 @@ EXTERN_C const IID IID_ISClusResGroup;
             /* [annotation][in] */ 
             _In_  VARIANT varTimeout,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPending);
+            _Out_  VARIANT *pvarPending);
         
         DECLSPEC_XFGVIRT(ISClusResGroup, get_Cluster)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cluster )( 
             __RPC__in ISClusResGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **ppCluster);
+            _Out_  ISCluster **ppCluster);
         
         END_INTERFACE
     } ISClusResGroupVtbl;
@@ -6341,11 +6341,11 @@ EXTERN_C const IID IID_ISClusResGroups;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -6353,13 +6353,13 @@ EXTERN_C const IID IID_ISClusResGroups;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroup **ppClusResGroup) = 0;
+            _Out_  ISClusResGroup **ppClusResGroup) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateItem( 
             /* [annotation][in] */ 
             _In_  BSTR bstrResourceGroupName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroup **ppResourceGroup) = 0;
+            _Out_  ISClusResGroup **ppResourceGroup) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeleteItem( 
             /* [annotation][in] */ 
@@ -6443,13 +6443,13 @@ EXTERN_C const IID IID_ISClusResGroups;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusResGroups * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusResGroups, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusResGroups * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusResGroups, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -6461,7 +6461,7 @@ EXTERN_C const IID IID_ISClusResGroups;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroup **ppClusResGroup);
+            _Out_  ISClusResGroup **ppClusResGroup);
         
         DECLSPEC_XFGVIRT(ISClusResGroups, CreateItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateItem )( 
@@ -6469,7 +6469,7 @@ EXTERN_C const IID IID_ISClusResGroups;
             /* [annotation][in] */ 
             _In_  BSTR bstrResourceGroupName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroup **ppResourceGroup);
+            _Out_  ISClusResGroup **ppResourceGroup);
         
         DECLSPEC_XFGVIRT(ISClusResGroups, DeleteItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteItem )( 
@@ -6559,27 +6559,27 @@ EXTERN_C const IID IID_ISClusResource;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][hidden][propget] */ HRESULT STDMETHODCALLTYPE get_Handle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle) = 0;
+            _Out_  ULONG_PTR *phandle) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -6587,11 +6587,11 @@ EXTERN_C const IID IID_ISClusResource;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_RESOURCE_STATE *dwState) = 0;
+            _Out_  CLUSTER_RESOURCE_STATE *dwState) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CoreFlag( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUS_FLAGS *dwCoreFlag) = 0;
+            _Out_  CLUS_FLAGS *dwCoreFlag) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE BecomeQuorumResource( 
             /* [annotation][in] */ 
@@ -6607,13 +6607,13 @@ EXTERN_C const IID IID_ISClusResource;
             /* [annotation][in] */ 
             _In_  long nTimeout,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPending) = 0;
+            _Out_  VARIANT *pvarPending) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Offline( 
             /* [annotation][in] */ 
             _In_  long nTimeout,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPending) = 0;
+            _Out_  VARIANT *pvarPending) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ChangeResourceGroup( 
             /* [annotation][in] */ 
@@ -6631,59 +6631,59 @@ EXTERN_C const IID IID_ISClusResource;
             /* [annotation][in] */ 
             _In_  ISClusResource *pResource,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarDependent) = 0;
+            _Out_  VARIANT *pvarDependent) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PossibleOwnerNodes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResPossibleOwnerNodes **ppOwnerNodes) = 0;
+            _Out_  ISClusResPossibleOwnerNodes **ppOwnerNodes) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Dependencies( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResDependencies **ppResDependencies) = 0;
+            _Out_  ISClusResDependencies **ppResDependencies) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Dependents( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResDependents **ppResDependents) = 0;
+            _Out_  ISClusResDependents **ppResDependents) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Group( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroup **ppResGroup) = 0;
+            _Out_  ISClusResGroup **ppResGroup) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_OwnerNode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNode **ppOwnerNode) = 0;
+            _Out_  ISClusNode **ppOwnerNode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Cluster( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **ppCluster) = 0;
+            _Out_  ISCluster **ppCluster) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ClassInfo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_RESOURCE_CLASS *prcClassInfo) = 0;
+            _Out_  CLUSTER_RESOURCE_CLASS *prcClassInfo) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Disk( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusDisk **ppDisk) = 0;
+            _Out_  ISClusDisk **ppDisk) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RegistryKeys( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusRegistryKeys **ppRegistryKeys) = 0;
+            _Out_  ISClusRegistryKeys **ppRegistryKeys) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CryptoKeys( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusCryptoKeys **ppCryptoKeys) = 0;
+            _Out_  ISClusCryptoKeys **ppCryptoKeys) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TypeName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrTypeName) = 0;
+            _Out_  BSTR *pbstrTypeName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResType **ppResourceType) = 0;
+            _Out_  ISClusResType **ppResourceType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MaintenanceMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbMaintenanceMode) = 0;
+            _Out_  BOOL *pbMaintenanceMode) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MaintenanceMode( 
             /* [annotation][in] */ 
@@ -6767,37 +6767,37 @@ EXTERN_C const IID IID_ISClusResource;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonProperties )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_PrivateProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateProperties )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_CommonROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonROProperties )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_PrivateROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateROProperties )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_Handle)
         /* [helpstring][id][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Handle )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG_PTR *phandle);
+            _Out_  ULONG_PTR *phandle);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(ISClusResource, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -6809,13 +6809,13 @@ EXTERN_C const IID IID_ISClusResource;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_RESOURCE_STATE *dwState);
+            _Out_  CLUSTER_RESOURCE_STATE *dwState);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_CoreFlag)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CoreFlag )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUS_FLAGS *dwCoreFlag);
+            _Out_  CLUS_FLAGS *dwCoreFlag);
         
         DECLSPEC_XFGVIRT(ISClusResource, BecomeQuorumResource)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *BecomeQuorumResource )( 
@@ -6839,7 +6839,7 @@ EXTERN_C const IID IID_ISClusResource;
             /* [annotation][in] */ 
             _In_  long nTimeout,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPending);
+            _Out_  VARIANT *pvarPending);
         
         DECLSPEC_XFGVIRT(ISClusResource, Offline)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Offline )( 
@@ -6847,7 +6847,7 @@ EXTERN_C const IID IID_ISClusResource;
             /* [annotation][in] */ 
             _In_  long nTimeout,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPending);
+            _Out_  VARIANT *pvarPending);
         
         DECLSPEC_XFGVIRT(ISClusResource, ChangeResourceGroup)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ChangeResourceGroup )( 
@@ -6873,85 +6873,85 @@ EXTERN_C const IID IID_ISClusResource;
             /* [annotation][in] */ 
             _In_  ISClusResource *pResource,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarDependent);
+            _Out_  VARIANT *pvarDependent);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_PossibleOwnerNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PossibleOwnerNodes )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResPossibleOwnerNodes **ppOwnerNodes);
+            _Out_  ISClusResPossibleOwnerNodes **ppOwnerNodes);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_Dependencies)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Dependencies )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResDependencies **ppResDependencies);
+            _Out_  ISClusResDependencies **ppResDependencies);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_Dependents)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Dependents )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResDependents **ppResDependents);
+            _Out_  ISClusResDependents **ppResDependents);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_Group)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Group )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResGroup **ppResGroup);
+            _Out_  ISClusResGroup **ppResGroup);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_OwnerNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OwnerNode )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNode **ppOwnerNode);
+            _Out_  ISClusNode **ppOwnerNode);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_Cluster)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cluster )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **ppCluster);
+            _Out_  ISCluster **ppCluster);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_ClassInfo)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ClassInfo )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_RESOURCE_CLASS *prcClassInfo);
+            _Out_  CLUSTER_RESOURCE_CLASS *prcClassInfo);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_Disk)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Disk )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusDisk **ppDisk);
+            _Out_  ISClusDisk **ppDisk);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_RegistryKeys)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RegistryKeys )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusRegistryKeys **ppRegistryKeys);
+            _Out_  ISClusRegistryKeys **ppRegistryKeys);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_CryptoKeys)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CryptoKeys )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusCryptoKeys **ppCryptoKeys);
+            _Out_  ISClusCryptoKeys **ppCryptoKeys);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_TypeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TypeName )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrTypeName);
+            _Out_  BSTR *pbstrTypeName);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_Type)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResType **ppResourceType);
+            _Out_  ISClusResType **ppResourceType);
         
         DECLSPEC_XFGVIRT(ISClusResource, get_MaintenanceMode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaintenanceMode )( 
             __RPC__in ISClusResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pbMaintenanceMode);
+            _Out_  BOOL *pbMaintenanceMode);
         
         DECLSPEC_XFGVIRT(ISClusResource, put_MaintenanceMode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaintenanceMode )( 
@@ -7119,11 +7119,11 @@ EXTERN_C const IID IID_ISClusResDependencies;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -7131,7 +7131,7 @@ EXTERN_C const IID IID_ISClusResDependencies;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusResource) = 0;
+            _Out_  ISClusResource **ppClusResource) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateItem( 
             /* [annotation][in] */ 
@@ -7141,7 +7141,7 @@ EXTERN_C const IID IID_ISClusResDependencies;
             /* [annotation][in] */ 
             _In_  CLUSTER_RESOURCE_CREATE_FLAGS dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusterResource) = 0;
+            _Out_  ISClusResource **ppClusterResource) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeleteItem( 
             /* [annotation][in] */ 
@@ -7233,13 +7233,13 @@ EXTERN_C const IID IID_ISClusResDependencies;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusResDependencies * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusResDependencies, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusResDependencies * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusResDependencies, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -7251,7 +7251,7 @@ EXTERN_C const IID IID_ISClusResDependencies;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusResource);
+            _Out_  ISClusResource **ppClusResource);
         
         DECLSPEC_XFGVIRT(ISClusResDependencies, CreateItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateItem )( 
@@ -7263,7 +7263,7 @@ EXTERN_C const IID IID_ISClusResDependencies;
             /* [annotation][in] */ 
             _In_  CLUSTER_RESOURCE_CREATE_FLAGS dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusterResource);
+            _Out_  ISClusResource **ppClusterResource);
         
         DECLSPEC_XFGVIRT(ISClusResDependencies, DeleteItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteItem )( 
@@ -7371,11 +7371,11 @@ EXTERN_C const IID IID_ISClusResGroupResources;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -7383,7 +7383,7 @@ EXTERN_C const IID IID_ISClusResGroupResources;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusResource) = 0;
+            _Out_  ISClusResource **ppClusResource) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateItem( 
             /* [annotation][in] */ 
@@ -7393,7 +7393,7 @@ EXTERN_C const IID IID_ISClusResGroupResources;
             /* [annotation][in] */ 
             _In_  CLUSTER_RESOURCE_CREATE_FLAGS dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusterResource) = 0;
+            _Out_  ISClusResource **ppClusterResource) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeleteItem( 
             /* [annotation][in] */ 
@@ -7477,13 +7477,13 @@ EXTERN_C const IID IID_ISClusResGroupResources;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusResGroupResources * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusResGroupResources, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusResGroupResources * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusResGroupResources, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -7495,7 +7495,7 @@ EXTERN_C const IID IID_ISClusResGroupResources;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusResource);
+            _Out_  ISClusResource **ppClusResource);
         
         DECLSPEC_XFGVIRT(ISClusResGroupResources, CreateItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateItem )( 
@@ -7507,7 +7507,7 @@ EXTERN_C const IID IID_ISClusResGroupResources;
             /* [annotation][in] */ 
             _In_  CLUSTER_RESOURCE_CREATE_FLAGS dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusterResource);
+            _Out_  ISClusResource **ppClusterResource);
         
         DECLSPEC_XFGVIRT(ISClusResGroupResources, DeleteItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteItem )( 
@@ -7597,11 +7597,11 @@ EXTERN_C const IID IID_ISClusResTypeResources;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -7609,7 +7609,7 @@ EXTERN_C const IID IID_ISClusResTypeResources;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusResource) = 0;
+            _Out_  ISClusResource **ppClusResource) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateItem( 
             /* [annotation][in] */ 
@@ -7619,7 +7619,7 @@ EXTERN_C const IID IID_ISClusResTypeResources;
             /* [annotation][in] */ 
             _In_  CLUSTER_RESOURCE_CREATE_FLAGS dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusterResource) = 0;
+            _Out_  ISClusResource **ppClusterResource) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeleteItem( 
             /* [annotation][in] */ 
@@ -7703,13 +7703,13 @@ EXTERN_C const IID IID_ISClusResTypeResources;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusResTypeResources * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusResTypeResources, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusResTypeResources * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusResTypeResources, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -7721,7 +7721,7 @@ EXTERN_C const IID IID_ISClusResTypeResources;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusResource);
+            _Out_  ISClusResource **ppClusResource);
         
         DECLSPEC_XFGVIRT(ISClusResTypeResources, CreateItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateItem )( 
@@ -7733,7 +7733,7 @@ EXTERN_C const IID IID_ISClusResTypeResources;
             /* [annotation][in] */ 
             _In_  CLUSTER_RESOURCE_CREATE_FLAGS dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusterResource);
+            _Out_  ISClusResource **ppClusterResource);
         
         DECLSPEC_XFGVIRT(ISClusResTypeResources, DeleteItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteItem )( 
@@ -7823,11 +7823,11 @@ EXTERN_C const IID IID_ISClusResources;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -7835,7 +7835,7 @@ EXTERN_C const IID IID_ISClusResources;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusResource) = 0;
+            _Out_  ISClusResource **ppClusResource) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateItem( 
             /* [annotation][in] */ 
@@ -7847,7 +7847,7 @@ EXTERN_C const IID IID_ISClusResources;
             /* [annotation][in] */ 
             _In_  CLUSTER_RESOURCE_CREATE_FLAGS dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusterResource) = 0;
+            _Out_  ISClusResource **ppClusterResource) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeleteItem( 
             /* [annotation][in] */ 
@@ -7931,13 +7931,13 @@ EXTERN_C const IID IID_ISClusResources;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusResources * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusResources, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusResources * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusResources, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -7949,7 +7949,7 @@ EXTERN_C const IID IID_ISClusResources;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusResource);
+            _Out_  ISClusResource **ppClusResource);
         
         DECLSPEC_XFGVIRT(ISClusResources, CreateItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateItem )( 
@@ -7963,7 +7963,7 @@ EXTERN_C const IID IID_ISClusResources;
             /* [annotation][in] */ 
             _In_  CLUSTER_RESOURCE_CREATE_FLAGS dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusterResource);
+            _Out_  ISClusResource **ppClusterResource);
         
         DECLSPEC_XFGVIRT(ISClusResources, DeleteItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteItem )( 
@@ -8053,11 +8053,11 @@ EXTERN_C const IID IID_ISClusResGroupPreferredOwnerNodes;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -8065,7 +8065,7 @@ EXTERN_C const IID IID_ISClusResGroupPreferredOwnerNodes;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNode **ppNode) = 0;
+            _Out_  ISClusNode **ppNode) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE InsertItem( 
             /* [annotation][in] */ 
@@ -8079,7 +8079,7 @@ EXTERN_C const IID IID_ISClusResGroupPreferredOwnerNodes;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Modified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarModified) = 0;
+            _Out_  VARIANT *pvarModified) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SaveChanges( void) = 0;
         
@@ -8165,13 +8165,13 @@ EXTERN_C const IID IID_ISClusResGroupPreferredOwnerNodes;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusResGroupPreferredOwnerNodes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusResGroupPreferredOwnerNodes, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusResGroupPreferredOwnerNodes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusResGroupPreferredOwnerNodes, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -8183,7 +8183,7 @@ EXTERN_C const IID IID_ISClusResGroupPreferredOwnerNodes;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNode **ppNode);
+            _Out_  ISClusNode **ppNode);
         
         DECLSPEC_XFGVIRT(ISClusResGroupPreferredOwnerNodes, InsertItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *InsertItem )( 
@@ -8203,7 +8203,7 @@ EXTERN_C const IID IID_ISClusResGroupPreferredOwnerNodes;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modified )( 
             __RPC__in ISClusResGroupPreferredOwnerNodes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarModified);
+            _Out_  VARIANT *pvarModified);
         
         DECLSPEC_XFGVIRT(ISClusResGroupPreferredOwnerNodes, SaveChanges)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SaveChanges )( 
@@ -8306,11 +8306,11 @@ EXTERN_C const IID IID_ISClusResPossibleOwnerNodes;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -8318,7 +8318,7 @@ EXTERN_C const IID IID_ISClusResPossibleOwnerNodes;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNode **ppNode) = 0;
+            _Out_  ISClusNode **ppNode) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddItem( 
             /* [annotation][in] */ 
@@ -8330,7 +8330,7 @@ EXTERN_C const IID IID_ISClusResPossibleOwnerNodes;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Modified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarModified) = 0;
+            _Out_  VARIANT *pvarModified) = 0;
         
     };
     
@@ -8410,13 +8410,13 @@ EXTERN_C const IID IID_ISClusResPossibleOwnerNodes;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusResPossibleOwnerNodes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusResPossibleOwnerNodes, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusResPossibleOwnerNodes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusResPossibleOwnerNodes, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -8428,7 +8428,7 @@ EXTERN_C const IID IID_ISClusResPossibleOwnerNodes;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNode **ppNode);
+            _Out_  ISClusNode **ppNode);
         
         DECLSPEC_XFGVIRT(ISClusResPossibleOwnerNodes, AddItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddItem )( 
@@ -8446,7 +8446,7 @@ EXTERN_C const IID IID_ISClusResPossibleOwnerNodes;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modified )( 
             __RPC__in ISClusResPossibleOwnerNodes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarModified);
+            _Out_  VARIANT *pvarModified);
         
         END_INTERFACE
     } ISClusResPossibleOwnerNodesVtbl;
@@ -8533,11 +8533,11 @@ EXTERN_C const IID IID_ISClusResTypePossibleOwnerNodes;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -8545,7 +8545,7 @@ EXTERN_C const IID IID_ISClusResTypePossibleOwnerNodes;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNode **ppNode) = 0;
+            _Out_  ISClusNode **ppNode) = 0;
         
     };
     
@@ -8625,13 +8625,13 @@ EXTERN_C const IID IID_ISClusResTypePossibleOwnerNodes;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusResTypePossibleOwnerNodes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusResTypePossibleOwnerNodes, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusResTypePossibleOwnerNodes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusResTypePossibleOwnerNodes, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -8643,7 +8643,7 @@ EXTERN_C const IID IID_ISClusResTypePossibleOwnerNodes;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusNode **ppNode);
+            _Out_  ISClusNode **ppNode);
         
         END_INTERFACE
     } ISClusResTypePossibleOwnerNodesVtbl;
@@ -8721,41 +8721,41 @@ EXTERN_C const IID IID_ISClusResType;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CommonROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PrivateROProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties) = 0;
+            _Out_  ISClusProperties **ppProperties) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Delete( void) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Cluster( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **ppCluster) = 0;
+            _Out_  ISCluster **ppCluster) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Resources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResTypeResources **ppClusterResTypeResources) = 0;
+            _Out_  ISClusResTypeResources **ppClusterResTypeResources) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PossibleOwnerNodes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResTypePossibleOwnerNodes **ppOwnerNodes) = 0;
+            _Out_  ISClusResTypePossibleOwnerNodes **ppOwnerNodes) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AvailableDisks( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusDisks **ppAvailableDisks) = 0;
+            _Out_  ISClusDisks **ppAvailableDisks) = 0;
         
     };
     
@@ -8835,31 +8835,31 @@ EXTERN_C const IID IID_ISClusResType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonProperties )( 
             __RPC__in ISClusResType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusResType, get_PrivateProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateProperties )( 
             __RPC__in ISClusResType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusResType, get_CommonROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CommonROProperties )( 
             __RPC__in ISClusResType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusResType, get_PrivateROProperties)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PrivateROProperties )( 
             __RPC__in ISClusResType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperties **ppProperties);
+            _Out_  ISClusProperties **ppProperties);
         
         DECLSPEC_XFGVIRT(ISClusResType, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ISClusResType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(ISClusResType, Delete)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -8869,25 +8869,25 @@ EXTERN_C const IID IID_ISClusResType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Cluster )( 
             __RPC__in ISClusResType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISCluster **ppCluster);
+            _Out_  ISCluster **ppCluster);
         
         DECLSPEC_XFGVIRT(ISClusResType, get_Resources)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Resources )( 
             __RPC__in ISClusResType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResTypeResources **ppClusterResTypeResources);
+            _Out_  ISClusResTypeResources **ppClusterResTypeResources);
         
         DECLSPEC_XFGVIRT(ISClusResType, get_PossibleOwnerNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PossibleOwnerNodes )( 
             __RPC__in ISClusResType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResTypePossibleOwnerNodes **ppOwnerNodes);
+            _Out_  ISClusResTypePossibleOwnerNodes **ppOwnerNodes);
         
         DECLSPEC_XFGVIRT(ISClusResType, get_AvailableDisks)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AvailableDisks )( 
             __RPC__in ISClusResType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusDisks **ppAvailableDisks);
+            _Out_  ISClusDisks **ppAvailableDisks);
         
         END_INTERFACE
     } ISClusResTypeVtbl;
@@ -8983,11 +8983,11 @@ EXTERN_C const IID IID_ISClusResTypes;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -8995,7 +8995,7 @@ EXTERN_C const IID IID_ISClusResTypes;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResType **ppClusResType) = 0;
+            _Out_  ISClusResType **ppClusResType) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateItem( 
             /* [annotation][in] */ 
@@ -9009,7 +9009,7 @@ EXTERN_C const IID IID_ISClusResTypes;
             /* [annotation][in] */ 
             _In_  long dwIsAlivePollInterval,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResType **ppResourceType) = 0;
+            _Out_  ISClusResType **ppResourceType) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeleteItem( 
             /* [annotation][in] */ 
@@ -9093,13 +9093,13 @@ EXTERN_C const IID IID_ISClusResTypes;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusResTypes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusResTypes, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusResTypes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusResTypes, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -9111,7 +9111,7 @@ EXTERN_C const IID IID_ISClusResTypes;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResType **ppClusResType);
+            _Out_  ISClusResType **ppClusResType);
         
         DECLSPEC_XFGVIRT(ISClusResTypes, CreateItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateItem )( 
@@ -9127,7 +9127,7 @@ EXTERN_C const IID IID_ISClusResTypes;
             /* [annotation][in] */ 
             _In_  long dwIsAlivePollInterval,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResType **ppResourceType);
+            _Out_  ISClusResType **ppResourceType);
         
         DECLSPEC_XFGVIRT(ISClusResTypes, DeleteItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteItem )( 
@@ -9217,23 +9217,23 @@ EXTERN_C const IID IID_ISClusProperty;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pLength) = 0;
+            _Out_  long *pLength) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ValueCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pCount) = 0;
+            _Out_  long *pCount) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Values( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusPropertyValues **ppClusterPropertyValues) = 0;
+            _Out_  ISClusPropertyValues **ppClusterPropertyValues) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarValue) = 0;
+            _Out_  VARIANT *pvarValue) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Value( 
             /* [annotation][in] */ 
@@ -9241,7 +9241,7 @@ EXTERN_C const IID IID_ISClusProperty;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_PROPERTY_TYPE *pType) = 0;
+            _Out_  CLUSTER_PROPERTY_TYPE *pType) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Type( 
             /* [annotation][in] */ 
@@ -9249,7 +9249,7 @@ EXTERN_C const IID IID_ISClusProperty;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Format( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_PROPERTY_FORMAT *pFormat) = 0;
+            _Out_  CLUSTER_PROPERTY_FORMAT *pFormat) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Format( 
             /* [annotation][in] */ 
@@ -9257,19 +9257,19 @@ EXTERN_C const IID IID_ISClusProperty;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ReadOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarReadOnly) = 0;
+            _Out_  VARIANT *pvarReadOnly) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Private( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPrivate) = 0;
+            _Out_  VARIANT *pvarPrivate) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Common( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarCommon) = 0;
+            _Out_  VARIANT *pvarCommon) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Modified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarModified) = 0;
+            _Out_  VARIANT *pvarModified) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE UseDefaultValue( void) = 0;
         
@@ -9351,31 +9351,31 @@ EXTERN_C const IID IID_ISClusProperty;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ISClusProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(ISClusProperty, get_Length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Length )( 
             __RPC__in ISClusProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pLength);
+            _Out_  long *pLength);
         
         DECLSPEC_XFGVIRT(ISClusProperty, get_ValueCount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ValueCount )( 
             __RPC__in ISClusProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pCount);
+            _Out_  long *pCount);
         
         DECLSPEC_XFGVIRT(ISClusProperty, get_Values)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Values )( 
             __RPC__in ISClusProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusPropertyValues **ppClusterPropertyValues);
+            _Out_  ISClusPropertyValues **ppClusterPropertyValues);
         
         DECLSPEC_XFGVIRT(ISClusProperty, get_Value)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             __RPC__in ISClusProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarValue);
+            _Out_  VARIANT *pvarValue);
         
         DECLSPEC_XFGVIRT(ISClusProperty, put_Value)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Value )( 
@@ -9387,7 +9387,7 @@ EXTERN_C const IID IID_ISClusProperty;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in ISClusProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_PROPERTY_TYPE *pType);
+            _Out_  CLUSTER_PROPERTY_TYPE *pType);
         
         DECLSPEC_XFGVIRT(ISClusProperty, put_Type)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Type )( 
@@ -9399,7 +9399,7 @@ EXTERN_C const IID IID_ISClusProperty;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Format )( 
             __RPC__in ISClusProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_PROPERTY_FORMAT *pFormat);
+            _Out_  CLUSTER_PROPERTY_FORMAT *pFormat);
         
         DECLSPEC_XFGVIRT(ISClusProperty, put_Format)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Format )( 
@@ -9411,25 +9411,25 @@ EXTERN_C const IID IID_ISClusProperty;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReadOnly )( 
             __RPC__in ISClusProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarReadOnly);
+            _Out_  VARIANT *pvarReadOnly);
         
         DECLSPEC_XFGVIRT(ISClusProperty, get_Private)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Private )( 
             __RPC__in ISClusProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPrivate);
+            _Out_  VARIANT *pvarPrivate);
         
         DECLSPEC_XFGVIRT(ISClusProperty, get_Common)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Common )( 
             __RPC__in ISClusProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarCommon);
+            _Out_  VARIANT *pvarCommon);
         
         DECLSPEC_XFGVIRT(ISClusProperty, get_Modified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modified )( 
             __RPC__in ISClusProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarModified);
+            _Out_  VARIANT *pvarModified);
         
         DECLSPEC_XFGVIRT(ISClusProperty, UseDefaultValue)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *UseDefaultValue )( 
@@ -9544,7 +9544,7 @@ EXTERN_C const IID IID_ISClusPropertyValue;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarValue) = 0;
+            _Out_  VARIANT *pvarValue) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Value( 
             /* [annotation][in] */ 
@@ -9552,7 +9552,7 @@ EXTERN_C const IID IID_ISClusPropertyValue;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_PROPERTY_TYPE *pType) = 0;
+            _Out_  CLUSTER_PROPERTY_TYPE *pType) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Type( 
             /* [annotation][in] */ 
@@ -9560,7 +9560,7 @@ EXTERN_C const IID IID_ISClusPropertyValue;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Format( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_PROPERTY_FORMAT *pFormat) = 0;
+            _Out_  CLUSTER_PROPERTY_FORMAT *pFormat) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Format( 
             /* [annotation][in] */ 
@@ -9568,15 +9568,15 @@ EXTERN_C const IID IID_ISClusPropertyValue;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pLength) = 0;
+            _Out_  long *pLength) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DataCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pCount) = 0;
+            _Out_  long *pCount) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Data( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusPropertyValueData **ppClusterPropertyValueData) = 0;
+            _Out_  ISClusPropertyValueData **ppClusterPropertyValueData) = 0;
         
     };
     
@@ -9656,7 +9656,7 @@ EXTERN_C const IID IID_ISClusPropertyValue;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             __RPC__in ISClusPropertyValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarValue);
+            _Out_  VARIANT *pvarValue);
         
         DECLSPEC_XFGVIRT(ISClusPropertyValue, put_Value)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Value )( 
@@ -9668,7 +9668,7 @@ EXTERN_C const IID IID_ISClusPropertyValue;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in ISClusPropertyValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_PROPERTY_TYPE *pType);
+            _Out_  CLUSTER_PROPERTY_TYPE *pType);
         
         DECLSPEC_XFGVIRT(ISClusPropertyValue, put_Type)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Type )( 
@@ -9680,7 +9680,7 @@ EXTERN_C const IID IID_ISClusPropertyValue;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Format )( 
             __RPC__in ISClusPropertyValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CLUSTER_PROPERTY_FORMAT *pFormat);
+            _Out_  CLUSTER_PROPERTY_FORMAT *pFormat);
         
         DECLSPEC_XFGVIRT(ISClusPropertyValue, put_Format)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Format )( 
@@ -9692,19 +9692,19 @@ EXTERN_C const IID IID_ISClusPropertyValue;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Length )( 
             __RPC__in ISClusPropertyValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pLength);
+            _Out_  long *pLength);
         
         DECLSPEC_XFGVIRT(ISClusPropertyValue, get_DataCount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DataCount )( 
             __RPC__in ISClusPropertyValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pCount);
+            _Out_  long *pCount);
         
         DECLSPEC_XFGVIRT(ISClusPropertyValue, get_Data)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Data )( 
             __RPC__in ISClusPropertyValue * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusPropertyValueData **ppClusterPropertyValueData);
+            _Out_  ISClusPropertyValueData **ppClusterPropertyValueData);
         
         END_INTERFACE
     } ISClusPropertyValueVtbl;
@@ -9797,17 +9797,17 @@ EXTERN_C const IID IID_ISClusPropertyValues;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusPropertyValue **ppPropertyValue) = 0;
+            _Out_  ISClusPropertyValue **ppPropertyValue) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateItem( 
             /* [annotation][in] */ 
@@ -9815,7 +9815,7 @@ EXTERN_C const IID IID_ISClusPropertyValues;
             /* [annotation][in] */ 
             _In_  VARIANT varValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusPropertyValue **ppPropertyValue) = 0;
+            _Out_  ISClusPropertyValue **ppPropertyValue) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RemoveItem( 
             /* [annotation][in] */ 
@@ -9899,13 +9899,13 @@ EXTERN_C const IID IID_ISClusPropertyValues;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusPropertyValues * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusPropertyValues, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusPropertyValues * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusPropertyValues, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -9913,7 +9913,7 @@ EXTERN_C const IID IID_ISClusPropertyValues;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusPropertyValue **ppPropertyValue);
+            _Out_  ISClusPropertyValue **ppPropertyValue);
         
         DECLSPEC_XFGVIRT(ISClusPropertyValues, CreateItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateItem )( 
@@ -9923,7 +9923,7 @@ EXTERN_C const IID IID_ISClusPropertyValues;
             /* [annotation][in] */ 
             _In_  VARIANT varValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusPropertyValue **ppPropertyValue);
+            _Out_  ISClusPropertyValue **ppPropertyValue);
         
         DECLSPEC_XFGVIRT(ISClusPropertyValues, RemoveItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RemoveItem )( 
@@ -10010,11 +10010,11 @@ EXTERN_C const IID IID_ISClusProperties;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -10022,7 +10022,7 @@ EXTERN_C const IID IID_ISClusProperties;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperty **ppClusProperty) = 0;
+            _Out_  ISClusProperty **ppClusProperty) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateItem( 
             /* [annotation][in] */ 
@@ -10030,7 +10030,7 @@ EXTERN_C const IID IID_ISClusProperties;
             /* [annotation][in] */ 
             _In_  VARIANT varValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperty **pProperty) = 0;
+            _Out_  ISClusProperty **pProperty) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE UseDefaultValue( 
             /* [annotation][in] */ 
@@ -10042,19 +10042,19 @@ EXTERN_C const IID IID_ISClusProperties;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ReadOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarReadOnly) = 0;
+            _Out_  VARIANT *pvarReadOnly) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Private( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPrivate) = 0;
+            _Out_  VARIANT *pvarPrivate) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Common( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarCommon) = 0;
+            _Out_  VARIANT *pvarCommon) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Modified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarModified) = 0;
+            _Out_  VARIANT *pvarModified) = 0;
         
     };
     
@@ -10134,13 +10134,13 @@ EXTERN_C const IID IID_ISClusProperties;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusProperties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusProperties, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusProperties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusProperties, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -10152,7 +10152,7 @@ EXTERN_C const IID IID_ISClusProperties;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperty **ppClusProperty);
+            _Out_  ISClusProperty **ppClusProperty);
         
         DECLSPEC_XFGVIRT(ISClusProperties, CreateItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateItem )( 
@@ -10162,7 +10162,7 @@ EXTERN_C const IID IID_ISClusProperties;
             /* [annotation][in] */ 
             _In_  VARIANT varValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusProperty **pProperty);
+            _Out_  ISClusProperty **pProperty);
         
         DECLSPEC_XFGVIRT(ISClusProperties, UseDefaultValue)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *UseDefaultValue )( 
@@ -10180,25 +10180,25 @@ EXTERN_C const IID IID_ISClusProperties;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReadOnly )( 
             __RPC__in ISClusProperties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarReadOnly);
+            _Out_  VARIANT *pvarReadOnly);
         
         DECLSPEC_XFGVIRT(ISClusProperties, get_Private)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Private )( 
             __RPC__in ISClusProperties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPrivate);
+            _Out_  VARIANT *pvarPrivate);
         
         DECLSPEC_XFGVIRT(ISClusProperties, get_Common)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Common )( 
             __RPC__in ISClusProperties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarCommon);
+            _Out_  VARIANT *pvarCommon);
         
         DECLSPEC_XFGVIRT(ISClusProperties, get_Modified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modified )( 
             __RPC__in ISClusProperties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarModified);
+            _Out_  VARIANT *pvarModified);
         
         END_INTERFACE
     } ISClusPropertiesVtbl;
@@ -10297,23 +10297,23 @@ EXTERN_C const IID IID_ISClusPropertyValueData;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarValue) = 0;
+            _Out_  VARIANT *pvarValue) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateItem( 
             /* [annotation][in] */ 
             _In_  VARIANT varValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarData) = 0;
+            _Out_  VARIANT *pvarData) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RemoveItem( 
             /* [annotation][in] */ 
@@ -10397,13 +10397,13 @@ EXTERN_C const IID IID_ISClusPropertyValueData;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusPropertyValueData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusPropertyValueData, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusPropertyValueData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusPropertyValueData, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -10411,7 +10411,7 @@ EXTERN_C const IID IID_ISClusPropertyValueData;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarValue);
+            _Out_  VARIANT *pvarValue);
         
         DECLSPEC_XFGVIRT(ISClusPropertyValueData, CreateItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateItem )( 
@@ -10419,7 +10419,7 @@ EXTERN_C const IID IID_ISClusPropertyValueData;
             /* [annotation][in] */ 
             _In_  VARIANT varValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarData);
+            _Out_  VARIANT *pvarData);
         
         DECLSPEC_XFGVIRT(ISClusPropertyValueData, RemoveItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RemoveItem )( 
@@ -10506,31 +10506,31 @@ EXTERN_C const IID IID_ISClusPartition;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Flags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFlags) = 0;
+            _Out_  long *plFlags) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DeviceName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceName) = 0;
+            _Out_  BSTR *pbstrDeviceName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_VolumeLabel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrVolumeLabel) = 0;
+            _Out_  BSTR *pbstrVolumeLabel) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SerialNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSerialNumber) = 0;
+            _Out_  long *plSerialNumber) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MaximumComponentLength( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMaximumComponentLength) = 0;
+            _Out_  long *plMaximumComponentLength) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FileSystemFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFileSystemFlags) = 0;
+            _Out_  long *plFileSystemFlags) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FileSystem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFileSystem) = 0;
+            _Out_  BSTR *pbstrFileSystem) = 0;
         
     };
     
@@ -10610,43 +10610,43 @@ EXTERN_C const IID IID_ISClusPartition;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Flags )( 
             __RPC__in ISClusPartition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFlags);
+            _Out_  long *plFlags);
         
         DECLSPEC_XFGVIRT(ISClusPartition, get_DeviceName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceName )( 
             __RPC__in ISClusPartition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceName);
+            _Out_  BSTR *pbstrDeviceName);
         
         DECLSPEC_XFGVIRT(ISClusPartition, get_VolumeLabel)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VolumeLabel )( 
             __RPC__in ISClusPartition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrVolumeLabel);
+            _Out_  BSTR *pbstrVolumeLabel);
         
         DECLSPEC_XFGVIRT(ISClusPartition, get_SerialNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SerialNumber )( 
             __RPC__in ISClusPartition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSerialNumber);
+            _Out_  long *plSerialNumber);
         
         DECLSPEC_XFGVIRT(ISClusPartition, get_MaximumComponentLength)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaximumComponentLength )( 
             __RPC__in ISClusPartition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMaximumComponentLength);
+            _Out_  long *plMaximumComponentLength);
         
         DECLSPEC_XFGVIRT(ISClusPartition, get_FileSystemFlags)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileSystemFlags )( 
             __RPC__in ISClusPartition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFileSystemFlags);
+            _Out_  long *plFileSystemFlags);
         
         DECLSPEC_XFGVIRT(ISClusPartition, get_FileSystem)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileSystem )( 
             __RPC__in ISClusPartition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFileSystem);
+            _Out_  BSTR *pbstrFileSystem);
         
         END_INTERFACE
     } ISClusPartitionVtbl;
@@ -10733,23 +10733,23 @@ EXTERN_C const IID IID_ISClusPartitionEx;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TotalSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plTotalSize) = 0;
+            _Out_  long *plTotalSize) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FreeSpace( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFreeSpace) = 0;
+            _Out_  long *plFreeSpace) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DeviceNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plDeviceNumber) = 0;
+            _Out_  long *plDeviceNumber) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PartitionNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plPartitionNumber) = 0;
+            _Out_  long *plPartitionNumber) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_VolumeGuid( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrVolumeGuid) = 0;
+            _Out_  BSTR *pbstrVolumeGuid) = 0;
         
     };
     
@@ -10829,73 +10829,73 @@ EXTERN_C const IID IID_ISClusPartitionEx;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Flags )( 
             __RPC__in ISClusPartitionEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFlags);
+            _Out_  long *plFlags);
         
         DECLSPEC_XFGVIRT(ISClusPartition, get_DeviceName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceName )( 
             __RPC__in ISClusPartitionEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceName);
+            _Out_  BSTR *pbstrDeviceName);
         
         DECLSPEC_XFGVIRT(ISClusPartition, get_VolumeLabel)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VolumeLabel )( 
             __RPC__in ISClusPartitionEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrVolumeLabel);
+            _Out_  BSTR *pbstrVolumeLabel);
         
         DECLSPEC_XFGVIRT(ISClusPartition, get_SerialNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SerialNumber )( 
             __RPC__in ISClusPartitionEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSerialNumber);
+            _Out_  long *plSerialNumber);
         
         DECLSPEC_XFGVIRT(ISClusPartition, get_MaximumComponentLength)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaximumComponentLength )( 
             __RPC__in ISClusPartitionEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plMaximumComponentLength);
+            _Out_  long *plMaximumComponentLength);
         
         DECLSPEC_XFGVIRT(ISClusPartition, get_FileSystemFlags)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileSystemFlags )( 
             __RPC__in ISClusPartitionEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFileSystemFlags);
+            _Out_  long *plFileSystemFlags);
         
         DECLSPEC_XFGVIRT(ISClusPartition, get_FileSystem)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FileSystem )( 
             __RPC__in ISClusPartitionEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFileSystem);
+            _Out_  BSTR *pbstrFileSystem);
         
         DECLSPEC_XFGVIRT(ISClusPartitionEx, get_TotalSize)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TotalSize )( 
             __RPC__in ISClusPartitionEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plTotalSize);
+            _Out_  long *plTotalSize);
         
         DECLSPEC_XFGVIRT(ISClusPartitionEx, get_FreeSpace)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FreeSpace )( 
             __RPC__in ISClusPartitionEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plFreeSpace);
+            _Out_  long *plFreeSpace);
         
         DECLSPEC_XFGVIRT(ISClusPartitionEx, get_DeviceNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceNumber )( 
             __RPC__in ISClusPartitionEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plDeviceNumber);
+            _Out_  long *plDeviceNumber);
         
         DECLSPEC_XFGVIRT(ISClusPartitionEx, get_PartitionNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PartitionNumber )( 
             __RPC__in ISClusPartitionEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plPartitionNumber);
+            _Out_  long *plPartitionNumber);
         
         DECLSPEC_XFGVIRT(ISClusPartitionEx, get_VolumeGuid)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VolumeGuid )( 
             __RPC__in ISClusPartitionEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrVolumeGuid);
+            _Out_  BSTR *pbstrVolumeGuid);
         
         END_INTERFACE
     } ISClusPartitionExVtbl;
@@ -10998,17 +10998,17 @@ EXTERN_C const IID IID_ISClusPartitions;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusPartition **ppPartition) = 0;
+            _Out_  ISClusPartition **ppPartition) = 0;
         
     };
     
@@ -11088,13 +11088,13 @@ EXTERN_C const IID IID_ISClusPartitions;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusPartitions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusPartitions, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusPartitions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusPartitions, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -11102,7 +11102,7 @@ EXTERN_C const IID IID_ISClusPartitions;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusPartition **ppPartition);
+            _Out_  ISClusPartition **ppPartition);
         
         END_INTERFACE
     } ISClusPartitionsVtbl;
@@ -11177,19 +11177,19 @@ EXTERN_C const IID IID_ISClusDisk;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Signature( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSignature) = 0;
+            _Out_  long *plSignature) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ScsiAddress( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusScsiAddress **ppScsiAddress) = 0;
+            _Out_  ISClusScsiAddress **ppScsiAddress) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DiskNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plDiskNumber) = 0;
+            _Out_  long *plDiskNumber) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Partitions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusPartitions **ppPartitions) = 0;
+            _Out_  ISClusPartitions **ppPartitions) = 0;
         
     };
     
@@ -11269,25 +11269,25 @@ EXTERN_C const IID IID_ISClusDisk;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Signature )( 
             __RPC__in ISClusDisk * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSignature);
+            _Out_  long *plSignature);
         
         DECLSPEC_XFGVIRT(ISClusDisk, get_ScsiAddress)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ScsiAddress )( 
             __RPC__in ISClusDisk * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusScsiAddress **ppScsiAddress);
+            _Out_  ISClusScsiAddress **ppScsiAddress);
         
         DECLSPEC_XFGVIRT(ISClusDisk, get_DiskNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DiskNumber )( 
             __RPC__in ISClusDisk * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plDiskNumber);
+            _Out_  long *plDiskNumber);
         
         DECLSPEC_XFGVIRT(ISClusDisk, get_Partitions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Partitions )( 
             __RPC__in ISClusDisk * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusPartitions **ppPartitions);
+            _Out_  ISClusPartitions **ppPartitions);
         
         END_INTERFACE
     } ISClusDiskVtbl;
@@ -11365,17 +11365,17 @@ EXTERN_C const IID IID_ISClusDisks;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusDisk **ppDisk) = 0;
+            _Out_  ISClusDisk **ppDisk) = 0;
         
     };
     
@@ -11455,13 +11455,13 @@ EXTERN_C const IID IID_ISClusDisks;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusDisks * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusDisks, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusDisks * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusDisks, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -11469,7 +11469,7 @@ EXTERN_C const IID IID_ISClusDisks;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusDisk **ppDisk);
+            _Out_  ISClusDisk **ppDisk);
         
         END_INTERFACE
     } ISClusDisksVtbl;
@@ -11544,19 +11544,19 @@ EXTERN_C const IID IID_ISClusScsiAddress;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PortNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPortNumber) = 0;
+            _Out_  VARIANT *pvarPortNumber) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PathId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPathId) = 0;
+            _Out_  VARIANT *pvarPathId) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TargetId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarTargetId) = 0;
+            _Out_  VARIANT *pvarTargetId) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Lun( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarLun) = 0;
+            _Out_  VARIANT *pvarLun) = 0;
         
     };
     
@@ -11636,25 +11636,25 @@ EXTERN_C const IID IID_ISClusScsiAddress;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PortNumber )( 
             __RPC__in ISClusScsiAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPortNumber);
+            _Out_  VARIANT *pvarPortNumber);
         
         DECLSPEC_XFGVIRT(ISClusScsiAddress, get_PathId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PathId )( 
             __RPC__in ISClusScsiAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarPathId);
+            _Out_  VARIANT *pvarPathId);
         
         DECLSPEC_XFGVIRT(ISClusScsiAddress, get_TargetId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TargetId )( 
             __RPC__in ISClusScsiAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarTargetId);
+            _Out_  VARIANT *pvarTargetId);
         
         DECLSPEC_XFGVIRT(ISClusScsiAddress, get_Lun)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Lun )( 
             __RPC__in ISClusScsiAddress * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarLun);
+            _Out_  VARIANT *pvarLun);
         
         END_INTERFACE
     } ISClusScsiAddressVtbl;
@@ -11732,11 +11732,11 @@ EXTERN_C const IID IID_ISClusRegistryKeys;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -11744,7 +11744,7 @@ EXTERN_C const IID IID_ISClusRegistryKeys;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrRegistryKey) = 0;
+            _Out_  BSTR *pbstrRegistryKey) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddItem( 
             /* [annotation][in] */ 
@@ -11832,13 +11832,13 @@ EXTERN_C const IID IID_ISClusRegistryKeys;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusRegistryKeys * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusRegistryKeys, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusRegistryKeys * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusRegistryKeys, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -11850,7 +11850,7 @@ EXTERN_C const IID IID_ISClusRegistryKeys;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrRegistryKey);
+            _Out_  BSTR *pbstrRegistryKey);
         
         DECLSPEC_XFGVIRT(ISClusRegistryKeys, AddItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddItem )( 
@@ -11946,11 +11946,11 @@ EXTERN_C const IID IID_ISClusCryptoKeys;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -11958,7 +11958,7 @@ EXTERN_C const IID IID_ISClusCryptoKeys;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrCyrptoKey) = 0;
+            _Out_  BSTR *pbstrCyrptoKey) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddItem( 
             /* [annotation][in] */ 
@@ -12046,13 +12046,13 @@ EXTERN_C const IID IID_ISClusCryptoKeys;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusCryptoKeys * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusCryptoKeys, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusCryptoKeys * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusCryptoKeys, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -12064,7 +12064,7 @@ EXTERN_C const IID IID_ISClusCryptoKeys;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrCyrptoKey);
+            _Out_  BSTR *pbstrCyrptoKey);
         
         DECLSPEC_XFGVIRT(ISClusCryptoKeys, AddItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddItem )( 
@@ -12160,11 +12160,11 @@ EXTERN_C const IID IID_ISClusResDependents;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount) = 0;
+            _Out_  long *plCount) = 0;
         
         virtual /* [helpstring][id][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
@@ -12172,7 +12172,7 @@ EXTERN_C const IID IID_ISClusResDependents;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusResource) = 0;
+            _Out_  ISClusResource **ppClusResource) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateItem( 
             /* [annotation][in] */ 
@@ -12182,7 +12182,7 @@ EXTERN_C const IID IID_ISClusResDependents;
             /* [annotation][in] */ 
             _In_  CLUSTER_RESOURCE_CREATE_FLAGS dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusterResource) = 0;
+            _Out_  ISClusResource **ppClusterResource) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeleteItem( 
             /* [annotation][in] */ 
@@ -12274,13 +12274,13 @@ EXTERN_C const IID IID_ISClusResDependents;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISClusResDependents * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plCount);
+            _Out_  long *plCount);
         
         DECLSPEC_XFGVIRT(ISClusResDependents, get__NewEnum)
         /* [helpstring][id][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISClusResDependents * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ISClusResDependents, Refresh)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -12292,7 +12292,7 @@ EXTERN_C const IID IID_ISClusResDependents;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusResource);
+            _Out_  ISClusResource **ppClusResource);
         
         DECLSPEC_XFGVIRT(ISClusResDependents, CreateItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateItem )( 
@@ -12304,7 +12304,7 @@ EXTERN_C const IID IID_ISClusResDependents;
             /* [annotation][in] */ 
             _In_  CLUSTER_RESOURCE_CREATE_FLAGS dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISClusResource **ppClusterResource);
+            _Out_  ISClusResource **ppClusterResource);
         
         DECLSPEC_XFGVIRT(ISClusResDependents, DeleteItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteItem )( 

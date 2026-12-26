@@ -8183,7 +8183,7 @@ EXTERN_C const IID IID_IRawCDImageCreator;
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateResultImage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **resultStream) = 0;
+            _Out_  IStream **resultStream) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddTrack( 
             /* [annotation][in] */ 
@@ -8191,7 +8191,7 @@ EXTERN_C const IID IID_IRawCDImageCreator;
             /* [annotation][in] */ 
             _In_  IStream *data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *trackIndex) = 0;
+            _Out_  LONG *trackIndex) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddSpecialPregap( 
             /* [annotation][in] */ 
@@ -8330,7 +8330,7 @@ EXTERN_C const IID IID_IRawCDImageCreator;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateResultImage )( 
             __RPC__in IRawCDImageCreator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **resultStream);
+            _Out_  IStream **resultStream);
         
         DECLSPEC_XFGVIRT(IRawCDImageCreator, AddTrack)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddTrack )( 
@@ -8340,7 +8340,7 @@ EXTERN_C const IID IID_IRawCDImageCreator;
             /* [annotation][in] */ 
             _In_  IStream *data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *trackIndex);
+            _Out_  LONG *trackIndex);
         
         DECLSPEC_XFGVIRT(IRawCDImageCreator, AddSpecialPregap)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddSpecialPregap )( 

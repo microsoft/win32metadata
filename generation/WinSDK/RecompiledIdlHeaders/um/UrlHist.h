@@ -727,7 +727,7 @@ EXTERN_C const IID IID_IUrlHistoryNotify;
             /* [annotation][in] */ 
             _In_  ULONG cCmds,
             /* [annotation][out][in][size_is] */ 
-            _Inout_  OLECMD prgCmds[  ],
+            _Inout_updates_(cCmds)  OLECMD prgCmds[  ],
             /* [annotation][unique][out][in] */ 
             _Inout_  OLECMDTEXT *pCmdText);
         

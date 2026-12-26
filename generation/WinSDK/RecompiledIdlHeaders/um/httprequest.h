@@ -87,10 +87,10 @@ extern "C"{
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)
@@ -227,40 +227,40 @@ EXTERN_C const IID IID_IWinHttpRequest;
             /* [annotation][in] */ 
             _In_  BSTR Header,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Value) = 0;
+            _Out_  BSTR *Value) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetAllResponseHeaders( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Headers) = 0;
+            _Out_  BSTR *Headers) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Send( 
             /* [optional][in] */ VARIANT Body) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Status( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status) = 0;
+            _Out_  long *Status) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StatusText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Status) = 0;
+            _Out_  BSTR *Status) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ResponseText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Body) = 0;
+            _Out_  BSTR *Body) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ResponseBody( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Body) = 0;
+            _Out_  VARIANT *Body) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ResponseStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Body) = 0;
+            _Out_  VARIANT *Body) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Option( 
             /* [annotation][in] */ 
             _In_  WinHttpRequestOption Option,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Value) = 0;
+            _Out_  VARIANT *Value) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Option( 
             /* [annotation][in] */ 
@@ -271,7 +271,7 @@ EXTERN_C const IID IID_IWinHttpRequest;
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE WaitForResponse( 
             /* [optional][in] */ VARIANT Timeout,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *Succeeded) = 0;
+            _Out_  VARIANT_BOOL *Succeeded) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Abort( void) = 0;
         
@@ -408,13 +408,13 @@ EXTERN_C const IID IID_IWinHttpRequest;
             /* [annotation][in] */ 
             _In_  BSTR Header,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Value);
+            _Out_  BSTR *Value);
         
         DECLSPEC_XFGVIRT(IWinHttpRequest, GetAllResponseHeaders)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetAllResponseHeaders )( 
             __RPC__in IWinHttpRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Headers);
+            _Out_  BSTR *Headers);
         
         DECLSPEC_XFGVIRT(IWinHttpRequest, Send)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Send )( 
@@ -425,31 +425,31 @@ EXTERN_C const IID IID_IWinHttpRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IWinHttpRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Status);
+            _Out_  long *Status);
         
         DECLSPEC_XFGVIRT(IWinHttpRequest, get_StatusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IWinHttpRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Status);
+            _Out_  BSTR *Status);
         
         DECLSPEC_XFGVIRT(IWinHttpRequest, get_ResponseText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ResponseText )( 
             __RPC__in IWinHttpRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Body);
+            _Out_  BSTR *Body);
         
         DECLSPEC_XFGVIRT(IWinHttpRequest, get_ResponseBody)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ResponseBody )( 
             __RPC__in IWinHttpRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Body);
+            _Out_  VARIANT *Body);
         
         DECLSPEC_XFGVIRT(IWinHttpRequest, get_ResponseStream)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ResponseStream )( 
             __RPC__in IWinHttpRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Body);
+            _Out_  VARIANT *Body);
         
         DECLSPEC_XFGVIRT(IWinHttpRequest, get_Option)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Option )( 
@@ -457,7 +457,7 @@ EXTERN_C const IID IID_IWinHttpRequest;
             /* [annotation][in] */ 
             _In_  WinHttpRequestOption Option,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Value);
+            _Out_  VARIANT *Value);
         
         DECLSPEC_XFGVIRT(IWinHttpRequest, put_Option)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Option )( 
@@ -472,7 +472,7 @@ EXTERN_C const IID IID_IWinHttpRequest;
             __RPC__in IWinHttpRequest * This,
             /* [optional][in] */ VARIANT Timeout,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *Succeeded);
+            _Out_  VARIANT_BOOL *Succeeded);
         
         DECLSPEC_XFGVIRT(IWinHttpRequest, Abort)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Abort )( 

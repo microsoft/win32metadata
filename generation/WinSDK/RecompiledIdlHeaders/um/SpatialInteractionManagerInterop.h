@@ -95,7 +95,7 @@ EXTERN_C const IID IID_ISpatialInteractionManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **spatialInteractionManager) = 0;
+            _COM_Outptr_  void **spatialInteractionManager) = 0;
         
     };
     
@@ -146,7 +146,7 @@ EXTERN_C const IID IID_ISpatialInteractionManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **spatialInteractionManager);
+            _COM_Outptr_  void **spatialInteractionManager);
         
         END_INTERFACE
     } ISpatialInteractionManagerInteropVtbl;

@@ -151,10 +151,12 @@ EXTERN_C const IID IID_IKsTopologyInfo;
             _Out_  KSTOPOLOGY_CONNECTION *pConnectionInfo) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE get_NodeName( 
-            /* [in] */ DWORD dwNodeId,
+            /* [annotation][in] */ 
+            _In_  DWORD dwNodeId,
             /* [annotation][out] */ 
             _Out_writes_bytes_opt_(dwBufSize)  WCHAR *pwchNodeName,
-            /* [in] */ DWORD dwBufSize,
+            /* [annotation][in] */ 
+            _In_  DWORD dwBufSize,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwNameLen) = 0;
         
@@ -232,10 +234,12 @@ EXTERN_C const IID IID_IKsTopologyInfo;
         DECLSPEC_XFGVIRT(IKsTopologyInfo, get_NodeName)
         HRESULT ( STDMETHODCALLTYPE *get_NodeName )( 
             IKsTopologyInfo * This,
-            /* [in] */ DWORD dwNodeId,
+            /* [annotation][in] */ 
+            _In_  DWORD dwNodeId,
             /* [annotation][out] */ 
             _Out_writes_bytes_opt_(dwBufSize)  WCHAR *pwchNodeName,
-            /* [in] */ DWORD dwBufSize,
+            /* [annotation][in] */ 
+            _In_  DWORD dwBufSize,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwNameLen);
         

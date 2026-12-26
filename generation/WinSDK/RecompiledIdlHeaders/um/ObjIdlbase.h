@@ -8196,7 +8196,7 @@ EXTERN_C const IID IID_IAgileReference;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppvObjectReference) = 0;
+            _COM_Outptr_  void **ppvObjectReference) = 0;
         
     };
     
@@ -8229,7 +8229,7 @@ EXTERN_C const IID IID_IAgileReference;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppvObjectReference);
+            _COM_Outptr_  void **ppvObjectReference);
         
         END_INTERFACE
     } IAgileReferenceVtbl;

@@ -145,11 +145,11 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingDeviceProperty;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value) = 0;
+            _Out_  VARIANT *value) = 0;
         
     };
     
@@ -229,13 +229,13 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingDeviceProperty;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             IWindowsMediaLibrarySharingDeviceProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingDeviceProperty, get_Value)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             IWindowsMediaLibrarySharingDeviceProperty * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         END_INTERFACE
     } IWindowsMediaLibrarySharingDevicePropertyVtbl;
@@ -309,17 +309,17 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingDeviceProperties;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsMediaLibrarySharingDeviceProperty **property) = 0;
+            _Out_  IWindowsMediaLibrarySharingDeviceProperty **property) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count) = 0;
+            _Out_  LONG *count) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetProperty( 
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsMediaLibrarySharingDeviceProperty **property) = 0;
+            _Out_  IWindowsMediaLibrarySharingDeviceProperty **property) = 0;
         
     };
     
@@ -401,13 +401,13 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingDeviceProperties;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsMediaLibrarySharingDeviceProperty **property);
+            _Out_  IWindowsMediaLibrarySharingDeviceProperty **property);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingDeviceProperties, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             IWindowsMediaLibrarySharingDeviceProperties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count);
+            _Out_  LONG *count);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingDeviceProperties, GetProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetProperty )( 
@@ -415,7 +415,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingDeviceProperties;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsMediaLibrarySharingDeviceProperty **property);
+            _Out_  IWindowsMediaLibrarySharingDeviceProperty **property);
         
         END_INTERFACE
     } IWindowsMediaLibrarySharingDevicePropertiesVtbl;
@@ -490,11 +490,11 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingDevice;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DeviceID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *deviceID) = 0;
+            _Out_  BSTR *deviceID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Authorization( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WindowsMediaLibrarySharingDeviceAuthorizationStatus *authorization) = 0;
+            _Out_  WindowsMediaLibrarySharingDeviceAuthorizationStatus *authorization) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Authorization( 
             /* [annotation][in] */ 
@@ -502,7 +502,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingDevice;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Properties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsMediaLibrarySharingDeviceProperties **deviceProperties) = 0;
+            _Out_  IWindowsMediaLibrarySharingDeviceProperties **deviceProperties) = 0;
         
     };
     
@@ -582,13 +582,13 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingDevice;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DeviceID )( 
             IWindowsMediaLibrarySharingDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *deviceID);
+            _Out_  BSTR *deviceID);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingDevice, get_Authorization)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Authorization )( 
             IWindowsMediaLibrarySharingDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WindowsMediaLibrarySharingDeviceAuthorizationStatus *authorization);
+            _Out_  WindowsMediaLibrarySharingDeviceAuthorizationStatus *authorization);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingDevice, put_Authorization)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Authorization )( 
@@ -600,7 +600,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingDevice;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Properties )( 
             IWindowsMediaLibrarySharingDevice * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsMediaLibrarySharingDeviceProperties **deviceProperties);
+            _Out_  IWindowsMediaLibrarySharingDeviceProperties **deviceProperties);
         
         END_INTERFACE
     } IWindowsMediaLibrarySharingDeviceVtbl;
@@ -680,17 +680,17 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingDevices;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsMediaLibrarySharingDevice **device) = 0;
+            _Out_  IWindowsMediaLibrarySharingDevice **device) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count) = 0;
+            _Out_  LONG *count) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetDevice( 
             /* [annotation][in] */ 
             _In_  BSTR deviceID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsMediaLibrarySharingDevice **device) = 0;
+            _Out_  IWindowsMediaLibrarySharingDevice **device) = 0;
         
     };
     
@@ -772,13 +772,13 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingDevices;
             /* [annotation][in] */ 
             _In_  LONG index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsMediaLibrarySharingDevice **device);
+            _Out_  IWindowsMediaLibrarySharingDevice **device);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingDevices, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             IWindowsMediaLibrarySharingDevices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *count);
+            _Out_  LONG *count);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingDevices, GetDevice)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetDevice )( 
@@ -786,7 +786,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingDevices;
             /* [annotation][in] */ 
             _In_  BSTR deviceID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsMediaLibrarySharingDevice **device);
+            _Out_  IWindowsMediaLibrarySharingDevice **device);
         
         END_INTERFACE
     } IWindowsMediaLibrarySharingDevicesVtbl;
@@ -865,7 +865,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_userHomeMediaSharingState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *sharingEnabled) = 0;
+            _Out_  VARIANT_BOOL *sharingEnabled) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_userHomeMediaSharingState( 
             /* [annotation][in] */ 
@@ -873,7 +873,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_userHomeMediaSharingLibraryName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *libraryName) = 0;
+            _Out_  BSTR *libraryName) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_userHomeMediaSharingLibraryName( 
             /* [annotation][in] */ 
@@ -881,7 +881,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_computerHomeMediaSharingAllowedState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *sharingAllowed) = 0;
+            _Out_  VARIANT_BOOL *sharingAllowed) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_computerHomeMediaSharingAllowedState( 
             /* [annotation][in] */ 
@@ -889,7 +889,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_userInternetMediaSharingState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *sharingEnabled) = 0;
+            _Out_  VARIANT_BOOL *sharingEnabled) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_userInternetMediaSharingState( 
             /* [annotation][in] */ 
@@ -897,7 +897,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_computerInternetMediaSharingAllowedState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *sharingAllowed) = 0;
+            _Out_  VARIANT_BOOL *sharingAllowed) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_computerInternetMediaSharingAllowedState( 
             /* [annotation][in] */ 
@@ -905,7 +905,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_internetMediaSharingSecurityGroup( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *securityGroup) = 0;
+            _Out_  BSTR *securityGroup) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_internetMediaSharingSecurityGroup( 
             /* [annotation][in] */ 
@@ -913,7 +913,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_allowSharingToAllDevices( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *sharingEnabled) = 0;
+            _Out_  VARIANT_BOOL *sharingEnabled) = 0;
         
         virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_allowSharingToAllDevices( 
             /* [annotation][in] */ 
@@ -935,11 +935,11 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         
         virtual HRESULT STDMETHODCALLTYPE getAllDevices( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsMediaLibrarySharingDevices **devices) = 0;
+            _Out_  IWindowsMediaLibrarySharingDevices **devices) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_customSettingsApplied( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *customSettingsApplied) = 0;
+            _Out_  VARIANT_BOOL *customSettingsApplied) = 0;
         
     };
     
@@ -1025,7 +1025,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_userHomeMediaSharingState )( 
             IWindowsMediaLibrarySharingServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *sharingEnabled);
+            _Out_  VARIANT_BOOL *sharingEnabled);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingServices, put_userHomeMediaSharingState)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_userHomeMediaSharingState )( 
@@ -1037,7 +1037,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_userHomeMediaSharingLibraryName )( 
             IWindowsMediaLibrarySharingServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *libraryName);
+            _Out_  BSTR *libraryName);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingServices, put_userHomeMediaSharingLibraryName)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_userHomeMediaSharingLibraryName )( 
@@ -1049,7 +1049,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_computerHomeMediaSharingAllowedState )( 
             IWindowsMediaLibrarySharingServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *sharingAllowed);
+            _Out_  VARIANT_BOOL *sharingAllowed);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingServices, put_computerHomeMediaSharingAllowedState)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_computerHomeMediaSharingAllowedState )( 
@@ -1061,7 +1061,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_userInternetMediaSharingState )( 
             IWindowsMediaLibrarySharingServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *sharingEnabled);
+            _Out_  VARIANT_BOOL *sharingEnabled);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingServices, put_userInternetMediaSharingState)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_userInternetMediaSharingState )( 
@@ -1073,7 +1073,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_computerInternetMediaSharingAllowedState )( 
             IWindowsMediaLibrarySharingServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *sharingAllowed);
+            _Out_  VARIANT_BOOL *sharingAllowed);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingServices, put_computerInternetMediaSharingAllowedState)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_computerInternetMediaSharingAllowedState )( 
@@ -1085,7 +1085,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_internetMediaSharingSecurityGroup )( 
             IWindowsMediaLibrarySharingServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *securityGroup);
+            _Out_  BSTR *securityGroup);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingServices, put_internetMediaSharingSecurityGroup)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_internetMediaSharingSecurityGroup )( 
@@ -1097,7 +1097,7 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_allowSharingToAllDevices )( 
             IWindowsMediaLibrarySharingServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *sharingEnabled);
+            _Out_  VARIANT_BOOL *sharingEnabled);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingServices, put_allowSharingToAllDevices)
         /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_allowSharingToAllDevices )( 
@@ -1127,13 +1127,13 @@ EXTERN_C const IID IID_IWindowsMediaLibrarySharingServices;
         HRESULT ( STDMETHODCALLTYPE *getAllDevices )( 
             IWindowsMediaLibrarySharingServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWindowsMediaLibrarySharingDevices **devices);
+            _Out_  IWindowsMediaLibrarySharingDevices **devices);
         
         DECLSPEC_XFGVIRT(IWindowsMediaLibrarySharingServices, get_customSettingsApplied)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_customSettingsApplied )( 
             IWindowsMediaLibrarySharingServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *customSettingsApplied);
+            _Out_  VARIANT_BOOL *customSettingsApplied);
         
         END_INTERFACE
     } IWindowsMediaLibrarySharingServicesVtbl;

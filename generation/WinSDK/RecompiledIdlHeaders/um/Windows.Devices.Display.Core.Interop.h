@@ -140,7 +140,7 @@ EXTERN_C const IID IID_IDisplayDeviceInterop;
             /* [annotation][in] */ 
             _In_  HSTRING Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *pHandle) = 0;
+            _Out_  HANDLE *pHandle) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE OpenSharedHandle( 
             /* [annotation][in] */ 
@@ -148,7 +148,7 @@ EXTERN_C const IID IID_IDisplayDeviceInterop;
             /* [annotation][in] */ 
             _In_  IID riid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  void **ppvObj) = 0;
+            _Out_  void **ppvObj) = 0;
         
     };
     
@@ -187,7 +187,7 @@ EXTERN_C const IID IID_IDisplayDeviceInterop;
             /* [annotation][in] */ 
             _In_  HSTRING Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *pHandle);
+            _Out_  HANDLE *pHandle);
         
         DECLSPEC_XFGVIRT(IDisplayDeviceInterop, OpenSharedHandle)
         HRESULT ( STDMETHODCALLTYPE *OpenSharedHandle )( 
@@ -197,7 +197,7 @@ EXTERN_C const IID IID_IDisplayDeviceInterop;
             /* [annotation][in] */ 
             _In_  IID riid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  void **ppvObj);
+            _Out_  void **ppvObj);
         
         END_INTERFACE
     } IDisplayDeviceInteropVtbl;
@@ -256,11 +256,11 @@ EXTERN_C const IID IID_IDisplayPathInterop;
     public:
         virtual HRESULT STDMETHODCALLTYPE CreateSourcePresentationHandle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *pValue) = 0;
+            _Out_  HANDLE *pValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSourceId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *pSourceId) = 0;
+            _Out_  UINT *pSourceId) = 0;
         
     };
     
@@ -291,13 +291,13 @@ EXTERN_C const IID IID_IDisplayPathInterop;
         HRESULT ( STDMETHODCALLTYPE *CreateSourcePresentationHandle )( 
             IDisplayPathInterop * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HANDLE *pValue);
+            _Out_  HANDLE *pValue);
         
         DECLSPEC_XFGVIRT(IDisplayPathInterop, GetSourceId)
         HRESULT ( STDMETHODCALLTYPE *GetSourceId )( 
             IDisplayPathInterop * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *pSourceId);
+            _Out_  UINT *pSourceId);
         
         END_INTERFACE
     } IDisplayPathInteropVtbl;

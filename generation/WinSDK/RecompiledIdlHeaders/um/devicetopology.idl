@@ -867,7 +867,7 @@ interface IKsFormatSupport : IUnknown
     //      S_OK if successful
     //
     [id(1), helpstring("method IsFormatSupported")]
-    HRESULT IsFormatSupported([in,size_is(cbFormat)] PKSDATAFORMAT pKsFormat, [in, annotation("_In_")] DWORD cbFormat, [out, annotation("_Out_")]BOOL* pbSupported);
+    HRESULT IsFormatSupported([in,size_is(cbFormat), annotation("_In_reads_bytes_(cbFormat)")] PKSDATAFORMAT pKsFormat, [in, annotation("_In_")] DWORD cbFormat, [out, annotation("_Out_")]BOOL* pbSupported);
     //-------------------------------------------------------------------------
     // Description:
     //

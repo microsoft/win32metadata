@@ -110,7 +110,7 @@ EXTERN_C const IID IID_IUserActivityInterop;
             /* [annotation][in] */ 
             _In_  REFIID iid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **value) = 0;
+            _COM_Outptr_  void **value) = 0;
         
     };
     
@@ -161,7 +161,7 @@ EXTERN_C const IID IID_IUserActivityInterop;
             /* [annotation][in] */ 
             _In_  REFIID iid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **value);
+            _COM_Outptr_  void **value);
         
         END_INTERFACE
     } IUserActivityInteropVtbl;
@@ -344,7 +344,7 @@ EXTERN_C const IID IID_IUserActivityRequestManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID iid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **value) = 0;
+            _COM_Outptr_  void **value) = 0;
         
     };
     
@@ -395,7 +395,7 @@ EXTERN_C const IID IID_IUserActivityRequestManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID iid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **value);
+            _COM_Outptr_  void **value);
         
         END_INTERFACE
     } IUserActivityRequestManagerInteropVtbl;

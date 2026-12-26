@@ -95,7 +95,7 @@ EXTERN_C const IID IID_ICoreFrameworkInputViewInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **coreFrameworkInputView) = 0;
+            _COM_Outptr_  void **coreFrameworkInputView) = 0;
         
     };
     
@@ -146,7 +146,7 @@ EXTERN_C const IID IID_ICoreFrameworkInputViewInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **coreFrameworkInputView);
+            _COM_Outptr_  void **coreFrameworkInputView);
         
         END_INTERFACE
     } ICoreFrameworkInputViewInteropVtbl;

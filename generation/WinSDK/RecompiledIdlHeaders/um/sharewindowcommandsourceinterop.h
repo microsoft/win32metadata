@@ -98,7 +98,7 @@ EXTERN_C const IID IID_IShareWindowCommandEventArgsInterop;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetWindow( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *value) = 0;
+            _Out_  HWND *value) = 0;
         
     };
     
@@ -129,7 +129,7 @@ EXTERN_C const IID IID_IShareWindowCommandEventArgsInterop;
         HRESULT ( STDMETHODCALLTYPE *GetWindow )( 
             __RPC__in IShareWindowCommandEventArgsInterop * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *value);
+            _Out_  HWND *value);
         
         END_INTERFACE
     } IShareWindowCommandEventArgsInteropVtbl;
@@ -189,7 +189,7 @@ EXTERN_C const IID IID_IShareWindowCommandSourceInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **shareWindowCommandSource) = 0;
+            _COM_Outptr_  void **shareWindowCommandSource) = 0;
         
     };
     
@@ -224,7 +224,7 @@ EXTERN_C const IID IID_IShareWindowCommandSourceInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **shareWindowCommandSource);
+            _COM_Outptr_  void **shareWindowCommandSource);
         
         END_INTERFACE
     } IShareWindowCommandSourceInteropVtbl;
