@@ -15,6 +15,7 @@ SignalObjectAndWait
 <IncludeRoot>/um/getprocesshandlefromhwnd.h
 <IncludeRoot>/um/interlockedapi.h
 <IncludeRoot>/um/namespaceapi.h
+<IncludeRoot>/um/processmodel.h
 <IncludeRoot>/um/processthreadsapi.h
 <IncludeRoot>/um/processtopologyapi.h
 <IncludeRoot>/um/rtworkq.h

@@ -19,6 +19,7 @@ using Windows.Win32.Devices.Fax;
 using Windows.Win32.Devices.FunctionDiscovery;
 using Windows.Win32.Devices.Geolocation;
 using Windows.Win32.Devices.HumanInterfaceDevice;
+using Windows.Win32.Devices.I3c;
 using Windows.Win32.Devices.ImageAcquisition;
 using Windows.Win32.Devices.PortableDevices;
 using Windows.Win32.Devices.Properties;

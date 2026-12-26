@@ -51574,6 +51574,24 @@ FORCEINLINE HRESULT HRESULT_FROM_SETUPAPI(unsigned long x) { return (((x) & (0x2
 #define FVE_E_METHOD_MISMATCH            _HRESULT_TYPEDEF_(0xC031011AL)
 
 //
+// MessageId: FVE_E_HARDWARE_ACCELERATION_VERIFICATION_FAILED
+//
+// MessageText:
+//
+// BitLocker Drive Encryption could not use crypto hardware acceleration due to verification errors.
+//
+#define FVE_E_HARDWARE_ACCELERATION_VERIFICATION_FAILED _HRESULT_TYPEDEF_(0xC031011BL)
+
+//
+// MessageId: FVE_E_WIM_TRUST_DISABLED_BY_POLICY
+//
+// MessageText:
+//
+// BitLocker Drive Encryption cannot trust the WinRE image because the trust mechanism is disabled by policy.
+//
+#define FVE_E_WIM_TRUST_DISABLED_BY_POLICY _HRESULT_TYPEDEF_(0xC031011CL)
+
+//
 // =======================================================
 // Windows Filtering Platform Error Messages
 // =======================================================
@@ -59414,6 +59432,24 @@ FORCEINLINE HRESULT HRESULT_FROM_SETUPAPI(unsigned long x) { return (((x) & (0x2
 // Repair is in progress.
 //
 #define ERROR_SPACES_REPAIR_IN_PROGRESS  _HRESULT_TYPEDEF_(0x80E70027L)
+
+//
+// MessageId: ERROR_SPACES_API_VERSION_MISMATCH
+//
+// MessageText:
+//
+// The API was invoked with an input data of incompatible version.
+//
+#define ERROR_SPACES_API_VERSION_MISMATCH _HRESULT_TYPEDEF_(0x80E70028L)
+
+//
+// MessageId: ERROR_SPACES_METADATA_SIZE_INVALID
+//
+// MessageText:
+//
+// The metadata record size is outside of the supported range of values.
+//
+#define ERROR_SPACES_METADATA_SIZE_INVALID _HRESULT_TYPEDEF_(0x80E70029L)
 
 //
 // Volsnap errors

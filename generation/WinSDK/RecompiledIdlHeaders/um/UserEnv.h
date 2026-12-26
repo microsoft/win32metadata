@@ -175,6 +175,11 @@ GetProfilesDirectoryW(
 #define PT_ROAMING                   0x00000002      // The loaded profile is a roaming profile.
 #define PT_MANDATORY                 0x00000004      // The loaded profile is mandatory.
 #define PT_ROAMING_PREEXISTING       0x00000008      // The loaded roaming profile is not a brand new one - it was obtained from roamed location
+// 0x00000010 was the ambiguous PT_AGENT (any agent size). It was removed in
+// favor of the two explicit kinds below so callers must choose consciously and
+// cannot accidentally strip AppX from Shell agents.
+#define PT_COMPOSABLE_AGENT          0x00000010      // Composable isolation-session agent: console-only (no shell); packaged-app (AppX) provisioning is skipped end-to-end.
+#define PT_SHELL_AGENT               0x00000020      // Small/Medium/Large isolation-session agent: has a shell + packaged apps; AppX provisioning applies as for a normal user.
 
 USERENVAPI
 BOOL

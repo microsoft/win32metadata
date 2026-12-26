@@ -84,7 +84,8 @@ typedef enum _eTlsSignatureAlgorithm
     TlsSignatureAlgorithm_Anonymous         = 0,
     TlsSignatureAlgorithm_Rsa               = 1,
     TlsSignatureAlgorithm_Dsa               = 2,
-    TlsSignatureAlgorithm_Ecdsa             = 3
+    TlsSignatureAlgorithm_Ecdsa             = 3,
+    TlsSignatureAlgorithm_Mldsa             = 9,
 } eTlsSignatureAlgorithm;
 
 typedef enum _eTlsHashAlgorithm
@@ -252,13 +253,13 @@ typedef struct _SecPkgContext_SupportedSignatures
     //
     // Upper byte (from TLS 1.2, RFC 4346):
     //     enum {
-    //         anonymous(0), rsa(1), dsa(2), ecdsa(3), (255)
+    //         anonymous(0), rsa(1), dsa(2), ecdsa(3), mldsa(9), (255)
     //     } SignatureAlgorithm;
     //
     // enum eTlsSignatureAlgorithm
 
     //
-    // Lower byte (from TLS 1.2, RFC 4346):
+    // Lower byte (from TLS 1.2, RFC 4346, may not apply to PQC signature algorithms):
     //     enum {
     //         none(0), md5(1), sha1(2), sha224(3), sha256(4), sha384(5),
     //         sha512(6), (255)

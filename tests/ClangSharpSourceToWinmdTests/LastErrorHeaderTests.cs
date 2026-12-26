@@ -486,7 +486,7 @@ int __stdcall Caller(void) {{ return Example(0, 3); }}
         internal static string SdkPackagePath()
         {
             string path = SdkPath.Value;
-            Assert.AreEqual("10.0.28000.2705", Path.GetFileName(path.TrimEnd(Path.DirectorySeparatorChar)));
+            Assert.AreEqual("10.0.28000.3231", Path.GetFileName(path.TrimEnd(Path.DirectorySeparatorChar)));
             Assert.IsTrue(Directory.Exists(path), "Missing test project's declared SDK package: " + path);
             return path;
         }

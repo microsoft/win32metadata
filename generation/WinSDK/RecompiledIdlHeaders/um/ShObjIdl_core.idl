@@ -8610,6 +8610,10 @@ typedef enum ASSOC_FILTER
     ASSOC_FILTER_RECOMMENDED       = 0x1,
 } ASSOC_FILTER;
 cpp_quote("DEFINE_ENUM_FLAG_OPERATORS(ASSOC_FILTER)")
+// Some association types have extra validation that their handlers are signed by a set of publishers.
+// This validation can be expensive, so in cases where ensuring this correctness is not necessary, it can be skipped.
+// This should not be passed when this association is going to be actually used to launch something, since it defeats
+// the purpose of that added validation!
 
 cpp_quote("SHSTDAPI SHAssocEnumHandlers(_In_ PCWSTR pszExtra, _In_ ASSOC_FILTER afFilter, _Outptr_ IEnumAssocHandlers **ppEnumHandler);")
 cpp_quote("#endif  // NTDDI_VISTA")

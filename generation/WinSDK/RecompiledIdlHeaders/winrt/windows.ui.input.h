@@ -257,35 +257,20 @@ namespace ABI {
 
 #endif // ____x_ABI_CWindows_CUI_CInput_CIEdgeGestureStatics_FWD_DEFINED__
 
-#ifndef ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_FWD_DEFINED__
-#define ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_FWD_DEFINED__
+#ifndef ____x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_FWD_DEFINED__
+#define ____x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_FWD_DEFINED__
 namespace ABI {
     namespace Windows {
         namespace UI {
             namespace Input {
-                interface IGamepadNavigationConfiguration;
+                interface IGamepadKeyRoutingConfigurationStatics;
             } /* Input */
         } /* UI */
     } /* Windows */
 } /* ABI */
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration ABI::Windows::UI::Input::IGamepadNavigationConfiguration
+#define __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics ABI::Windows::UI::Input::IGamepadKeyRoutingConfigurationStatics
 
-#endif // ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_FWD_DEFINED__
-
-#ifndef ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_FWD_DEFINED__
-#define ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_FWD_DEFINED__
-namespace ABI {
-    namespace Windows {
-        namespace UI {
-            namespace Input {
-                interface IGamepadNavigationConfigurationStatics;
-            } /* Input */
-        } /* UI */
-    } /* Windows */
-} /* ABI */
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics ABI::Windows::UI::Input::IGamepadNavigationConfigurationStatics
-
-#endif // ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_FWD_DEFINED__
+#endif // ____x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_FWD_DEFINED__
 
 #ifndef ____x_ABI_CWindows_CUI_CInput_CIGestureRecognizer_FWD_DEFINED__
 #define ____x_ABI_CWindows_CUI_CInput_CIGestureRecognizer_FWD_DEFINED__
@@ -3170,16 +3155,6 @@ namespace ABI {
     namespace Windows {
         namespace UI {
             namespace Input {
-                class GamepadNavigationConfiguration;
-            } /* Input */
-        } /* UI */
-    } /* Windows */
-} /* ABI */
-
-namespace ABI {
-    namespace Windows {
-        namespace UI {
-            namespace Input {
                 class MouseWheelParameters;
             } /* Input */
         } /* UI */
@@ -4001,90 +3976,46 @@ EXTERN_C const IID IID___x_ABI_CWindows_CUI_CInput_CIEdgeGestureStatics;
 
 /*
  *
- * Interface Windows.UI.Input.IGamepadNavigationConfiguration
+ * Interface Windows.UI.Input.IGamepadKeyRoutingConfigurationStatics
  *
  * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
  *
- * Type is for evaluation purposes and is subject to change or removal in future updates.
- *
- * Interface is a part of the implementation of type Windows.UI.Input.GamepadNavigationConfiguration
+ * Interface is a part of the implementation of type Windows.UI.Input.GamepadKeyRoutingConfiguration
  *
  */
-#if defined(ENABLE_WINRT_EXPERIMENTAL_TYPES)
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
-#if !defined(____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_INTERFACE_DEFINED__)
-#define ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_INTERFACE_DEFINED__
-extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_UI_Input_IGamepadNavigationConfiguration[] = L"Windows.UI.Input.IGamepadNavigationConfiguration";
+#if !defined(____x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_INTERFACE_DEFINED__)
+#define ____x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_INTERFACE_DEFINED__
+extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_UI_Input_IGamepadKeyRoutingConfigurationStatics[] = L"Windows.UI.Input.IGamepadKeyRoutingConfigurationStatics";
 namespace ABI {
     namespace Windows {
         namespace UI {
             namespace Input {
-                MIDL_INTERFACE("b8abab2d-e7f5-59a7-a3d5-9746bfbf224d")
-                IGamepadNavigationConfiguration : public IInspectable
+                MIDL_INTERFACE("a068e427-0e9e-5174-9012-4fb3a764fdd2")
+                IGamepadKeyRoutingConfigurationStatics : public IInspectable
                 {
                 public:
-                    virtual HRESULT STDMETHODCALLTYPE get_NavigationEnabled(
+                    virtual HRESULT STDMETHODCALLTYPE IsSupported(
+                        boolean* result
+                        ) = 0;
+                    virtual HRESULT STDMETHODCALLTYPE get_IsKeyRoutingEnabled(
                         boolean* value
                         ) = 0;
-                    virtual HRESULT STDMETHODCALLTYPE TrySetNavigationEnabled(
+                    virtual HRESULT STDMETHODCALLTYPE TrySetKeyRoutingEnabled(
                         boolean enabled,
                         boolean* result
                         ) = 0;
                 };
 
-                MIDL_CONST_ID IID& IID_IGamepadNavigationConfiguration = __uuidof(IGamepadNavigationConfiguration);
+                MIDL_CONST_ID IID& IID_IGamepadKeyRoutingConfigurationStatics = __uuidof(IGamepadKeyRoutingConfigurationStatics);
             } /* Input */
         } /* UI */
     } /* Windows */
 } /* ABI */
 
-EXTERN_C const IID IID___x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration;
-#endif /* !defined(____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_INTERFACE_DEFINED__) */
+EXTERN_C const IID IID___x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics;
+#endif /* !defined(____x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_INTERFACE_DEFINED__) */
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
-#endif // defined(ENABLE_WINRT_EXPERIMENTAL_TYPES)
-
-/*
- *
- * Interface Windows.UI.Input.IGamepadNavigationConfigurationStatics
- *
- * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
- *
- * Type is for evaluation purposes and is subject to change or removal in future updates.
- *
- * Interface is a part of the implementation of type Windows.UI.Input.GamepadNavigationConfiguration
- *
- */
-#if defined(ENABLE_WINRT_EXPERIMENTAL_TYPES)
-#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
-#if !defined(____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_INTERFACE_DEFINED__)
-#define ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_INTERFACE_DEFINED__
-extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_UI_Input_IGamepadNavigationConfigurationStatics[] = L"Windows.UI.Input.IGamepadNavigationConfigurationStatics";
-namespace ABI {
-    namespace Windows {
-        namespace UI {
-            namespace Input {
-                MIDL_INTERFACE("9c7c3e1d-2aff-5de0-88f1-904acc561f68")
-                IGamepadNavigationConfigurationStatics : public IInspectable
-                {
-                public:
-                    virtual HRESULT STDMETHODCALLTYPE TryGetForCurrentProcess(
-                        ABI::Windows::UI::Input::IGamepadNavigationConfiguration** result
-                        ) = 0;
-                    virtual HRESULT STDMETHODCALLTYPE get_IsSupported(
-                        boolean* value
-                        ) = 0;
-                };
-
-                MIDL_CONST_ID IID& IID_IGamepadNavigationConfigurationStatics = __uuidof(IGamepadNavigationConfigurationStatics);
-            } /* Input */
-        } /* UI */
-    } /* Windows */
-} /* ABI */
-
-EXTERN_C const IID IID___x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics;
-#endif /* !defined(____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_INTERFACE_DEFINED__) */
-#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
-#endif // defined(ENABLE_WINRT_EXPERIMENTAL_TYPES)
 
 /*
  *
@@ -7329,31 +7260,24 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 
 /*
  *
- * Class Windows.UI.Input.GamepadNavigationConfiguration
+ * Class Windows.UI.Input.GamepadKeyRoutingConfiguration
  *
  * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
  *
- * Type is for evaluation purposes and is subject to change or removal in future updates.
- *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.UI.Input.IGamepadNavigationConfigurationStatics interface starting with version 19.0 of the Windows.Foundation.UniversalApiContract API contract
- *
- * Class implements the following interfaces:
- *    Windows.UI.Input.IGamepadNavigationConfiguration ** Default Interface **
+ *   Static Methods exist on the Windows.UI.Input.IGamepadKeyRoutingConfigurationStatics interface starting with version 19.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class Threading Model:  Both Single and Multi Threaded Apartment
  *
  * Class Marshaling Behavior:  Agile - Class is agile
  *
  */
-#if defined(ENABLE_WINRT_EXPERIMENTAL_TYPES)
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
-#ifndef RUNTIMECLASS_Windows_UI_Input_GamepadNavigationConfiguration_DEFINED
-#define RUNTIMECLASS_Windows_UI_Input_GamepadNavigationConfiguration_DEFINED
-extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_UI_Input_GamepadNavigationConfiguration[] = L"Windows.UI.Input.GamepadNavigationConfiguration";
+#ifndef RUNTIMECLASS_Windows_UI_Input_GamepadKeyRoutingConfiguration_DEFINED
+#define RUNTIMECLASS_Windows_UI_Input_GamepadKeyRoutingConfiguration_DEFINED
+extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_UI_Input_GamepadKeyRoutingConfiguration[] = L"Windows.UI.Input.GamepadKeyRoutingConfiguration";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
-#endif // defined(ENABLE_WINRT_EXPERIMENTAL_TYPES)
 
 /*
  *
@@ -7757,8 +7681,8 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 3.0
  *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.UI.Input.IRadialControllerConfigurationStatics2 interface starting with version 5.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.UI.Input.IRadialControllerConfigurationStatics interface starting with version 3.0 of the Windows.Foundation.UniversalApiContract API contract
+ *   Static Methods exist on the Windows.UI.Input.IRadialControllerConfigurationStatics2 interface starting with version 5.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class implements the following interfaces:
  *    Windows.UI.Input.IRadialControllerConfiguration ** Default Interface **
@@ -7820,8 +7744,8 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 3.0
  *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.UI.Input.IRadialControllerMenuItemStatics interface starting with version 3.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.UI.Input.IRadialControllerMenuItemStatics2 interface starting with version 4.0 of the Windows.Foundation.UniversalApiContract API contract
+ *   Static Methods exist on the Windows.UI.Input.IRadialControllerMenuItemStatics interface starting with version 3.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class implements the following interfaces:
  *    Windows.UI.Input.IRadialControllerMenuItem ** Default Interface **
@@ -8154,17 +8078,11 @@ typedef interface __x_ABI_CWindows_CUI_CInput_CIEdgeGestureStatics __x_ABI_CWind
 
 #endif // ____x_ABI_CWindows_CUI_CInput_CIEdgeGestureStatics_FWD_DEFINED__
 
-#ifndef ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_FWD_DEFINED__
-#define ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_FWD_DEFINED__
-typedef interface __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration;
+#ifndef ____x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_FWD_DEFINED__
+#define ____x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_FWD_DEFINED__
+typedef interface __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics;
 
-#endif // ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_FWD_DEFINED__
-
-#ifndef ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_FWD_DEFINED__
-#define ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_FWD_DEFINED__
-typedef interface __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics;
-
-#endif // ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_FWD_DEFINED__
+#endif // ____x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_FWD_DEFINED__
 
 #ifndef ____x_ABI_CWindows_CUI_CInput_CIGestureRecognizer_FWD_DEFINED__
 #define ____x_ABI_CWindows_CUI_CInput_CIGestureRecognizer_FWD_DEFINED__
@@ -12143,160 +12061,83 @@ EXTERN_C const IID IID___x_ABI_CWindows_CUI_CInput_CIEdgeGestureStatics;
 
 /*
  *
- * Interface Windows.UI.Input.IGamepadNavigationConfiguration
+ * Interface Windows.UI.Input.IGamepadKeyRoutingConfigurationStatics
  *
  * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
  *
- * Type is for evaluation purposes and is subject to change or removal in future updates.
- *
- * Interface is a part of the implementation of type Windows.UI.Input.GamepadNavigationConfiguration
+ * Interface is a part of the implementation of type Windows.UI.Input.GamepadKeyRoutingConfiguration
  *
  */
-#if defined(ENABLE_WINRT_EXPERIMENTAL_TYPES)
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
-#if !defined(____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_INTERFACE_DEFINED__)
-#define ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_INTERFACE_DEFINED__
-extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_UI_Input_IGamepadNavigationConfiguration[] = L"Windows.UI.Input.IGamepadNavigationConfiguration";
-typedef struct __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationVtbl
+#if !defined(____x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_INTERFACE_DEFINED__)
+#define ____x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_INTERFACE_DEFINED__
+extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_UI_Input_IGamepadKeyRoutingConfigurationStatics[] = L"Windows.UI.Input.IGamepadKeyRoutingConfigurationStatics";
+typedef struct __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStaticsVtbl
 {
     BEGIN_INTERFACE
 
-    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration* This,
+    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics* This,
         REFIID riid,
         void** ppvObject);
-    ULONG (STDMETHODCALLTYPE* AddRef)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration* This);
-    ULONG (STDMETHODCALLTYPE* Release)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration* This);
-    HRESULT (STDMETHODCALLTYPE* GetIids)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration* This,
+    ULONG (STDMETHODCALLTYPE* AddRef)(__x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics* This);
+    ULONG (STDMETHODCALLTYPE* Release)(__x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics* This);
+    HRESULT (STDMETHODCALLTYPE* GetIids)(__x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics* This,
         ULONG* iidCount,
         IID** iids);
-    HRESULT (STDMETHODCALLTYPE* GetRuntimeClassName)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration* This,
+    HRESULT (STDMETHODCALLTYPE* GetRuntimeClassName)(__x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics* This,
         HSTRING* className);
-    HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration* This,
+    HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics* This,
         TrustLevel* trustLevel);
-    HRESULT (STDMETHODCALLTYPE* get_NavigationEnabled)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration* This,
+    HRESULT (STDMETHODCALLTYPE* IsSupported)(__x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics* This,
+        boolean* result);
+    HRESULT (STDMETHODCALLTYPE* get_IsKeyRoutingEnabled)(__x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics* This,
         boolean* value);
-    HRESULT (STDMETHODCALLTYPE* TrySetNavigationEnabled)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration* This,
+    HRESULT (STDMETHODCALLTYPE* TrySetKeyRoutingEnabled)(__x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics* This,
         boolean enabled,
         boolean* result);
 
     END_INTERFACE
-} __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationVtbl;
+} __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStaticsVtbl;
 
-interface __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration
+interface __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics
 {
-    CONST_VTBL struct __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationVtbl* lpVtbl;
+    CONST_VTBL struct __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStaticsVtbl* lpVtbl;
 };
 
 #ifdef COBJMACROS
 
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_QueryInterface(This, riid, ppvObject) \
+#define __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_QueryInterface(This, riid, ppvObject) \
     ((This)->lpVtbl->QueryInterface(This, riid, ppvObject))
 
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_AddRef(This) \
+#define __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_AddRef(This) \
     ((This)->lpVtbl->AddRef(This))
 
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_Release(This) \
+#define __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_Release(This) \
     ((This)->lpVtbl->Release(This))
 
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_GetIids(This, iidCount, iids) \
+#define __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_GetIids(This, iidCount, iids) \
     ((This)->lpVtbl->GetIids(This, iidCount, iids))
 
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_GetRuntimeClassName(This, className) \
+#define __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_GetRuntimeClassName(This, className) \
     ((This)->lpVtbl->GetRuntimeClassName(This, className))
 
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_GetTrustLevel(This, trustLevel) \
+#define __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_GetTrustLevel(This, trustLevel) \
     ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
 
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_get_NavigationEnabled(This, value) \
-    ((This)->lpVtbl->get_NavigationEnabled(This, value))
+#define __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_IsSupported(This, result) \
+    ((This)->lpVtbl->IsSupported(This, result))
 
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_TrySetNavigationEnabled(This, enabled, result) \
-    ((This)->lpVtbl->TrySetNavigationEnabled(This, enabled, result))
+#define __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_get_IsKeyRoutingEnabled(This, value) \
+    ((This)->lpVtbl->get_IsKeyRoutingEnabled(This, value))
+
+#define __x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_TrySetKeyRoutingEnabled(This, enabled, result) \
+    ((This)->lpVtbl->TrySetKeyRoutingEnabled(This, enabled, result))
 
 #endif /* COBJMACROS */
 
-EXTERN_C const IID IID___x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration;
-#endif /* !defined(____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration_INTERFACE_DEFINED__) */
+EXTERN_C const IID IID___x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics;
+#endif /* !defined(____x_ABI_CWindows_CUI_CInput_CIGamepadKeyRoutingConfigurationStatics_INTERFACE_DEFINED__) */
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
-#endif // defined(ENABLE_WINRT_EXPERIMENTAL_TYPES)
-
-/*
- *
- * Interface Windows.UI.Input.IGamepadNavigationConfigurationStatics
- *
- * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
- *
- * Type is for evaluation purposes and is subject to change or removal in future updates.
- *
- * Interface is a part of the implementation of type Windows.UI.Input.GamepadNavigationConfiguration
- *
- */
-#if defined(ENABLE_WINRT_EXPERIMENTAL_TYPES)
-#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
-#if !defined(____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_INTERFACE_DEFINED__)
-#define ____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_INTERFACE_DEFINED__
-extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_UI_Input_IGamepadNavigationConfigurationStatics[] = L"Windows.UI.Input.IGamepadNavigationConfigurationStatics";
-typedef struct __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStaticsVtbl
-{
-    BEGIN_INTERFACE
-
-    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics* This,
-        REFIID riid,
-        void** ppvObject);
-    ULONG (STDMETHODCALLTYPE* AddRef)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics* This);
-    ULONG (STDMETHODCALLTYPE* Release)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics* This);
-    HRESULT (STDMETHODCALLTYPE* GetIids)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics* This,
-        ULONG* iidCount,
-        IID** iids);
-    HRESULT (STDMETHODCALLTYPE* GetRuntimeClassName)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics* This,
-        HSTRING* className);
-    HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics* This,
-        TrustLevel* trustLevel);
-    HRESULT (STDMETHODCALLTYPE* TryGetForCurrentProcess)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics* This,
-        __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfiguration** result);
-    HRESULT (STDMETHODCALLTYPE* get_IsSupported)(__x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics* This,
-        boolean* value);
-
-    END_INTERFACE
-} __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStaticsVtbl;
-
-interface __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics
-{
-    CONST_VTBL struct __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStaticsVtbl* lpVtbl;
-};
-
-#ifdef COBJMACROS
-
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_QueryInterface(This, riid, ppvObject) \
-    ((This)->lpVtbl->QueryInterface(This, riid, ppvObject))
-
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_AddRef(This) \
-    ((This)->lpVtbl->AddRef(This))
-
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_Release(This) \
-    ((This)->lpVtbl->Release(This))
-
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_GetIids(This, iidCount, iids) \
-    ((This)->lpVtbl->GetIids(This, iidCount, iids))
-
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_GetRuntimeClassName(This, className) \
-    ((This)->lpVtbl->GetRuntimeClassName(This, className))
-
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_GetTrustLevel(This, trustLevel) \
-    ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
-
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_TryGetForCurrentProcess(This, result) \
-    ((This)->lpVtbl->TryGetForCurrentProcess(This, result))
-
-#define __x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_get_IsSupported(This, value) \
-    ((This)->lpVtbl->get_IsSupported(This, value))
-
-#endif /* COBJMACROS */
-
-EXTERN_C const IID IID___x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics;
-#endif /* !defined(____x_ABI_CWindows_CUI_CInput_CIGamepadNavigationConfigurationStatics_INTERFACE_DEFINED__) */
-#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
-#endif // defined(ENABLE_WINRT_EXPERIMENTAL_TYPES)
 
 /*
  *
@@ -18175,31 +18016,24 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 
 /*
  *
- * Class Windows.UI.Input.GamepadNavigationConfiguration
+ * Class Windows.UI.Input.GamepadKeyRoutingConfiguration
  *
  * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
  *
- * Type is for evaluation purposes and is subject to change or removal in future updates.
- *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.UI.Input.IGamepadNavigationConfigurationStatics interface starting with version 19.0 of the Windows.Foundation.UniversalApiContract API contract
- *
- * Class implements the following interfaces:
- *    Windows.UI.Input.IGamepadNavigationConfiguration ** Default Interface **
+ *   Static Methods exist on the Windows.UI.Input.IGamepadKeyRoutingConfigurationStatics interface starting with version 19.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class Threading Model:  Both Single and Multi Threaded Apartment
  *
  * Class Marshaling Behavior:  Agile - Class is agile
  *
  */
-#if defined(ENABLE_WINRT_EXPERIMENTAL_TYPES)
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
-#ifndef RUNTIMECLASS_Windows_UI_Input_GamepadNavigationConfiguration_DEFINED
-#define RUNTIMECLASS_Windows_UI_Input_GamepadNavigationConfiguration_DEFINED
-extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_UI_Input_GamepadNavigationConfiguration[] = L"Windows.UI.Input.GamepadNavigationConfiguration";
+#ifndef RUNTIMECLASS_Windows_UI_Input_GamepadKeyRoutingConfiguration_DEFINED
+#define RUNTIMECLASS_Windows_UI_Input_GamepadKeyRoutingConfiguration_DEFINED
+extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_UI_Input_GamepadKeyRoutingConfiguration[] = L"Windows.UI.Input.GamepadKeyRoutingConfiguration";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
-#endif // defined(ENABLE_WINRT_EXPERIMENTAL_TYPES)
 
 /*
  *
@@ -18603,8 +18437,8 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 3.0
  *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.UI.Input.IRadialControllerConfigurationStatics2 interface starting with version 5.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.UI.Input.IRadialControllerConfigurationStatics interface starting with version 3.0 of the Windows.Foundation.UniversalApiContract API contract
+ *   Static Methods exist on the Windows.UI.Input.IRadialControllerConfigurationStatics2 interface starting with version 5.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class implements the following interfaces:
  *    Windows.UI.Input.IRadialControllerConfiguration ** Default Interface **
@@ -18666,8 +18500,8 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 3.0
  *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.UI.Input.IRadialControllerMenuItemStatics interface starting with version 3.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.UI.Input.IRadialControllerMenuItemStatics2 interface starting with version 4.0 of the Windows.Foundation.UniversalApiContract API contract
+ *   Static Methods exist on the Windows.UI.Input.IRadialControllerMenuItemStatics interface starting with version 3.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class implements the following interfaces:
  *    Windows.UI.Input.IRadialControllerMenuItem ** Default Interface **

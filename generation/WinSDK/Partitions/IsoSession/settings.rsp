@@ -1,0 +1,6 @@
+--traverse
+<IncludeRoot>/um/isosessioncore.h
+--namespace
+Windows.Win32.Security.Isolation
+--with-librarypath
+*=IsoSessionCore.dll

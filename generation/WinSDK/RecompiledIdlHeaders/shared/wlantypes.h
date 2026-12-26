@@ -61,6 +61,9 @@ typedef enum _DOT11_AUTH_ALGORITHM {
 #if (NTDDI_VERSION >= NTDDI_WIN10_FE)
     DOT11_AUTH_ALGO_WPA3_ENT            = 11,
 #endif
+#if (NTDDI_VERSION >= NTDDI_WIN10_GE)
+    DOT11_AUTH_ALGO_PQC_1X              = 12,
+#endif
     DOT11_AUTH_ALGO_IHV_START           = 0x80000000,
     DOT11_AUTH_ALGO_IHV_END             = 0xffffffff
 } DOT11_AUTH_ALGORITHM, * PDOT11_AUTH_ALGORITHM;
@@ -83,6 +86,10 @@ typedef enum _DOT11_AUTH_ALGORITHM {
 #if (NTDDI_VERSION >= NTDDI_WIN10_FE)
 #define DOT11_AUTH_ALGORITHM_WPA3_ENT           DOT11_AUTH_ALGO_WPA3_ENT
 #endif
+#if (NTDDI_VERSION >= NTDDI_WIN10_GE)
+#define DOT11_AUTH_ALGORITHM_PQC_1X             DOT11_AUTH_ALGO_PQC_1X
+#endif
+
 // Cipher algorithm Ids (for little endian platform)
 #ifdef __midl
 // use the 4-byte enum

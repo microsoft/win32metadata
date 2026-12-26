@@ -1648,6 +1648,7 @@ typedef struct _CRYPT_ALGORITHM_IDENTIFIER {
 #define szOID_RSA_data          "1.2.840.113549.1.7.1"
 #define szOID_RSA_signedData    "1.2.840.113549.1.7.2"
 #define szOID_RSA_envelopedData "1.2.840.113549.1.7.3"
+#define szOID_RSA_authEnvelopedData "1.2.840.113549.1.9.16.1.23"
 #define szOID_RSA_signEnvData   "1.2.840.113549.1.7.4"
 #define szOID_RSA_digestedData  "1.2.840.113549.1.7.5"
 #define szOID_RSA_hashedData    "1.2.840.113549.1.7.5"
@@ -1675,6 +1676,8 @@ typedef struct _CRYPT_ALGORITHM_IDENTIFIER {
 #define szOID_RSA_SMIMEalgESDH          "1.2.840.113549.1.9.16.3.5"
 #define szOID_RSA_SMIMEalgCMS3DESwrap   "1.2.840.113549.1.9.16.3.6"
 #define szOID_RSA_SMIMEalgCMSRC2wrap    "1.2.840.113549.1.9.16.3.7"
+
+#define szOID_RSA_HKDF_WITH_SHA256      "1.2.840.113549.1.9.16.3.28"
 
 #define szOID_RSA_MD2           "1.2.840.113549.2.2"
 #define szOID_RSA_MD4           "1.2.840.113549.2.4"
@@ -1791,6 +1794,16 @@ typedef struct _CRYPT_ALGORITHM_IDENTIFIER {
 #define szOID_NIST_AES128_WRAP       "2.16.840.1.101.3.4.1.5"
 #define szOID_NIST_AES192_WRAP       "2.16.840.1.101.3.4.1.25"
 #define szOID_NIST_AES256_WRAP       "2.16.840.1.101.3.4.1.45"
+
+// NIST AES CCM Algorithms
+#define szOID_NIST_AES128_CCM        "2.16.840.1.101.3.4.1.7"
+#define szOID_NIST_AES192_CCM        "2.16.840.1.101.3.4.1.27"
+#define szOID_NIST_AES256_CCM        "2.16.840.1.101.3.4.1.47"
+
+// NIST AES GCM Algorithms
+#define szOID_NIST_AES128_GCM        "2.16.840.1.101.3.4.1.6"
+#define szOID_NIST_AES192_GCM        "2.16.840.1.101.3.4.1.67"
+#define szOID_NIST_AES256_GCM        "2.16.840.1.101.3.4.1.46"
 
 
 //      x9-63-scheme OBJECT IDENTIFIER ::= { iso(1)
@@ -1941,6 +1954,19 @@ typedef struct _CRYPT_ALGORITHM_IDENTIFIER {
 #define szOID_NIST_hash_slh_dsa_shake_192f_with_shake256    "2.16.840.1.101.3.4.3.44"
 #define szOID_NIST_hash_slh_dsa_shake_256s_with_shake256    "2.16.840.1.101.3.4.3.45"
 #define szOID_NIST_hash_slh_dsa_shake_256f_with_shake256    "2.16.840.1.101.3.4.3.46"
+
+// Composite ML-DSA Algorithms
+//  iso(1) org(3) dod(6) internet(1) security(5) mechanisms(5) pkix(7) alg(6)
+#define szOID_MLDSA44_ECDSA_P256_SHA256     "1.3.6.1.5.5.7.6.40"
+#define szOID_MLDSA65_ECDSA_P256_SHA512     "1.3.6.1.5.5.7.6.45"
+#define szOID_MLDSA65_ECDSA_P384_SHA512     "1.3.6.1.5.5.7.6.46"
+#define szOID_MLDSA87_ECDSA_P384_SHA512     "1.3.6.1.5.5.7.6.49"
+
+// Composite ML-KEM Algorithms
+//  iso(1) org(3) dod(6) internet(1) security(5) mechanisms(5) pkix(7) alg(6)
+#define szOID_MLKEM768_X25519_SHA3_256      "1.3.6.1.5.5.7.6.58"
+#define szOID_MLKEM768_ECDH_P256_SHA3_256   "1.3.6.1.5.5.7.6.59"
+#define szOID_MLKEM1024_ECDH_P384_SHA3_256  "1.3.6.1.5.5.7.6.63"
 
 typedef struct _CRYPT_OBJID_TABLE {
     DWORD   dwAlgId;
@@ -6314,6 +6340,22 @@ CryptEnumOIDFunction(
 #define CRYPT32_MLDSA_87_ALGORITHM CRYPT_OID_INFO_MAKE_PARAMETER_SET_ALGORITHM( \
     BCRYPT_MLDSA_ALGORITHM, BCRYPT_MLDSA_PARAMETER_SET_87)
 
+// L"Composite-ML-DSA:44-ECDSA-P256-SHA256"
+#define CRYPT32_COMPOSITE_MLDSA_44_ECDSA_P256_SHA256_ALGORITHM CRYPT_OID_INFO_MAKE_PARAMETER_SET_ALGORITHM( \
+    BCRYPT_COMPOSITE_MLDSA_ALGORITHM, BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_44_ECDSA_P256_SHA256)
+
+// L"Composite-ML-DSA:65-ECDSA-P256-SHA512"
+#define CRYPT32_COMPOSITE_MLDSA_65_ECDSA_P256_SHA512_ALGORITHM CRYPT_OID_INFO_MAKE_PARAMETER_SET_ALGORITHM( \
+    BCRYPT_COMPOSITE_MLDSA_ALGORITHM, BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_65_ECDSA_P256_SHA512)
+
+// L"Composite-ML-DSA:65-ECDSA-P384-SHA512"
+#define CRYPT32_COMPOSITE_MLDSA_65_ECDSA_P384_SHA512_ALGORITHM CRYPT_OID_INFO_MAKE_PARAMETER_SET_ALGORITHM( \
+    BCRYPT_COMPOSITE_MLDSA_ALGORITHM, BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_65_ECDSA_P384_SHA512)
+
+// L"Composite-ML-DSA:87-ECDSA-P384-SHA512"
+#define CRYPT32_COMPOSITE_MLDSA_87_ECDSA_P384_SHA512_ALGORITHM CRYPT_OID_INFO_MAKE_PARAMETER_SET_ALGORITHM( \
+    BCRYPT_COMPOSITE_MLDSA_ALGORITHM, BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_87_ECDSA_P384_SHA512)
+
 // L"ML-KEM:512"
 #define CRYPT32_MLKEM_512_ALGORITHM CRYPT_OID_INFO_MAKE_PARAMETER_SET_ALGORITHM( \
     BCRYPT_MLKEM_ALGORITHM, BCRYPT_MLKEM_PARAMETER_SET_512)
@@ -6323,6 +6365,16 @@ CryptEnumOIDFunction(
 // L"ML-KEM:1024"
 #define CRYPT32_MLKEM_1024_ALGORITHM CRYPT_OID_INFO_MAKE_PARAMETER_SET_ALGORITHM( \
     BCRYPT_MLKEM_ALGORITHM, BCRYPT_MLKEM_PARAMETER_SET_1024)
+
+// L"Composite-ML-KEM:768-P256"
+#define CRYPT32_COMPOSITE_MLKEM_768_P256_ALGORITHM CRYPT_OID_INFO_MAKE_PARAMETER_SET_ALGORITHM( \
+    BCRYPT_COMPOSITE_MLKEM_ALGORITHM, BCRYPT_COMPOSITE_MLKEM_PARAMETER_SET_768_P256)
+// L"Composite-ML-KEM:768-X25519"
+#define CRYPT32_COMPOSITE_MLKEM_768_X25519_ALGORITHM CRYPT_OID_INFO_MAKE_PARAMETER_SET_ALGORITHM( \
+    BCRYPT_COMPOSITE_MLKEM_ALGORITHM, BCRYPT_COMPOSITE_MLKEM_PARAMETER_SET_768_X25519)
+// L"Composite-ML-KEM:1024-P384"
+#define CRYPT32_COMPOSITE_MLKEM_1024_P384_ALGORITHM CRYPT_OID_INFO_MAKE_PARAMETER_SET_ALGORITHM( \
+    BCRYPT_COMPOSITE_MLKEM_ALGORITHM, BCRYPT_COMPOSITE_MLKEM_PARAMETER_SET_1024_P384)
 
 // There will be one BCrypt SLHDSA parameter set and one Crypt32
 // SLHDSA algorithm applicable to both the "Pure" and "PreHash"
@@ -6443,6 +6495,16 @@ typedef const CRYPT_OID_INFO CCRYPT_OID_INFO, *PCCRYPT_OID_INFO;
 // CRYPT_ENCRYPT_ALG_OID_GROUP_ID has the following optional ExtraInfo
 // for AES algorithms:
 //  DWORD[0] - dwBitLength
+//  DWORD[1] - dwAesType
+
+#define CRYPT_OID_AES_EXTRA_INFO_BIT_LENGTH_INDEX             0
+#define CRYPT_OID_AES_EXTRA_INFO_TYPE_INDEX                   1
+#define CRYPT_OID_AES_EXTRA_INFO_MAX_LENGTH                   2
+
+#define CRYPT_OID_AES_EXTRA_INFO_CBC_TYPE                     1
+#define CRYPT_OID_AES_EXTRA_INFO_CCM_TYPE                     2
+#define CRYPT_OID_AES_EXTRA_INFO_GCM_TYPE                     3 
+#define CRYPT_OID_AES_EXTRA_INFO_WRAP_TYPE                    4
 
 // CRYPT_PUBKEY_ALG_OID_GROUP_ID has the following optional ExtraInfo:
 //  DWORD[0] - Flags. CRYPT_OID_INHIBIT_SIGNATURE_FORMAT_FLAG can be set to
@@ -6488,6 +6550,9 @@ typedef const CRYPT_OID_INFO CCRYPT_OID_INFO, *PCCRYPT_OID_INFO;
 // For "PreHash" a single hash algorithm per PQ parameter set
 #define CRYPT_OID_PUBKEY_PURE_ONLY_FLAG                 0x08000000
 #define CRYPT_OID_PUBKEY_PREHASH_ONLY_FLAG              0x04000000
+
+// When set, the Signature Byte Length is the Max Length. The MinLength = MaxLength -2
+#define CRYPT_OID_COMPOSITE_ECDSA_FLAG                  0x02000000
 
 // CRYPT_SIGN_ALG_OID_GROUP_ID has the following optional ExtraInfo:
 //  DWORD[0] - Public Key Algid.
@@ -6814,6 +6879,7 @@ typedef const CERT_STRONG_SIGN_PARA *PCCERT_STRONG_SIGN_PARA;
 }
 
 #define szOID_NO_HASH                   "1.3.6.1.4.1.311.73.1"
+#define szOID_PREHASH                   "1.3.6.1.4.1.311.73.2"
 
 
 //+=========================================================================
@@ -6841,6 +6907,7 @@ typedef void *HCRYPTMSG;
 #define CMSG_SIGNED_AND_ENVELOPED    4
 #define CMSG_HASHED                  5
 #define CMSG_ENCRYPTED               6
+#define CMSG_AUTH_ENVELOPED          7
 
 //+-------------------------------------------------------------------------
 //  Message Type Bit Flags
@@ -6852,6 +6919,7 @@ typedef void *HCRYPTMSG;
 #define CMSG_SIGNED_AND_ENVELOPED_FLAG   (1 << CMSG_SIGNED_AND_ENVELOPED)
 #define CMSG_HASHED_FLAG                 (1 << CMSG_HASHED)
 #define CMSG_ENCRYPTED_FLAG              (1 << CMSG_ENCRYPTED)
+#define CMSG_AUTH_ENVELOPED_FLAG         (1 << CMSG_AUTH_ENVELOPED)
 
 
 //+-------------------------------------------------------------------------
@@ -7050,6 +7118,42 @@ typedef struct _CMSG_ENVELOPED_ENCODE_INFO {
 } CMSG_ENVELOPED_ENCODE_INFO, *PCMSG_ENVELOPED_ENCODE_INFO;
 
 //+-------------------------------------------------------------------------
+//  CMSG_AUTH_ENVELOPED
+//
+//  AuthAttr and UnAuthAttr aren't supported.
+//
+//  CertEncoded and CrlEncoded aren't supported.
+//
+//  Streaming isn't support. CryptMsgUpdate can only be called once with
+//  fFinal set to TRUE.
+//
+//  Only the following ContentEncryptionAlgorithm's are supported:
+//    NIST AES CCM Algorithms
+//      szOID_NIST_AES128_CCM        "2.16.840.1.101.3.4.1.7"
+//      szOID_NIST_AES192_CCM        "2.16.840.1.101.3.4.1.27"
+//      szOID_NIST_AES256_CCM        "2.16.840.1.101.3.4.1.47"
+//    NIST AES GCM Algorithms
+//      szOID_NIST_AES128_GCM        "2.16.840.1.101.3.4.1.6"
+//      szOID_NIST_AES192_GCM        "2.16.840.1.101.3.4.1.67"
+//      szOID_NIST_AES256_GCM        "2.16.840.1.101.3.4.1.46"
+//
+//--------------------------------------------------------------------------
+typedef struct _CMSG_AUTH_ENVELOPED_ENCODE_INFO {
+    DWORD                       cbSize;
+    CRYPT_ALGORITHM_IDENTIFIER  ContentEncryptionAlgorithm;
+    DWORD                       cRecipients;
+    PCMSG_RECIPIENT_ENCODE_INFO rgCmsRecipients;
+    DWORD                       cCertEncoded;
+    PCERT_BLOB                  rgCertEncoded;
+    DWORD                       cCrlEncoded;
+    PCRL_BLOB                   rgCrlEncoded;
+    DWORD                       cAuthAttr;
+    PCRYPT_ATTRIBUTE            rgAuthAttr;
+    DWORD                       cUnauthAttr;
+    PCRYPT_ATTRIBUTE            rgUnauthAttr;
+} CMSG_AUTH_ENVELOPED_ENCODE_INFO, *PCMSG_AUTH_ENVELOPED_ENCODE_INFO;
+
+//+-------------------------------------------------------------------------
 //  Key Transport Recipient Encode Info
 //
 //  hCryptProv is used to do the recipient key encryption
@@ -7209,6 +7313,55 @@ typedef struct _CMSG_MAIL_LIST_RECIPIENT_ENCODE_INFO {
 #define CMSG_MAIL_LIST_HANDLE_KEY_CHOICE    1
 
 //+-------------------------------------------------------------------------
+//  Key Encapsulation Mechanism (KEM) Recipient Encode Info
+//
+//  CMS supports the KEY_IDENTIFIER and ISSUER_SERIAL_NUMBER CERT_IDs.
+//
+//  The following ML-KEM key algorithms can be used for the KemAlgorithm.
+//  Must match the recipient's public key algorithm.
+//    NIST ML-KEM Algorithms
+//      szOID_NIST_ml_kem_512           "2.16.840.1.101.3.4.4.1"
+//      szOID_NIST_ml_kem_768           "2.16.840.1.101.3.4.4.2"
+//      szOID_NIST_ml_kem_1024          "2.16.840.1.101.3.4.4.3"
+//
+//      szOID_MLKEM768_X25519_SHA3_256      "1.3.6.1.5.5.7.6.58"
+//      szOID_MLKEM768_ECDH_P256_SHA3_256   "1.3.6.1.5.5.7.6.59"
+//      szOID_MLKEM1024_ECDH_P384_SHA3_256  "1.3.6.1.5.5.7.6.63"
+//
+//  Only the following KDF Algorithm can be used for KdfAlgorithm
+//    HMAC KDF
+//      szOID_RSA_HKDF_WITH_SHA256      "1.2.840.113549.1.9.16.3.28"
+//
+//  Only the following AES WRAP algorithms can be used for WrapAlgorithm
+//    NIST AES Wrap Algorithms
+//      szOID_NIST_AES128_WRAP       "2.16.840.1.101.3.4.1.5"
+//          Use for szOID_NIST_ml_kem_512
+//      szOID_NIST_AES256_WRAP       "2.16.840.1.101.3.4.1.45"
+//          Use for szOID_NIST_ml_kem_768 and
+//          szOID_NIST_ml_kem_1024
+//
+//  The length of the AES Algorithm used for the Content Encryption
+//  must match the length of the above wrap algorithm
+//  
+//  UserKeyingMaterial isn't supported for the above HMAC KDF
+//
+//--------------------------------------------------------------------------
+typedef struct _CMSG_KEM_RECIPIENT_ENCODE_INFO {
+    DWORD                       cbSize;
+    CERT_ID                     RecipientId;
+    CRYPT_BIT_BLOB              RecipientPublicKey;
+
+    CRYPT_ALGORITHM_IDENTIFIER  KemAlgorithm;
+    CRYPT_ALGORITHM_IDENTIFIER  KdfAlgorithm;
+    CRYPT_ALGORITHM_IDENTIFIER  WrapAlgorithm;
+    CRYPT_DATA_BLOB             UserKeyingMaterial;     // OPTIONAL
+} CMSG_KEM_RECIPIENT_ENCODE_INFO, *PCMSG_KEM_RECIPIENT_ENCODE_INFO;
+
+
+// The OtherRecipientInfo OID for the KEM Recipient
+#define szOID_ORI_KEM   "1.2.840.113549.1.9.16.13.3"
+
+//+-------------------------------------------------------------------------
 //  Recipient Encode Info
 //
 //  Note, only key transport recipients are supported in PKCS #7 version 1.5.
@@ -7222,6 +7375,8 @@ struct _CMSG_RECIPIENT_ENCODE_INFO {
         PCMSG_KEY_AGREE_RECIPIENT_ENCODE_INFO   pKeyAgree;
         // CMSG_MAIL_LIST_RECIPIENT
         PCMSG_MAIL_LIST_RECIPIENT_ENCODE_INFO   pMailList;
+        // CMSG_KEM_RECIPIENT
+        PCMSG_KEM_RECIPIENT_ENCODE_INFO         pKem;
     } DUMMYUNIONNAME;
 };
 
@@ -7229,6 +7384,7 @@ struct _CMSG_RECIPIENT_ENCODE_INFO {
 #define CMSG_KEY_TRANS_RECIPIENT         1
 #define CMSG_KEY_AGREE_RECIPIENT         2
 #define CMSG_MAIL_LIST_RECIPIENT         3
+#define CMSG_KEM_RECIPIENT               4
 
 
 //+-------------------------------------------------------------------------
@@ -7923,8 +8079,12 @@ typedef CRYPT_ATTRIBUTES *PCMSG_ATTR;
 
 #define CMSG_ENVELOPED_DATA_V0                  0
 #define CMSG_ENVELOPED_DATA_V2                  2
+#define CMSG_ENVELOPED_DATA_V3                  3
 #define CMSG_ENVELOPED_DATA_PKCS_1_5_VERSION    CMSG_ENVELOPED_DATA_V0
 #define CMSG_ENVELOPED_DATA_CMS_VERSION         CMSG_ENVELOPED_DATA_V2
+#define CMSG_ENVELOPED_DATA_ORI_VERSION         CMSG_ENVELOPED_DATA_V3
+
+#define CMSG_AUTH_ENVELOPED_DATA_V0             0
 
 //+-------------------------------------------------------------------------
 //  CMSG_ATTR_CERT_COUNT_PARAM
@@ -8029,6 +8189,22 @@ typedef struct _CMSG_MAIL_LIST_RECIPIENT_INFO {
     PCRYPT_ATTRIBUTE_TYPE_VALUE pOtherAttr;
 } CMSG_MAIL_LIST_RECIPIENT_INFO, *PCMSG_MAIL_LIST_RECIPIENT_INFO;
 
+typedef struct _CMSG_KEM_RECIPIENT_INFO {
+    DWORD                       dwVersion;
+
+    // Currently, only ISSUER_SERIAL_NUMBER or KEYID choices
+    CERT_ID                     RecipientId;
+
+    CRYPT_ALGORITHM_IDENTIFIER  KemAlgorithm;
+    CRYPT_ALGORITHM_IDENTIFIER  KdfAlgorithm;
+    CRYPT_ALGORITHM_IDENTIFIER  WrapAlgorithm;
+    CRYPT_DATA_BLOB             EncryptedKey;
+    CRYPT_DATA_BLOB             KemCt;
+    CRYPT_DATA_BLOB             UserKeyingMaterial;     // OPTIONAL
+    DWORD                       dwKekLength;
+} CMSG_KEM_RECIPIENT_INFO, *PCMSG_KEM_RECIPIENT_INFO;
+
+
 typedef struct _CMSG_CMS_RECIPIENT_INFO {
     DWORD   dwRecipientChoice;
     union {
@@ -8038,11 +8214,13 @@ typedef struct _CMSG_CMS_RECIPIENT_INFO {
         PCMSG_KEY_AGREE_RECIPIENT_INFO   pKeyAgree;
         // CMSG_MAIL_LIST_RECIPIENT
         PCMSG_MAIL_LIST_RECIPIENT_INFO   pMailList;
+        // CMSG_KEM_RECIPIENT
+        PCMSG_KEM_RECIPIENT_INFO         pKem;
     } DUMMYUNIONNAME;
 } CMSG_CMS_RECIPIENT_INFO, *PCMSG_CMS_RECIPIENT_INFO;
 
 
-// dwVersion numbers for the KeyTrans, KeyAgree and MailList recipients
+// dwVersion numbers for the KeyTrans, KeyAgree, MailList and KEM recipients
 #define CMSG_ENVELOPED_RECIPIENT_V0             0
 #define CMSG_ENVELOPED_RECIPIENT_V2             2
 #define CMSG_ENVELOPED_RECIPIENT_V3             3
@@ -8051,6 +8229,7 @@ typedef struct _CMSG_CMS_RECIPIENT_INFO {
 #define CMSG_KEY_TRANS_CMS_VERSION              CMSG_ENVELOPED_RECIPIENT_V2
 #define CMSG_KEY_AGREE_VERSION                  CMSG_ENVELOPED_RECIPIENT_V3
 #define CMSG_MAIL_LIST_VERSION                  CMSG_ENVELOPED_RECIPIENT_V4
+#define CMSG_KEM_VERSION                        CMSG_ENVELOPED_RECIPIENT_V0
 
 //+-------------------------------------------------------------------------
 //  CMSG_UNPROTECTED_ATTR_PARAM
@@ -8103,6 +8282,7 @@ CryptMsgControl(
 #define CMSG_CTRL_VERIFY_SIGNATURE_EX    19
 #define CMSG_CTRL_ADD_CMS_SIGNER_INFO    20
 #define CMSG_CTRL_ENABLE_STRONG_SIGNATURE 21
+#define CMSG_CTRL_KEM_DECRYPT            22
 
 //+-------------------------------------------------------------------------
 //  CMSG_CTRL_VERIFY_SIGNATURE
@@ -8346,6 +8526,27 @@ typedef struct _CMSG_CTRL_MAIL_LIST_DECRYPT_PARA {
 } CMSG_CTRL_MAIL_LIST_DECRYPT_PARA, *PCMSG_CTRL_MAIL_LIST_DECRYPT_PARA;
 
 
+//+-------------------------------------------------------------------------
+//  CMSG_CTRL_KEM_DECRYPT
+//
+//  Decrypt an ENVELOPED message after it has been decoded for a KEM
+//  recipient.
+//
+//  pKem points to the CMSG_KEM_RECIPIENT_INFO obtained via
+//  CryptMsgGetParam(CMSG_CMS_RECIPIENT_INFO_PARAM)
+//
+//  dwRecipientIndex is the index of the recipient in the message associated
+//  with the hNCryptKey's private key.
+//
+//  Note, the message can only be decrypted once.
+//--------------------------------------------------------------------------
+typedef struct _CMSG_CTRL_KEM_DECRYPT_PARA {
+    DWORD                           cbSize;
+    NCRYPT_KEY_HANDLE               hNCryptKey;
+
+    PCMSG_KEM_RECIPIENT_INFO        pKem;
+    DWORD                           dwRecipientIndex;
+} CMSG_CTRL_KEM_DECRYPT_PARA, *PCMSG_CTRL_KEM_DECRYPT_PARA;
 
 //+-------------------------------------------------------------------------
 //  CMSG_CTRL_VERIFY_HASH
@@ -8659,11 +8860,12 @@ typedef struct _CMSG_CONTENT_ENCRYPT_INFO {
     DWORD                       cbContentEncryptKey;
 } CMSG_CONTENT_ENCRYPT_INFO, *PCMSG_CONTENT_ENCRYPT_INFO;
 
-#define CMSG_CONTENT_ENCRYPT_PAD_ENCODED_LEN_FLAG   0x00000001
+#define CMSG_CONTENT_ENCRYPT_PAD_ENCODED_LEN_FLAG       0x00000001
 
-#define CMSG_CONTENT_ENCRYPT_FREE_PARA_FLAG         0x00000001
-#define CMSG_CONTENT_ENCRYPT_FREE_OBJID_FLAG        0x00000002
-#define CMSG_CONTENT_ENCRYPT_RELEASE_CONTEXT_FLAG   0x00008000
+#define CMSG_CONTENT_ENCRYPT_FREE_PARA_FLAG             0x00000001
+#define CMSG_CONTENT_ENCRYPT_FREE_OBJID_FLAG            0x00000002
+#define CMSG_CONTENT_ENCRYPT_FREE_ASN1_ENCODE_PARA_FLAG 0x00000004
+#define CMSG_CONTENT_ENCRYPT_RELEASE_CONTEXT_FLAG       0x00008000
 
 //+-------------------------------------------------------------------------
 // Upon input, ContentEncryptInfo has been initialized from the
@@ -16301,6 +16503,18 @@ typedef struct _CRYPT_VERIFY_MESSAGE_PARA {
 //
 //  For CMS messages, CRYPT_MESSAGE_KEYID_RECIPIENT_FLAG may be set to identify
 //  recipients by their Key Identifier and not their Issuer and Serial Number.
+//
+//  To select an AUTH_ENVELOPED message, the ContentEncryptionAlgorithm should
+//  be set to one of the following CCM or GCM algorithms:
+//      NIST AES CCM Algorithms
+//          szOID_NIST_AES128_CCM        "2.16.840.1.101.3.4.1.7"
+//          szOID_NIST_AES192_CCM        "2.16.840.1.101.3.4.1.27"
+//          szOID_NIST_AES256_CCM        "2.16.840.1.101.3.4.1.47"
+//      NIST AES GCM Algorithms
+//          szOID_NIST_AES128_GCM        "2.16.840.1.101.3.4.1.6"
+//          szOID_NIST_AES192_GCM        "2.16.840.1.101.3.4.1.67"
+//          szOID_NIST_AES256_GCM        "2.16.840.1.101.3.4.1.46"
+//
 //--------------------------------------------------------------------------
 typedef struct _CRYPT_ENCRYPT_MESSAGE_PARA {
     DWORD                       cbSize;
@@ -16351,6 +16565,10 @@ typedef struct _CRYPT_DECRYPT_MESSAGE_PARA {
 #endif
 
 } CRYPT_DECRYPT_MESSAGE_PARA, *PCRYPT_DECRYPT_MESSAGE_PARA;
+
+#define CRYPT_MESSAGE_REQUIRE_OAEP_FLAG            0x00000100
+#define CRYPT_MESSAGE_REQUIRE_AUTH_FLAG            0x00000200
+
 
 //+-------------------------------------------------------------------------
 //  The CRYPT_HASH_MESSAGE_PARA are used for hashing or unhashing
@@ -16542,6 +16760,19 @@ CryptVerifyDetachedMessageSignature(
 
 //+-------------------------------------------------------------------------
 //  Encrypts the message for the recipient(s).
+//
+//  If the pRecipientCert has a ML-KEM public key then, a KEM recipient is
+//  used with the following settings:
+//
+//  KemAlgorithm = public key algorithm
+//  KdfAlgorithm = szOID_RSA_HKDF_WITH_SHA256
+//  WrapAlgorith will be one of the following:
+//    NIST AES Wrap Algorithms
+//      szOID_NIST_AES128_WRAP       "2.16.840.1.101.3.4.1.5"
+//      szOID_NIST_AES256_WRAP       "2.16.840.1.101.3.4.1.45"
+//  Where the AES WRAP length matches the AES ContentEncryptionAlgorithm
+//  length.
+//
 //--------------------------------------------------------------------------
 WINCRYPT32API
 BOOL

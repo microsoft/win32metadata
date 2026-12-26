@@ -986,8 +986,9 @@ typedef union WHV_X64_PENDING_INTERRUPTION_REGISTER
         UINT32 InterruptionType:3;  // WHV_X64_PENDING_INTERRUPTION_TYPE
         UINT32 DeliverErrorCode:1;
         UINT32 InstructionLength:4;
-        UINT32 NestedEvent:1;
-        UINT32 Reserved:6;
+        UINT32 NestedGuestEvent:1;
+        UINT32 NestedException:1;
+        UINT32 Reserved:5;
         UINT32 InterruptionVector:16;
         UINT32 ErrorCode;
     };

@@ -195,6 +195,8 @@ namespace Windows
 
         typedef enum UserAgeConsentResult UserAgeConsentResult;
 
+        typedef enum UserAgeVerificationStatus UserAgeVerificationStatus;
+
         typedef enum UserAuthenticationStatus UserAuthenticationStatus;
 
         typedef enum UserPictureSize UserPictureSize;
@@ -349,6 +351,10 @@ namespace Windows
 
         interface IUser2;
 
+        interface IUser3;
+
+        interface IUserAgeRange;
+
         interface IUserAuthenticationStatusChangeDeferral;
 
         interface IUserAuthenticationStatusChangingEventArgs;
@@ -449,6 +455,8 @@ namespace Windows
 
         runtimeclass User;
 
+        runtimeclass UserAgeRange;
+
         runtimeclass UserAuthenticationStatusChangeDeferral;
 
         runtimeclass UserAuthenticationStatusChangingEventArgs;
@@ -547,6 +555,10 @@ namespace Windows
             interface Windows.Foundation.IAsyncOperation<Windows.System.User*>;
 
             interface Windows.Foundation.IAsyncOperation<Windows.System.UserAgeConsentResult>;
+
+            interface Windows.Foundation.IAsyncOperation<Windows.System.UserAgeRange*>;
+
+            interface Windows.Foundation.IAsyncOperation<Windows.System.UserAgeVerificationStatus>;
 
             interface Windows.Foundation.TypedEventHandler<Windows.Gaming.Input.IGameController*, Windows.System.UserChangedEventArgs*>;
 
@@ -753,6 +765,16 @@ namespace Windows
             NotIncluded = 2,
             Unknown     = 3,
             Ambiguous   = 4
+        };
+
+        [contract(Windows.Foundation.UniversalApiContract, 19.0)]
+        enum UserAgeVerificationStatus
+        {
+            NotApplicable          = 0,
+            TemporarilyUnavailable = 1,
+            Unverified             = 2,
+            OptedOut               = 3,
+            Verified               = 4
         };
 
         [contract(Windows.Foundation.UniversalApiContract, 1.0)]
@@ -1749,6 +1771,24 @@ namespace Windows
             HRESULT CheckUserAgeConsentGroupAsync([in] Windows.System.UserAgeConsentGroup consentGroup, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.System.UserAgeConsentResult>** operation);
         }
 
+        [contract(Windows.Foundation.UniversalApiContract, 19.0)]
+        [exclusiveto(Windows.System.User)]
+        [uuid(520E18E2-F00D-53D1-A9F6-88C697561DC0)]
+        interface IUser3 : IInspectable
+        {
+            HRESULT GetUserAgeRangeAsync([out] [retval] Windows.Foundation.IAsyncOperation<Windows.System.UserAgeRange*>** operation);
+            HRESULT GetAgeVerificationStatusAsync([out] [retval] Windows.Foundation.IAsyncOperation<Windows.System.UserAgeVerificationStatus>** operation);
+        }
+
+        [contract(Windows.Foundation.UniversalApiContract, 19.0)]
+        [exclusiveto(Windows.System.UserAgeRange)]
+        [uuid(D002FFCA-8130-5F64-BE0F-E66ADB64DD12)]
+        interface IUserAgeRange : IInspectable
+        {
+            [propget] HRESULT Lower([out] [retval] INT32* value);
+            [propget] HRESULT Upper([out] [retval] INT32* value);
+        }
+
         [contract(Windows.Foundation.UniversalApiContract, 1.0)]
         [exclusiveto(Windows.System.UserAuthenticationStatusChangeDeferral)]
         [uuid(88B59568-BB30-42FB-A270-E9902E40EFA7)]
@@ -2203,6 +2243,14 @@ namespace Windows
         {
             [default] interface Windows.System.IUser;
             [contract(Windows.Foundation.UniversalApiContract, 14.0)] interface Windows.System.IUser2;
+            [contract(Windows.Foundation.UniversalApiContract, 19.0)] interface Windows.System.IUser3;
+        }
+
+        [contract(Windows.Foundation.UniversalApiContract, 19.0)]
+        [marshaling_behavior(agile)]
+        runtimeclass UserAgeRange
+        {
+            [default] interface Windows.System.IUserAgeRange;
         }
 
         [contract(Windows.Foundation.UniversalApiContract, 1.0)]

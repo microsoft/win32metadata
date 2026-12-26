@@ -2292,6 +2292,203 @@ WinHttpProtocolReceive
 );
 
 
+#if !defined(_WINHTTPCONNPROXY_)
+
+//
+// WinHttp Connection Proxy APIs.
+//
+
+#define WINHTTP_CONNECTION_NAME_MAX_LENGTH                      64
+#define WINHTTP_CONNECTION_PROXY_INFO_CURRENT_VERSION           1
+#define WINHTTP_CONNECTION_PROXY_INFO_SERVER_MAX_LENGTH         256
+#define WINHTTP_CONNECTION_PROXY_INFO_FRIENDLY_NAME_MAX_LENGTH  64
+#define WINHTTP_CONNECTION_PROXY_INFO_USERNAME_MAX_LENGTH       128
+#define WINHTTP_CONNECTION_PROXY_INFO_PASSWORD_MAX_LENGTH       128
+#define WINHTTP_CONNECTION_PROXY_INFO_EXCEPTION_MAX_LENGTH      1024
+#define WINHTTP_CONNECTION_PROXY_INFO_EXTRA_INFO_MAX_LENGTH     1024
+
+//
+// Proxy type definition.
+//
+
+typedef enum _WINHTTP_CONNECTION_PROXY_TYPE
+{
+    WINHTTP_CONNECTION_PROXY_TYPE_NULL      = 0,
+    WINHTTP_CONNECTION_PROXY_TYPE_HTTP      = 1,
+    WINHTTP_CONNECTION_PROXY_TYPE_SOCKS     = 2,
+} WINHTTP_CONNECTION_PROXY_TYPE;
+
+//
+// This enum indicate whether the WINHTTP_CONNECTION_PROXY_INFO data structure
+// contains the 'CONFIG' information or the 'SCRIPT' information.
+//
+
+typedef enum _WINHTTP_CONNECTION_PROXY_INFO_SWITCH
+{
+    WINHTTP_CONNECTION_PROXY_INFO_SWITCH_CONFIG = 0,
+    WINHTTP_CONNECTION_PROXY_INFO_SWITCH_SCRIPT,
+    WINHTTP_CONNECTION_PROXY_INFO_SWITCH_WPAD
+} WINHTTP_CONNECTION_PROXY_INFO_SWITCH;
+
+//
+// These flags can be OR-ed to form the 'Flags' field of WINHTTP_CONNECTION_PROXY_INFO.
+//
+
+#define WINHTTP_CONNECTION_PROXY_INFO_FLAG_DISABLED     0x1
+#define WINHTTP_CONNECTION_PROXY_INFO_FLAG_BYPASSLOCAL  0x2
+
+#pragma warning(push)
+#pragma warning(disable:4201) //nameless unions
+
+typedef struct _WINHTTP_CONNECTION_PROXY_INFO
+{
+    DWORD Version;
+    WCHAR *pwszFriendlyName;
+    DWORD Flags;
+    WINHTTP_CONNECTION_PROXY_INFO_SWITCH Switch;
+
+    union
+    {
+        struct _WINHTTP_CONNECTION_PROXY_INFO_CONFIG
+        {
+            WCHAR *pwszServer;
+            WCHAR *pwszUsername;
+            WCHAR *pwszPassword;
+            WCHAR *pwszException;
+            WCHAR *pwszExtraInfo;
+            WORD Port;
+        } Config;
+
+        struct _WINHTTP_CONNECTION_PROXY_INFO_SCRIPT
+        {
+            WCHAR *pwszScript;
+            WCHAR *pwszUsername;
+            WCHAR *pwszPassword;
+        } Script;
+    };
+} WINHTTP_CONNECTION_PROXY_INFO;
+
+#pragma warning(pop) // warning(disable:4201) - nameless unions
+
+#endif //!defined(_WINHTTPCONNPROXY_)
+
+//
+// Set the proxy information for a type in a connection.
+// If there is no proxy for the specified type in the
+// connection before, this will add the proxy; otherwise,
+// this will replace the old proxy.
+//
+// The 'pwszFriendlyName' field of WINHTTP_CONNECTION_PROXY_INFO struct needs
+// to be unique, or you can make it NULL or empty string.
+// If no pwszFriendlyName is specified (NULL or empty string),
+// a unique name will be automatically generated.
+//
+
+WINHTTPAPI
+DWORD
+WINAPI
+WinHttpConnectionSetProxyInfo(
+    _In_z_ PCWSTR pwszConnectionName,
+    _In_ WINHTTP_CONNECTION_PROXY_TYPE Type,
+    _In_ const WINHTTP_CONNECTION_PROXY_INFO *pProxyInfo
+);
+
+//
+// Delete the proxy for a specific type in a connection.
+// When a connection is deleted, all the proxies associated with the connection
+// will also be deleted by the Proxy Service. If the user then
+// attempts to delete a proxy associated with this (newly deleted)
+// connection, this API could return 'ERROR_FILE_NOT_FOUND'.
+// The error code can be ignored in this scenario.
+//
+
+WINHTTPAPI
+DWORD
+WINAPI
+WinHttpConnectionDeleteProxyInfo(
+    _In_z_ PCWSTR pwszConnectionName,
+    _In_ WINHTTP_CONNECTION_PROXY_TYPE Type
+);
+
+
+//
+// Connection <-> Active Interface Index mapping APIs
+//
+
+typedef struct _WINHTTP_CONNECTION_IFINDEX_ENTRY
+{
+    PCWSTR pwszConnectionName;
+    DWORD dwIfIndex;
+} WINHTTP_CONNECTION_IFINDEX_ENTRY;
+
+typedef struct _WINHTTP_CONNECTION_IFINDEX_LIST
+{
+    WINHTTP_CONNECTION_IFINDEX_ENTRY *pConnectionIfIndexEntries;
+    DWORD nEntries;
+} WINHTTP_CONNECTION_IFINDEX_LIST;
+
+WINHTTPAPI
+DWORD
+WINAPI
+WinHttpConnectionUpdateIfIndexTable(
+    _In_ HINTERNET hSession,
+    _In_ WINHTTP_CONNECTION_IFINDEX_LIST *pConnectionIfIndexEntries
+);
+
+
+#define WINHTTP_CONNECTION_POLICY_ALLOW_DEFAULT_INTERFACE_SELECTION 0x00000002
+
+typedef struct _WINHTTP_CONNECTION_POLICY_ENTRY
+{
+    PCWSTR pwszHost;
+    PCWSTR pwszAppId;
+    DWORD cbAppSid;
+    PBYTE pbAppSid;
+    DWORD nConnections;
+    PCWSTR *ppwszConnections;
+    DWORD dwPolicyEntryFlags;
+} WINHTTP_CONNECTION_POLICY_ENTRY, *PWINHTTP_CONNECTION_POLICY_ENTRY;
+
+typedef struct _WINHTTP_CONNECTION_POLICY_ENTRY_LIST
+{
+    WINHTTP_CONNECTION_POLICY_ENTRY *pPolicyEntries;
+    DWORD nEntries;
+} WINHTTP_CONNECTION_POLICY_ENTRY_LIST;
+
+typedef enum _WINHTTP_CONNECTION_POLICY_TAG
+{
+    TAG_WINHTTP_CONNECTION_POLICY_TAG_DEFAULT = 0,
+    TAG_WINHTTP_CONNECTION_POLICY_TAG_CONNECTION_MANAGER,
+    TAG_WINHTTP_CONNECTION_POLICY_TAG_WWWPT
+} WINHTTP_CONNECTION_POLICY_TAG;
+
+WINHTTPAPI
+DWORD
+WINAPI
+WinHttpConnectionSetPolicyEntries(
+    _In_ HINTERNET hSession,
+    _In_ WINHTTP_CONNECTION_POLICY_TAG PolicyEntryTag,
+    _In_ WINHTTP_CONNECTION_POLICY_ENTRY_LIST *pPolicyEntryList
+);
+
+WINHTTPAPI
+DWORD
+WINAPI
+WinHttpConnectionDeletePolicyEntries(
+    _In_ HINTERNET hSession,
+    _In_ WINHTTP_CONNECTION_POLICY_TAG PolicyEntryTag
+);
+
+WINHTTPAPI
+DWORD
+WINAPI
+WinHttpConnectionDeletePolicyEntriesByAppSid(
+    _In_ HINTERNET hSession,
+    _In_ DWORD cbAppSid,
+    _In_reads_bytes_(cbAppSid) PBYTE pbAppSid
+);
+
+
 //
 // Proxy change notification APIs
 //
@@ -2506,6 +2703,9 @@ typedef struct _WINHTTP_FAST_FORWARDING_STATUS
 #define WINHTTP_FEATURE_SESSION_ERROR_LOG_GUID                               94
 
 #define WINHTTP_FEATURE_GET_PROXY_SETTINGS_EX_XBOX                           95
+
+
+#define WINHTTP_FEATURE_CONNECTION_PROXY_EX                                  97
 
 
 

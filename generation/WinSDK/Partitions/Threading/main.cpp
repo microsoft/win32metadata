@@ -7,6 +7,7 @@
 
 #include <winnt.h>
 #include <avrt.h>
+#include <processmodel.h>
 #include <rtworkq.h>
 #include <getprocesshandlefromhwnd.h>
 
