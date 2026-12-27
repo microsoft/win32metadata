@@ -12,7 +12,7 @@ namespace Win32MetadataScraper
 {
     internal sealed class DeclarationPrefixTokens : IDisposable
     {
-        private readonly struct Token
+        internal readonly struct Token
         {
             public Token(CXTokenKind kind, uint offset, string text)
             {
@@ -118,7 +118,7 @@ namespace Win32MetadataScraper
             this.translationUnit = null;
         }
 
-        private Token[] GetTokens(CXFile file)
+        internal Token[] GetTokens(CXFile file)
         {
             if (this.files.TryGetValue(file, out var cached)) return cached;
 

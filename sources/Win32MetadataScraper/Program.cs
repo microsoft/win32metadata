@@ -194,11 +194,14 @@ class Program
             var traversalNames = new HashSet<string>(
                 (settings.GetValueOrDefault("--traverse") ?? new List<string>()).Select(Path.GetFullPath),
                 StringComparer.OrdinalIgnoreCase);
+            var versions = settings.GetValueOrDefault("--config")?.Contains("native-supported-os-inference") == true
+                ? new NativeVersionGuards(declarationPrefixes, traversalNames) : null;
             var callbacksOutsideTraversal = new HashSet<string>(StringComparer.Ordinal);
             var discovery = RemapDiscovery.WalkTranslationUnit(translationUnit.TranslationUnitDecl, declaration =>
             {
                 annotations.Visit(declaration);
                 nativeTypedefs.Visit(declaration);
+                versions?.Visit(declaration);
                 if (declaration is EnumDecl || declaration is VarDecl)
                 {
                     declaration.Location.GetPresumedLocation(out var fileName, out _, out _);
@@ -286,6 +289,7 @@ class Program
             nativeTypedefs.Configure(settings.GetValueOrDefault("--native-typedef") ?? new List<string>(),
                 ns, traversalNames, mergedRemaps, callbackTypes, allExcludes);
             annotations.MergeNativeFacts(attributes, allExcludes);
+            versions?.Merge(attributes, mergedRemaps, allExcludes);
             settings["--with-type"] = callbackTypes.Select(pair => $"{pair.Key}={pair.Value}").ToList();
             var config = CreateConfig(settings, ns, outputFile, headerFile, configOptions, mergedRemaps, allExcludes);
 

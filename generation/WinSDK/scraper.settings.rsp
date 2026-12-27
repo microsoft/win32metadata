@@ -4,6 +4,7 @@ native-string-inference
 native-enum-inference
 native-callback-inference
 native-midl-retval-inference
+native-supported-os-inference
 --additional
 -DWIN32METADATA
 --with-librarypath

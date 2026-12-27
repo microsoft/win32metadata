@@ -24,9 +24,11 @@ under `--config`. The WinSDK build selects the following rules in `scraper.setti
 | `native-enum-inference` | `enum class` and Clang `flag_enum` attributes | Enabled |
 | `native-callback-inference` | Callback aliases and pointer depth | Enabled |
 | `native-midl-retval-inference` | MIDL `[retval]` comments | Enabled |
+| `native-supported-os-inference` | Build-specific `NTDDI_VERSION` lower bounds | Enabled separately |
 
 A partition can add rules in its `settings.rsp`. `native-header-inference` remains
-shorthand for all four. Review the resulting API diff even when headers are unchanged.
+shorthand for the first four. Version inference requires its own switch. Review
+the resulting API diff even when headers are unchanged.
 
 ## SDK ingestion patches
 
@@ -364,9 +366,20 @@ can be represented accurately. Preserve native declarations and ABI. Guard corre
 intentionally affect declaration visibility for the corrected targets and require
 native compilation review; they must not rewrite signatures or layouts.
 
-Guard inference is planned, not implemented. Until its coverage and discrepancies
-have been reviewed, `supportedOS.rsp` supplies the existing `SupportedOSPlatform`
-attributes. The scraper does not accept custom availability annotations.
+The WinSDK build enables `native-supported-os-inference` for global imported
+functions, abstract interface definitions and callback typedefs. Existing
+`SupportedOSPlatform` settings take precedence during migration. For example,
+removing the `VirtualAlloc2` entry from `supportedOS.rsp` lets the enclosing
+`NTDDI_VERSION >= NTDDI_WIN10_RS4` guard supply `windows10.0.17134`.
+
+The [scraper](../../../sources/Win32MetadataScraper/NativeVersionGuards.cs)
+reads direct `>=` comparisons (or reversed `<=`) in the declaration's physical
+header. It uses the strongest enclosing lower bound and the earliest minimum
+across active redeclarations. An unguarded redeclaration prevents inference.
+Separate API-family guards do not affect the minimum. The mapped SDK releases
+are TH2, RS1 through RS5, 19H1, VB, CO, NI and GE. A version test with alternate
+arms, mixed predicates, an unmapped release, or only a family-level version
+does not supply a build. No server minimum is inferred.
 
 #### What Clang and ClangSharp expose
 
@@ -394,7 +407,9 @@ attributes. A concrete route is a native `PPCallbacks` collector joined to AST s
 locations, with a directive lexer over original source buffers to retain nested
 conditions inside skipped regions. A libclang-only alternative can build that
 unevaluated directive model from `GetFileContents` and source ranges, but must also
-resolve macros with preprocessing semantics. Neither route is implemented here.
+resolve macros with preprocessing semantics. The current implementation uses a
+subset of the source-model approach. It does not follow include-site guards,
+expand version aliases, or reconstruct inactive declarations.
 A regex over preprocessed output cannot recover discarded conditions.
 
 Retain the original predicates and their file offsets, include instances, macro
@@ -442,8 +457,8 @@ These are observations from the checked-in headers, not newly assigned OS versio
 
 #### Remaining implementation questions and acceptance
 
-Choose and prototype the native callback bridge or the libclang/source-model route,
-including macro-history capture and declarations produced by macros. Establish
+Extend the source model or add native callbacks to capture macro history and
+declarations produced by macros. Establish
 include/PCH reuse behavior and the cost of the required parse configurations. Review
 the global SDK-version-to-output mapping, client/server distinctions, and the output
 policy for predicates beyond a single lower bound. Define actionable diagnostics and
