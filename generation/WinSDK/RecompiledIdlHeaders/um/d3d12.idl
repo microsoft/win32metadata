@@ -6265,6 +6265,25 @@ typedef struct D3D12_FEATURE_DATA_SHADERCACHE_ABI_SUPPORT
 
 
 
+typedef struct D3D12_OPAQUE_TEXTURE_ROW_MAJOR_LAYOUT_INFO
+{
+    BOOL IsRowMajor;            // FALSE => other fields are not meaningful
+    UINT64 Offset;              // Byte offset of subresource from start of underlying allocation
+    UINT64 RowPitch;            // Bytes per row of the row-major image
+    UINT Width;                 // Width in texels (post planar subsampling, for planar formats)
+    UINT Height;                // Height in rows (post planar subsampling, for planar formats)
+} D3D12_OPAQUE_TEXTURE_ROW_MAJOR_LAYOUT_INFO;
+
+[uuid(a7c3f1e8-2b94-4d06-9f5a-e8d1c40b7263), object, local, pointer_default(unique)]
+interface ID3D12ResourceOpaqueTextureLayout : IUnknown
+{
+    HRESULT GetOpaqueTextureRowMajorLayoutInfo(
+        [annotation("_In_range_(0, D3D12_REQ_SUBRESOURCES)")] UINT FirstSubresource,
+        [annotation("_In_range_(0, D3D12_REQ_SUBRESOURCES - FirstSubresource)")] UINT NumSubresources,
+        [annotation("_Out_writes_opt_(NumSubresources)")] D3D12_OPAQUE_TEXTURE_ROW_MAJOR_LAYOUT_INFO* pLayoutInfo);
+};
+
+
 
 [uuid(bc66d368-7373-4943-8757-fc87dc79e476), object, local, pointer_default(unique)]
 interface ID3D12VirtualizationGuestDevice
@@ -6851,6 +6870,7 @@ cpp_quote( "DEFINE_GUID(IID_ID3D12Device11,0x5405c344,0xd457,0x444e,0xb4,0xdd,0x
 cpp_quote( "DEFINE_GUID(IID_ID3D12Device12,0x5af5c532,0x4c91,0x4cd0,0xb5,0x41,0x15,0xa4,0x05,0x39,0x5f,0xc5);" )
 cpp_quote( "DEFINE_GUID(IID_ID3D12Device13,0x14eecffc,0x4df8,0x40f7,0xa1,0x18,0x5c,0x81,0x6f,0x45,0x69,0x5e);" )
 cpp_quote( "DEFINE_GUID(IID_ID3D12Device14,0x5f6e592d,0xd895,0x44c2,0x8e,0x4a,0x88,0xad,0x49,0x26,0xd3,0x23);" )
+cpp_quote( "DEFINE_GUID(IID_ID3D12ResourceOpaqueTextureLayout,0xa7c3f1e8,0x2b94,0x4d06,0x9f,0x5a,0xe8,0xd1,0xc4,0x0b,0x72,0x63);" )
 cpp_quote( "DEFINE_GUID(IID_ID3D12VirtualizationGuestDevice,0xbc66d368,0x7373,0x4943,0x87,0x57,0xfc,0x87,0xdc,0x79,0xe4,0x76);" )
 cpp_quote( "DEFINE_GUID(IID_ID3D12Tools,0x7071e1f0,0xe84b,0x4b33,0x97,0x4f,0x12,0xfa,0x49,0xde,0x65,0xc5);" )
 cpp_quote( "DEFINE_GUID(IID_ID3D12Tools1,0xe4fbc019,0xdd3c,0x43e1,0x8f,0x32,0x7f,0x64,0x95,0x75,0xf0,0xa0);" )

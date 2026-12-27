@@ -902,6 +902,12 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <xs:simpleType name="ST_PackageExtensionCategory_UninstallTask">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="windows.uninstallTask"/>
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:simpleType name="ST_ApplicationExtensionCategory_Desktop">
     <xs:restriction base="xs:string">
       <xs:enumeration value="windows.fullTrustProcess"/>

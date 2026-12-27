@@ -1270,7 +1270,11 @@ namespace ABI {
         namespace Devices {
             namespace WiFiDirect {
                 namespace Services {
-                    enum WiFiDirectServiceAdvertisementStatus : int
+                    enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("WiFiDirectServiceAdvertisementStatus is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    WiFiDirectServiceAdvertisementStatus : int
                     {
                         WiFiDirectServiceAdvertisementStatus_Created = 0,
                         WiFiDirectServiceAdvertisementStatus_Started = 1,
@@ -1297,7 +1301,11 @@ namespace ABI {
         namespace Devices {
             namespace WiFiDirect {
                 namespace Services {
-                    enum WiFiDirectServiceConfigurationMethod : int
+                    enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("WiFiDirectServiceConfigurationMethod is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    WiFiDirectServiceConfigurationMethod : int
                     {
                         WiFiDirectServiceConfigurationMethod_Default = 0,
                         WiFiDirectServiceConfigurationMethod_PinDisplay = 1,
@@ -1323,7 +1331,11 @@ namespace ABI {
         namespace Devices {
             namespace WiFiDirect {
                 namespace Services {
-                    enum WiFiDirectServiceError : int
+                    enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("WiFiDirectServiceError is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    WiFiDirectServiceError : int
                     {
                         WiFiDirectServiceError_Success = 0,
                         WiFiDirectServiceError_RadioNotAvailable = 1,
@@ -1351,7 +1363,11 @@ namespace ABI {
         namespace Devices {
             namespace WiFiDirect {
                 namespace Services {
-                    enum WiFiDirectServiceIPProtocol : int
+                    enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("WiFiDirectServiceIPProtocol is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    WiFiDirectServiceIPProtocol : int
                     {
                         WiFiDirectServiceIPProtocol_Tcp = 6,
                         WiFiDirectServiceIPProtocol_Udp = 17,
@@ -1376,7 +1392,11 @@ namespace ABI {
         namespace Devices {
             namespace WiFiDirect {
                 namespace Services {
-                    enum WiFiDirectServiceSessionErrorStatus : int
+                    enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("WiFiDirectServiceSessionErrorStatus is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    WiFiDirectServiceSessionErrorStatus : int
                     {
                         WiFiDirectServiceSessionErrorStatus_Ok = 0,
                         WiFiDirectServiceSessionErrorStatus_Disassociated = 1,
@@ -1405,7 +1425,11 @@ namespace ABI {
         namespace Devices {
             namespace WiFiDirect {
                 namespace Services {
-                    enum WiFiDirectServiceSessionStatus : int
+                    enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("WiFiDirectServiceSessionStatus is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    WiFiDirectServiceSessionStatus : int
                     {
                         WiFiDirectServiceSessionStatus_Closed = 0,
                         WiFiDirectServiceSessionStatus_Initiated = 1,
@@ -1432,7 +1456,11 @@ namespace ABI {
         namespace Devices {
             namespace WiFiDirect {
                 namespace Services {
-                    enum WiFiDirectServiceStatus : int
+                    enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("WiFiDirectServiceStatus is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    WiFiDirectServiceStatus : int
                     {
                         WiFiDirectServiceStatus_Available = 0,
                         WiFiDirectServiceStatus_Busy = 1,
@@ -1464,44 +1492,83 @@ namespace ABI {
             namespace WiFiDirect {
                 namespace Services {
                     MIDL_INTERFACE("50aabbb8-5f71-45ec-84f1-a1e4fc7879a3")
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                     IWiFiDirectService : public IInspectable
                     {
                     public:
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_RemoteServiceInfo(
                             ABI::Windows::Storage::Streams::IBuffer** value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_SupportedConfigurationMethods(
                             __FIVectorView_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceConfigurationMethod** value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_PreferGroupOwnerMode(
                             boolean* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE put_PreferGroupOwnerMode(
                             boolean value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_SessionInfo(
                             ABI::Windows::Storage::Streams::IBuffer** value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE put_SessionInfo(
                             ABI::Windows::Storage::Streams::IBuffer* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_ServiceError(
                             ABI::Windows::Devices::WiFiDirect::Services::WiFiDirectServiceError* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE add_SessionDeferred(
                             __FITypedEventHandler_2_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectService_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSessionDeferredEventArgs* handler,
                             EventRegistrationToken* token
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE remove_SessionDeferred(
                             EventRegistrationToken token
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE GetProvisioningInfoAsync(
                             ABI::Windows::Devices::WiFiDirect::Services::WiFiDirectServiceConfigurationMethod selectedConfigurationMethod,
                             __FIAsyncOperation_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceProvisioningInfo** result
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE ConnectAsync(
                             __FIAsyncOperation_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSession** result
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE ConnectAsyncWithPin(
                             HSTRING pin,
                             __FIAsyncOperation_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSession** result
@@ -1538,91 +1605,175 @@ namespace ABI {
             namespace WiFiDirect {
                 namespace Services {
                     MIDL_INTERFACE("a4aa1ee1-9d8f-4f4f-93ee-7ddea2e37f46")
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                     IWiFiDirectServiceAdvertiser : public IInspectable
                     {
                     public:
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_ServiceName(
                             HSTRING* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_ServiceNamePrefixes(
                             __FIVector_1_HSTRING** value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_ServiceInfo(
                             ABI::Windows::Storage::Streams::IBuffer** value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE put_ServiceInfo(
                             ABI::Windows::Storage::Streams::IBuffer* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_AutoAcceptSession(
                             boolean* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE put_AutoAcceptSession(
                             boolean value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_PreferGroupOwnerMode(
                             boolean* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE put_PreferGroupOwnerMode(
                             boolean value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_PreferredConfigurationMethods(
                             __FIVector_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceConfigurationMethod** value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_ServiceStatus(
                             ABI::Windows::Devices::WiFiDirect::Services::WiFiDirectServiceStatus* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE put_ServiceStatus(
                             ABI::Windows::Devices::WiFiDirect::Services::WiFiDirectServiceStatus value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_CustomServiceStatusCode(
                             UINT32* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE put_CustomServiceStatusCode(
                             UINT32 value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_DeferredSessionInfo(
                             ABI::Windows::Storage::Streams::IBuffer** value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE put_DeferredSessionInfo(
                             ABI::Windows::Storage::Streams::IBuffer* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_AdvertisementStatus(
                             ABI::Windows::Devices::WiFiDirect::Services::WiFiDirectServiceAdvertisementStatus* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_ServiceError(
                             ABI::Windows::Devices::WiFiDirect::Services::WiFiDirectServiceError* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE add_SessionRequested(
                             __FITypedEventHandler_2_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceAdvertiser_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSessionRequestedEventArgs* handler,
                             EventRegistrationToken* token
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE remove_SessionRequested(
                             EventRegistrationToken token
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE add_AutoAcceptSessionConnected(
                             __FITypedEventHandler_2_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceAdvertiser_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceAutoAcceptSessionConnectedEventArgs* handler,
                             EventRegistrationToken* token
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE remove_AutoAcceptSessionConnected(
                             EventRegistrationToken token
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE add_AdvertisementStatusChanged(
                             __FITypedEventHandler_2_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceAdvertiser_IInspectable* handler,
                             EventRegistrationToken* token
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE remove_AdvertisementStatusChanged(
                             EventRegistrationToken token
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE ConnectAsync(
                             ABI::Windows::Devices::Enumeration::IDeviceInformation* deviceInfo,
                             __FIAsyncOperation_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSession** result
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE ConnectAsyncWithPin(
                             ABI::Windows::Devices::Enumeration::IDeviceInformation* deviceInfo,
                             HSTRING pin,
                             __FIAsyncOperation_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSession** result
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE Start(void) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE Stop(void) = 0;
                     };
 
@@ -1656,9 +1807,15 @@ namespace ABI {
             namespace WiFiDirect {
                 namespace Services {
                     MIDL_INTERFACE("3106ac0d-b446-4f13-9f9a-8ae925feba2b")
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("IWiFiDirectServiceAdvertiserFactory is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                     IWiFiDirectServiceAdvertiserFactory : public IInspectable
                     {
                     public:
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAdvertiserFactory is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE CreateWiFiDirectServiceAdvertiser(
                             HSTRING serviceName,
                             ABI::Windows::Devices::WiFiDirect::Services::IWiFiDirectServiceAdvertiser** result
@@ -1695,12 +1852,21 @@ namespace ABI {
             namespace WiFiDirect {
                 namespace Services {
                     MIDL_INTERFACE("dcd9e01e-83df-43e5-8f43-cbe8479e84eb")
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                     IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs : public IInspectable
                     {
                     public:
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_Session(
                             ABI::Windows::Devices::WiFiDirect::Services::IWiFiDirectServiceSession** value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_SessionInfo(
                             ABI::Windows::Storage::Streams::IBuffer** value
                             ) = 0;
@@ -1736,12 +1902,21 @@ namespace ABI {
             namespace WiFiDirect {
                 namespace Services {
                     MIDL_INTERFACE("8bdb7cfe-97d9-45a2-8e99-db50910fb6a6")
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("IWiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                     IWiFiDirectServiceProvisioningInfo : public IInspectable
                     {
                     public:
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_SelectedConfigurationMethod(
                             ABI::Windows::Devices::WiFiDirect::Services::WiFiDirectServiceConfigurationMethod* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_IsGroupFormationNeeded(
                             boolean* value
                             ) = 0;
@@ -1777,12 +1952,21 @@ namespace ABI {
             namespace WiFiDirect {
                 namespace Services {
                     MIDL_INTERFACE("d4cebac1-3fd3-4f0e-b7bd-782906f44411")
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("IWiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                     IWiFiDirectServiceRemotePortAddedEventArgs : public IInspectable
                     {
                     public:
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_EndpointPairs(
                             __FIVectorView_1_Windows__CNetworking__CEndpointPair** value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_Protocol(
                             ABI::Windows::Devices::WiFiDirect::Services::WiFiDirectServiceIPProtocol* value
                             ) = 0;
@@ -1821,52 +2005,97 @@ namespace ABI {
             namespace WiFiDirect {
                 namespace Services {
                     MIDL_INTERFACE("81142163-e426-47cb-8640-e1b3588bf26f")
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                     IWiFiDirectServiceSession : public IInspectable
                     {
                     public:
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_ServiceName(
                             HSTRING* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_Status(
                             ABI::Windows::Devices::WiFiDirect::Services::WiFiDirectServiceSessionStatus* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_ErrorStatus(
                             ABI::Windows::Devices::WiFiDirect::Services::WiFiDirectServiceSessionErrorStatus* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_SessionId(
                             UINT32* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_AdvertisementId(
                             UINT32* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_ServiceAddress(
                             HSTRING* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_SessionAddress(
                             HSTRING* value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE GetConnectionEndpointPairs(
                             __FIVectorView_1_Windows__CNetworking__CEndpointPair** value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE add_SessionStatusChanged(
                             __FITypedEventHandler_2_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSession_IInspectable* handler,
                             EventRegistrationToken* token
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE remove_SessionStatusChanged(
                             EventRegistrationToken token
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE AddStreamSocketListenerAsync(
                             ABI::Windows::Networking::Sockets::IStreamSocketListener* value,
                             ABI::Windows::Foundation::IAsyncAction** result
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE AddDatagramSocketAsync(
                             ABI::Windows::Networking::Sockets::IDatagramSocket* value,
                             ABI::Windows::Foundation::IAsyncAction** result
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE add_RemotePortAdded(
                             __FITypedEventHandler_2_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSession_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceRemotePortAddedEventArgs* handler,
                             EventRegistrationToken* token
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE remove_RemotePortAdded(
                             EventRegistrationToken token
                             ) = 0;
@@ -1902,9 +2131,15 @@ namespace ABI {
             namespace WiFiDirect {
                 namespace Services {
                     MIDL_INTERFACE("8dfc197f-1201-4f1f-b6f4-5df1b7b9fb2e")
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("IWiFiDirectServiceSessionDeferredEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                     IWiFiDirectServiceSessionDeferredEventArgs : public IInspectable
                     {
                     public:
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSessionDeferredEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_DeferredSessionInfo(
                             ABI::Windows::Storage::Streams::IBuffer** value
                             ) = 0;
@@ -1943,15 +2178,27 @@ namespace ABI {
             namespace WiFiDirect {
                 namespace Services {
                     MIDL_INTERFACE("a0e27c8b-50cb-4a58-9bcf-e472b99fba04")
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                     IWiFiDirectServiceSessionRequest : public IInspectable
                     {
                     public:
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_DeviceInformation(
                             ABI::Windows::Devices::Enumeration::IDeviceInformation** value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_ProvisioningInfo(
                             ABI::Windows::Devices::WiFiDirect::Services::IWiFiDirectServiceProvisioningInfo** value
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE get_SessionInfo(
                             ABI::Windows::Storage::Streams::IBuffer** value
                             ) = 0;
@@ -1987,9 +2234,15 @@ namespace ABI {
             namespace WiFiDirect {
                 namespace Services {
                     MIDL_INTERFACE("74bdcc11-53d6-4999-b4f8-6c8ecc1771e7")
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("IWiFiDirectServiceSessionRequestedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                     IWiFiDirectServiceSessionRequestedEventArgs : public IInspectable
                     {
                     public:
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceSessionRequestedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE GetSessionRequest(
                             ABI::Windows::Devices::WiFiDirect::Services::IWiFiDirectServiceSessionRequest** value
                             ) = 0;
@@ -2025,18 +2278,30 @@ namespace ABI {
             namespace WiFiDirect {
                 namespace Services {
                     MIDL_INTERFACE("7db40045-fd74-4688-b725-5dce86acf233")
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                    DEPRECATED("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                     IWiFiDirectServiceStatics : public IInspectable
                     {
                     public:
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE GetSelector(
                             HSTRING serviceName,
                             HSTRING* serviceSelector
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE GetSelectorWithFilter(
                             HSTRING serviceName,
                             ABI::Windows::Storage::Streams::IBuffer* serviceInfoFilter,
                             HSTRING* serviceSelector
                             ) = 0;
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+                        DEPRECATED("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
                         virtual HRESULT STDMETHODCALLTYPE FromIdAsync(
                             HSTRING deviceId,
                             __FIAsyncOperation_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectService** asyncOp
@@ -2072,6 +2337,9 @@ EXTERN_C const IID IID___x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDir
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectService_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectService_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectService[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectService";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -2094,6 +2362,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceAdvertiser_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceAdvertiser_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceAdvertiser[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertiser";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -2113,6 +2384,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceAutoAcceptSessionConnectedEventArgs_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceAutoAcceptSessionConnectedEventArgs_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceAutoAcceptSessionConnectedEventArgs[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAutoAcceptSessionConnectedEventArgs";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -2132,6 +2406,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceProvisioningInfo_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceProvisioningInfo_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceProvisioningInfo[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceProvisioningInfo";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -2151,6 +2428,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceRemotePortAddedEventArgs_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceRemotePortAddedEventArgs_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceRemotePortAddedEventArgs[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceRemotePortAddedEventArgs";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -2171,6 +2451,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSession_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSession_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSession[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -2190,6 +2473,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionDeferredEventArgs_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionDeferredEventArgs_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceSessionDeferredEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionDeferredEventArgs[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionDeferredEventArgs";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -2210,6 +2496,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionRequest_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionRequest_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionRequest[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionRequest";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -2229,6 +2518,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionRequestedEventArgs_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionRequestedEventArgs_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceSessionRequestedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionRequestedEventArgs[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionRequestedEventArgs";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -3980,7 +4272,11 @@ typedef enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceS
  *
  */
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
-enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceAdvertisementStatus
+enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceAdvertisementStatus is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceAdvertisementStatus
 {
     WiFiDirectServiceAdvertisementStatus_Created = 0,
     WiFiDirectServiceAdvertisementStatus_Started = 1,
@@ -3997,7 +4293,11 @@ enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceAdvertise
  *
  */
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
-enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceConfigurationMethod
+enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceConfigurationMethod is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceConfigurationMethod
 {
     WiFiDirectServiceConfigurationMethod_Default = 0,
     WiFiDirectServiceConfigurationMethod_PinDisplay = 1,
@@ -4013,7 +4313,11 @@ enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceConfigura
  *
  */
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
-enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceError
+enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceError is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceError
 {
     WiFiDirectServiceError_Success = 0,
     WiFiDirectServiceError_RadioNotAvailable = 1,
@@ -4031,7 +4335,11 @@ enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceError
  *
  */
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
-enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceIPProtocol
+enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceIPProtocol is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceIPProtocol
 {
     WiFiDirectServiceIPProtocol_Tcp = 6,
     WiFiDirectServiceIPProtocol_Udp = 17,
@@ -4046,7 +4354,11 @@ enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceIPProtoco
  *
  */
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
-enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceSessionErrorStatus
+enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceSessionErrorStatus is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceSessionErrorStatus
 {
     WiFiDirectServiceSessionErrorStatus_Ok = 0,
     WiFiDirectServiceSessionErrorStatus_Disassociated = 1,
@@ -4065,7 +4377,11 @@ enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceSessionEr
  *
  */
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
-enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceSessionStatus
+enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceSessionStatus is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceSessionStatus
 {
     WiFiDirectServiceSessionStatus_Closed = 0,
     WiFiDirectServiceSessionStatus_Initiated = 1,
@@ -4082,7 +4398,11 @@ enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceSessionSt
  *
  */
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
-enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceStatus
+enum
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceStatus is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceStatus
 {
     WiFiDirectServiceStatus_Available = 0,
     WiFiDirectServiceStatus_Busy = 1,
@@ -4103,7 +4423,11 @@ enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceStatus
 #if !defined(____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_INTERFACE_DEFINED__)
 #define ____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_INTERFACE_DEFINED__
 extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Devices_WiFiDirect_Services_IWiFiDirectService[] = L"Windows.Devices.WiFiDirect.Services.IWiFiDirectService";
-typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceVtbl
+typedef struct
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceVtbl
 {
     BEGIN_INTERFACE
 
@@ -4119,30 +4443,66 @@ typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServi
         HSTRING* className);
     HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService* This,
         TrustLevel* trustLevel);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_RemoteServiceInfo)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService* This,
         __x_ABI_CWindows_CStorage_CStreams_CIBuffer** value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_SupportedConfigurationMethods)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService* This,
         __FIVectorView_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceConfigurationMethod** value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_PreferGroupOwnerMode)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService* This,
         boolean* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* put_PreferGroupOwnerMode)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService* This,
         boolean value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_SessionInfo)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService* This,
         __x_ABI_CWindows_CStorage_CStreams_CIBuffer** value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* put_SessionInfo)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService* This,
         __x_ABI_CWindows_CStorage_CStreams_CIBuffer* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_ServiceError)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService* This,
         enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceError* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* add_SessionDeferred)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService* This,
         __FITypedEventHandler_2_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectService_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSessionDeferredEventArgs* handler,
         EventRegistrationToken* token);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* remove_SessionDeferred)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService* This,
         EventRegistrationToken token);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* GetProvisioningInfoAsync)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService* This,
         enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceConfigurationMethod selectedConfigurationMethod,
         __FIAsyncOperation_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceProvisioningInfo** result);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* ConnectAsync)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService* This,
         __FIAsyncOperation_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSession** result);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* ConnectAsyncWithPin)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService* This,
         HSTRING pin,
         __FIAsyncOperation_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSession** result);
@@ -4175,39 +4535,75 @@ interface __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_GetTrustLevel(This, trustLevel) \
     ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_get_RemoteServiceInfo(This, value) \
     ((This)->lpVtbl->get_RemoteServiceInfo(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_get_SupportedConfigurationMethods(This, value) \
     ((This)->lpVtbl->get_SupportedConfigurationMethods(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_get_PreferGroupOwnerMode(This, value) \
     ((This)->lpVtbl->get_PreferGroupOwnerMode(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_put_PreferGroupOwnerMode(This, value) \
     ((This)->lpVtbl->put_PreferGroupOwnerMode(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_get_SessionInfo(This, value) \
     ((This)->lpVtbl->get_SessionInfo(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_put_SessionInfo(This, value) \
     ((This)->lpVtbl->put_SessionInfo(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_get_ServiceError(This, value) \
     ((This)->lpVtbl->get_ServiceError(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_add_SessionDeferred(This, handler, token) \
     ((This)->lpVtbl->add_SessionDeferred(This, handler, token))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_remove_SessionDeferred(This, token) \
     ((This)->lpVtbl->remove_SessionDeferred(This, token))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_GetProvisioningInfoAsync(This, selectedConfigurationMethod, result) \
     ((This)->lpVtbl->GetProvisioningInfoAsync(This, selectedConfigurationMethod, result))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_ConnectAsync(This, result) \
     ((This)->lpVtbl->ConnectAsync(This, result))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectService_ConnectAsyncWithPin(This, pin, result) \
     ((This)->lpVtbl->ConnectAsyncWithPin(This, pin, result))
 
@@ -4230,7 +4626,11 @@ EXTERN_C const IID IID___x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDir
 #if !defined(____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_INTERFACE_DEFINED__)
 #define ____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_INTERFACE_DEFINED__
 extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Devices_WiFiDirect_Services_IWiFiDirectServiceAdvertiser[] = L"Windows.Devices.WiFiDirect.Services.IWiFiDirectServiceAdvertiser";
-typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiserVtbl
+typedef struct
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiserVtbl
 {
     BEGIN_INTERFACE
 
@@ -4246,63 +4646,144 @@ typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServi
         HSTRING* className);
     HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         TrustLevel* trustLevel);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_ServiceName)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         HSTRING* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_ServiceNamePrefixes)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         __FIVector_1_HSTRING** value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_ServiceInfo)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         __x_ABI_CWindows_CStorage_CStreams_CIBuffer** value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* put_ServiceInfo)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         __x_ABI_CWindows_CStorage_CStreams_CIBuffer* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_AutoAcceptSession)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         boolean* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* put_AutoAcceptSession)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         boolean value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_PreferGroupOwnerMode)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         boolean* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* put_PreferGroupOwnerMode)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         boolean value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_PreferredConfigurationMethods)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         __FIVector_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceConfigurationMethod** value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_ServiceStatus)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceStatus* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* put_ServiceStatus)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceStatus value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_CustomServiceStatusCode)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         UINT32* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* put_CustomServiceStatusCode)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         UINT32 value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_DeferredSessionInfo)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         __x_ABI_CWindows_CStorage_CStreams_CIBuffer** value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* put_DeferredSessionInfo)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         __x_ABI_CWindows_CStorage_CStreams_CIBuffer* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_AdvertisementStatus)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceAdvertisementStatus* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_ServiceError)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceError* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* add_SessionRequested)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         __FITypedEventHandler_2_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceAdvertiser_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSessionRequestedEventArgs* handler,
         EventRegistrationToken* token);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* remove_SessionRequested)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         EventRegistrationToken token);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* add_AutoAcceptSessionConnected)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         __FITypedEventHandler_2_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceAdvertiser_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceAutoAcceptSessionConnectedEventArgs* handler,
         EventRegistrationToken* token);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* remove_AutoAcceptSessionConnected)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         EventRegistrationToken token);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* add_AdvertisementStatusChanged)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         __FITypedEventHandler_2_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceAdvertiser_IInspectable* handler,
         EventRegistrationToken* token);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* remove_AdvertisementStatusChanged)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         EventRegistrationToken token);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* ConnectAsync)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         __x_ABI_CWindows_CDevices_CEnumeration_CIDeviceInformation* deviceInfo,
         __FIAsyncOperation_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSession** result);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* ConnectAsyncWithPin)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This,
         __x_ABI_CWindows_CDevices_CEnumeration_CIDeviceInformation* deviceInfo,
         HSTRING pin,
         __FIAsyncOperation_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSession** result);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* Start)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* Stop)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser* This);
 
     END_INTERFACE
@@ -4333,84 +4814,165 @@ interface __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdv
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_GetTrustLevel(This, trustLevel) \
     ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_get_ServiceName(This, value) \
     ((This)->lpVtbl->get_ServiceName(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_get_ServiceNamePrefixes(This, value) \
     ((This)->lpVtbl->get_ServiceNamePrefixes(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_get_ServiceInfo(This, value) \
     ((This)->lpVtbl->get_ServiceInfo(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_put_ServiceInfo(This, value) \
     ((This)->lpVtbl->put_ServiceInfo(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_get_AutoAcceptSession(This, value) \
     ((This)->lpVtbl->get_AutoAcceptSession(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_put_AutoAcceptSession(This, value) \
     ((This)->lpVtbl->put_AutoAcceptSession(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_get_PreferGroupOwnerMode(This, value) \
     ((This)->lpVtbl->get_PreferGroupOwnerMode(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_put_PreferGroupOwnerMode(This, value) \
     ((This)->lpVtbl->put_PreferGroupOwnerMode(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_get_PreferredConfigurationMethods(This, value) \
     ((This)->lpVtbl->get_PreferredConfigurationMethods(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_get_ServiceStatus(This, value) \
     ((This)->lpVtbl->get_ServiceStatus(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_put_ServiceStatus(This, value) \
     ((This)->lpVtbl->put_ServiceStatus(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_get_CustomServiceStatusCode(This, value) \
     ((This)->lpVtbl->get_CustomServiceStatusCode(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_put_CustomServiceStatusCode(This, value) \
     ((This)->lpVtbl->put_CustomServiceStatusCode(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_get_DeferredSessionInfo(This, value) \
     ((This)->lpVtbl->get_DeferredSessionInfo(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_put_DeferredSessionInfo(This, value) \
     ((This)->lpVtbl->put_DeferredSessionInfo(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_get_AdvertisementStatus(This, value) \
     ((This)->lpVtbl->get_AdvertisementStatus(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_get_ServiceError(This, value) \
     ((This)->lpVtbl->get_ServiceError(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_add_SessionRequested(This, handler, token) \
     ((This)->lpVtbl->add_SessionRequested(This, handler, token))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_remove_SessionRequested(This, token) \
     ((This)->lpVtbl->remove_SessionRequested(This, token))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_add_AutoAcceptSessionConnected(This, handler, token) \
     ((This)->lpVtbl->add_AutoAcceptSessionConnected(This, handler, token))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_remove_AutoAcceptSessionConnected(This, token) \
     ((This)->lpVtbl->remove_AutoAcceptSessionConnected(This, token))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_add_AdvertisementStatusChanged(This, handler, token) \
     ((This)->lpVtbl->add_AdvertisementStatusChanged(This, handler, token))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_remove_AdvertisementStatusChanged(This, token) \
     ((This)->lpVtbl->remove_AdvertisementStatusChanged(This, token))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_ConnectAsync(This, deviceInfo, result) \
     ((This)->lpVtbl->ConnectAsync(This, deviceInfo, result))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_ConnectAsyncWithPin(This, deviceInfo, pin, result) \
     ((This)->lpVtbl->ConnectAsyncWithPin(This, deviceInfo, pin, result))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_Start(This) \
     ((This)->lpVtbl->Start(This))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser_Stop(This) \
     ((This)->lpVtbl->Stop(This))
 
@@ -4433,7 +4995,11 @@ EXTERN_C const IID IID___x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDir
 #if !defined(____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiserFactory_INTERFACE_DEFINED__)
 #define ____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiserFactory_INTERFACE_DEFINED__
 extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Devices_WiFiDirect_Services_IWiFiDirectServiceAdvertiserFactory[] = L"Windows.Devices.WiFiDirect.Services.IWiFiDirectServiceAdvertiserFactory";
-typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiserFactoryVtbl
+typedef struct
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("IWiFiDirectServiceAdvertiserFactory is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiserFactoryVtbl
 {
     BEGIN_INTERFACE
 
@@ -4449,6 +5015,9 @@ typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServi
         HSTRING* className);
     HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiserFactory* This,
         TrustLevel* trustLevel);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiserFactory is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* CreateWiFiDirectServiceAdvertiser)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiserFactory* This,
         HSTRING serviceName,
         __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiser** result);
@@ -4481,6 +5050,9 @@ interface __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdv
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiserFactory_GetTrustLevel(This, trustLevel) \
     ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAdvertiserFactory is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAdvertiserFactory_CreateWiFiDirectServiceAdvertiser(This, serviceName, result) \
     ((This)->lpVtbl->CreateWiFiDirectServiceAdvertiser(This, serviceName, result))
 
@@ -4503,7 +5075,11 @@ EXTERN_C const IID IID___x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDir
 #if !defined(____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAutoAcceptSessionConnectedEventArgs_INTERFACE_DEFINED__)
 #define ____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAutoAcceptSessionConnectedEventArgs_INTERFACE_DEFINED__
 extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Devices_WiFiDirect_Services_IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs[] = L"Windows.Devices.WiFiDirect.Services.IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs";
-typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAutoAcceptSessionConnectedEventArgsVtbl
+typedef struct
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAutoAcceptSessionConnectedEventArgsVtbl
 {
     BEGIN_INTERFACE
 
@@ -4519,8 +5095,14 @@ typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServi
         HSTRING* className);
     HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAutoAcceptSessionConnectedEventArgs* This,
         TrustLevel* trustLevel);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_Session)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAutoAcceptSessionConnectedEventArgs* This,
         __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession** value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_SessionInfo)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAutoAcceptSessionConnectedEventArgs* This,
         __x_ABI_CWindows_CStorage_CStreams_CIBuffer** value);
 
@@ -4552,9 +5134,15 @@ interface __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAut
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAutoAcceptSessionConnectedEventArgs_GetTrustLevel(This, trustLevel) \
     ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAutoAcceptSessionConnectedEventArgs_get_Session(This, value) \
     ((This)->lpVtbl->get_Session(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceAutoAcceptSessionConnectedEventArgs_get_SessionInfo(This, value) \
     ((This)->lpVtbl->get_SessionInfo(This, value))
 
@@ -4577,7 +5165,11 @@ EXTERN_C const IID IID___x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDir
 #if !defined(____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceProvisioningInfo_INTERFACE_DEFINED__)
 #define ____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceProvisioningInfo_INTERFACE_DEFINED__
 extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Devices_WiFiDirect_Services_IWiFiDirectServiceProvisioningInfo[] = L"Windows.Devices.WiFiDirect.Services.IWiFiDirectServiceProvisioningInfo";
-typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceProvisioningInfoVtbl
+typedef struct
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("IWiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceProvisioningInfoVtbl
 {
     BEGIN_INTERFACE
 
@@ -4593,8 +5185,14 @@ typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServi
         HSTRING* className);
     HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceProvisioningInfo* This,
         TrustLevel* trustLevel);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_SelectedConfigurationMethod)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceProvisioningInfo* This,
         enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceConfigurationMethod* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_IsGroupFormationNeeded)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceProvisioningInfo* This,
         boolean* value);
 
@@ -4626,9 +5224,15 @@ interface __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServicePro
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceProvisioningInfo_GetTrustLevel(This, trustLevel) \
     ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceProvisioningInfo_get_SelectedConfigurationMethod(This, value) \
     ((This)->lpVtbl->get_SelectedConfigurationMethod(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceProvisioningInfo_get_IsGroupFormationNeeded(This, value) \
     ((This)->lpVtbl->get_IsGroupFormationNeeded(This, value))
 
@@ -4651,7 +5255,11 @@ EXTERN_C const IID IID___x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDir
 #if !defined(____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceRemotePortAddedEventArgs_INTERFACE_DEFINED__)
 #define ____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceRemotePortAddedEventArgs_INTERFACE_DEFINED__
 extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Devices_WiFiDirect_Services_IWiFiDirectServiceRemotePortAddedEventArgs[] = L"Windows.Devices.WiFiDirect.Services.IWiFiDirectServiceRemotePortAddedEventArgs";
-typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceRemotePortAddedEventArgsVtbl
+typedef struct
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("IWiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceRemotePortAddedEventArgsVtbl
 {
     BEGIN_INTERFACE
 
@@ -4667,8 +5275,14 @@ typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServi
         HSTRING* className);
     HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceRemotePortAddedEventArgs* This,
         TrustLevel* trustLevel);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_EndpointPairs)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceRemotePortAddedEventArgs* This,
         __FIVectorView_1_Windows__CNetworking__CEndpointPair** value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_Protocol)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceRemotePortAddedEventArgs* This,
         enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceIPProtocol* value);
 
@@ -4700,9 +5314,15 @@ interface __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceRem
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceRemotePortAddedEventArgs_GetTrustLevel(This, trustLevel) \
     ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceRemotePortAddedEventArgs_get_EndpointPairs(This, value) \
     ((This)->lpVtbl->get_EndpointPairs(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceRemotePortAddedEventArgs_get_Protocol(This, value) \
     ((This)->lpVtbl->get_Protocol(This, value))
 
@@ -4728,7 +5348,11 @@ EXTERN_C const IID IID___x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDir
 #if !defined(____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_INTERFACE_DEFINED__)
 #define ____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_INTERFACE_DEFINED__
 extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Devices_WiFiDirect_Services_IWiFiDirectServiceSession[] = L"Windows.Devices.WiFiDirect.Services.IWiFiDirectServiceSession";
-typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionVtbl
+typedef struct
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionVtbl
 {
     BEGIN_INTERFACE
 
@@ -4744,36 +5368,78 @@ typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServi
         HSTRING* className);
     HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         TrustLevel* trustLevel);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_ServiceName)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         HSTRING* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_Status)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceSessionStatus* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_ErrorStatus)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         enum __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CWiFiDirectServiceSessionErrorStatus* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_SessionId)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         UINT32* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_AdvertisementId)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         UINT32* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_ServiceAddress)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         HSTRING* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_SessionAddress)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         HSTRING* value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* GetConnectionEndpointPairs)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         __FIVectorView_1_Windows__CNetworking__CEndpointPair** value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* add_SessionStatusChanged)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         __FITypedEventHandler_2_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSession_IInspectable* handler,
         EventRegistrationToken* token);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* remove_SessionStatusChanged)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         EventRegistrationToken token);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* AddStreamSocketListenerAsync)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         __x_ABI_CWindows_CNetworking_CSockets_CIStreamSocketListener* value,
         __x_ABI_CWindows_CFoundation_CIAsyncAction** result);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* AddDatagramSocketAsync)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         __x_ABI_CWindows_CNetworking_CSockets_CIDatagramSocket* value,
         __x_ABI_CWindows_CFoundation_CIAsyncAction** result);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* add_RemotePortAdded)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         __FITypedEventHandler_2_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceSession_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectServiceRemotePortAddedEventArgs* handler,
         EventRegistrationToken* token);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* remove_RemotePortAdded)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession* This,
         EventRegistrationToken token);
 
@@ -4805,45 +5471,87 @@ interface __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSes
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_GetTrustLevel(This, trustLevel) \
     ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_get_ServiceName(This, value) \
     ((This)->lpVtbl->get_ServiceName(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_get_Status(This, value) \
     ((This)->lpVtbl->get_Status(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_get_ErrorStatus(This, value) \
     ((This)->lpVtbl->get_ErrorStatus(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_get_SessionId(This, value) \
     ((This)->lpVtbl->get_SessionId(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_get_AdvertisementId(This, value) \
     ((This)->lpVtbl->get_AdvertisementId(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_get_ServiceAddress(This, value) \
     ((This)->lpVtbl->get_ServiceAddress(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_get_SessionAddress(This, value) \
     ((This)->lpVtbl->get_SessionAddress(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_GetConnectionEndpointPairs(This, value) \
     ((This)->lpVtbl->GetConnectionEndpointPairs(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_add_SessionStatusChanged(This, handler, token) \
     ((This)->lpVtbl->add_SessionStatusChanged(This, handler, token))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_remove_SessionStatusChanged(This, token) \
     ((This)->lpVtbl->remove_SessionStatusChanged(This, token))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_AddStreamSocketListenerAsync(This, value, result) \
     ((This)->lpVtbl->AddStreamSocketListenerAsync(This, value, result))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_AddDatagramSocketAsync(This, value, result) \
     ((This)->lpVtbl->AddDatagramSocketAsync(This, value, result))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_add_RemotePortAdded(This, handler, token) \
     ((This)->lpVtbl->add_RemotePortAdded(This, handler, token))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSession_remove_RemotePortAdded(This, token) \
     ((This)->lpVtbl->remove_RemotePortAdded(This, token))
 
@@ -4866,7 +5574,11 @@ EXTERN_C const IID IID___x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDir
 #if !defined(____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionDeferredEventArgs_INTERFACE_DEFINED__)
 #define ____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionDeferredEventArgs_INTERFACE_DEFINED__
 extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Devices_WiFiDirect_Services_IWiFiDirectServiceSessionDeferredEventArgs[] = L"Windows.Devices.WiFiDirect.Services.IWiFiDirectServiceSessionDeferredEventArgs";
-typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionDeferredEventArgsVtbl
+typedef struct
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("IWiFiDirectServiceSessionDeferredEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionDeferredEventArgsVtbl
 {
     BEGIN_INTERFACE
 
@@ -4882,6 +5594,9 @@ typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServi
         HSTRING* className);
     HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionDeferredEventArgs* This,
         TrustLevel* trustLevel);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSessionDeferredEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_DeferredSessionInfo)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionDeferredEventArgs* This,
         __x_ABI_CWindows_CStorage_CStreams_CIBuffer** value);
 
@@ -4913,6 +5628,9 @@ interface __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSes
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionDeferredEventArgs_GetTrustLevel(This, trustLevel) \
     ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSessionDeferredEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionDeferredEventArgs_get_DeferredSessionInfo(This, value) \
     ((This)->lpVtbl->get_DeferredSessionInfo(This, value))
 
@@ -4938,7 +5656,11 @@ EXTERN_C const IID IID___x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDir
 #if !defined(____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequest_INTERFACE_DEFINED__)
 #define ____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequest_INTERFACE_DEFINED__
 extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Devices_WiFiDirect_Services_IWiFiDirectServiceSessionRequest[] = L"Windows.Devices.WiFiDirect.Services.IWiFiDirectServiceSessionRequest";
-typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequestVtbl
+typedef struct
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequestVtbl
 {
     BEGIN_INTERFACE
 
@@ -4954,10 +5676,19 @@ typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServi
         HSTRING* className);
     HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequest* This,
         TrustLevel* trustLevel);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_DeviceInformation)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequest* This,
         __x_ABI_CWindows_CDevices_CEnumeration_CIDeviceInformation** value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_ProvisioningInfo)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequest* This,
         __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceProvisioningInfo** value);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* get_SessionInfo)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequest* This,
         __x_ABI_CWindows_CStorage_CStreams_CIBuffer** value);
 
@@ -4989,12 +5720,21 @@ interface __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSes
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequest_GetTrustLevel(This, trustLevel) \
     ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequest_get_DeviceInformation(This, value) \
     ((This)->lpVtbl->get_DeviceInformation(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequest_get_ProvisioningInfo(This, value) \
     ((This)->lpVtbl->get_ProvisioningInfo(This, value))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequest_get_SessionInfo(This, value) \
     ((This)->lpVtbl->get_SessionInfo(This, value))
 
@@ -5017,7 +5757,11 @@ EXTERN_C const IID IID___x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDir
 #if !defined(____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequestedEventArgs_INTERFACE_DEFINED__)
 #define ____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequestedEventArgs_INTERFACE_DEFINED__
 extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Devices_WiFiDirect_Services_IWiFiDirectServiceSessionRequestedEventArgs[] = L"Windows.Devices.WiFiDirect.Services.IWiFiDirectServiceSessionRequestedEventArgs";
-typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequestedEventArgsVtbl
+typedef struct
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("IWiFiDirectServiceSessionRequestedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequestedEventArgsVtbl
 {
     BEGIN_INTERFACE
 
@@ -5033,6 +5777,9 @@ typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServi
         HSTRING* className);
     HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequestedEventArgs* This,
         TrustLevel* trustLevel);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSessionRequestedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* GetSessionRequest)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequestedEventArgs* This,
         __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequest** value);
 
@@ -5064,6 +5811,9 @@ interface __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSes
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequestedEventArgs_GetTrustLevel(This, trustLevel) \
     ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceSessionRequestedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSessionRequestedEventArgs_GetSessionRequest(This, value) \
     ((This)->lpVtbl->GetSessionRequest(This, value))
 
@@ -5086,7 +5836,11 @@ EXTERN_C const IID IID___x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDir
 #if !defined(____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceStatics_INTERFACE_DEFINED__)
 #define ____x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceStatics_INTERFACE_DEFINED__
 extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Devices_WiFiDirect_Services_IWiFiDirectServiceStatics[] = L"Windows.Devices.WiFiDirect.Services.IWiFiDirectServiceStatics";
-typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceStaticsVtbl
+typedef struct
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceStaticsVtbl
 {
     BEGIN_INTERFACE
 
@@ -5102,13 +5856,22 @@ typedef struct __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServi
         HSTRING* className);
     HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceStatics* This,
         TrustLevel* trustLevel);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* GetSelector)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceStatics* This,
         HSTRING serviceName,
         HSTRING* serviceSelector);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* GetSelectorWithFilter)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceStatics* This,
         HSTRING serviceName,
         __x_ABI_CWindows_CStorage_CStreams_CIBuffer* serviceInfoFilter,
         HSTRING* serviceSelector);
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
     HRESULT (STDMETHODCALLTYPE* FromIdAsync)(__x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceStatics* This,
         HSTRING deviceId,
         __FIAsyncOperation_1_Windows__CDevices__CWiFiDirect__CServices__CWiFiDirectService** asyncOp);
@@ -5141,12 +5904,21 @@ interface __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceSta
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceStatics_GetTrustLevel(This, trustLevel) \
     ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceStatics_GetSelector(This, serviceName, serviceSelector) \
     ((This)->lpVtbl->GetSelector(This, serviceName, serviceSelector))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceStatics_GetSelectorWithFilter(This, serviceName, serviceInfoFilter, serviceSelector) \
     ((This)->lpVtbl->GetSelectorWithFilter(This, serviceName, serviceInfoFilter, serviceSelector))
 
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+    DEPRECATED("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 #define __x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDirectServiceStatics_FromIdAsync(This, deviceId, asyncOp) \
     ((This)->lpVtbl->FromIdAsync(This, deviceId, asyncOp))
 
@@ -5174,6 +5946,9 @@ EXTERN_C const IID IID___x_ABI_CWindows_CDevices_CWiFiDirect_CServices_CIWiFiDir
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectService_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectService_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectService[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectService";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -5196,6 +5971,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceAdvertiser_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceAdvertiser_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceAdvertiser[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertiser";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -5215,6 +5993,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceAutoAcceptSessionConnectedEventArgs_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceAutoAcceptSessionConnectedEventArgs_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceAutoAcceptSessionConnectedEventArgs[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAutoAcceptSessionConnectedEventArgs";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -5234,6 +6015,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceProvisioningInfo_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceProvisioningInfo_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceProvisioningInfo[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceProvisioningInfo";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -5253,6 +6037,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceRemotePortAddedEventArgs_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceRemotePortAddedEventArgs_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceRemotePortAddedEventArgs[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceRemotePortAddedEventArgs";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -5273,6 +6060,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSession_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSession_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSession[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -5292,6 +6082,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionDeferredEventArgs_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionDeferredEventArgs_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceSessionDeferredEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionDeferredEventArgs[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionDeferredEventArgs";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -5312,6 +6105,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionRequest_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionRequest_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionRequest[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionRequest";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
@@ -5331,6 +6127,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 #if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 #ifndef RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionRequestedEventArgs_DEFINED
 #define RUNTIMECLASS_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionRequestedEventArgs_DEFINED
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+DEPRECATED("WiFiDirectServiceSessionRequestedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.")
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Devices_WiFiDirect_Services_WiFiDirectServiceSessionRequestedEventArgs[] = L"Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionRequestedEventArgs";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000

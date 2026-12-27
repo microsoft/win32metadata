@@ -2212,6 +2212,34 @@ DEFINE_PROPERTYKEY(PKEY_ItemFolderPathDisplay, 0xE3E0584C, 0xB788, 0x4A5A, 0xBB,
 DEFINE_PROPERTYKEY(PKEY_ItemFolderPathDisplayNarrow, 0xDABD30ED, 0x0043, 0x4789, 0xA7, 0xF8, 0xD0, 0x13, 0xA4, 0x73, 0x66, 0x22, 100);
 #define INIT_PKEY_ItemFolderPathDisplayNarrow { { 0xDABD30ED, 0x0043, 0x4789, 0xA7, 0xF8, 0xD0, 0x13, 0xA4, 0x73, 0x66, 0x22 }, 100 }
 
+//  Name:     System.ItemFolderPathDisplayNarrowNamespaceRelative -- PKEY_ItemFolderPathDisplayNarrowNamespaceRelative
+//  Type:     String -- VT_LPWSTR  (For variants: VT_BSTR)
+//  FormatID: {DABD30ED-0043-4789-A7F8-D013A4736622}, 101
+//  
+//  This is the user-friendly namespace-relative display path of the parent folder of an item,
+//  formatted for compact display in search result columns and similar narrow UI surfaces.
+//  
+//  The format places the folder name first, followed by the namespace-relative path in parentheses,
+//  matching the rendering produced by System.Home.ItemFolderPathDisplay.
+//  
+//  If System.ItemFolderPathDisplay is VT_EMPTY, then this property should be too.
+//  
+//  Example values (where username is the current user's profile folder name):
+//  
+//      If the path is...                                      The property value is...
+//      -----------------                                      ------------------------
+//      "c:\users\username\Documents\report.docx"             "Documents"
+//      "c:\users\username\Documents\Reports\q4.docx"         "Reports (Documents\Reports)"
+//      "c:\users\username\Archive\foo.txt"                   "Archive (username\Archive)"
+//      "c:\users\username\ContosoDrive\notes.docx"           "ContosoDrive"
+//      "c:\users\username\ContosoDrive\Reports\q4.docx"      "Reports (ContosoDrive\Reports)"
+//      "c:\users\username\Documents\Projects"                "Documents"
+//      "c:\Tools\setup.exe"                                   "Tools (Local Disk (C:)\Tools)"
+//      "\\server\share\file.txt"                              "share (\\server\share)"
+//      "c:\foo.txt"                                           "C:\"
+DEFINE_PROPERTYKEY(PKEY_ItemFolderPathDisplayNarrowNamespaceRelative, 0xDABD30ED, 0x0043, 0x4789, 0xA7, 0xF8, 0xD0, 0x13, 0xA4, 0x73, 0x66, 0x22, 101);
+#define INIT_PKEY_ItemFolderPathDisplayNarrowNamespaceRelative { { 0xDABD30ED, 0x0043, 0x4789, 0xA7, 0xF8, 0xD0, 0x13, 0xA4, 0x73, 0x66, 0x22 }, 101 }
+
 //  Name:     System.ItemName -- PKEY_ItemName
 //  Type:     String -- VT_LPWSTR  (For variants: VT_BSTR)
 //  FormatID: {6B8DA074-3B5C-43BC-886F-0A2CDCE00B6F}, 100

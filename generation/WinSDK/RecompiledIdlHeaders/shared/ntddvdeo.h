@@ -555,6 +555,8 @@ typedef enum _VIDEO_WIN32K_CALLBACKS_PARAMS_TYPE {
     VideoDesktopDuplicationChange = 15,
     VideoBlackScreenDiagnostics = 16,
     VideoForceCompositionRender = 17,
+    VideoDxgkEnableRecalc = 18,
+    VideoDxgkDisableRecalc = 19,
 } VIDEO_WIN32K_CALLBACKS_PARAMS_TYPE;
 
 enum BlackScreenDiagnosticsCalloutParam

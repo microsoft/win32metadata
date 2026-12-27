@@ -213,7 +213,7 @@ Win32 Metadata depends on the following:
 
 ### Windows SDK
 
-To update the Windows SDK dependency, run [scripts/UpdateSDK.ps1](scripts/UpdateSDK.ps1) with the desired SDK version (e.g. 10.0.28000.2705).
+To update the Windows SDK dependency, run [scripts/UpdateSDK.ps1](scripts/UpdateSDK.ps1) with the desired SDK version (e.g. `.\scripts\UpdateSDK.ps1 -Version 10.0.28000.3231`).
 
 Some older headers are intentionally restored by `RecompileIdlFilesForScraping.ps1` for compatibility. Preserve these inputs and their library mappings during SDK updates; removing their metadata requires a separate compatibility decision.
 

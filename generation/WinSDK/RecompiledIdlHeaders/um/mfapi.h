@@ -4659,6 +4659,23 @@ STDAPI MFCombineSamples( _In_ IMFSample *pSample, _In_ IMFSample* pSampleToAdd, 
 STDAPI MFSplitSample( _In_ IMFSample *pSample, _Out_writes_to_(dwOutputSampleMaxCount, *pdwOutputSampleCount) IMFSample** pOutputSamples, _In_ DWORD dwOutputSampleMaxCount, _Out_ DWORD* pdwOutputSampleCount );
 #endif // (NTDDI_VERSION >= NTDDI_WIN10_VB)
 
+#if (NTDDI_VERSION >= NTDDI_WIN11_ZN)
+
+// {AE133DBC-F92A-46ef-A900-2FBE11172488} MFT_DECODER_AUTO_POSTPROCESS {UINT32 (BOOL)} 
+// If non-zero enables automatic post-processing after decode 
+DEFINE_GUID(MFT_DECODER_AUTO_POSTPROCESS, 0xae133dbc, 0xf92a, 0x46ef, 0xa9, 0x0, 0x2f, 0xbe, 0x11, 0x17, 0x24, 0x88); 
+
+// {217E5A3C-FCEC-43f6-8C05-1F97468A9042} MFSampleExtension_AverageBitrate {UINT32} 
+// Per-sample attribute.  Same semantics as the media type attribute: MF_MT_AVG_BITRATE
+// Average bitrate target of a bitstream in bits/second
+DEFINE_GUID(MFSampleExtension_AverageBitrate, 0x217e5a3c, 0xfcec, 0x43f6, 0x8c, 0x5, 0x1f, 0x97, 0x46, 0x8a, 0x90, 0x42); 
+
+// {9D1ECD35-A5CF-4cf2-80A8-9DEA2E4D803E} MFSampleExtension_ScenarioInfo {UINT32} (oneof eAVScenarioInfo) 
+// Per-sample attribute.  Specify encoding scenario info on a per-frame basis.
+DEFINE_GUID(MFSampleExtension_ScenarioInfo, 0x9d1ecd35, 0xa5cf, 0x4cf2, 0x80, 0xa8, 0x9d, 0xea, 0x2e, 0x4d, 0x80, 0x3e); 
+
+#endif // (NTDDI_VERSION >= NTDDI_WIN11_ZN)
+
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP) */
 #pragma endregion
 

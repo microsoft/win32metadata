@@ -15,6 +15,7 @@
 #include <tsuserex.h>
 #include <tsgpolicyengine.h>
 #include <tsgauthenticationengine.h>
+#include <sspi.h>
 #include <wtsapi32.h>
 #include <tssbx.h>
 #include <cchannel.h>

@@ -215,7 +215,6 @@ namespace Windows
 
                 [contract(Windows.Foundation.UniversalApiContract, 19.0)]
                 [exclusiveto(Windows.System.RemoteDesktop.Provider.RemoteDesktopRegistrar)]
-                [experimental]
                 [uuid(4139976D-4F8E-5BB4-B953-D6447CAC4E5F)]
                 interface IRemoteDesktopRegistrarStatics2 : IInspectable
                 {

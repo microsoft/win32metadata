@@ -89,6 +89,7 @@ typedef enum _DOT11_PHY_TYPE {
     dot11_phy_type_dmg = 9,                     // 11ad
     dot11_phy_type_he = 10,                     // 11ax
     dot11_phy_type_eht = 11,                    // 11be
+    dot11_phy_type_uhr = 12,                    // 11bn
     dot11_phy_type_IHV_start = 0x80000000,
     dot11_phy_type_IHV_end = 0xffffffff
 } DOT11_PHY_TYPE, * PDOT11_PHY_TYPE;
@@ -123,13 +124,18 @@ typedef enum
     rsna_akm_owe                    = AKM_FROM_TYPE(RSNA_OUI_PREFIX, 18),       // Reserved
     rsna_akm_ft_psk_sha384          = AKM_FROM_TYPE(RSNA_OUI_PREFIX, 19),       // FT_PSK + SHA-384
     rsna_akm_psk_sha384             = AKM_FROM_TYPE(RSNA_OUI_PREFIX, 20),       // PSK + SHA-384
-                                                                                    // 21 is not defined
+    rsna_akm_pasn                   = AKM_FROM_TYPE(RSNA_OUI_PREFIX, 21),       // PASN - 802.11 spec Section 12.13 Preassociation security negotiation
     rsna_akm_ft_1x_sha384           = AKM_FROM_TYPE(RSNA_OUI_PREFIX, 22),       // FT_1X + SHA-384
     rsna_akm_1x_sha384              = AKM_FROM_TYPE(RSNA_OUI_PREFIX, 23),       // 1X + SHA-384
     rsna_akm_sae_pmk384             = AKM_FROM_TYPE(RSNA_OUI_PREFIX, 24),       // SAE + [PMK = 384]
     rsna_akm_ft_sae_pmk384          = AKM_FROM_TYPE(RSNA_OUI_PREFIX, 25),       // FT_SAE + [PMK = 384]
 
-    rsna_akm_max = rsna_akm_ft_sae_pmk384,
+    rsna_akm_eppke                  = AKM_FROM_TYPE(RSNA_OUI_PREFIX, 29),       // EPPKE - 802.11bi - Section 12.16 Client privacy enhancement
+    rsna_akm_mapc_pasn              = AKM_FROM_TYPE(RSNA_OUI_PREFIX, 30),       // MAPC PASN - 802.11bn - Section 12.17 Multi-AP Coordination Preassociation Security Negotiation
+    rsna_akm_pqc_1x                 = AKM_FROM_TYPE(RSNA_OUI_PREFIX, 31),       // PQC using 1x - 802.11bt
+    rsna_akm_pqc_ft_1x              = AKM_FROM_TYPE(RSNA_OUI_PREFIX, 32),       // PQC using 1x with FT - 802.11bt
+
+    rsna_akm_max = rsna_akm_pqc_ft_1x,
 } RSNA_AKM_SUITE;
 
 #define WPA_OUI_PREFIX              0xf25000
@@ -181,6 +187,39 @@ typedef struct
     RSNA_AKM_SUITE akm;
     RSNA_CIPHER_SUITE cipher;
 } RSNA_AKM_CIPHER_PAIR;
+
+// Security Profile numbers are defined in 802.11bn spec 9.4.2.365 Security Profile element
+typedef enum
+{
+    security_profile_eppke_enhanced_open        = 0,
+    security_profile_eppke_sae_akm_24           = 1,
+    security_profile_eppke_sae_ft_akm_25        = 2,
+
+    security_profile_encapsulated_1x_akm_5      = 3,
+    security_profile_encapsulated_1x_ft_akm_3   = 4,
+    security_profile_encapsulated_1x_akm_23     = 5,
+    security_profile_encapsulated_1x_ft_akm_22  = 6,
+    security_profile_encapsulated_1x_akm_12     = 7,
+
+    security_profile_owe_akm_18                 = 8,
+    security_profile_sae_akm_24                 = 9,
+    security_profile_sae_ft_akm_25              = 10,
+    security_profile_1x_akm_5                   = 11,
+    security_profile_1x_ft_akm_3                = 12,
+    security_profile_1x_akm_23                  = 13,
+    security_profile_1x_ft_akm_22               = 14,
+    security_profile_1x_akm_12                  = 15,
+
+    security_profile_pqc_1x_pqc_profile_0       = 16,
+    security_profile_pqc_1x_pqc_profile_1       = 17,
+    security_profile_pqc_1x_pqc_profile_2       = 18,
+    security_profile_pqc_1x_pqc_profile_3       = 19,
+    security_profile_pqc_1x_ft_pqc_profile_0    = 20,
+    security_profile_pqc_1x_ft_pqc_profile_1    = 21,
+    security_profile_pqc_1x_ft_pqc_profile_2    = 22,
+    security_profile_pqc_1x_ft_pqc_profile_3    = 23,
+
+} SECURITY_PROFILE_NUMBER;
 
 #define DOT11_RATE_SET_MAX_LENGTH               126 // 126 bytes
 typedef struct _DOT11_RATE_SET {
@@ -4433,6 +4472,18 @@ typedef struct _DOT11_WFD_ADVERTISED_SERVICE_LIST
 // It is defined here because it is a Direct Oid that needs to be visible to Ndis
 //
 #define OID_DOT11_SET_NWF_PMKID_LIST NWF_DEFINE_OID(0x75, NWF_OPERATIONAL_OID, NWF_MANDATORY_OID)
+
+//
+// OID_DOT11_SET_EPP_AUTH_PARAMS is a new Oid for WDI.  It is defined here
+// because it is a Direct Oid that needs to be visible to Ndis
+//
+#define OID_DOT11_SET_EPP_AUTH_PARAMS NWF_DEFINE_OID(0xAC, NWF_OPERATIONAL_OID, NWF_MANDATORY_OID)
+
+//
+// OID_DOT11_SET_ST_ROAM_PARAMS is a new Oid for WDI.  It is defined here
+// because it is a Direct Oid that needs to be visible to Ndis
+//
+#define OID_DOT11_SET_ST_ROAM_PARAMS NWF_DEFINE_OID(0xAD, NWF_OPERATIONAL_OID, NWF_MANDATORY_OID)
 
 #if _MSC_VER >= 1200
 #pragma warning(pop)

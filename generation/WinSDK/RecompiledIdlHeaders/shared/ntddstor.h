@@ -1012,6 +1012,13 @@ typedef enum _STORAGE_PROPERTY_ID {
     StorageDeviceFaultDomainProperty,
     StorageDeviceClusportProperty,
     StorageDeviceDependantDevicesProperty,
+    //
+    //  Explicitly numbered.  Positional placement would give this a different
+    //  value on older branches, which lack StorageAdapterCryptoProperty and
+    //  StorageDeviceDependantDevicesProperty, and the identifier is visible in
+    //  the published header.  22 is unused on every branch this ships to.
+    //
+    StorageDeviceDependentDeviceAttributesProperty = 22,
 // begin_winioctl
     StorageDeviceIoCapabilityProperty = 48,
     StorageAdapterProtocolSpecificProperty,
@@ -1995,6 +2002,7 @@ typedef enum _STORAGE_ICE_TYPE {
     StorageIceTypeUnknown = 0,
     StorageIceTypeUfs,
     StorageIceTypeNvme,
+    StorageIceTypeReserved,
 
 } STORAGE_ICE_TYPE, *PSTORAGE_ICE_TYPE;
 

@@ -1,4 +1,4 @@
-# SDK-Version: 10.0.28000.2705
+# SDK-Version: 10.0.28000.3231
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/devicetopology.idl b/generation/WinSDK/RecompiledIdlHeaders/um/devicetopology.idl
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/devicetopology.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/devicetopology.idl

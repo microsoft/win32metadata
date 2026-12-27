@@ -3374,10 +3374,10 @@ WINAPI
 FwpmEngineGetSecurityInfo0(
    _In_ HANDLE engineHandle,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 
@@ -3502,10 +3502,10 @@ FwpmProviderGetSecurityInfoByKey0(
    _In_ HANDLE engineHandle,
    _In_opt_ const GUID* key,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 
@@ -3765,10 +3765,10 @@ FwpmProviderContextGetSecurityInfoByKey0(
    _In_ HANDLE engineHandle,
    _In_opt_ const GUID* key,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 
@@ -3876,10 +3876,10 @@ FwpmSubLayerGetSecurityInfoByKey0(
    _In_ HANDLE engineHandle,
    _In_opt_ const GUID* key,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 
@@ -3980,10 +3980,10 @@ FwpmLayerGetSecurityInfoByKey0(
    _In_ HANDLE engineHandle,
    _In_opt_ const GUID* key,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 
@@ -4076,10 +4076,10 @@ FwpmCalloutGetSecurityInfoByKey0(
    _In_ HANDLE engineHandle,
    _In_opt_ const GUID* key,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 
@@ -4203,10 +4203,10 @@ FwpmFilterGetSecurityInfoByKey0(
    _In_ HANDLE engineHandle,
    _In_opt_ const GUID* key,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 
@@ -4624,10 +4624,10 @@ WINAPI
 IPsecSaDbGetSecurityInfo0(
    _In_ HANDLE engineHandle,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 
@@ -4687,10 +4687,10 @@ WINAPI
 IPsecDospGetSecurityInfo0(
    _In_ HANDLE engineHandle,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 
@@ -4771,10 +4771,10 @@ IPsecKeyManagerGetSecurityInfoByKey0(
    _In_ HANDLE engineHandle,
    _Reserved_ const void* reserved,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 
@@ -4906,10 +4906,10 @@ WINAPI
 IkeextSaDbGetSecurityInfo0(
    _In_ HANDLE engineHandle,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 
@@ -5020,10 +5020,10 @@ WINAPI
 FwpmNetEventsGetSecurityInfo0(
    _In_ HANDLE engineHandle,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 
@@ -5262,10 +5262,10 @@ WINAPI
 FwpmConnectionGetSecurityInfo0(
    _In_ HANDLE engineHandle,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 
@@ -5351,10 +5351,10 @@ WINAPI
 FwpmvSwitchEventsGetSecurityInfo0(
    _In_ HANDLE engineHandle,
    _In_ SECURITY_INFORMATION securityInfo,
-   _Outptr_result_maybenull_ PSID* sidOwner,
-   _Outptr_result_maybenull_ PSID* sidGroup,
-   _Outptr_result_maybenull_ PACL* dacl,
-   _Outptr_result_maybenull_ PACL* sacl,
+   _Outptr_opt_result_maybenull_ PSID* sidOwner,
+   _Outptr_opt_result_maybenull_ PSID* sidGroup,
+   _Outptr_opt_result_maybenull_ PACL* dacl,
+   _Outptr_opt_result_maybenull_ PACL* sacl,
    _Outptr_ PSECURITY_DESCRIPTOR* securityDescriptor
    );
 

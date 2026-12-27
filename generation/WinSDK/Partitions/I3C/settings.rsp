@@ -1,0 +1,7 @@
+--traverse
+<IncludeRoot>/shared/i3c.h
+<IncludeRoot>/um/wini3c.h
+--namespace
+Windows.Win32.Devices.I3c
+--with-librarypath
+*=wini3c.dll

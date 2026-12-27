@@ -796,7 +796,7 @@ NTSTATUS
 RESOURCE_HUB_STRING_PRINTF (
     _Inout_ NTSTRSAFE_PWSTR DestinationString,
     _In_ size_t DestinationSizeInBytes,
-    _In_ _Printf_format_string_ NTSTRSAFE_PWSTR pszFormat,
+    _In_ _Printf_format_string_ NTSTRSAFE_PCWSTR pszFormat,
     ...
     )
 {
@@ -817,7 +817,7 @@ static
 NTSTATUS
 RESOURCE_HUB_UNICODE_STRING_PRINTF (
     _Inout_ PUNICODE_STRING DestinationString,
-    _In_ _Printf_format_string_ NTSTRSAFE_PWSTR pszFormat,
+    _In_ _Printf_format_string_ NTSTRSAFE_PCWSTR pszFormat,
     ...
     )
 {

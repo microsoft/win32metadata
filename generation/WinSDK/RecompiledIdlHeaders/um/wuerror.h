@@ -3281,6 +3281,42 @@
 #define WU_E_UH_DRV_INSTALL_REJECTED_REBOOT_LEVEL _HRESULT_TYPEDEF_(0x80242029L)
 
 //
+// MessageId: WU_E_UH_POSTREBOOT_VERSION_ABOVE_TARGET
+//
+// MessageText:
+//
+// The product version after reboot is higher than the target version.
+//
+#define WU_E_UH_POSTREBOOT_VERSION_ABOVE_TARGET _HRESULT_TYPEDEF_(0x8024202AL)
+
+//
+// MessageId: WU_E_UH_POSTREBOOT_VERSION_BELOW_TARGET
+//
+// MessageText:
+//
+// The product version after reboot is lower than the target version.
+//
+#define WU_E_UH_POSTREBOOT_VERSION_BELOW_TARGET _HRESULT_TYPEDEF_(0x8024202BL)
+
+//
+// MessageId: WU_E_UH_COMMIT_FAILED
+//
+// MessageText:
+//
+// The commit operation for the update failed.
+//
+#define WU_E_UH_COMMIT_FAILED            _HRESULT_TYPEDEF_(0x8024202CL)
+
+//
+// MessageId: WU_E_UH_APPX_STAGING_TIMEOUT
+//
+// MessageText:
+//
+// The AppX staging operation did not complete because it timed out.
+//
+#define WU_E_UH_APPX_STAGING_TIMEOUT     _HRESULT_TYPEDEF_(0x8024202DL)
+
+//
 // MessageId: WU_E_UH_UNEXPECTED
 //
 // MessageText:

@@ -305,6 +305,81 @@ NTSTATUS
 typedef BCLASS_DISABLE_PEAK_POWER_NOTIFY_CALLBACK
     *PBCLASS_DISABLE_PEAK_POWER_NOTIFY_CALLBACK;
 
+typedef union _BATTERY_CHARGE_LIMIT_STATUS_FLAGS {
+    struct {
+        ULONG ChargeLimitEnabled           : 1;
+        ULONG ChargeLimitAdaptiveEnabled   : 1;
+        ULONG ChargeLimitStaticEnabled     : 1;
+        ULONG ChargeLimitOverrideAvailable : 1;
+        ULONG ChargeLimitOverrideEngaged   : 1;
+        ULONG Reserved1                    : 27;
+    } Bits;
+
+    ULONG AsUlong;
+} BATTERY_CHARGE_LIMIT_STATUS_FLAGS, *PBATTERY_CHARGE_LIMIT_STATUS_FLAGS;
+
+typedef union _BATTERY_CHARGE_LIMIT_CAPABILITY_FLAGS {
+    struct {
+        ULONG ChargeLimitDisableSupported  : 1;
+        ULONG ChargeLimitAdaptiveSupported : 1;
+        ULONG ChargeLimitStaticSupported   : 1;
+        ULONG ChargeLimitOverrideSupported : 1;
+        ULONG Reserved1                    : 28;
+    } Bits;
+
+    ULONG AsUlong;
+} BATTERY_CHARGE_LIMIT_CAPABILITY_FLAGS, *PBATTERY_CHARGE_LIMIT_CAPABILITY_FLAGS;
+
+#define BATTERY_CHARGE_LIMIT_DATA_V1              1
+#define BATTERY_CHARGE_LIMIT_DATA_CURRENT_VERSION BATTERY_CHARGE_LIMIT_DATA_V1
+
+typedef struct _BATTERY_CHARGE_LIMIT_DATA {
+    ULONG Version;
+    BATTERY_CHARGE_LIMIT_STATUS_FLAGS StatusFlags;
+    BATTERY_CHARGE_LIMIT_CAPABILITY_FLAGS CapabilityFlags;
+    ULONG CurrentChargeLimit;
+    ULONG ChargeLimitMinValue;
+    ULONG ChargeLimitMaxValue;
+    ULONG ChargeLimitStepValue;
+} BATTERY_CHARGE_LIMIT_DATA, *PBATTERY_CHARGE_LIMIT_DATA;
+
+#define BATTERY_CHARGE_LIMIT_CONTROL_V1              1
+#define BATTERY_CHARGE_LIMIT_CONTROL_CURRENT_VERSION BATTERY_CHARGE_LIMIT_CONTROL_V1
+
+typedef struct _BATTERY_CHARGE_LIMIT_CONTROL {
+    ULONG Version;
+    ULONG ControlFlags;
+    ULONG CurrentChargeLimit;
+} BATTERY_CHARGE_LIMIT_CONTROL, *PBATTERY_CHARGE_LIMIT_CONTROL;
+
+_Function_class_(BCLASS_QUERY_CHARGE_LIMIT_DATA_CALLBACK)
+_IRQL_requires_same_
+_IRQL_requires_max_(PASSIVE_LEVEL)
+_Check_return_
+typedef
+NTSTATUS
+(BCLASS_QUERY_CHARGE_LIMIT_DATA_CALLBACK) (
+    _In_ PVOID Context,
+    _In_ ULONG BatteryTag,
+    _Inout_ PBATTERY_CHARGE_LIMIT_DATA ChargeLimitData
+    );
+
+typedef BCLASS_QUERY_CHARGE_LIMIT_DATA_CALLBACK *PBCLASS_QUERY_CHARGE_LIMIT_DATA_CALLBACK;
+
+_Function_class_(BCLASS_SET_CHARGE_LIMIT_CONTROL_CALLBACK)
+_IRQL_requires_same_
+_IRQL_requires_max_(PASSIVE_LEVEL)
+_Check_return_
+typedef
+NTSTATUS
+(BCLASS_SET_CHARGE_LIMIT_CONTROL_CALLBACK) (
+    _In_ PVOID Context,
+    _In_ ULONG BatteryTag,
+    _Inout_ PBATTERY_CHARGE_LIMIT_CONTROL ChargeLimitControl
+    );
+
+typedef BCLASS_SET_CHARGE_LIMIT_CONTROL_CALLBACK *PBCLASS_SET_CHARGE_LIMIT_CONTROL_CALLBACK;
+
 typedef PBCLASS_QUERY_TAG_CALLBACK BCLASS_QUERY_TAG;
 typedef PBCLASS_QUERY_INFORMATION_CALLBACK BCLASS_QUERY_INFORMATION;
 typedef PBCLASS_QUERY_STATUS_CALLBACK BCLASS_QUERY_STATUS;
@@ -314,6 +389,8 @@ typedef PBCLASS_DISABLE_STATUS_NOTIFY_CALLBACK BCLASS_DISABLE_STATUS_NOTIFY;
 typedef PBCLASS_QUERY_PEAK_POWER_CALLBACK BCLASS_QUERY_PEAK_POWER;
 typedef PBCLASS_SET_PEAK_POWER_NOTIFY_CALLBACK BCLASS_SET_PEAK_POWER_NOTIFY;
 typedef PBCLASS_DISABLE_PEAK_POWER_NOTIFY_CALLBACK BCLASS_DISABLE_PEAK_POWER_NOTIFY;
+typedef PBCLASS_QUERY_CHARGE_LIMIT_DATA_CALLBACK BCLASS_QUERY_CHARGE_LIMIT_DATA;
+typedef PBCLASS_SET_CHARGE_LIMIT_CONTROL_CALLBACK BCLASS_SET_CHARGE_LIMIT_CONTROL;
 
 typedef struct {
     USHORT                          MajorVersion;
@@ -352,7 +429,8 @@ typedef union _BATTERY_CLASS_DRIVER_CAPABILITIES {
     struct {
         ULONG PeakPower                     : 1;
         ULONG BatteryPresentRateThreshold   : 1;
-        ULONG Reserved                      : 30;
+        ULONG ChargeLimitingV2              : 1;
+        ULONG Reserved                      : 29;
     } Bits;
 
     ULONG AsUlong;
@@ -390,6 +468,46 @@ typedef struct {
     BCLASS_SET_PEAK_POWER_NOTIFY        SetPeakPowerNotify;
     BCLASS_DISABLE_PEAK_POWER_NOTIFY    DisablePeakPowerNotify;
 } BATTERY_MINIPORT_INFO_V1_2, *PBATTERY_MINIPORT_INFO_V1_2;
+
+typedef struct {
+    USHORT                              MajorVersion;
+    USHORT                              MinorVersion;
+
+    PVOID                               Context;        // Miniport context
+
+    BCLASS_QUERY_TAG                    QueryTag;
+    BCLASS_QUERY_INFORMATION            QueryInformation;
+    BCLASS_SET_INFORMATION              SetInformation;
+    BCLASS_QUERY_STATUS                 QueryStatus;
+    BCLASS_SET_STATUS_NOTIFY            SetStatusNotify;
+    BCLASS_DISABLE_STATUS_NOTIFY        DisableStatusNotify;
+    PDEVICE_OBJECT                      Pdo;
+    PUNICODE_STRING                     DeviceName;
+    PDEVICE_OBJECT                      Fdo;
+
+    //
+    // This field is set by the class driver to expose its capabilities, this helps
+    // newer miniport driver to be compatiable with older class drivers. For V1.0
+    // and V1.1 class driver, this field won't be updated.
+    //
+
+    BATTERY_CLASS_DRIVER_CAPABILITIES   ClassDriverCapabilities;
+
+    //
+    // Callbacks for peak power related status.
+    //
+
+    BCLASS_QUERY_PEAK_POWER             QueryPeakPower;
+    BCLASS_SET_PEAK_POWER_NOTIFY        SetPeakPowerNotify;
+    BCLASS_DISABLE_PEAK_POWER_NOTIFY    DisablePeakPowerNotify;
+
+    //
+    // Callbacks for charge limit related status.
+    //
+
+    BCLASS_QUERY_CHARGE_LIMIT_DATA   QueryChargeLimitData;
+    BCLASS_SET_CHARGE_LIMIT_CONTROL  SetChargeLimitControl;
+} BATTERY_MINIPORT_INFO_V1_3, *PBATTERY_MINIPORT_INFO_V1_3;
 
 #define CHARGE_REQUIREMENT_MAX_POWER_SOURCE_TYPES 2
 
@@ -453,6 +571,7 @@ typedef PBATTERY_MINIPORT_UPDATE_DATA PBATTERY_MINIPORT_UPDATE_DATA_V2;
 #define BATTERY_CLASS_MINOR_VERSION     0x0000
 #define BATTERY_CLASS_MINOR_VERSION_1   0x0001
 #define BATTERY_CLASS_MINOR_VERSION_2   0x0002
+#define BATTERY_CLASS_MINOR_VERSION_3   0x0003
 
 #define ADAPTER_CLASS_MAJOR_VERSION     0x0001
 #define ADAPTER_CLASS_MINOR_VERSION     0x0000

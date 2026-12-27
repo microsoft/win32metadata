@@ -240,6 +240,21 @@ namespace ABI {
 
 #endif // ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel6_FWD_DEFINED__
 
+#ifndef ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_FWD_DEFINED__
+#define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_FWD_DEFINED__
+namespace ABI {
+    namespace Windows {
+        namespace Networking {
+            namespace Vpn {
+                interface IVpnChannel7Preview;
+            } /* Vpn */
+        } /* Networking */
+    } /* Windows */
+} /* ABI */
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview ABI::Windows::Networking::Vpn::IVpnChannel7Preview
+
+#endif // ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_FWD_DEFINED__
+
 #ifndef ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelActivityEventArgs_FWD_DEFINED__
 #define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelActivityEventArgs_FWD_DEFINED__
 namespace ABI {
@@ -314,6 +329,21 @@ namespace ABI {
 #define __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelStatics ABI::Windows::Networking::Vpn::IVpnChannelStatics
 
 #endif // ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelStatics_FWD_DEFINED__
+
+#ifndef ____x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_FWD_DEFINED__
+#define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_FWD_DEFINED__
+namespace ABI {
+    namespace Windows {
+        namespace Networking {
+            namespace Vpn {
+                interface IVpnConnectionDetailsPreview;
+            } /* Vpn */
+        } /* Networking */
+    } /* Windows */
+} /* ABI */
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview ABI::Windows::Networking::Vpn::IVpnConnectionDetailsPreview
+
+#endif // ____x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_FWD_DEFINED__
 
 #ifndef ____x_ABI_CWindows_CNetworking_CVpn_CIVpnCredential_FWD_DEFINED__
 #define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnCredential_FWD_DEFINED__
@@ -629,6 +659,21 @@ namespace ABI {
 #define __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent ABI::Windows::Networking::Vpn::IVpnManagementAgent
 
 #endif // ____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent_FWD_DEFINED__
+
+#ifndef ____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_FWD_DEFINED__
+#define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_FWD_DEFINED__
+namespace ABI {
+    namespace Windows {
+        namespace Networking {
+            namespace Vpn {
+                interface IVpnManagementAgent2Preview;
+            } /* Vpn */
+        } /* Networking */
+    } /* Windows */
+} /* ABI */
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview ABI::Windows::Networking::Vpn::IVpnManagementAgent2Preview
+
+#endif // ____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_FWD_DEFINED__
 
 #ifndef ____x_ABI_CWindows_CNetworking_CVpn_CIVpnNamespaceAssignment_FWD_DEFINED__
 #define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnNamespaceAssignment_FWD_DEFINED__
@@ -1125,6 +1170,60 @@ typedef IAsyncOperationCompletedHandler<__FIVectorView_1_Windows__CNetworking__C
 
 #endif // !defined(RO_NO_TEMPLATE_NAME)
 #endif /* DEF___FIAsyncOperationCompletedHandler_1___FIVectorView_1_Windows__CNetworking__CVpn__CIVpnProfile_USE */
+
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+#ifndef DEF___FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_USE
+#define DEF___FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_USE
+#if !defined(RO_NO_TEMPLATE_NAME)
+namespace ABI { namespace Windows { namespace Foundation {
+template <>
+struct __declspec(uuid("87e6df44-a795-52c8-be99-82c4421224b7"))
+IAsyncOperation<ABI::Windows::Networking::Vpn::IVpnProfile*> : IAsyncOperation_impl<ABI::Windows::Networking::Vpn::IVpnProfile*>
+{
+    static const wchar_t* z_get_rc_name_impl()
+    {
+        return L"Windows.Foundation.IAsyncOperation`1<Windows.Networking.Vpn.IVpnProfile>";
+    }
+};
+// Define a typedef for the parameterized interface specialization's mangled name.
+// This allows code which uses the mangled name for the parameterized interface to access the
+// correct parameterized interface specialization.
+typedef IAsyncOperation<ABI::Windows::Networking::Vpn::IVpnProfile*> __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_t;
+#define __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile ABI::Windows::Foundation::__FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_t
+/* Foundation */ } /* Windows */ } /* ABI */ }
+
+#endif // !defined(RO_NO_TEMPLATE_NAME)
+#endif /* DEF___FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_USE */
+
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+#ifndef DEF___FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile_USE
+#define DEF___FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile_USE
+#if !defined(RO_NO_TEMPLATE_NAME)
+namespace ABI { namespace Windows { namespace Foundation {
+template <>
+struct __declspec(uuid("99cbff9b-7b47-50ae-8145-d15b50f3d407"))
+IAsyncOperationCompletedHandler<ABI::Windows::Networking::Vpn::IVpnProfile*> : IAsyncOperationCompletedHandler_impl<ABI::Windows::Networking::Vpn::IVpnProfile*>
+{
+    static const wchar_t* z_get_rc_name_impl()
+    {
+        return L"Windows.Foundation.AsyncOperationCompletedHandler`1<Windows.Networking.Vpn.IVpnProfile>";
+    }
+};
+// Define a typedef for the parameterized interface specialization's mangled name.
+// This allows code which uses the mangled name for the parameterized interface to access the
+// correct parameterized interface specialization.
+typedef IAsyncOperationCompletedHandler<ABI::Windows::Networking::Vpn::IVpnProfile*> __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile_t;
+#define __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile ABI::Windows::Foundation::__FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile_t
+/* Foundation */ } /* Windows */ } /* ABI */ }
+
+#endif // !defined(RO_NO_TEMPLATE_NAME)
+#endif /* DEF___FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile_USE */
 
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 
@@ -2759,6 +2858,16 @@ namespace ABI {
     namespace Windows {
         namespace Networking {
             namespace Vpn {
+                typedef enum VpnConnectionTypePreview : int VpnConnectionTypePreview;
+            } /* Vpn */
+        } /* Networking */
+    } /* Windows */
+} /* ABI */
+
+namespace ABI {
+    namespace Windows {
+        namespace Networking {
+            namespace Vpn {
                 typedef enum VpnCredentialType : int VpnCredentialType;
             } /* Vpn */
         } /* Networking */
@@ -2770,6 +2879,16 @@ namespace ABI {
         namespace Networking {
             namespace Vpn {
                 typedef enum VpnDataPathType : int VpnDataPathType;
+            } /* Vpn */
+        } /* Networking */
+    } /* Windows */
+} /* ABI */
+
+namespace ABI {
+    namespace Windows {
+        namespace Networking {
+            namespace Vpn {
+                typedef enum VpnDisconnectReasonPreview : int VpnDisconnectReasonPreview;
             } /* Vpn */
         } /* Networking */
     } /* Windows */
@@ -2840,6 +2959,16 @@ namespace ABI {
         namespace Networking {
             namespace Vpn {
                 class VpnChannelConfiguration;
+            } /* Vpn */
+        } /* Networking */
+    } /* Windows */
+} /* ABI */
+
+namespace ABI {
+    namespace Windows {
+        namespace Networking {
+            namespace Vpn {
+                class VpnConnectionDetailsPreview;
             } /* Vpn */
         } /* Networking */
     } /* Windows */
@@ -3035,6 +3164,33 @@ namespace ABI {
 
 /*
  *
+ * Struct Windows.Networking.Vpn.VpnConnectionTypePreview
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+namespace ABI {
+    namespace Windows {
+        namespace Networking {
+            namespace Vpn {
+                enum VpnConnectionTypePreview : int
+                {
+                    VpnConnectionTypePreview_NoConnection = 0,
+                    VpnConnectionTypePreview_PlatformUXInitiated = 1,
+                    VpnConnectionTypePreview_ApiInitiated = 2,
+                    VpnConnectionTypePreview_Auto = 3,
+                    VpnConnectionTypePreview_FastReconnect = 4,
+                    VpnConnectionTypePreview_PluginCrashReconnect = 5,
+                };
+            } /* Vpn */
+        } /* Networking */
+    } /* Windows */
+} /* ABI */
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+/*
+ *
  * Struct Windows.Networking.Vpn.VpnCredentialType
  *
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
@@ -3083,6 +3239,40 @@ namespace ABI {
     } /* Windows */
 } /* ABI */
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+/*
+ *
+ * Struct Windows.Networking.Vpn.VpnDisconnectReasonPreview
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+namespace ABI {
+    namespace Windows {
+        namespace Networking {
+            namespace Vpn {
+                enum VpnDisconnectReasonPreview : int
+                {
+                    VpnDisconnectReasonPreview_Unknown = 0,
+                    VpnDisconnectReasonPreview_NotDisconnected = 1,
+                    VpnDisconnectReasonPreview_PlatformUXInitiated = 2,
+                    VpnDisconnectReasonPreview_ApiInitiated = 3,
+                    VpnDisconnectReasonPreview_Standby = 4,
+                    VpnDisconnectReasonPreview_NetworkFailure = 5,
+                    VpnDisconnectReasonPreview_ServiceStop = 6,
+                    VpnDisconnectReasonPreview_UserLogOff = 7,
+                    VpnDisconnectReasonPreview_Shutdown = 8,
+                    VpnDisconnectReasonPreview_PluginUninstall = 9,
+                    VpnDisconnectReasonPreview_CaptivePortalDetected = 10,
+                    VpnDisconnectReasonPreview_AppTriggerDisconnect = 11,
+                    VpnDisconnectReasonPreview_EnteredTrustedNetwork = 12,
+                };
+            } /* Vpn */
+        } /* Networking */
+    } /* Windows */
+} /* ABI */
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 
 /*
  *
@@ -3723,6 +3913,49 @@ EXTERN_C const IID IID___x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel6;
 
 /*
  *
+ * Interface Windows.Networking.Vpn.IVpnChannel7Preview
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Interface is a part of the implementation of type Windows.Networking.Vpn.VpnChannel
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_INTERFACE_DEFINED__)
+#define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_INTERFACE_DEFINED__
+extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Networking_Vpn_IVpnChannel7Preview[] = L"Windows.Networking.Vpn.IVpnChannel7Preview";
+namespace ABI {
+    namespace Windows {
+        namespace Networking {
+            namespace Vpn {
+                MIDL_INTERFACE("19862972-f14b-406b-bf10-f72ee323771b")
+                IVpnChannel7Preview : public IInspectable
+                {
+                public:
+                    virtual HRESULT STDMETHODCALLTYPE SetErrorMessageWithDetails(
+                        HSTRING message,
+                        UINT32 errCode
+                        ) = 0;
+                    virtual HRESULT STDMETHODCALLTYPE get_ConnectionDetail(
+                        ABI::Windows::Networking::Vpn::IVpnConnectionDetailsPreview** value
+                        ) = 0;
+                    virtual HRESULT STDMETHODCALLTYPE get_DisconnectReason(
+                        ABI::Windows::Networking::Vpn::VpnDisconnectReasonPreview* value
+                        ) = 0;
+                };
+
+                MIDL_CONST_ID IID& IID_IVpnChannel7Preview = __uuidof(IVpnChannel7Preview);
+            } /* Vpn */
+        } /* Networking */
+    } /* Windows */
+} /* ABI */
+
+EXTERN_C const IID IID___x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview;
+#endif /* !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_INTERFACE_DEFINED__) */
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+/*
+ *
  * Interface Windows.Networking.Vpn.IVpnChannelActivityEventArgs
  *
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
@@ -3905,6 +4138,45 @@ namespace ABI {
 EXTERN_C const IID IID___x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelStatics;
 #endif /* !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelStatics_INTERFACE_DEFINED__) */
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+/*
+ *
+ * Interface Windows.Networking.Vpn.IVpnConnectionDetailsPreview
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Interface is a part of the implementation of type Windows.Networking.Vpn.VpnConnectionDetailsPreview
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_INTERFACE_DEFINED__)
+#define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_INTERFACE_DEFINED__
+extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Networking_Vpn_IVpnConnectionDetailsPreview[] = L"Windows.Networking.Vpn.IVpnConnectionDetailsPreview";
+namespace ABI {
+    namespace Windows {
+        namespace Networking {
+            namespace Vpn {
+                MIDL_INTERFACE("bbd3e70b-1ab8-49c9-9fb1-dc78564058d4")
+                IVpnConnectionDetailsPreview : public IInspectable
+                {
+                public:
+                    virtual HRESULT STDMETHODCALLTYPE get_Type(
+                        ABI::Windows::Networking::Vpn::VpnConnectionTypePreview* value
+                        ) = 0;
+                    virtual HRESULT STDMETHODCALLTYPE get_Attempt(
+                        UINT32* value
+                        ) = 0;
+                };
+
+                MIDL_CONST_ID IID& IID_IVpnConnectionDetailsPreview = __uuidof(IVpnConnectionDetailsPreview);
+            } /* Vpn */
+        } /* Networking */
+    } /* Windows */
+} /* ABI */
+
+EXTERN_C const IID IID___x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview;
+#endif /* !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_INTERFACE_DEFINED__) */
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 
 /*
  *
@@ -4832,6 +5104,52 @@ namespace ABI {
 EXTERN_C const IID IID___x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent;
 #endif /* !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent_INTERFACE_DEFINED__) */
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+/*
+ *
+ * Interface Windows.Networking.Vpn.IVpnManagementAgent2Preview
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Interface is a part of the implementation of type Windows.Networking.Vpn.VpnManagementAgent
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_INTERFACE_DEFINED__)
+#define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_INTERFACE_DEFINED__
+extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Networking_Vpn_IVpnManagementAgent2Preview[] = L"Windows.Networking.Vpn.IVpnManagementAgent2Preview";
+namespace ABI {
+    namespace Windows {
+        namespace Networking {
+            namespace Vpn {
+                MIDL_INTERFACE("73791cc7-acd7-491b-8bed-e9a17c3433da")
+                IVpnManagementAgent2Preview : public IInspectable
+                {
+                public:
+                    virtual HRESULT STDMETHODCALLTYPE GetAlwaysOnActiveProfile(
+                        ABI::Windows::Networking::Vpn::IVpnProfile** profile
+                        ) = 0;
+                    virtual HRESULT STDMETHODCALLTYPE GetAlwaysOnActiveProfileAsync(
+                        __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile** operation
+                        ) = 0;
+                    virtual HRESULT STDMETHODCALLTYPE SetAlwaysOnActiveProfile(
+                        ABI::Windows::Networking::Vpn::IVpnProfile* profile
+                        ) = 0;
+                    virtual HRESULT STDMETHODCALLTYPE SetAlwaysOnActiveProfileAsync(
+                        ABI::Windows::Networking::Vpn::IVpnProfile* profile,
+                        __FIAsyncOperation_1_Windows__CNetworking__CVpn__CVpnManagementErrorStatus** operation
+                        ) = 0;
+                };
+
+                MIDL_CONST_ID IID& IID_IVpnManagementAgent2Preview = __uuidof(IVpnManagementAgent2Preview);
+            } /* Vpn */
+        } /* Networking */
+    } /* Windows */
+} /* ABI */
+
+EXTERN_C const IID IID___x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview;
+#endif /* !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_INTERFACE_DEFINED__) */
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 
 /*
  *
@@ -5999,6 +6317,7 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  *    Windows.Networking.Vpn.IVpnChannel4
  *    Windows.Networking.Vpn.IVpnChannel5
  *    Windows.Networking.Vpn.IVpnChannel6
+ *    Windows.Networking.Vpn.IVpnChannel7Preview
  *
  * Class Threading Model:  Multi Threaded Apartment
  *
@@ -6075,6 +6394,27 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Networking_Vpn_VpnChannelConfiguration[] = L"Windows.Networking.Vpn.VpnChannelConfiguration";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+/*
+ *
+ * Class Windows.Networking.Vpn.VpnConnectionDetailsPreview
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Class implements the following interfaces:
+ *    Windows.Networking.Vpn.IVpnConnectionDetailsPreview ** Default Interface **
+ *
+ * Class Threading Model:  Multi Threaded Apartment
+ *
+ * Class Marshaling Behavior:  Agile - Class is agile
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#ifndef RUNTIMECLASS_Windows_Networking_Vpn_VpnConnectionDetailsPreview_DEFINED
+#define RUNTIMECLASS_Windows_Networking_Vpn_VpnConnectionDetailsPreview_DEFINED
+extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Networking_Vpn_VpnConnectionDetailsPreview[] = L"Windows.Networking.Vpn.VpnConnectionDetailsPreview";
+#endif
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 
 /*
  *
@@ -6446,6 +6786,7 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  *
  * Class implements the following interfaces:
  *    Windows.Networking.Vpn.IVpnManagementAgent ** Default Interface **
+ *    Windows.Networking.Vpn.IVpnManagementAgent2Preview
  *
  * Class Threading Model:  Multi Threaded Apartment
  *
@@ -6789,6 +7130,12 @@ typedef interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel6 __x_ABI_CWindo
 
 #endif // ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel6_FWD_DEFINED__
 
+#ifndef ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_FWD_DEFINED__
+#define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_FWD_DEFINED__
+typedef interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview;
+
+#endif // ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_FWD_DEFINED__
+
 #ifndef ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelActivityEventArgs_FWD_DEFINED__
 #define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelActivityEventArgs_FWD_DEFINED__
 typedef interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelActivityEventArgs __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelActivityEventArgs;
@@ -6818,6 +7165,12 @@ typedef interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelConfiguration2 _
 typedef interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelStatics __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelStatics;
 
 #endif // ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelStatics_FWD_DEFINED__
+
+#ifndef ____x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_FWD_DEFINED__
+#define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_FWD_DEFINED__
+typedef interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview;
+
+#endif // ____x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_FWD_DEFINED__
 
 #ifndef ____x_ABI_CWindows_CNetworking_CVpn_CIVpnCredential_FWD_DEFINED__
 #define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnCredential_FWD_DEFINED__
@@ -6944,6 +7297,12 @@ typedef interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnInterfaceIdFactory __x_
 typedef interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent;
 
 #endif // ____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent_FWD_DEFINED__
+
+#ifndef ____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_FWD_DEFINED__
+#define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_FWD_DEFINED__
+typedef interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview;
+
+#endif // ____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_FWD_DEFINED__
 
 #ifndef ____x_ABI_CWindows_CNetworking_CVpn_CIVpnNamespaceAssignment_FWD_DEFINED__
 #define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnNamespaceAssignment_FWD_DEFINED__
@@ -7446,6 +7805,131 @@ interface __FIAsyncOperationCompletedHandler_1___FIVectorView_1_Windows__CNetwor
 #endif /* COBJMACROS */
 
 #endif // ____FIAsyncOperationCompletedHandler_1___FIVectorView_1_Windows__CNetworking__CVpn__CIVpnProfile_INTERFACE_DEFINED__
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+typedef interface __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile;
+
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+#if !defined(____FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_INTERFACE_DEFINED__)
+#define ____FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_INTERFACE_DEFINED__
+
+typedef interface __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile;
+
+//  Declare the parameterized interface IID.
+EXTERN_C const IID IID___FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile;
+
+typedef struct __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfileVtbl
+{
+    BEGIN_INTERFACE
+
+    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile* This,
+        REFIID riid,
+        void** ppvObject);
+    ULONG (STDMETHODCALLTYPE* AddRef)(__FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile* This);
+    ULONG (STDMETHODCALLTYPE* Release)(__FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile* This);
+    HRESULT (STDMETHODCALLTYPE* GetIids)(__FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile* This,
+        ULONG* iidCount,
+        IID** iids);
+    HRESULT (STDMETHODCALLTYPE* GetRuntimeClassName)(__FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile* This,
+        HSTRING* className);
+    HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile* This,
+        TrustLevel* trustLevel);
+    HRESULT (STDMETHODCALLTYPE* put_Completed)(__FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile* This,
+        __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile* handler);
+    HRESULT (STDMETHODCALLTYPE* get_Completed)(__FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile* This,
+        __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile** result);
+    HRESULT (STDMETHODCALLTYPE* GetResults)(__FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile* This,
+        __x_ABI_CWindows_CNetworking_CVpn_CIVpnProfile** result);
+
+    END_INTERFACE
+} __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfileVtbl;
+
+interface __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile
+{
+    CONST_VTBL struct __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfileVtbl* lpVtbl;
+};
+
+#ifdef COBJMACROS
+
+#define __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_QueryInterface(This, riid, ppvObject) \
+    ((This)->lpVtbl->QueryInterface(This, riid, ppvObject))
+
+#define __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_AddRef(This) \
+    ((This)->lpVtbl->AddRef(This))
+
+#define __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_Release(This) \
+    ((This)->lpVtbl->Release(This))
+
+#define __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_GetIids(This, iidCount, iids) \
+    ((This)->lpVtbl->GetIids(This, iidCount, iids))
+
+#define __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_GetRuntimeClassName(This, className) \
+    ((This)->lpVtbl->GetRuntimeClassName(This, className))
+
+#define __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_GetTrustLevel(This, trustLevel) \
+    ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
+
+#define __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_put_Completed(This, handler) \
+    ((This)->lpVtbl->put_Completed(This, handler))
+
+#define __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_get_Completed(This, result) \
+    ((This)->lpVtbl->get_Completed(This, result))
+
+#define __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_GetResults(This, result) \
+    ((This)->lpVtbl->GetResults(This, result))
+
+#endif /* COBJMACROS */
+
+#endif // ____FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile_INTERFACE_DEFINED__
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+#if !defined(____FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile_INTERFACE_DEFINED__)
+#define ____FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile_INTERFACE_DEFINED__
+
+typedef interface __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile;
+
+//  Declare the parameterized interface IID.
+EXTERN_C const IID IID___FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile;
+
+typedef struct __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfileVtbl
+{
+    BEGIN_INTERFACE
+
+    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile* This,
+        REFIID riid,
+        void** ppvObject);
+    ULONG (STDMETHODCALLTYPE* AddRef)(__FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile* This);
+    ULONG (STDMETHODCALLTYPE* Release)(__FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile* This);
+    HRESULT (STDMETHODCALLTYPE* Invoke)(__FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile* This,
+        __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile* asyncInfo,
+        AsyncStatus asyncStatus);
+
+    END_INTERFACE
+} __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfileVtbl;
+
+interface __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile
+{
+    CONST_VTBL struct __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfileVtbl* lpVtbl;
+};
+
+#ifdef COBJMACROS
+
+#define __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile_QueryInterface(This, riid, ppvObject) \
+    ((This)->lpVtbl->QueryInterface(This, riid, ppvObject))
+
+#define __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile_AddRef(This) \
+    ((This)->lpVtbl->AddRef(This))
+
+#define __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile_Release(This) \
+    ((This)->lpVtbl->Release(This))
+
+#define __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile_Invoke(This, asyncInfo, asyncStatus) \
+    ((This)->lpVtbl->Invoke(This, asyncInfo, asyncStatus))
+
+#endif /* COBJMACROS */
+
+#endif // ____FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CIVpnProfile_INTERFACE_DEFINED__
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
 
 typedef interface __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CVpnCredential __FIAsyncOperationCompletedHandler_1_Windows__CNetworking__CVpn__CVpnCredential;
@@ -11450,9 +11934,13 @@ typedef enum __x_ABI_CWindows_CNetworking_CVpn_CVpnAuthenticationMethod __x_ABI_
 
 typedef enum __x_ABI_CWindows_CNetworking_CVpn_CVpnChannelActivityEventType __x_ABI_CWindows_CNetworking_CVpn_CVpnChannelActivityEventType;
 
+typedef enum __x_ABI_CWindows_CNetworking_CVpn_CVpnConnectionTypePreview __x_ABI_CWindows_CNetworking_CVpn_CVpnConnectionTypePreview;
+
 typedef enum __x_ABI_CWindows_CNetworking_CVpn_CVpnCredentialType __x_ABI_CWindows_CNetworking_CVpn_CVpnCredentialType;
 
 typedef enum __x_ABI_CWindows_CNetworking_CVpn_CVpnDataPathType __x_ABI_CWindows_CNetworking_CVpn_CVpnDataPathType;
+
+typedef enum __x_ABI_CWindows_CNetworking_CVpn_CVpnDisconnectReasonPreview __x_ABI_CWindows_CNetworking_CVpn_CVpnDisconnectReasonPreview;
 
 typedef enum __x_ABI_CWindows_CNetworking_CVpn_CVpnDomainNameType __x_ABI_CWindows_CNetworking_CVpn_CVpnDomainNameType;
 
@@ -11532,6 +12020,25 @@ enum __x_ABI_CWindows_CNetworking_CVpn_CVpnChannelRequestCredentialsOptions
 
 /*
  *
+ * Struct Windows.Networking.Vpn.VpnConnectionTypePreview
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+enum __x_ABI_CWindows_CNetworking_CVpn_CVpnConnectionTypePreview
+{
+    VpnConnectionTypePreview_NoConnection = 0,
+    VpnConnectionTypePreview_PlatformUXInitiated = 1,
+    VpnConnectionTypePreview_ApiInitiated = 2,
+    VpnConnectionTypePreview_Auto = 3,
+    VpnConnectionTypePreview_FastReconnect = 4,
+    VpnConnectionTypePreview_PluginCrashReconnect = 5,
+};
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+/*
+ *
  * Struct Windows.Networking.Vpn.VpnCredentialType
  *
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
@@ -11564,6 +12071,32 @@ enum __x_ABI_CWindows_CNetworking_CVpn_CVpnDataPathType
     VpnDataPathType_Receive = 1,
 };
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+/*
+ *
+ * Struct Windows.Networking.Vpn.VpnDisconnectReasonPreview
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+enum __x_ABI_CWindows_CNetworking_CVpn_CVpnDisconnectReasonPreview
+{
+    VpnDisconnectReasonPreview_Unknown = 0,
+    VpnDisconnectReasonPreview_NotDisconnected = 1,
+    VpnDisconnectReasonPreview_PlatformUXInitiated = 2,
+    VpnDisconnectReasonPreview_ApiInitiated = 3,
+    VpnDisconnectReasonPreview_Standby = 4,
+    VpnDisconnectReasonPreview_NetworkFailure = 5,
+    VpnDisconnectReasonPreview_ServiceStop = 6,
+    VpnDisconnectReasonPreview_UserLogOff = 7,
+    VpnDisconnectReasonPreview_Shutdown = 8,
+    VpnDisconnectReasonPreview_PluginUninstall = 9,
+    VpnDisconnectReasonPreview_CaptivePortalDetected = 10,
+    VpnDisconnectReasonPreview_AppTriggerDisconnect = 11,
+    VpnDisconnectReasonPreview_EnteredTrustedNetwork = 12,
+};
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 
 /*
  *
@@ -12456,6 +12989,86 @@ EXTERN_C const IID IID___x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel6;
 
 /*
  *
+ * Interface Windows.Networking.Vpn.IVpnChannel7Preview
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Interface is a part of the implementation of type Windows.Networking.Vpn.VpnChannel
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_INTERFACE_DEFINED__)
+#define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_INTERFACE_DEFINED__
+extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Networking_Vpn_IVpnChannel7Preview[] = L"Windows.Networking.Vpn.IVpnChannel7Preview";
+typedef struct __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7PreviewVtbl
+{
+    BEGIN_INTERFACE
+
+    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview* This,
+        REFIID riid,
+        void** ppvObject);
+    ULONG (STDMETHODCALLTYPE* AddRef)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview* This);
+    ULONG (STDMETHODCALLTYPE* Release)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview* This);
+    HRESULT (STDMETHODCALLTYPE* GetIids)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview* This,
+        ULONG* iidCount,
+        IID** iids);
+    HRESULT (STDMETHODCALLTYPE* GetRuntimeClassName)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview* This,
+        HSTRING* className);
+    HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview* This,
+        TrustLevel* trustLevel);
+    HRESULT (STDMETHODCALLTYPE* SetErrorMessageWithDetails)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview* This,
+        HSTRING message,
+        UINT32 errCode);
+    HRESULT (STDMETHODCALLTYPE* get_ConnectionDetail)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview* This,
+        __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview** value);
+    HRESULT (STDMETHODCALLTYPE* get_DisconnectReason)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview* This,
+        enum __x_ABI_CWindows_CNetworking_CVpn_CVpnDisconnectReasonPreview* value);
+
+    END_INTERFACE
+} __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7PreviewVtbl;
+
+interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview
+{
+    CONST_VTBL struct __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7PreviewVtbl* lpVtbl;
+};
+
+#ifdef COBJMACROS
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_QueryInterface(This, riid, ppvObject) \
+    ((This)->lpVtbl->QueryInterface(This, riid, ppvObject))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_AddRef(This) \
+    ((This)->lpVtbl->AddRef(This))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_Release(This) \
+    ((This)->lpVtbl->Release(This))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_GetIids(This, iidCount, iids) \
+    ((This)->lpVtbl->GetIids(This, iidCount, iids))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_GetRuntimeClassName(This, className) \
+    ((This)->lpVtbl->GetRuntimeClassName(This, className))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_GetTrustLevel(This, trustLevel) \
+    ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_SetErrorMessageWithDetails(This, message, errCode) \
+    ((This)->lpVtbl->SetErrorMessageWithDetails(This, message, errCode))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_get_ConnectionDetail(This, value) \
+    ((This)->lpVtbl->get_ConnectionDetail(This, value))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_get_DisconnectReason(This, value) \
+    ((This)->lpVtbl->get_DisconnectReason(This, value))
+
+#endif /* COBJMACROS */
+
+EXTERN_C const IID IID___x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview;
+#endif /* !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannel7Preview_INTERFACE_DEFINED__) */
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+/*
+ *
  * Interface Windows.Networking.Vpn.IVpnChannelActivityEventArgs
  *
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
@@ -12807,6 +13420,80 @@ interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelStatics
 EXTERN_C const IID IID___x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelStatics;
 #endif /* !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnChannelStatics_INTERFACE_DEFINED__) */
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+/*
+ *
+ * Interface Windows.Networking.Vpn.IVpnConnectionDetailsPreview
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Interface is a part of the implementation of type Windows.Networking.Vpn.VpnConnectionDetailsPreview
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_INTERFACE_DEFINED__)
+#define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_INTERFACE_DEFINED__
+extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Networking_Vpn_IVpnConnectionDetailsPreview[] = L"Windows.Networking.Vpn.IVpnConnectionDetailsPreview";
+typedef struct __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreviewVtbl
+{
+    BEGIN_INTERFACE
+
+    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview* This,
+        REFIID riid,
+        void** ppvObject);
+    ULONG (STDMETHODCALLTYPE* AddRef)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview* This);
+    ULONG (STDMETHODCALLTYPE* Release)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview* This);
+    HRESULT (STDMETHODCALLTYPE* GetIids)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview* This,
+        ULONG* iidCount,
+        IID** iids);
+    HRESULT (STDMETHODCALLTYPE* GetRuntimeClassName)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview* This,
+        HSTRING* className);
+    HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview* This,
+        TrustLevel* trustLevel);
+    HRESULT (STDMETHODCALLTYPE* get_Type)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview* This,
+        enum __x_ABI_CWindows_CNetworking_CVpn_CVpnConnectionTypePreview* value);
+    HRESULT (STDMETHODCALLTYPE* get_Attempt)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview* This,
+        UINT32* value);
+
+    END_INTERFACE
+} __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreviewVtbl;
+
+interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview
+{
+    CONST_VTBL struct __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreviewVtbl* lpVtbl;
+};
+
+#ifdef COBJMACROS
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_QueryInterface(This, riid, ppvObject) \
+    ((This)->lpVtbl->QueryInterface(This, riid, ppvObject))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_AddRef(This) \
+    ((This)->lpVtbl->AddRef(This))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_Release(This) \
+    ((This)->lpVtbl->Release(This))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_GetIids(This, iidCount, iids) \
+    ((This)->lpVtbl->GetIids(This, iidCount, iids))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_GetRuntimeClassName(This, className) \
+    ((This)->lpVtbl->GetRuntimeClassName(This, className))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_GetTrustLevel(This, trustLevel) \
+    ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_get_Type(This, value) \
+    ((This)->lpVtbl->get_Type(This, value))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_get_Attempt(This, value) \
+    ((This)->lpVtbl->get_Attempt(This, value))
+
+#endif /* COBJMACROS */
+
+EXTERN_C const IID IID___x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview;
+#endif /* !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnConnectionDetailsPreview_INTERFACE_DEFINED__) */
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 
 /*
  *
@@ -14519,6 +15206,91 @@ interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent
 EXTERN_C const IID IID___x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent;
 #endif /* !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent_INTERFACE_DEFINED__) */
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+/*
+ *
+ * Interface Windows.Networking.Vpn.IVpnManagementAgent2Preview
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Interface is a part of the implementation of type Windows.Networking.Vpn.VpnManagementAgent
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_INTERFACE_DEFINED__)
+#define ____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_INTERFACE_DEFINED__
+extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_Networking_Vpn_IVpnManagementAgent2Preview[] = L"Windows.Networking.Vpn.IVpnManagementAgent2Preview";
+typedef struct __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2PreviewVtbl
+{
+    BEGIN_INTERFACE
+
+    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview* This,
+        REFIID riid,
+        void** ppvObject);
+    ULONG (STDMETHODCALLTYPE* AddRef)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview* This);
+    ULONG (STDMETHODCALLTYPE* Release)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview* This);
+    HRESULT (STDMETHODCALLTYPE* GetIids)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview* This,
+        ULONG* iidCount,
+        IID** iids);
+    HRESULT (STDMETHODCALLTYPE* GetRuntimeClassName)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview* This,
+        HSTRING* className);
+    HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview* This,
+        TrustLevel* trustLevel);
+    HRESULT (STDMETHODCALLTYPE* GetAlwaysOnActiveProfile)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview* This,
+        __x_ABI_CWindows_CNetworking_CVpn_CIVpnProfile** profile);
+    HRESULT (STDMETHODCALLTYPE* GetAlwaysOnActiveProfileAsync)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview* This,
+        __FIAsyncOperation_1_Windows__CNetworking__CVpn__CIVpnProfile** operation);
+    HRESULT (STDMETHODCALLTYPE* SetAlwaysOnActiveProfile)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview* This,
+        __x_ABI_CWindows_CNetworking_CVpn_CIVpnProfile* profile);
+    HRESULT (STDMETHODCALLTYPE* SetAlwaysOnActiveProfileAsync)(__x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview* This,
+        __x_ABI_CWindows_CNetworking_CVpn_CIVpnProfile* profile,
+        __FIAsyncOperation_1_Windows__CNetworking__CVpn__CVpnManagementErrorStatus** operation);
+
+    END_INTERFACE
+} __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2PreviewVtbl;
+
+interface __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview
+{
+    CONST_VTBL struct __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2PreviewVtbl* lpVtbl;
+};
+
+#ifdef COBJMACROS
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_QueryInterface(This, riid, ppvObject) \
+    ((This)->lpVtbl->QueryInterface(This, riid, ppvObject))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_AddRef(This) \
+    ((This)->lpVtbl->AddRef(This))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_Release(This) \
+    ((This)->lpVtbl->Release(This))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_GetIids(This, iidCount, iids) \
+    ((This)->lpVtbl->GetIids(This, iidCount, iids))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_GetRuntimeClassName(This, className) \
+    ((This)->lpVtbl->GetRuntimeClassName(This, className))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_GetTrustLevel(This, trustLevel) \
+    ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_GetAlwaysOnActiveProfile(This, profile) \
+    ((This)->lpVtbl->GetAlwaysOnActiveProfile(This, profile))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_GetAlwaysOnActiveProfileAsync(This, operation) \
+    ((This)->lpVtbl->GetAlwaysOnActiveProfileAsync(This, operation))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_SetAlwaysOnActiveProfile(This, profile) \
+    ((This)->lpVtbl->SetAlwaysOnActiveProfile(This, profile))
+
+#define __x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_SetAlwaysOnActiveProfileAsync(This, profile, operation) \
+    ((This)->lpVtbl->SetAlwaysOnActiveProfileAsync(This, profile, operation))
+
+#endif /* COBJMACROS */
+
+EXTERN_C const IID IID___x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview;
+#endif /* !defined(____x_ABI_CWindows_CNetworking_CVpn_CIVpnManagementAgent2Preview_INTERFACE_DEFINED__) */
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 
 /*
  *
@@ -16643,6 +17415,7 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  *    Windows.Networking.Vpn.IVpnChannel4
  *    Windows.Networking.Vpn.IVpnChannel5
  *    Windows.Networking.Vpn.IVpnChannel6
+ *    Windows.Networking.Vpn.IVpnChannel7Preview
  *
  * Class Threading Model:  Multi Threaded Apartment
  *
@@ -16719,6 +17492,27 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Networking_Vpn_VpnChannelConfiguration[] = L"Windows.Networking.Vpn.VpnChannelConfiguration";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+/*
+ *
+ * Class Windows.Networking.Vpn.VpnConnectionDetailsPreview
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Class implements the following interfaces:
+ *    Windows.Networking.Vpn.IVpnConnectionDetailsPreview ** Default Interface **
+ *
+ * Class Threading Model:  Multi Threaded Apartment
+ *
+ * Class Marshaling Behavior:  Agile - Class is agile
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#ifndef RUNTIMECLASS_Windows_Networking_Vpn_VpnConnectionDetailsPreview_DEFINED
+#define RUNTIMECLASS_Windows_Networking_Vpn_VpnConnectionDetailsPreview_DEFINED
+extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_Networking_Vpn_VpnConnectionDetailsPreview[] = L"Windows.Networking.Vpn.VpnConnectionDetailsPreview";
+#endif
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 
 /*
  *
@@ -17090,6 +17884,7 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  *
  * Class implements the following interfaces:
  *    Windows.Networking.Vpn.IVpnManagementAgent ** Default Interface **
+ *    Windows.Networking.Vpn.IVpnManagementAgent2Preview
  *
  * Class Threading Model:  Multi Threaded Apartment
  *

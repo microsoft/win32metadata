@@ -296,7 +296,24 @@ typedef DMUS_CLOCKINFO *LPDMUS_CLOCKINFO;
 #define DSBUSID_TOP_BACK_RIGHT             17
 #define DSBUSID_LAST_SPKR_LOC              17
 
+#if defined(__cplusplus) && (__cplusplus >= 201103L || (defined(_MSVC_LANG) && _MSVC_LANG >= 201103L))
+/* DSBUSID_FIRST_SPKR_LOC is 0, so '(id) >= DSBUSID_FIRST_SPKR_LOC' is always true for
+ * unsigned ids and triggers C4296. For C++11 and later, provide a constexpr that folds
+ * the range test into a single unsigned comparison. Signed negative ids wrap to a large
+ * unsigned value and correctly fail the upper-bound check, matching the behavior of the
+ * macro below for every integer input. The macro is preserved for C and pre-C++11.
+ */
+extern "C++"
+{
+    template <typename DSBusIdType>
+    constexpr bool DSBUSID_IS_SPKR_LOC(DSBusIdType id)
+    {
+        return static_cast<unsigned long long>(id) <= static_cast<unsigned long long>(DSBUSID_LAST_SPKR_LOC);
+    }
+}
+#else
 #define DSBUSID_IS_SPKR_LOC(id) ( ((id) >= DSBUSID_FIRST_SPKR_LOC) && ((id) <= DSBUSID_LAST_SPKR_LOC) )
+#endif
 
 /* These bus identifiers are for the standard DLS effect sends
  */

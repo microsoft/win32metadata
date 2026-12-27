@@ -19962,6 +19962,15 @@ Notes:
 //
 #define STATUS_FVE_VOLUME_HANDLE_OPEN    ((NTSTATUS)0xC0210065L)
 
+//
+// MessageId: STATUS_FVE_HARDWARE_ACCELERATION_VERIFICATION_FAILED
+//
+// MessageText:
+//
+// BitLocker Drive Encryption could not use crypto hardware acceleration due to verification errors.
+//
+#define STATUS_FVE_HARDWARE_ACCELERATION_VERIFICATION_FAILED ((NTSTATUS)0xC0210066L)
+
 
 //
 // FWP error codes (fwpkclnt.sys)
@@ -27056,6 +27065,24 @@ Notes:
 // Repair is in progress.
 //
 #define STATUS_SPACES_REPAIR_IN_PROGRESS ((NTSTATUS)0xC0E70027L)
+
+//
+// MessageId: STATUS_SPACES_API_VERSION_MISMATCH
+//
+// MessageText:
+//
+// The API was invoked with an input data of incompatible version.
+//
+#define STATUS_SPACES_API_VERSION_MISMATCH ((NTSTATUS)0xC0E70028L)
+
+//
+// MessageId: STATUS_SPACES_METADATA_SIZE_INVALID
+//
+// MessageText:
+//
+// The metadata record size is outside of the supported range of values.
+//
+#define STATUS_SPACES_METADATA_SIZE_INVALID ((NTSTATUS)0xC0E70029L)
 
 //
 // Volsnap status codes (volsnap.sys)

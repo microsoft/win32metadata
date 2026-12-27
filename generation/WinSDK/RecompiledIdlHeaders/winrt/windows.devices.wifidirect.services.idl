@@ -184,6 +184,7 @@ namespace Windows
             namespace Services
             {
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceAdvertisementStatus is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 enum WiFiDirectServiceAdvertisementStatus
                 {
                     Created = 0,
@@ -193,6 +194,7 @@ namespace Windows
                 };
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceConfigurationMethod is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 enum WiFiDirectServiceConfigurationMethod
                 {
                     Default    = 0,
@@ -201,6 +203,7 @@ namespace Windows
                 };
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceError is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 enum WiFiDirectServiceError
                 {
                     Success             = 0,
@@ -211,6 +214,7 @@ namespace Windows
                 };
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceIPProtocol is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 enum WiFiDirectServiceIPProtocol
                 {
                     Tcp = 6,
@@ -218,6 +222,7 @@ namespace Windows
                 };
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceSessionErrorStatus is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 enum WiFiDirectServiceSessionErrorStatus
                 {
                     Ok                   = 0,
@@ -229,6 +234,7 @@ namespace Windows
                 };
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceSessionStatus is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 enum WiFiDirectServiceSessionStatus
                 {
                     Closed    = 0,
@@ -238,6 +244,7 @@ namespace Windows
                 };
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceStatus is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 enum WiFiDirectServiceStatus
                 {
                     Available = 0,
@@ -246,155 +253,167 @@ namespace Windows
                 };
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [exclusiveto(Windows.Devices.WiFiDirect.Services.WiFiDirectService)]
                 [uuid(50AABBB8-5F71-45EC-84F1-A1E4FC7879A3)]
                 interface IWiFiDirectService : IInspectable
                 {
-                    [propget] HRESULT RemoteServiceInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
-                    [propget] HRESULT SupportedConfigurationMethods([out] [retval] Windows.Foundation.Collections.IVectorView<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceConfigurationMethod>** value);
-                    [propget] HRESULT PreferGroupOwnerMode([out] [retval] boolean* value);
-                    [propput] HRESULT PreferGroupOwnerMode([in] boolean value);
-                    [propget] HRESULT SessionInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
-                    [propput] HRESULT SessionInfo([in] Windows.Storage.Streams.IBuffer* value);
-                    [propget] HRESULT ServiceError([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceError* value);
-                    [eventadd] HRESULT SessionDeferred([in] Windows.Foundation.TypedEventHandler<Windows.Devices.WiFiDirect.Services.WiFiDirectService*, Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionDeferredEventArgs*>* handler, [out] [retval] EventRegistrationToken* token);
-                    [eventremove] HRESULT SessionDeferred([in] EventRegistrationToken token);
-                    HRESULT GetProvisioningInfoAsync([in] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceConfigurationMethod selectedConfigurationMethod, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceProvisioningInfo*>** result);
-                    [overload("ConnectAsync")] HRESULT ConnectAsync([out] [retval] Windows.Foundation.IAsyncOperation<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession*>** result);
-                    [overload("ConnectAsync")] HRESULT ConnectAsyncWithPin([in] HSTRING pin, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession*>** result);
+                    [deprecated("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT RemoteServiceInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
+                    [deprecated("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT SupportedConfigurationMethods([out] [retval] Windows.Foundation.Collections.IVectorView<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceConfigurationMethod>** value);
+                    [deprecated("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT PreferGroupOwnerMode([out] [retval] boolean* value);
+                    [deprecated("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propput] HRESULT PreferGroupOwnerMode([in] boolean value);
+                    [deprecated("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT SessionInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
+                    [deprecated("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propput] HRESULT SessionInfo([in] Windows.Storage.Streams.IBuffer* value);
+                    [deprecated("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT ServiceError([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceError* value);
+                    [deprecated("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [eventadd] HRESULT SessionDeferred([in] Windows.Foundation.TypedEventHandler<Windows.Devices.WiFiDirect.Services.WiFiDirectService*, Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionDeferredEventArgs*>* handler, [out] [retval] EventRegistrationToken* token);
+                    [deprecated("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [eventremove] HRESULT SessionDeferred([in] EventRegistrationToken token);
+                    [deprecated("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] HRESULT GetProvisioningInfoAsync([in] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceConfigurationMethod selectedConfigurationMethod, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceProvisioningInfo*>** result);
+                    [deprecated("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [overload("ConnectAsync")] HRESULT ConnectAsync([out] [retval] Windows.Foundation.IAsyncOperation<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession*>** result);
+                    [deprecated("IWiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [overload("ConnectAsync")] HRESULT ConnectAsyncWithPin([in] HSTRING pin, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession*>** result);
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [exclusiveto(Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertiser)]
                 [uuid(A4AA1EE1-9D8F-4F4F-93EE-7DDEA2E37F46)]
                 interface IWiFiDirectServiceAdvertiser : IInspectable
                 {
-                    [propget] HRESULT ServiceName([out] [retval] HSTRING* value);
-                    [propget] HRESULT ServiceNamePrefixes([out] [retval] Windows.Foundation.Collections.IVector<HSTRING>** value);
-                    [propget] HRESULT ServiceInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
-                    [propput] HRESULT ServiceInfo([in] Windows.Storage.Streams.IBuffer* value);
-                    [propget] HRESULT AutoAcceptSession([out] [retval] boolean* value);
-                    [propput] HRESULT AutoAcceptSession([in] boolean value);
-                    [propget] HRESULT PreferGroupOwnerMode([out] [retval] boolean* value);
-                    [propput] HRESULT PreferGroupOwnerMode([in] boolean value);
-                    [propget] HRESULT PreferredConfigurationMethods([out] [retval] Windows.Foundation.Collections.IVector<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceConfigurationMethod>** value);
-                    [propget] HRESULT ServiceStatus([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceStatus* value);
-                    [propput] HRESULT ServiceStatus([in] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceStatus value);
-                    [propget] HRESULT CustomServiceStatusCode([out] [retval] UINT32* value);
-                    [propput] HRESULT CustomServiceStatusCode([in] UINT32 value);
-                    [propget] HRESULT DeferredSessionInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
-                    [propput] HRESULT DeferredSessionInfo([in] Windows.Storage.Streams.IBuffer* value);
-                    [propget] HRESULT AdvertisementStatus([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertisementStatus* value);
-                    [propget] HRESULT ServiceError([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceError* value);
-                    [eventadd] HRESULT SessionRequested([in] Windows.Foundation.TypedEventHandler<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertiser*, Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionRequestedEventArgs*>* handler, [out] [retval] EventRegistrationToken* token);
-                    [eventremove] HRESULT SessionRequested([in] EventRegistrationToken token);
-                    [eventadd] HRESULT AutoAcceptSessionConnected([in] Windows.Foundation.TypedEventHandler<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertiser*, Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAutoAcceptSessionConnectedEventArgs*>* handler, [out] [retval] EventRegistrationToken* token);
-                    [eventremove] HRESULT AutoAcceptSessionConnected([in] EventRegistrationToken token);
-                    [eventadd] HRESULT AdvertisementStatusChanged([in] Windows.Foundation.TypedEventHandler<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertiser*, IInspectable*>* handler, [out] [retval] EventRegistrationToken* token);
-                    [eventremove] HRESULT AdvertisementStatusChanged([in] EventRegistrationToken token);
-                    [overload("ConnectAsync")] HRESULT ConnectAsync([in] Windows.Devices.Enumeration.DeviceInformation* deviceInfo, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession*>** result);
-                    [overload("ConnectAsync")] HRESULT ConnectAsyncWithPin([in] Windows.Devices.Enumeration.DeviceInformation* deviceInfo, [in] HSTRING pin, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession*>** result);
-                    HRESULT Start();
-                    HRESULT Stop();
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT ServiceName([out] [retval] HSTRING* value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT ServiceNamePrefixes([out] [retval] Windows.Foundation.Collections.IVector<HSTRING>** value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT ServiceInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propput] HRESULT ServiceInfo([in] Windows.Storage.Streams.IBuffer* value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT AutoAcceptSession([out] [retval] boolean* value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propput] HRESULT AutoAcceptSession([in] boolean value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT PreferGroupOwnerMode([out] [retval] boolean* value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propput] HRESULT PreferGroupOwnerMode([in] boolean value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT PreferredConfigurationMethods([out] [retval] Windows.Foundation.Collections.IVector<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceConfigurationMethod>** value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT ServiceStatus([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceStatus* value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propput] HRESULT ServiceStatus([in] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceStatus value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT CustomServiceStatusCode([out] [retval] UINT32* value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propput] HRESULT CustomServiceStatusCode([in] UINT32 value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT DeferredSessionInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propput] HRESULT DeferredSessionInfo([in] Windows.Storage.Streams.IBuffer* value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT AdvertisementStatus([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertisementStatus* value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT ServiceError([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceError* value);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [eventadd] HRESULT SessionRequested([in] Windows.Foundation.TypedEventHandler<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertiser*, Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionRequestedEventArgs*>* handler, [out] [retval] EventRegistrationToken* token);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [eventremove] HRESULT SessionRequested([in] EventRegistrationToken token);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [eventadd] HRESULT AutoAcceptSessionConnected([in] Windows.Foundation.TypedEventHandler<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertiser*, Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAutoAcceptSessionConnectedEventArgs*>* handler, [out] [retval] EventRegistrationToken* token);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [eventremove] HRESULT AutoAcceptSessionConnected([in] EventRegistrationToken token);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [eventadd] HRESULT AdvertisementStatusChanged([in] Windows.Foundation.TypedEventHandler<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertiser*, IInspectable*>* handler, [out] [retval] EventRegistrationToken* token);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [eventremove] HRESULT AdvertisementStatusChanged([in] EventRegistrationToken token);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [overload("ConnectAsync")] HRESULT ConnectAsync([in] Windows.Devices.Enumeration.DeviceInformation* deviceInfo, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession*>** result);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [overload("ConnectAsync")] HRESULT ConnectAsyncWithPin([in] Windows.Devices.Enumeration.DeviceInformation* deviceInfo, [in] HSTRING pin, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession*>** result);
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] HRESULT Start();
+                    [deprecated("IWiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] HRESULT Stop();
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("IWiFiDirectServiceAdvertiserFactory is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [exclusiveto(Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertiser)]
                 [uuid(3106AC0D-B446-4F13-9F9A-8AE925FEBA2B)]
                 interface IWiFiDirectServiceAdvertiserFactory : IInspectable
                 {
-                    HRESULT CreateWiFiDirectServiceAdvertiser([in] HSTRING serviceName, [out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertiser** result);
+                    [deprecated("IWiFiDirectServiceAdvertiserFactory is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] HRESULT CreateWiFiDirectServiceAdvertiser([in] HSTRING serviceName, [out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAdvertiser** result);
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [exclusiveto(Windows.Devices.WiFiDirect.Services.WiFiDirectServiceAutoAcceptSessionConnectedEventArgs)]
                 [uuid(DCD9E01E-83DF-43E5-8F43-CBE8479E84EB)]
                 interface IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs : IInspectable
                 {
-                    [propget] HRESULT Session([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession** value);
-                    [propget] HRESULT SessionInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
+                    [deprecated("IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT Session([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession** value);
+                    [deprecated("IWiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT SessionInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("IWiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [exclusiveto(Windows.Devices.WiFiDirect.Services.WiFiDirectServiceProvisioningInfo)]
                 [uuid(8BDB7CFE-97D9-45A2-8E99-DB50910FB6A6)]
                 interface IWiFiDirectServiceProvisioningInfo : IInspectable
                 {
-                    [propget] HRESULT SelectedConfigurationMethod([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceConfigurationMethod* value);
-                    [propget] HRESULT IsGroupFormationNeeded([out] [retval] boolean* value);
+                    [deprecated("IWiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT SelectedConfigurationMethod([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceConfigurationMethod* value);
+                    [deprecated("IWiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT IsGroupFormationNeeded([out] [retval] boolean* value);
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("IWiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [exclusiveto(Windows.Devices.WiFiDirect.Services.WiFiDirectServiceRemotePortAddedEventArgs)]
                 [uuid(D4CEBAC1-3FD3-4F0E-B7BD-782906F44411)]
                 interface IWiFiDirectServiceRemotePortAddedEventArgs : IInspectable
                 {
-                    [propget] HRESULT EndpointPairs([out] [retval] Windows.Foundation.Collections.IVectorView<Windows.Networking.EndpointPair*>** value);
-                    [propget] HRESULT Protocol([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceIPProtocol* value);
+                    [deprecated("IWiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT EndpointPairs([out] [retval] Windows.Foundation.Collections.IVectorView<Windows.Networking.EndpointPair*>** value);
+                    [deprecated("IWiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT Protocol([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceIPProtocol* value);
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [exclusiveto(Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession)]
                 [uuid(81142163-E426-47CB-8640-E1B3588BF26F)]
                 interface IWiFiDirectServiceSession : IInspectable
                     requires
                         Windows.Foundation.IClosable
                 {
-                    [propget] HRESULT ServiceName([out] [retval] HSTRING* value);
-                    [propget] HRESULT Status([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionStatus* value);
-                    [propget] HRESULT ErrorStatus([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionErrorStatus* value);
-                    [propget] HRESULT SessionId([out] [retval] UINT32* value);
-                    [propget] HRESULT AdvertisementId([out] [retval] UINT32* value);
-                    [propget] HRESULT ServiceAddress([out] [retval] HSTRING* value);
-                    [propget] HRESULT SessionAddress([out] [retval] HSTRING* value);
-                    HRESULT GetConnectionEndpointPairs([out] [retval] Windows.Foundation.Collections.IVectorView<Windows.Networking.EndpointPair*>** value);
-                    [eventadd] HRESULT SessionStatusChanged([in] Windows.Foundation.TypedEventHandler<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession*, IInspectable*>* handler, [out] [retval] EventRegistrationToken* token);
-                    [eventremove] HRESULT SessionStatusChanged([in] EventRegistrationToken token);
-                    HRESULT AddStreamSocketListenerAsync([in] Windows.Networking.Sockets.StreamSocketListener* value, [out] [retval] Windows.Foundation.IAsyncAction** result);
-                    HRESULT AddDatagramSocketAsync([in] Windows.Networking.Sockets.DatagramSocket* value, [out] [retval] Windows.Foundation.IAsyncAction** result);
-                    [eventadd] HRESULT RemotePortAdded([in] Windows.Foundation.TypedEventHandler<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession*, Windows.Devices.WiFiDirect.Services.WiFiDirectServiceRemotePortAddedEventArgs*>* handler, [out] [retval] EventRegistrationToken* token);
-                    [eventremove] HRESULT RemotePortAdded([in] EventRegistrationToken token);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT ServiceName([out] [retval] HSTRING* value);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT Status([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionStatus* value);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT ErrorStatus([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionErrorStatus* value);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT SessionId([out] [retval] UINT32* value);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT AdvertisementId([out] [retval] UINT32* value);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT ServiceAddress([out] [retval] HSTRING* value);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT SessionAddress([out] [retval] HSTRING* value);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] HRESULT GetConnectionEndpointPairs([out] [retval] Windows.Foundation.Collections.IVectorView<Windows.Networking.EndpointPair*>** value);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [eventadd] HRESULT SessionStatusChanged([in] Windows.Foundation.TypedEventHandler<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession*, IInspectable*>* handler, [out] [retval] EventRegistrationToken* token);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [eventremove] HRESULT SessionStatusChanged([in] EventRegistrationToken token);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] HRESULT AddStreamSocketListenerAsync([in] Windows.Networking.Sockets.StreamSocketListener* value, [out] [retval] Windows.Foundation.IAsyncAction** result);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] HRESULT AddDatagramSocketAsync([in] Windows.Networking.Sockets.DatagramSocket* value, [out] [retval] Windows.Foundation.IAsyncAction** result);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [eventadd] HRESULT RemotePortAdded([in] Windows.Foundation.TypedEventHandler<Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSession*, Windows.Devices.WiFiDirect.Services.WiFiDirectServiceRemotePortAddedEventArgs*>* handler, [out] [retval] EventRegistrationToken* token);
+                    [deprecated("IWiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [eventremove] HRESULT RemotePortAdded([in] EventRegistrationToken token);
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("IWiFiDirectServiceSessionDeferredEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [exclusiveto(Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionDeferredEventArgs)]
                 [uuid(8DFC197F-1201-4F1F-B6F4-5DF1B7B9FB2E)]
                 interface IWiFiDirectServiceSessionDeferredEventArgs : IInspectable
                 {
-                    [propget] HRESULT DeferredSessionInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
+                    [deprecated("IWiFiDirectServiceSessionDeferredEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT DeferredSessionInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [exclusiveto(Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionRequest)]
                 [uuid(A0E27C8B-50CB-4A58-9BCF-E472B99FBA04)]
                 interface IWiFiDirectServiceSessionRequest : IInspectable
                     requires
                         Windows.Foundation.IClosable
                 {
-                    [propget] HRESULT DeviceInformation([out] [retval] Windows.Devices.Enumeration.DeviceInformation** value);
-                    [propget] HRESULT ProvisioningInfo([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceProvisioningInfo** value);
-                    [propget] HRESULT SessionInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
+                    [deprecated("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT DeviceInformation([out] [retval] Windows.Devices.Enumeration.DeviceInformation** value);
+                    [deprecated("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT ProvisioningInfo([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceProvisioningInfo** value);
+                    [deprecated("IWiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [propget] HRESULT SessionInfo([out] [retval] Windows.Storage.Streams.IBuffer** value);
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("IWiFiDirectServiceSessionRequestedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [exclusiveto(Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionRequestedEventArgs)]
                 [uuid(74BDCC11-53D6-4999-B4F8-6C8ECC1771E7)]
                 interface IWiFiDirectServiceSessionRequestedEventArgs : IInspectable
                 {
-                    HRESULT GetSessionRequest([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionRequest** value);
+                    [deprecated("IWiFiDirectServiceSessionRequestedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] HRESULT GetSessionRequest([out] [retval] Windows.Devices.WiFiDirect.Services.WiFiDirectServiceSessionRequest** value);
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [exclusiveto(Windows.Devices.WiFiDirect.Services.WiFiDirectService)]
                 [uuid(7DB40045-FD74-4688-B725-5DCE86ACF233)]
                 interface IWiFiDirectServiceStatics : IInspectable
                 {
-                    [overload("GetSelector")] HRESULT GetSelector([in] HSTRING serviceName, [out] [retval] HSTRING* serviceSelector);
-                    [overload("GetSelector")] HRESULT GetSelectorWithFilter([in] HSTRING serviceName, [in] Windows.Storage.Streams.IBuffer* serviceInfoFilter, [out] [retval] HSTRING* serviceSelector);
-                    HRESULT FromIdAsync([in] HSTRING deviceId, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Devices.WiFiDirect.Services.WiFiDirectService*>** asyncOp);
+                    [deprecated("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [overload("GetSelector")] HRESULT GetSelector([in] HSTRING serviceName, [out] [retval] HSTRING* serviceSelector);
+                    [deprecated("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] [overload("GetSelector")] HRESULT GetSelectorWithFilter([in] HSTRING serviceName, [in] Windows.Storage.Streams.IBuffer* serviceInfoFilter, [out] [retval] HSTRING* serviceSelector);
+                    [deprecated("IWiFiDirectServiceStatics is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)] HRESULT FromIdAsync([in] HSTRING deviceId, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Devices.WiFiDirect.Services.WiFiDirectService*>** asyncOp);
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectService is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [marshaling_behavior(agile)]
                 [static(Windows.Devices.WiFiDirect.Services.IWiFiDirectServiceStatics, Windows.Foundation.UniversalApiContract, 1.0)]
                 runtimeclass WiFiDirectService
@@ -404,6 +423,7 @@ namespace Windows
 
                 [activatable(Windows.Devices.WiFiDirect.Services.IWiFiDirectServiceAdvertiserFactory, Windows.Foundation.UniversalApiContract, 1.0)]
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceAdvertiser is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [marshaling_behavior(agile)]
                 runtimeclass WiFiDirectServiceAdvertiser
                 {
@@ -411,6 +431,7 @@ namespace Windows
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceAutoAcceptSessionConnectedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [marshaling_behavior(agile)]
                 runtimeclass WiFiDirectServiceAutoAcceptSessionConnectedEventArgs
                 {
@@ -418,6 +439,7 @@ namespace Windows
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceProvisioningInfo is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [marshaling_behavior(agile)]
                 runtimeclass WiFiDirectServiceProvisioningInfo
                 {
@@ -425,6 +447,7 @@ namespace Windows
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceRemotePortAddedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [marshaling_behavior(agile)]
                 runtimeclass WiFiDirectServiceRemotePortAddedEventArgs
                 {
@@ -432,6 +455,7 @@ namespace Windows
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceSession is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [marshaling_behavior(agile)]
                 runtimeclass WiFiDirectServiceSession
                 {
@@ -440,6 +464,7 @@ namespace Windows
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceSessionDeferredEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [marshaling_behavior(agile)]
                 runtimeclass WiFiDirectServiceSessionDeferredEventArgs
                 {
@@ -447,6 +472,7 @@ namespace Windows
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceSessionRequest is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [marshaling_behavior(agile)]
                 runtimeclass WiFiDirectServiceSessionRequest
                 {
@@ -455,6 +481,7 @@ namespace Windows
                 }
 
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)]
+                [deprecated("WiFiDirectServiceSessionRequestedEventArgs is deprecated and might not work on all platforms. For more info, see Microsoft Learn.", deprecate, Windows.Foundation.UniversalApiContract, 19.0)]
                 [marshaling_behavior(agile)]
                 runtimeclass WiFiDirectServiceSessionRequestedEventArgs
                 {

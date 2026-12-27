@@ -98,7 +98,13 @@ namespace Windows
                 RgbStudioG24NoneP2020      = 21,
                 YccStudioG24LeftP709       = 22,
                 YccStudioG24LeftP2020      = 23,
-                YccStudioG24TopLeftP2020   = 24
+                YccStudioG24TopLeftP2020   = 24,
+                [contract(Windows.Foundation.UniversalApiContract, 19.0)]
+                RgbFullG10NoneP2020        = 25,
+                [contract(Windows.Foundation.UniversalApiContract, 19.0)]
+                RgbFullG22ExtNoneP709      = 26,
+                [contract(Windows.Foundation.UniversalApiContract, 19.0)]
+                RgbFullG22NoneP3           = 27
             };
 
             [contract(Windows.Foundation.UniversalApiContract, 1.0)]

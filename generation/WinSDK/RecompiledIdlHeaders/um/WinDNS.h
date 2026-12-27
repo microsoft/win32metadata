@@ -1579,7 +1579,8 @@ DnsConnectionUpdateIfIndexTable(
 // Connection Policy Configuration APIs
 //
 
-#define DNS_CONNECTION_POLICY_ENTRY_ONDEMAND 0x00000001
+#define DNS_CONNECTION_POLICY_ENTRY_ONDEMAND                    0x00000001
+#define DNS_CONNECTION_POLICY_ALLOW_DEFAULT_INTERFACE_SELECTION 0x00000002
 
 typedef struct _DNS_CONNECTION_POLICY_ENTRY
 {
@@ -1627,6 +1628,12 @@ DnsConnectionSetPolicyEntries(
 DWORD
 DnsConnectionDeletePolicyEntries(
     _In_ DNS_CONNECTION_POLICY_TAG PolicyEntryTag
+);
+
+DWORD
+DnsConnectionDeletePolicyEntriesByAppSid(
+    _In_ DWORD cbAppSid,
+    _In_reads_bytes_(cbAppSid) PBYTE pbAppSid
 );
 
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM) */

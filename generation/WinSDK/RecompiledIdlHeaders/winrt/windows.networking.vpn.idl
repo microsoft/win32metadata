@@ -115,9 +115,13 @@ namespace Windows
 
             typedef enum VpnChannelRequestCredentialsOptions VpnChannelRequestCredentialsOptions;
 
+            typedef enum VpnConnectionTypePreview VpnConnectionTypePreview;
+
             typedef enum VpnCredentialType VpnCredentialType;
 
             typedef enum VpnDataPathType VpnDataPathType;
+
+            typedef enum VpnDisconnectReasonPreview VpnDisconnectReasonPreview;
 
             typedef enum VpnDomainNameType VpnDomainNameType;
 
@@ -147,6 +151,8 @@ namespace Windows
 
             interface IVpnChannel6;
 
+            interface IVpnChannel7Preview;
+
             interface IVpnChannelActivityEventArgs;
 
             interface IVpnChannelActivityStateChangedArgs;
@@ -156,6 +162,8 @@ namespace Windows
             interface IVpnChannelConfiguration2;
 
             interface IVpnChannelStatics;
+
+            interface IVpnConnectionDetailsPreview;
 
             interface IVpnCredential;
 
@@ -198,6 +206,8 @@ namespace Windows
             interface IVpnInterfaceIdFactory;
 
             interface IVpnManagementAgent;
+
+            interface IVpnManagementAgent2Preview;
 
             interface IVpnNamespaceAssignment;
 
@@ -256,6 +266,8 @@ namespace Windows
             runtimeclass VpnChannelActivityStateChangedArgs;
 
             runtimeclass VpnChannelConfiguration;
+
+            runtimeclass VpnConnectionDetailsPreview;
 
             runtimeclass VpnCredential;
 
@@ -389,6 +401,8 @@ namespace Windows
 
                 interface Windows.Foundation.IAsyncOperation<Windows.Foundation.Collections.IVectorView<Windows.Networking.Vpn.IVpnProfile*>*>;
 
+                interface Windows.Foundation.IAsyncOperation<Windows.Networking.Vpn.IVpnProfile*>;
+
                 interface Windows.Foundation.IAsyncOperation<Windows.Networking.Vpn.VpnCredential*>;
 
                 interface Windows.Foundation.IAsyncOperation<Windows.Networking.Vpn.VpnManagementErrorStatus>;
@@ -441,6 +455,17 @@ namespace Windows
                 UseForSingleSignIn = 0x2
             };
 
+            [contract(Windows.Foundation.UniversalApiContract, 19.0)]
+            enum VpnConnectionTypePreview
+            {
+                NoConnection         = 0,
+                PlatformUXInitiated  = 1,
+                ApiInitiated         = 2,
+                Auto                 = 3,
+                FastReconnect        = 4,
+                PluginCrashReconnect = 5
+            };
+
             [contract(Windows.Foundation.UniversalApiContract, 1.0)]
             enum VpnCredentialType
             {
@@ -458,6 +483,24 @@ namespace Windows
             {
                 Send    = 0,
                 Receive = 1
+            };
+
+            [contract(Windows.Foundation.UniversalApiContract, 19.0)]
+            enum VpnDisconnectReasonPreview
+            {
+                Unknown               = 0,
+                NotDisconnected       = 1,
+                PlatformUXInitiated   = 2,
+                ApiInitiated          = 3,
+                Standby               = 4,
+                NetworkFailure        = 5,
+                ServiceStop           = 6,
+                UserLogOff            = 7,
+                Shutdown              = 8,
+                PluginUninstall       = 9,
+                CaptivePortalDetected = 10,
+                AppTriggerDisconnect  = 11,
+                EnteredTrustedNetwork = 12
             };
 
             [contract(Windows.Foundation.UniversalApiContract, 1.0)]
@@ -641,6 +684,16 @@ namespace Windows
                 HRESULT ActivateForeground([in] HSTRING packageRelativeAppId, [in] Windows.Foundation.Collections.ValueSet* sharedContext, [out] [retval] Windows.Foundation.Collections.ValueSet** result);
             }
 
+            [contract(Windows.Foundation.UniversalApiContract, 19.0)]
+            [exclusiveto(Windows.Networking.Vpn.VpnChannel)]
+            [uuid(19862972-F14B-406B-BF10-F72EE323771B)]
+            interface IVpnChannel7Preview : IInspectable
+            {
+                [overload("SetErrorMessage")] HRESULT SetErrorMessageWithDetails([in] HSTRING message, [in] UINT32 errCode);
+                [propget] HRESULT ConnectionDetail([out] [retval] Windows.Networking.Vpn.VpnConnectionDetailsPreview** value);
+                [propget] HRESULT DisconnectReason([out] [retval] Windows.Networking.Vpn.VpnDisconnectReasonPreview* value);
+            }
+
             [contract(Windows.Foundation.UniversalApiContract, 1.0)]
             [exclusiveto(Windows.Networking.Vpn.VpnChannelActivityEventArgs)]
             [uuid(A36C88F2-AFDC-4775-855D-D4AC0A35FC55)]
@@ -680,6 +733,15 @@ namespace Windows
             interface IVpnChannelStatics : IInspectable
             {
                 HRESULT ProcessEventAsync([in] IInspectable* thirdPartyPlugIn, [in] IInspectable* @event);
+            }
+
+            [contract(Windows.Foundation.UniversalApiContract, 19.0)]
+            [exclusiveto(Windows.Networking.Vpn.VpnConnectionDetailsPreview)]
+            [uuid(BBD3E70B-1AB8-49C9-9FB1-DC78564058D4)]
+            interface IVpnConnectionDetailsPreview : IInspectable
+            {
+                [propget] HRESULT Type([out] [retval] Windows.Networking.Vpn.VpnConnectionTypePreview* value);
+                [propget] HRESULT Attempt([out] [retval] UINT32* value);
             }
 
             [contract(Windows.Foundation.UniversalApiContract, 1.0)]
@@ -907,6 +969,17 @@ namespace Windows
                 HRESULT ConnectProfileAsync([in] Windows.Networking.Vpn.IVpnProfile* profile, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Networking.Vpn.VpnManagementErrorStatus>** operation);
                 HRESULT ConnectProfileWithPasswordCredentialAsync([in] Windows.Networking.Vpn.IVpnProfile* profile, [in] Windows.Security.Credentials.PasswordCredential* passwordCredential, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Networking.Vpn.VpnManagementErrorStatus>** operation);
                 HRESULT DisconnectProfileAsync([in] Windows.Networking.Vpn.IVpnProfile* profile, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Networking.Vpn.VpnManagementErrorStatus>** operation);
+            }
+
+            [contract(Windows.Foundation.UniversalApiContract, 19.0)]
+            [exclusiveto(Windows.Networking.Vpn.VpnManagementAgent)]
+            [uuid(73791CC7-ACD7-491B-8BED-E9A17C3433DA)]
+            interface IVpnManagementAgent2Preview : IInspectable
+            {
+                HRESULT GetAlwaysOnActiveProfile([out] [retval] Windows.Networking.Vpn.IVpnProfile** profile);
+                HRESULT GetAlwaysOnActiveProfileAsync([out] [retval] Windows.Foundation.IAsyncOperation<Windows.Networking.Vpn.IVpnProfile*>** operation);
+                HRESULT SetAlwaysOnActiveProfile([in] Windows.Networking.Vpn.IVpnProfile* profile);
+                HRESULT SetAlwaysOnActiveProfileAsync([in] Windows.Networking.Vpn.IVpnProfile* profile, [out] [retval] Windows.Foundation.IAsyncOperation<Windows.Networking.Vpn.VpnManagementErrorStatus>** operation);
             }
 
             [contract(Windows.Foundation.UniversalApiContract, 1.0)]
@@ -1207,6 +1280,7 @@ namespace Windows
                 [contract(Windows.Foundation.UniversalApiContract, 6.0)] interface Windows.Networking.Vpn.IVpnChannel4;
                 [contract(Windows.Foundation.UniversalApiContract, 12.0)] interface Windows.Networking.Vpn.IVpnChannel5;
                 [contract(Windows.Foundation.UniversalApiContract, 13.0)] interface Windows.Networking.Vpn.IVpnChannel6;
+                [contract(Windows.Foundation.UniversalApiContract, 19.0)] interface Windows.Networking.Vpn.IVpnChannel7Preview;
             }
 
             [contract(Windows.Foundation.UniversalApiContract, 1.0)]
@@ -1232,6 +1306,14 @@ namespace Windows
             {
                 [default] interface Windows.Networking.Vpn.IVpnChannelConfiguration;
                 [contract(Windows.Foundation.UniversalApiContract, 1.0)] interface Windows.Networking.Vpn.IVpnChannelConfiguration2;
+            }
+
+            [contract(Windows.Foundation.UniversalApiContract, 19.0)]
+            [marshaling_behavior(agile)]
+            [threading(mta)]
+            runtimeclass VpnConnectionDetailsPreview
+            {
+                [default] interface Windows.Networking.Vpn.IVpnConnectionDetailsPreview;
             }
 
             [contract(Windows.Foundation.UniversalApiContract, 1.0)]
@@ -1383,6 +1465,7 @@ namespace Windows
             runtimeclass VpnManagementAgent
             {
                 [default] interface Windows.Networking.Vpn.IVpnManagementAgent;
+                [contract(Windows.Foundation.UniversalApiContract, 19.0)] interface Windows.Networking.Vpn.IVpnManagementAgent2Preview;
             }
 
             [activatable(Windows.Foundation.UniversalApiContract, 1.0)]

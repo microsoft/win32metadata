@@ -1043,6 +1043,32 @@ namespace ABI {
 
 #endif // ____x_ABI_CWindows_CSystem_CIUser2_FWD_DEFINED__
 
+#ifndef ____x_ABI_CWindows_CSystem_CIUser3_FWD_DEFINED__
+#define ____x_ABI_CWindows_CSystem_CIUser3_FWD_DEFINED__
+namespace ABI {
+    namespace Windows {
+        namespace System {
+            interface IUser3;
+        } /* System */
+    } /* Windows */
+} /* ABI */
+#define __x_ABI_CWindows_CSystem_CIUser3 ABI::Windows::System::IUser3
+
+#endif // ____x_ABI_CWindows_CSystem_CIUser3_FWD_DEFINED__
+
+#ifndef ____x_ABI_CWindows_CSystem_CIUserAgeRange_FWD_DEFINED__
+#define ____x_ABI_CWindows_CSystem_CIUserAgeRange_FWD_DEFINED__
+namespace ABI {
+    namespace Windows {
+        namespace System {
+            interface IUserAgeRange;
+        } /* System */
+    } /* Windows */
+} /* ABI */
+#define __x_ABI_CWindows_CSystem_CIUserAgeRange ABI::Windows::System::IUserAgeRange
+
+#endif // ____x_ABI_CWindows_CSystem_CIUserAgeRange_FWD_DEFINED__
+
 #ifndef ____x_ABI_CWindows_CSystem_CIUserAuthenticationStatusChangeDeferral_FWD_DEFINED__
 #define ____x_ABI_CWindows_CSystem_CIUserAuthenticationStatusChangeDeferral_FWD_DEFINED__
 namespace ABI {
@@ -2739,6 +2765,130 @@ typedef IAsyncOperationCompletedHandler<enum ABI::Windows::System::UserAgeConsen
 #endif /* DEF___FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeConsentResult_USE */
 
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0xe0000
+
+namespace ABI {
+    namespace Windows {
+        namespace System {
+            class UserAgeRange;
+        } /* System */
+    } /* Windows */
+} /* ABI */
+
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+#ifndef DEF___FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_USE
+#define DEF___FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_USE
+#if !defined(RO_NO_TEMPLATE_NAME)
+namespace ABI { namespace Windows { namespace Foundation {
+template <>
+struct __declspec(uuid("9536d8c3-c091-591b-bb09-8e4103965dcf"))
+IAsyncOperation<ABI::Windows::System::UserAgeRange*> : IAsyncOperation_impl<ABI::Windows::Foundation::Internal::AggregateType<ABI::Windows::System::UserAgeRange*, ABI::Windows::System::IUserAgeRange*>>
+{
+    static const wchar_t* z_get_rc_name_impl()
+    {
+        return L"Windows.Foundation.IAsyncOperation`1<Windows.System.UserAgeRange>";
+    }
+};
+// Define a typedef for the parameterized interface specialization's mangled name.
+// This allows code which uses the mangled name for the parameterized interface to access the
+// correct parameterized interface specialization.
+typedef IAsyncOperation<ABI::Windows::System::UserAgeRange*> __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_t;
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange ABI::Windows::Foundation::__FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_t
+/* Foundation */ } /* Windows */ } /* ABI */ }
+
+#endif // !defined(RO_NO_TEMPLATE_NAME)
+#endif /* DEF___FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_USE */
+
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+#ifndef DEF___FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange_USE
+#define DEF___FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange_USE
+#if !defined(RO_NO_TEMPLATE_NAME)
+namespace ABI { namespace Windows { namespace Foundation {
+template <>
+struct __declspec(uuid("11c9db94-e99a-5481-9c20-61ed7d2d8916"))
+IAsyncOperationCompletedHandler<ABI::Windows::System::UserAgeRange*> : IAsyncOperationCompletedHandler_impl<ABI::Windows::Foundation::Internal::AggregateType<ABI::Windows::System::UserAgeRange*, ABI::Windows::System::IUserAgeRange*>>
+{
+    static const wchar_t* z_get_rc_name_impl()
+    {
+        return L"Windows.Foundation.AsyncOperationCompletedHandler`1<Windows.System.UserAgeRange>";
+    }
+};
+// Define a typedef for the parameterized interface specialization's mangled name.
+// This allows code which uses the mangled name for the parameterized interface to access the
+// correct parameterized interface specialization.
+typedef IAsyncOperationCompletedHandler<ABI::Windows::System::UserAgeRange*> __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange_t;
+#define __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange ABI::Windows::Foundation::__FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange_t
+/* Foundation */ } /* Windows */ } /* ABI */ }
+
+#endif // !defined(RO_NO_TEMPLATE_NAME)
+#endif /* DEF___FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange_USE */
+
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+namespace ABI {
+    namespace Windows {
+        namespace System {
+            typedef enum UserAgeVerificationStatus : int UserAgeVerificationStatus;
+        } /* System */
+    } /* Windows */
+} /* ABI */
+
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+#ifndef DEF___FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_USE
+#define DEF___FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_USE
+#if !defined(RO_NO_TEMPLATE_NAME)
+namespace ABI { namespace Windows { namespace Foundation {
+template <>
+struct __declspec(uuid("2d460a38-6ff2-5f39-b5cc-8f68ba2ac83c"))
+IAsyncOperation<enum ABI::Windows::System::UserAgeVerificationStatus> : IAsyncOperation_impl<enum ABI::Windows::System::UserAgeVerificationStatus>
+{
+    static const wchar_t* z_get_rc_name_impl()
+    {
+        return L"Windows.Foundation.IAsyncOperation`1<Windows.System.UserAgeVerificationStatus>";
+    }
+};
+// Define a typedef for the parameterized interface specialization's mangled name.
+// This allows code which uses the mangled name for the parameterized interface to access the
+// correct parameterized interface specialization.
+typedef IAsyncOperation<enum ABI::Windows::System::UserAgeVerificationStatus> __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_t;
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus ABI::Windows::Foundation::__FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_t
+/* Foundation */ } /* Windows */ } /* ABI */ }
+
+#endif // !defined(RO_NO_TEMPLATE_NAME)
+#endif /* DEF___FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_USE */
+
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+#ifndef DEF___FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus_USE
+#define DEF___FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus_USE
+#if !defined(RO_NO_TEMPLATE_NAME)
+namespace ABI { namespace Windows { namespace Foundation {
+template <>
+struct __declspec(uuid("9620732f-0e93-5c48-9623-eacd22632008"))
+IAsyncOperationCompletedHandler<enum ABI::Windows::System::UserAgeVerificationStatus> : IAsyncOperationCompletedHandler_impl<enum ABI::Windows::System::UserAgeVerificationStatus>
+{
+    static const wchar_t* z_get_rc_name_impl()
+    {
+        return L"Windows.Foundation.AsyncOperationCompletedHandler`1<Windows.System.UserAgeVerificationStatus>";
+    }
+};
+// Define a typedef for the parameterized interface specialization's mangled name.
+// This allows code which uses the mangled name for the parameterized interface to access the
+// correct parameterized interface specialization.
+typedef IAsyncOperationCompletedHandler<enum ABI::Windows::System::UserAgeVerificationStatus> __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus_t;
+#define __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus ABI::Windows::Foundation::__FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus_t
+/* Foundation */ } /* Windows */ } /* ABI */ }
+
+#endif // !defined(RO_NO_TEMPLATE_NAME)
+#endif /* DEF___FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus_USE */
+
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 
 
 #ifndef DEF___FIIterator_1_HSTRING_USE
@@ -4845,6 +4995,30 @@ namespace ABI {
     } /* Windows */
 } /* ABI */
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0xe0000
+
+/*
+ *
+ * Struct Windows.System.UserAgeVerificationStatus
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+namespace ABI {
+    namespace Windows {
+        namespace System {
+            enum UserAgeVerificationStatus : int
+            {
+                UserAgeVerificationStatus_NotApplicable = 0,
+                UserAgeVerificationStatus_TemporarilyUnavailable = 1,
+                UserAgeVerificationStatus_Unverified = 2,
+                UserAgeVerificationStatus_OptedOut = 3,
+                UserAgeVerificationStatus_Verified = 4,
+            };
+        } /* System */
+    } /* Windows */
+} /* ABI */
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 
 /*
  *
@@ -8216,6 +8390,80 @@ EXTERN_C const IID IID___x_ABI_CWindows_CSystem_CIUser2;
 
 /*
  *
+ * Interface Windows.System.IUser3
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Interface is a part of the implementation of type Windows.System.User
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____x_ABI_CWindows_CSystem_CIUser3_INTERFACE_DEFINED__)
+#define ____x_ABI_CWindows_CSystem_CIUser3_INTERFACE_DEFINED__
+extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_System_IUser3[] = L"Windows.System.IUser3";
+namespace ABI {
+    namespace Windows {
+        namespace System {
+            MIDL_INTERFACE("520e18e2-f00d-53d1-a9f6-88c697561dc0")
+            IUser3 : public IInspectable
+            {
+            public:
+                virtual HRESULT STDMETHODCALLTYPE GetUserAgeRangeAsync(
+                    __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange** operation
+                    ) = 0;
+                virtual HRESULT STDMETHODCALLTYPE GetAgeVerificationStatusAsync(
+                    __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus** operation
+                    ) = 0;
+            };
+
+            MIDL_CONST_ID IID& IID_IUser3 = __uuidof(IUser3);
+        } /* System */
+    } /* Windows */
+} /* ABI */
+
+EXTERN_C const IID IID___x_ABI_CWindows_CSystem_CIUser3;
+#endif /* !defined(____x_ABI_CWindows_CSystem_CIUser3_INTERFACE_DEFINED__) */
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+/*
+ *
+ * Interface Windows.System.IUserAgeRange
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Interface is a part of the implementation of type Windows.System.UserAgeRange
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____x_ABI_CWindows_CSystem_CIUserAgeRange_INTERFACE_DEFINED__)
+#define ____x_ABI_CWindows_CSystem_CIUserAgeRange_INTERFACE_DEFINED__
+extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_System_IUserAgeRange[] = L"Windows.System.IUserAgeRange";
+namespace ABI {
+    namespace Windows {
+        namespace System {
+            MIDL_INTERFACE("d002ffca-8130-5f64-be0f-e66adb64dd12")
+            IUserAgeRange : public IInspectable
+            {
+            public:
+                virtual HRESULT STDMETHODCALLTYPE get_Lower(
+                    INT32* value
+                    ) = 0;
+                virtual HRESULT STDMETHODCALLTYPE get_Upper(
+                    INT32* value
+                    ) = 0;
+            };
+
+            MIDL_CONST_ID IID& IID_IUserAgeRange = __uuidof(IUserAgeRange);
+        } /* System */
+    } /* Windows */
+} /* ABI */
+
+EXTERN_C const IID IID___x_ABI_CWindows_CSystem_CIUserAgeRange;
+#endif /* !defined(____x_ABI_CWindows_CSystem_CIUserAgeRange_INTERFACE_DEFINED__) */
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+/*
+ *
  * Interface Windows.System.IUserAuthenticationStatusChangeDeferral
  *
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
@@ -8999,8 +9247,8 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 7.0
  *
  * RuntimeClass can be activated.
- *   Type can be activated via the Windows.System.IAppUriHandlerHostFactory interface starting with version 7.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Type can be activated via RoActivateInstance starting with version 7.0 of the Windows.Foundation.UniversalApiContract API contract
+ *   Type can be activated via the Windows.System.IAppUriHandlerHostFactory interface starting with version 7.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class implements the following interfaces:
  *    Windows.System.IAppUriHandlerHost ** Default Interface **
@@ -9204,8 +9452,8 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
  *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.System.IKnownUserPropertiesStatics2 interface starting with version 14.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.IKnownUserPropertiesStatics interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
+ *   Static Methods exist on the Windows.System.IKnownUserPropertiesStatics2 interface starting with version 14.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class Threading Model:  Both Single and Multi Threaded Apartment
  *
@@ -9245,9 +9493,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
  *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.System.ILauncherStatics2 interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.ILauncherStatics3 interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.ILauncherStatics5 interface starting with version 7.0 of the Windows.Foundation.UniversalApiContract API contract
+ *   Static Methods exist on the Windows.System.ILauncherStatics2 interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.ILauncherStatics interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.ILauncherStatics4 interface starting with version 3.0 of the Windows.Foundation.UniversalApiContract API contract
  *
@@ -9317,9 +9565,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
  *
  * RuntimeClass contains static methods.
+ *   Static Methods exist on the Windows.System.IMemoryManagerStatics2 interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.IMemoryManagerStatics4 interface starting with version 5.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.IMemoryManagerStatics interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
- *   Static Methods exist on the Windows.System.IMemoryManagerStatics2 interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.IMemoryManagerStatics3 interface starting with version 2.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class Marshaling Behavior:  Agile - Class is agile
@@ -9506,8 +9754,8 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.System.SystemManagementContract in version 1.0
  *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.System.ITimeZoneSettingsStatics interface starting with version 1.0 of the Windows.System.SystemManagementContract API contract
  *   Static Methods exist on the Windows.System.ITimeZoneSettingsStatics2 interface starting with version 5.0 of the Windows.System.SystemManagementContract API contract
+ *   Static Methods exist on the Windows.System.ITimeZoneSettingsStatics interface starting with version 1.0 of the Windows.System.SystemManagementContract API contract
  *
  * Class Threading Model:  Both Single and Multi Threaded Apartment
  *
@@ -9526,12 +9774,13 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
  *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.System.IUserStatics interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.IUserStatics2 interface starting with version 11.0 of the Windows.Foundation.UniversalApiContract API contract
+ *   Static Methods exist on the Windows.System.IUserStatics interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class implements the following interfaces:
  *    Windows.System.IUser ** Default Interface **
  *    Windows.System.IUser2
+ *    Windows.System.IUser3
  *
  * Class Threading Model:  Both Single and Multi Threaded Apartment
  *
@@ -9544,6 +9793,25 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_System_User[] = L"Windows.System.User";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+/*
+ *
+ * Class Windows.System.UserAgeRange
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Class implements the following interfaces:
+ *    Windows.System.IUserAgeRange ** Default Interface **
+ *
+ * Class Marshaling Behavior:  Agile - Class is agile
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#ifndef RUNTIMECLASS_Windows_System_UserAgeRange_DEFINED
+#define RUNTIMECLASS_Windows_System_UserAgeRange_DEFINED
+extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_System_UserAgeRange[] = L"Windows.System.UserAgeRange";
+#endif
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 
 /*
  *
@@ -10112,6 +10380,18 @@ typedef interface __x_ABI_CWindows_CSystem_CIUser __x_ABI_CWindows_CSystem_CIUse
 typedef interface __x_ABI_CWindows_CSystem_CIUser2 __x_ABI_CWindows_CSystem_CIUser2;
 
 #endif // ____x_ABI_CWindows_CSystem_CIUser2_FWD_DEFINED__
+
+#ifndef ____x_ABI_CWindows_CSystem_CIUser3_FWD_DEFINED__
+#define ____x_ABI_CWindows_CSystem_CIUser3_FWD_DEFINED__
+typedef interface __x_ABI_CWindows_CSystem_CIUser3 __x_ABI_CWindows_CSystem_CIUser3;
+
+#endif // ____x_ABI_CWindows_CSystem_CIUser3_FWD_DEFINED__
+
+#ifndef ____x_ABI_CWindows_CSystem_CIUserAgeRange_FWD_DEFINED__
+#define ____x_ABI_CWindows_CSystem_CIUserAgeRange_FWD_DEFINED__
+typedef interface __x_ABI_CWindows_CSystem_CIUserAgeRange __x_ABI_CWindows_CSystem_CIUserAgeRange;
+
+#endif // ____x_ABI_CWindows_CSystem_CIUserAgeRange_FWD_DEFINED__
 
 #ifndef ____x_ABI_CWindows_CSystem_CIUserAuthenticationStatusChangeDeferral_FWD_DEFINED__
 #define ____x_ABI_CWindows_CSystem_CIUserAuthenticationStatusChangeDeferral_FWD_DEFINED__
@@ -13752,6 +14032,258 @@ interface __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeConsent
 #endif // ____FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeConsentResult_INTERFACE_DEFINED__
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0xe0000
 
+typedef interface __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange;
+
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_INTERFACE_DEFINED__)
+#define ____FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_INTERFACE_DEFINED__
+
+typedef interface __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange;
+
+//  Declare the parameterized interface IID.
+EXTERN_C const IID IID___FIAsyncOperation_1_Windows__CSystem__CUserAgeRange;
+
+typedef struct __FIAsyncOperation_1_Windows__CSystem__CUserAgeRangeVtbl
+{
+    BEGIN_INTERFACE
+
+    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeRange* This,
+        REFIID riid,
+        void** ppvObject);
+    ULONG (STDMETHODCALLTYPE* AddRef)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeRange* This);
+    ULONG (STDMETHODCALLTYPE* Release)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeRange* This);
+    HRESULT (STDMETHODCALLTYPE* GetIids)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeRange* This,
+        ULONG* iidCount,
+        IID** iids);
+    HRESULT (STDMETHODCALLTYPE* GetRuntimeClassName)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeRange* This,
+        HSTRING* className);
+    HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeRange* This,
+        TrustLevel* trustLevel);
+    HRESULT (STDMETHODCALLTYPE* put_Completed)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeRange* This,
+        __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange* handler);
+    HRESULT (STDMETHODCALLTYPE* get_Completed)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeRange* This,
+        __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange** result);
+    HRESULT (STDMETHODCALLTYPE* GetResults)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeRange* This,
+        __x_ABI_CWindows_CSystem_CIUserAgeRange** result);
+
+    END_INTERFACE
+} __FIAsyncOperation_1_Windows__CSystem__CUserAgeRangeVtbl;
+
+interface __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange
+{
+    CONST_VTBL struct __FIAsyncOperation_1_Windows__CSystem__CUserAgeRangeVtbl* lpVtbl;
+};
+
+#ifdef COBJMACROS
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_QueryInterface(This, riid, ppvObject) \
+    ((This)->lpVtbl->QueryInterface(This, riid, ppvObject))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_AddRef(This) \
+    ((This)->lpVtbl->AddRef(This))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_Release(This) \
+    ((This)->lpVtbl->Release(This))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_GetIids(This, iidCount, iids) \
+    ((This)->lpVtbl->GetIids(This, iidCount, iids))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_GetRuntimeClassName(This, className) \
+    ((This)->lpVtbl->GetRuntimeClassName(This, className))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_GetTrustLevel(This, trustLevel) \
+    ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_put_Completed(This, handler) \
+    ((This)->lpVtbl->put_Completed(This, handler))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_get_Completed(This, result) \
+    ((This)->lpVtbl->get_Completed(This, result))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_GetResults(This, result) \
+    ((This)->lpVtbl->GetResults(This, result))
+
+#endif /* COBJMACROS */
+
+#endif // ____FIAsyncOperation_1_Windows__CSystem__CUserAgeRange_INTERFACE_DEFINED__
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange_INTERFACE_DEFINED__)
+#define ____FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange_INTERFACE_DEFINED__
+
+typedef interface __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange;
+
+//  Declare the parameterized interface IID.
+EXTERN_C const IID IID___FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange;
+
+typedef struct __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRangeVtbl
+{
+    BEGIN_INTERFACE
+
+    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange* This,
+        REFIID riid,
+        void** ppvObject);
+    ULONG (STDMETHODCALLTYPE* AddRef)(__FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange* This);
+    ULONG (STDMETHODCALLTYPE* Release)(__FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange* This);
+    HRESULT (STDMETHODCALLTYPE* Invoke)(__FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange* This,
+        __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange* asyncInfo,
+        AsyncStatus asyncStatus);
+
+    END_INTERFACE
+} __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRangeVtbl;
+
+interface __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange
+{
+    CONST_VTBL struct __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRangeVtbl* lpVtbl;
+};
+
+#ifdef COBJMACROS
+
+#define __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange_QueryInterface(This, riid, ppvObject) \
+    ((This)->lpVtbl->QueryInterface(This, riid, ppvObject))
+
+#define __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange_AddRef(This) \
+    ((This)->lpVtbl->AddRef(This))
+
+#define __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange_Release(This) \
+    ((This)->lpVtbl->Release(This))
+
+#define __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange_Invoke(This, asyncInfo, asyncStatus) \
+    ((This)->lpVtbl->Invoke(This, asyncInfo, asyncStatus))
+
+#endif /* COBJMACROS */
+
+#endif // ____FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeRange_INTERFACE_DEFINED__
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+typedef enum __x_ABI_CWindows_CSystem_CUserAgeVerificationStatus __x_ABI_CWindows_CSystem_CUserAgeVerificationStatus;
+
+typedef interface __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus;
+
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_INTERFACE_DEFINED__)
+#define ____FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_INTERFACE_DEFINED__
+
+typedef interface __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus;
+
+//  Declare the parameterized interface IID.
+EXTERN_C const IID IID___FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus;
+
+typedef struct __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatusVtbl
+{
+    BEGIN_INTERFACE
+
+    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus* This,
+        REFIID riid,
+        void** ppvObject);
+    ULONG (STDMETHODCALLTYPE* AddRef)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus* This);
+    ULONG (STDMETHODCALLTYPE* Release)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus* This);
+    HRESULT (STDMETHODCALLTYPE* GetIids)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus* This,
+        ULONG* iidCount,
+        IID** iids);
+    HRESULT (STDMETHODCALLTYPE* GetRuntimeClassName)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus* This,
+        HSTRING* className);
+    HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus* This,
+        TrustLevel* trustLevel);
+    HRESULT (STDMETHODCALLTYPE* put_Completed)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus* This,
+        __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus* handler);
+    HRESULT (STDMETHODCALLTYPE* get_Completed)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus* This,
+        __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus** result);
+    HRESULT (STDMETHODCALLTYPE* GetResults)(__FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus* This,
+        enum __x_ABI_CWindows_CSystem_CUserAgeVerificationStatus* result);
+
+    END_INTERFACE
+} __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatusVtbl;
+
+interface __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus
+{
+    CONST_VTBL struct __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatusVtbl* lpVtbl;
+};
+
+#ifdef COBJMACROS
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_QueryInterface(This, riid, ppvObject) \
+    ((This)->lpVtbl->QueryInterface(This, riid, ppvObject))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_AddRef(This) \
+    ((This)->lpVtbl->AddRef(This))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_Release(This) \
+    ((This)->lpVtbl->Release(This))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_GetIids(This, iidCount, iids) \
+    ((This)->lpVtbl->GetIids(This, iidCount, iids))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_GetRuntimeClassName(This, className) \
+    ((This)->lpVtbl->GetRuntimeClassName(This, className))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_GetTrustLevel(This, trustLevel) \
+    ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_put_Completed(This, handler) \
+    ((This)->lpVtbl->put_Completed(This, handler))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_get_Completed(This, result) \
+    ((This)->lpVtbl->get_Completed(This, result))
+
+#define __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_GetResults(This, result) \
+    ((This)->lpVtbl->GetResults(This, result))
+
+#endif /* COBJMACROS */
+
+#endif // ____FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus_INTERFACE_DEFINED__
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus_INTERFACE_DEFINED__)
+#define ____FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus_INTERFACE_DEFINED__
+
+typedef interface __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus;
+
+//  Declare the parameterized interface IID.
+EXTERN_C const IID IID___FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus;
+
+typedef struct __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatusVtbl
+{
+    BEGIN_INTERFACE
+
+    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus* This,
+        REFIID riid,
+        void** ppvObject);
+    ULONG (STDMETHODCALLTYPE* AddRef)(__FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus* This);
+    ULONG (STDMETHODCALLTYPE* Release)(__FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus* This);
+    HRESULT (STDMETHODCALLTYPE* Invoke)(__FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus* This,
+        __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus* asyncInfo,
+        AsyncStatus asyncStatus);
+
+    END_INTERFACE
+} __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatusVtbl;
+
+interface __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus
+{
+    CONST_VTBL struct __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatusVtbl* lpVtbl;
+};
+
+#ifdef COBJMACROS
+
+#define __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus_QueryInterface(This, riid, ppvObject) \
+    ((This)->lpVtbl->QueryInterface(This, riid, ppvObject))
+
+#define __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus_AddRef(This) \
+    ((This)->lpVtbl->AddRef(This))
+
+#define __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus_Release(This) \
+    ((This)->lpVtbl->Release(This))
+
+#define __FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus_Invoke(This, asyncInfo, asyncStatus) \
+    ((This)->lpVtbl->Invoke(This, asyncInfo, asyncStatus))
+
+#endif /* COBJMACROS */
+
+#endif // ____FIAsyncOperationCompletedHandler_1_Windows__CSystem__CUserAgeVerificationStatus_INTERFACE_DEFINED__
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
 #if !defined(____FIIterator_1_HSTRING_INTERFACE_DEFINED__)
 #define ____FIIterator_1_HSTRING_INTERFACE_DEFINED__
 
@@ -17008,6 +17540,24 @@ enum __x_ABI_CWindows_CSystem_CUserAgeConsentResult
     UserAgeConsentResult_Ambiguous = 4,
 };
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0xe0000
+
+/*
+ *
+ * Struct Windows.System.UserAgeVerificationStatus
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+enum __x_ABI_CWindows_CSystem_CUserAgeVerificationStatus
+{
+    UserAgeVerificationStatus_NotApplicable = 0,
+    UserAgeVerificationStatus_TemporarilyUnavailable = 1,
+    UserAgeVerificationStatus_Unverified = 2,
+    UserAgeVerificationStatus_OptedOut = 3,
+    UserAgeVerificationStatus_Verified = 4,
+};
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 
 /*
  *
@@ -23099,6 +23649,154 @@ EXTERN_C const IID IID___x_ABI_CWindows_CSystem_CIUser2;
 
 /*
  *
+ * Interface Windows.System.IUser3
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Interface is a part of the implementation of type Windows.System.User
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____x_ABI_CWindows_CSystem_CIUser3_INTERFACE_DEFINED__)
+#define ____x_ABI_CWindows_CSystem_CIUser3_INTERFACE_DEFINED__
+extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_System_IUser3[] = L"Windows.System.IUser3";
+typedef struct __x_ABI_CWindows_CSystem_CIUser3Vtbl
+{
+    BEGIN_INTERFACE
+
+    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__x_ABI_CWindows_CSystem_CIUser3* This,
+        REFIID riid,
+        void** ppvObject);
+    ULONG (STDMETHODCALLTYPE* AddRef)(__x_ABI_CWindows_CSystem_CIUser3* This);
+    ULONG (STDMETHODCALLTYPE* Release)(__x_ABI_CWindows_CSystem_CIUser3* This);
+    HRESULT (STDMETHODCALLTYPE* GetIids)(__x_ABI_CWindows_CSystem_CIUser3* This,
+        ULONG* iidCount,
+        IID** iids);
+    HRESULT (STDMETHODCALLTYPE* GetRuntimeClassName)(__x_ABI_CWindows_CSystem_CIUser3* This,
+        HSTRING* className);
+    HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CSystem_CIUser3* This,
+        TrustLevel* trustLevel);
+    HRESULT (STDMETHODCALLTYPE* GetUserAgeRangeAsync)(__x_ABI_CWindows_CSystem_CIUser3* This,
+        __FIAsyncOperation_1_Windows__CSystem__CUserAgeRange** operation);
+    HRESULT (STDMETHODCALLTYPE* GetAgeVerificationStatusAsync)(__x_ABI_CWindows_CSystem_CIUser3* This,
+        __FIAsyncOperation_1_Windows__CSystem__CUserAgeVerificationStatus** operation);
+
+    END_INTERFACE
+} __x_ABI_CWindows_CSystem_CIUser3Vtbl;
+
+interface __x_ABI_CWindows_CSystem_CIUser3
+{
+    CONST_VTBL struct __x_ABI_CWindows_CSystem_CIUser3Vtbl* lpVtbl;
+};
+
+#ifdef COBJMACROS
+
+#define __x_ABI_CWindows_CSystem_CIUser3_QueryInterface(This, riid, ppvObject) \
+    ((This)->lpVtbl->QueryInterface(This, riid, ppvObject))
+
+#define __x_ABI_CWindows_CSystem_CIUser3_AddRef(This) \
+    ((This)->lpVtbl->AddRef(This))
+
+#define __x_ABI_CWindows_CSystem_CIUser3_Release(This) \
+    ((This)->lpVtbl->Release(This))
+
+#define __x_ABI_CWindows_CSystem_CIUser3_GetIids(This, iidCount, iids) \
+    ((This)->lpVtbl->GetIids(This, iidCount, iids))
+
+#define __x_ABI_CWindows_CSystem_CIUser3_GetRuntimeClassName(This, className) \
+    ((This)->lpVtbl->GetRuntimeClassName(This, className))
+
+#define __x_ABI_CWindows_CSystem_CIUser3_GetTrustLevel(This, trustLevel) \
+    ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
+
+#define __x_ABI_CWindows_CSystem_CIUser3_GetUserAgeRangeAsync(This, operation) \
+    ((This)->lpVtbl->GetUserAgeRangeAsync(This, operation))
+
+#define __x_ABI_CWindows_CSystem_CIUser3_GetAgeVerificationStatusAsync(This, operation) \
+    ((This)->lpVtbl->GetAgeVerificationStatusAsync(This, operation))
+
+#endif /* COBJMACROS */
+
+EXTERN_C const IID IID___x_ABI_CWindows_CSystem_CIUser3;
+#endif /* !defined(____x_ABI_CWindows_CSystem_CIUser3_INTERFACE_DEFINED__) */
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+/*
+ *
+ * Interface Windows.System.IUserAgeRange
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Interface is a part of the implementation of type Windows.System.UserAgeRange
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#if !defined(____x_ABI_CWindows_CSystem_CIUserAgeRange_INTERFACE_DEFINED__)
+#define ____x_ABI_CWindows_CSystem_CIUserAgeRange_INTERFACE_DEFINED__
+extern const __declspec(selectany) _Null_terminated_ WCHAR InterfaceName_Windows_System_IUserAgeRange[] = L"Windows.System.IUserAgeRange";
+typedef struct __x_ABI_CWindows_CSystem_CIUserAgeRangeVtbl
+{
+    BEGIN_INTERFACE
+
+    HRESULT (STDMETHODCALLTYPE* QueryInterface)(__x_ABI_CWindows_CSystem_CIUserAgeRange* This,
+        REFIID riid,
+        void** ppvObject);
+    ULONG (STDMETHODCALLTYPE* AddRef)(__x_ABI_CWindows_CSystem_CIUserAgeRange* This);
+    ULONG (STDMETHODCALLTYPE* Release)(__x_ABI_CWindows_CSystem_CIUserAgeRange* This);
+    HRESULT (STDMETHODCALLTYPE* GetIids)(__x_ABI_CWindows_CSystem_CIUserAgeRange* This,
+        ULONG* iidCount,
+        IID** iids);
+    HRESULT (STDMETHODCALLTYPE* GetRuntimeClassName)(__x_ABI_CWindows_CSystem_CIUserAgeRange* This,
+        HSTRING* className);
+    HRESULT (STDMETHODCALLTYPE* GetTrustLevel)(__x_ABI_CWindows_CSystem_CIUserAgeRange* This,
+        TrustLevel* trustLevel);
+    HRESULT (STDMETHODCALLTYPE* get_Lower)(__x_ABI_CWindows_CSystem_CIUserAgeRange* This,
+        INT32* value);
+    HRESULT (STDMETHODCALLTYPE* get_Upper)(__x_ABI_CWindows_CSystem_CIUserAgeRange* This,
+        INT32* value);
+
+    END_INTERFACE
+} __x_ABI_CWindows_CSystem_CIUserAgeRangeVtbl;
+
+interface __x_ABI_CWindows_CSystem_CIUserAgeRange
+{
+    CONST_VTBL struct __x_ABI_CWindows_CSystem_CIUserAgeRangeVtbl* lpVtbl;
+};
+
+#ifdef COBJMACROS
+
+#define __x_ABI_CWindows_CSystem_CIUserAgeRange_QueryInterface(This, riid, ppvObject) \
+    ((This)->lpVtbl->QueryInterface(This, riid, ppvObject))
+
+#define __x_ABI_CWindows_CSystem_CIUserAgeRange_AddRef(This) \
+    ((This)->lpVtbl->AddRef(This))
+
+#define __x_ABI_CWindows_CSystem_CIUserAgeRange_Release(This) \
+    ((This)->lpVtbl->Release(This))
+
+#define __x_ABI_CWindows_CSystem_CIUserAgeRange_GetIids(This, iidCount, iids) \
+    ((This)->lpVtbl->GetIids(This, iidCount, iids))
+
+#define __x_ABI_CWindows_CSystem_CIUserAgeRange_GetRuntimeClassName(This, className) \
+    ((This)->lpVtbl->GetRuntimeClassName(This, className))
+
+#define __x_ABI_CWindows_CSystem_CIUserAgeRange_GetTrustLevel(This, trustLevel) \
+    ((This)->lpVtbl->GetTrustLevel(This, trustLevel))
+
+#define __x_ABI_CWindows_CSystem_CIUserAgeRange_get_Lower(This, value) \
+    ((This)->lpVtbl->get_Lower(This, value))
+
+#define __x_ABI_CWindows_CSystem_CIUserAgeRange_get_Upper(This, value) \
+    ((This)->lpVtbl->get_Upper(This, value))
+
+#endif /* COBJMACROS */
+
+EXTERN_C const IID IID___x_ABI_CWindows_CSystem_CIUserAgeRange;
+#endif /* !defined(____x_ABI_CWindows_CSystem_CIUserAgeRange_INTERFACE_DEFINED__) */
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+
+/*
+ *
  * Interface Windows.System.IUserAuthenticationStatusChangeDeferral
  *
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
@@ -24338,8 +25036,8 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 7.0
  *
  * RuntimeClass can be activated.
- *   Type can be activated via the Windows.System.IAppUriHandlerHostFactory interface starting with version 7.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Type can be activated via RoActivateInstance starting with version 7.0 of the Windows.Foundation.UniversalApiContract API contract
+ *   Type can be activated via the Windows.System.IAppUriHandlerHostFactory interface starting with version 7.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class implements the following interfaces:
  *    Windows.System.IAppUriHandlerHost ** Default Interface **
@@ -24543,8 +25241,8 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
  *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.System.IKnownUserPropertiesStatics2 interface starting with version 14.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.IKnownUserPropertiesStatics interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
+ *   Static Methods exist on the Windows.System.IKnownUserPropertiesStatics2 interface starting with version 14.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class Threading Model:  Both Single and Multi Threaded Apartment
  *
@@ -24584,9 +25282,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
  *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.System.ILauncherStatics2 interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.ILauncherStatics3 interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.ILauncherStatics5 interface starting with version 7.0 of the Windows.Foundation.UniversalApiContract API contract
+ *   Static Methods exist on the Windows.System.ILauncherStatics2 interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.ILauncherStatics interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.ILauncherStatics4 interface starting with version 3.0 of the Windows.Foundation.UniversalApiContract API contract
  *
@@ -24656,9 +25354,9 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
  *
  * RuntimeClass contains static methods.
+ *   Static Methods exist on the Windows.System.IMemoryManagerStatics2 interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.IMemoryManagerStatics4 interface starting with version 5.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.IMemoryManagerStatics interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
- *   Static Methods exist on the Windows.System.IMemoryManagerStatics2 interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.IMemoryManagerStatics3 interface starting with version 2.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class Marshaling Behavior:  Agile - Class is agile
@@ -24845,8 +25543,8 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.System.SystemManagementContract in version 1.0
  *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.System.ITimeZoneSettingsStatics interface starting with version 1.0 of the Windows.System.SystemManagementContract API contract
  *   Static Methods exist on the Windows.System.ITimeZoneSettingsStatics2 interface starting with version 5.0 of the Windows.System.SystemManagementContract API contract
+ *   Static Methods exist on the Windows.System.ITimeZoneSettingsStatics interface starting with version 1.0 of the Windows.System.SystemManagementContract API contract
  *
  * Class Threading Model:  Both Single and Multi Threaded Apartment
  *
@@ -24865,12 +25563,13 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
  * Introduced to Windows.Foundation.UniversalApiContract in version 1.0
  *
  * RuntimeClass contains static methods.
- *   Static Methods exist on the Windows.System.IUserStatics interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *   Static Methods exist on the Windows.System.IUserStatics2 interface starting with version 11.0 of the Windows.Foundation.UniversalApiContract API contract
+ *   Static Methods exist on the Windows.System.IUserStatics interface starting with version 1.0 of the Windows.Foundation.UniversalApiContract API contract
  *
  * Class implements the following interfaces:
  *    Windows.System.IUser ** Default Interface **
  *    Windows.System.IUser2
+ *    Windows.System.IUser3
  *
  * Class Threading Model:  Both Single and Multi Threaded Apartment
  *
@@ -24883,6 +25582,25 @@ extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_
 extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_System_User[] = L"Windows.System.User";
 #endif
 #endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
+/*
+ *
+ * Class Windows.System.UserAgeRange
+ *
+ * Introduced to Windows.Foundation.UniversalApiContract in version 19.0
+ *
+ * Class implements the following interfaces:
+ *    Windows.System.IUserAgeRange ** Default Interface **
+ *
+ * Class Marshaling Behavior:  Agile - Class is agile
+ *
+ */
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
+#ifndef RUNTIMECLASS_Windows_System_UserAgeRange_DEFINED
+#define RUNTIMECLASS_Windows_System_UserAgeRange_DEFINED
+extern const __declspec(selectany) _Null_terminated_ WCHAR RuntimeClass_Windows_System_UserAgeRange[] = L"Windows.System.UserAgeRange";
+#endif
+#endif // WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x130000
 
 /*
  *

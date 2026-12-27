@@ -2158,6 +2158,7 @@ typedef enum _STORAGE_ICE_TYPE {
     StorageIceTypeUnknown = 0,
     StorageIceTypeUfs,
     StorageIceTypeNvme,
+    StorageIceTypeReserved,
 
 } STORAGE_ICE_TYPE, *PSTORAGE_ICE_TYPE;
 

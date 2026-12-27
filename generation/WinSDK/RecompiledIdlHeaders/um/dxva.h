@@ -1282,7 +1282,15 @@ typedef struct _DXVA_PicParams_HEVC {
     UCHAR   RefPicSetStCurrBefore[8];
     UCHAR   RefPicSetStCurrAfter[8];
     UCHAR   RefPicSetLtCurr[8];
-    USHORT  ReservedBits6;
+    // Formerly: USHORT ReservedBits6;  
+    union { 
+        struct { 
+            USHORT  EncoderBitrateHint  : 8; 
+            USHORT  EncoderQualityHint  : 5; 
+            USHORT  ContentAwareHint    : 3; 
+        }; 
+        USHORT ReservedBits6; 
+    }; 
     USHORT  ReservedBits7;
     UINT    StatusReportFeedbackNumber;
 } DXVA_PicParams_HEVC, *LPDXVA_PicParams_HEVC;
