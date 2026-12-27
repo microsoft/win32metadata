@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using ClangSharp;
 using ClangSharp.Interop;
 using Token = Win32MetadataScraper.DeclarationPrefixTokens.Token;
@@ -10,6 +11,7 @@ namespace Win32MetadataScraper
 {
     internal sealed class NativeVersionGuards
     {
+        private static readonly byte[] VersionToken = Encoding.ASCII.GetBytes("NTDDI_VERSION");
         private readonly DeclarationPrefixTokens prefixes;
         private readonly HashSet<string> traversal;
         private readonly Dictionary<CXFile, List<Guard>> files = new();
@@ -36,7 +38,8 @@ namespace Win32MetadataScraper
             if (file.Handle == IntPtr.Zero) return;
             if (!this.files.TryGetValue(file, out var guards))
             {
-                string path = file.Name.ToString();
+                using var fileName = file.Name;
+                string path = fileName.ToString();
                 if (string.IsNullOrEmpty(path) ||
                     this.traversal.Count != 0 && !this.traversal.Contains(Path.GetFullPath(path)))
                 {
@@ -47,34 +50,36 @@ namespace Win32MetadataScraper
                 guards = new List<Guard>();
                 this.files.Add(file, guards);
                 var source = named.TranslationUnit.Handle.GetFileContents(file, out _);
-                if (source.IndexOf("NTDDI_VERSION"u8) >= 0)
+                if (source.IndexOf(VersionToken) >= 0)
                     ReadGuards(source, this.prefixes.GetTokens(file), guards);
             }
 
             if (guards == null || !IsTarget(named)) return;
-            int build = 0;
-            if (guards.Count != 0)
-            {
-                named.Extent.Start.GetExpansionLocation(out var startFile, out _, out _, out uint start);
-                named.Extent.End.GetExpansionLocation(out var endFile, out _, out _, out uint end);
-                if (file.Equals(startFile) && file.Equals(endFile) && start <= offset && offset < end)
-                {
-                    foreach (var guard in guards)
-                    {
-                        if (offset <= guard.Start || offset >= guard.End) continue;
-                        if (guard.Build == 0 || start <= guard.Start || end > guard.End)
-                        {
-                            build = 0;
-                            break;
-                        }
-                        build = Math.Max(build, guard.Build);
-                    }
-                }
-            }
-
+            int build = GetMinimum(named, file, offset, guards);
             // A less restricted redeclaration makes the stronger floor unjustified.
             if (this.candidates.TryGetValue(named.Name, out int previous)) build = Math.Min(previous, build);
             this.candidates[named.Name] = build;
+        }
+
+        private static int GetMinimum(NamedDecl named, CXFile file, uint offset, List<Guard> guards)
+        {
+            if (guards.Count == 0) return 0;
+            named.Location.GetSpellingLocation(out var spellingFile, out _, out _, out uint spelling);
+            named.Extent.Start.GetExpansionLocation(out var startFile, out _, out _, out uint start);
+            named.Extent.End.GetExpansionLocation(out var endFile, out _, out _, out uint end);
+            // DECLARE_INTERFACE_IID_ expands at the macro, but spells the name in its argument.
+            if (!file.Equals(spellingFile) || !file.Equals(startFile) || !file.Equals(endFile) ||
+                start > offset || offset >= end || spelling < offset || spelling >= end)
+                return 0;
+
+            int build = 0;
+            foreach (var guard in guards)
+            {
+                if (offset <= guard.Start || offset >= guard.End) continue;
+                if (guard.Build == Unsupported || start <= guard.Start || end > guard.End) return 0;
+                build = Math.Max(build, guard.Build);
+            }
+            return build;
         }
 
         public void Merge(List<string> attributes, Dictionary<string, string> remaps, List<string> excludes)
@@ -108,9 +113,9 @@ namespace Win32MetadataScraper
                 RemapDiscovery.UnwrapType(pointer.PointeeType) is FunctionProtoType;
         }
 
-        // Only a single, unconditional lower bound can be expressed by SupportedOSPlatform.
-        // Zero marks an enclosing version predicate that we cannot represent.
-        private readonly record struct Guard(uint Start, uint End, int Build);
+        // A broad lower bound contributes zero; an unsupported predicate blocks inference.
+        private const int Unsupported = -1;
+        private sealed record Guard(uint Start, uint End, int Build);
 
         private static void ReadGuards(ReadOnlySpan<byte> source, Token[] tokens, List<Guard> guards)
         {
@@ -125,15 +130,15 @@ namespace Win32MetadataScraper
                 {
                     var gap = source[(int)tokens[i].Offset..(int)tokens[i + 1].Offset];
                     // A multi-line block comment is replaced by a space before directives are parsed.
-                    if (tokens[i].Kind == CXTokenKind.CXToken_Comment && gap.StartsWith("/*"u8))
-                        gap = gap[(gap.IndexOf("*/"u8) + 2)..];
+                    if (tokens[i].Kind == CXTokenKind.CXToken_Comment && tokens[i].Text.StartsWith("/*", StringComparison.Ordinal))
+                        gap = gap[(gap.LastIndexOf((byte)'/') + 1)..];
                     if (EndsLine(gap)) break;
                     if (tokens[++i].Kind != CXTokenKind.CXToken_Comment) line.Add(tokens[i].Text);
                 }
                 if (line.Count == 0) continue;
                 switch (line[0])
                 {
-                    case "undef" when line.Count > 1 && (line[1] == "NTDDI_VERSION" || Build(line[1]) != 0):
+                    case "undef" when line.Count > 1 && (line[1] == "NTDDI_VERSION" || Build(line[1]) != Unsupported):
                         // Without macro history the SDK release names are no longer reliable here.
                         guards.Clear();
                         return;
@@ -146,7 +151,7 @@ namespace Win32MetadataScraper
                     case "elif":
                         if (!stack.TryPop(out var prior)) { guards.Clear(); return; }
                         // Alternate arms can declare the same API with a different shape or SAL.
-                        stack.Push((prior.Start, prior.Build.HasValue || ParseBound(line).HasValue ? 0 : null));
+                        stack.Push((prior.Start, prior.Build.HasValue || ParseBound(line).HasValue ? Unsupported : null));
                         break;
                     case "endif":
                         if (!stack.TryPop(out var scope)) { guards.Clear(); return; }
@@ -173,18 +178,24 @@ namespace Win32MetadataScraper
         {
             if (!line.Contains("NTDDI_VERSION") && !line.Contains("WINVER") && !line.Contains("_WIN32_WINNT"))
                 return null;
-            if (line[0] != "if") return 0;
+            if (line[0] != "if") return Unsupported;
             int first = 1, last = line.Count - 1;
             while (first < last && line[first] == "(" && line[last] == ")") { first++; last--; }
-            if (last - first != 2) return 0;
-            if (line[first] == "NTDDI_VERSION" && line[first + 1] == ">=") return Build(line[last]);
-            if (line[last] == "NTDDI_VERSION" && line[first + 1] == "<=") return Build(line[first]);
-            return 0;
+            if (last - first != 2) return Unsupported;
+            if (line[first + 1] == "<=") (first, last) = (last, first);
+            else if (line[first + 1] != ">=") return Unsupported;
+            if (line[first] == "NTDDI_VERSION") return Build(line[last]);
+            if (line[first] is "_WIN32_WINNT" or "WINVER" &&
+                line[last] is "_WIN32_WINNT_WIN7" or "_WIN32_WINNT_WIN8" or "_WIN32_WINNT_WINBLUE" or
+                    "_WIN32_WINNT_WINTHRESHOLD" or "_WIN32_WINNT_WIN10" or "0x0601" or "0x0602" or "0x0603" or "0x0A00")
+                return 0;
+            return Unsupported;
         }
 
         // sdkddkver.h ordinals are not build numbers. Skip branches without a distinct client release.
         private static int Build(string release) => release switch
         {
+            "NTDDI_WIN7" or "NTDDI_WIN8" or "NTDDI_WINBLUE" or "NTDDI_WINTHRESHOLD" or "NTDDI_WIN10" => 0,
             "NTDDI_WIN10_TH2" => 10586,
             "NTDDI_WIN10_RS1" => 14393,
             "NTDDI_WIN10_RS2" => 15063,
@@ -196,7 +207,7 @@ namespace Win32MetadataScraper
             "NTDDI_WIN10_CO" => 22000,
             "NTDDI_WIN10_NI" => 22621,
             "NTDDI_WIN11_GE" => 26100,
-            _ => 0,
+            _ => Unsupported,
         };
     }
 }
