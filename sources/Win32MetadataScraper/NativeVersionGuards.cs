@@ -14,19 +14,22 @@ namespace Win32MetadataScraper
         private static readonly byte[] VersionToken = Encoding.ASCII.GetBytes("NTDDI_VERSION");
         private readonly DeclarationPrefixTokens prefixes;
         private readonly HashSet<string> traversal;
+        private readonly WindowsSdkReleases releases;
         private readonly Dictionary<CXFile, List<Guard>> files = new();
+        private readonly Dictionary<CXFile, ILookup<string, int>> functionNames = new();
         private readonly Dictionary<string, int> candidates = new(StringComparer.Ordinal);
 
-        public NativeVersionGuards(DeclarationPrefixTokens prefixes, HashSet<string> traversal)
+        public NativeVersionGuards(DeclarationPrefixTokens prefixes, HashSet<string> traversal, WindowsSdkReleases releases)
         {
             this.prefixes = prefixes;
             this.traversal = traversal;
+            this.releases = releases;
         }
 
         public void Visit(Decl declaration)
         {
             if (declaration is not NamedDecl named ||
-                declaration is not (FunctionDecl or TypedefDecl or CXXRecordDecl) ||
+                declaration is not (FunctionDecl or CXXRecordDecl) ||
                 declaration is CXXMethodDecl || string.IsNullOrEmpty(named.Name))
                 return;
 
@@ -51,17 +54,19 @@ namespace Win32MetadataScraper
                 this.files.Add(file, guards);
                 var source = named.TranslationUnit.Handle.GetFileContents(file, out _);
                 if (source.IndexOf(VersionToken) >= 0)
-                    ReadGuards(source, this.prefixes.GetTokens(file), guards);
+                    this.ReadGuards(path, source, this.prefixes.GetTokens(file), guards);
             }
 
-            if (guards == null || !IsTarget(named)) return;
-            int build = GetMinimum(named, file, offset, guards);
+            if (guards == null || named is not (FunctionDecl { HasBody: false } or
+                CXXRecordDecl { IsCompleteDefinition: true, IsAbstract: true })) return;
+            int version = GetMinimum(named, file, offset, guards);
+            if (version != 0 && this.releases.GetBuild(version) == null) version = Unsupported;
             // A less restricted redeclaration makes the stronger floor unjustified.
-            if (this.candidates.TryGetValue(named.Name, out int previous)) build = Math.Min(previous, build);
-            this.candidates[named.Name] = build;
+            if (this.candidates.TryGetValue(named.Name, out int previous)) version = Math.Min(previous, version);
+            this.candidates[named.Name] = version;
         }
 
-        private static int GetMinimum(NamedDecl named, CXFile file, uint offset, List<Guard> guards)
+        private int GetMinimum(NamedDecl named, CXFile file, uint offset, List<Guard> guards)
         {
             if (guards.Count == 0) return 0;
             named.Location.GetSpellingLocation(out var spellingFile, out _, out _, out uint spelling);
@@ -72,14 +77,48 @@ namespace Win32MetadataScraper
                 start > offset || offset >= end || spelling < offset || spelling >= end)
                 return 0;
 
-            int build = 0;
+            int version = GetBound(guards, start, offset, end);
+            if (version == 0 || named is not FunctionDecl) return version;
+
+            // Active redeclarations are merged by Visit.
+            if (named.PreviousDecl != null || named.MostRecentDecl != named) return version;
+
+            // Clang sees only the active architecture. An identical prototype in a
+            // skipped branch (e.g. RtlRestoreContext) must not split a shared import.
+            var tokens = this.prefixes.GetTokens(file);
+            int name = DeclarationPrefixTokens.LowerBound(tokens, offset);
+            if (name >= tokens.Length || tokens[name].Text != named.Name) return version;
+            if (!this.functionNames.TryGetValue(file, out var names))
+            {
+                names = Enumerable.Range(0, tokens.Length - 1)
+                    .Where(i => tokens[i].Kind == CXTokenKind.CXToken_Identifier && tokens[i + 1].Text == "(")
+                    .ToLookup(i => tokens[i].Text, StringComparer.Ordinal);
+                this.functionNames.Add(file, names);
+            }
+            int first = DeclarationPrefixTokens.LowerBound(tokens, start);
+            int last = DeclarationPrefixTokens.LowerBound(tokens, end);
+            foreach (int other in names[named.Name])
+            {
+                int delta = other - name;
+                if (delta == 0 || first + delta < 0 || last + delta > tokens.Length) continue;
+                int i = first;
+                while (i < last && tokens[i].Text == tokens[i + delta].Text) i++;
+                if (i == last && GetBound(guards, tokens[first + delta].Offset, tokens[other].Offset,
+                    tokens[last + delta - 1].Offset + 1) != version) return 0;
+            }
+            return version;
+        }
+
+        private static int GetBound(List<Guard> guards, uint start, uint offset, uint end)
+        {
+            int version = 0;
             foreach (var guard in guards)
             {
                 if (offset <= guard.Start || offset >= guard.End) continue;
-                if (guard.Build == Unsupported || start <= guard.Start || end > guard.End) return 0;
-                build = Math.Max(build, guard.Build);
+                if (guard.Version == Unsupported || start <= guard.Start || end > guard.End) return 0;
+                version = Math.Max(version, guard.Version);
             }
-            return build;
+            return version;
         }
 
         public void Merge(List<string> attributes, Dictionary<string, string> remaps, List<string> excludes)
@@ -98,29 +137,21 @@ namespace Win32MetadataScraper
                 .GroupBy(pair => remaps.GetValueOrDefault(pair.Key) ?? pair.Key, StringComparer.Ordinal))
             {
                 if (configured.Contains(group.Key) || group.Any(pair => configured.Contains(pair.Key))) continue;
-                int build = group.Min(pair => pair.Value);
-                if (build != 0)
+                string build = this.releases.GetBuild(group.Min(pair => pair.Value));
+                if (build != null)
                     attributes.Add($"{group.Key}=SupportedOSPlatform(\"windows10.0.{build}\")");
             }
         }
 
-        private static bool IsTarget(NamedDecl declaration)
-        {
-            if (declaration is FunctionDecl function) return !function.HasBody;
-            if (declaration is CXXRecordDecl record) return record.IsCompleteDefinition && record.IsAbstract;
-            var type = RemapDiscovery.UnwrapType(((TypedefDecl)declaration).UnderlyingType);
-            return type is FunctionProtoType || type is PointerType pointer &&
-                RemapDiscovery.UnwrapType(pointer.PointeeType) is FunctionProtoType;
-        }
-
         // A broad lower bound contributes zero; an unsupported predicate blocks inference.
         private const int Unsupported = -1;
-        private sealed record Guard(uint Start, uint End, int Build);
+        private sealed record Guard(uint Start, uint End, int Version);
 
-        private static void ReadGuards(ReadOnlySpan<byte> source, Token[] tokens, List<Guard> guards)
+        private void ReadGuards(string path, ReadOnlySpan<byte> source, Token[] tokens, List<Guard> guards)
         {
-            var stack = new Stack<(uint Start, int? Build)>();
+            var stack = new Stack<(uint Start, int? Version)>();
             var line = new List<string>();
+            var reported = new HashSet<string>(StringComparer.Ordinal);
             for (int i = 0; i < tokens.Length; i++)
             {
                 if (tokens[i].Text != "#") continue;
@@ -136,26 +167,40 @@ namespace Win32MetadataScraper
                     if (tokens[++i].Kind != CXTokenKind.CXToken_Comment) line.Add(tokens[i].Text);
                 }
                 if (line.Count == 0) continue;
+                if (line[0] is "if" or "elif" or "ifdef" or "ifndef")
+                {
+                    foreach (string token in line)
+                    {
+                        if (!token.StartsWith("NTDDI_", StringComparison.Ordinal) || token == "NTDDI_VERSION" ||
+                            !reported.Add(token)) continue;
+                        string issue;
+                        if (!this.releases.Contains(token)) issue = "is not defined in sdkddkver.h";
+                        else if (this.releases.IsUnresolved(token)) issue = "has no verified shipping build";
+                        else continue;
+                        int number = source[..(int)start].Count((byte)'\n') + 1;
+                        Console.WriteLine($"SupportedOS: {path}({number}): {token} {issue}.");
+                    }
+                }
                 switch (line[0])
                 {
-                    case "undef" when line.Count > 1 && (line[1] == "NTDDI_VERSION" || Build(line[1]) != Unsupported):
+                    case "undef" when line.Count > 1 && (line[1] is "NTDDI_VERSION" or "WINVER" or "_WIN32_WINNT" || this.releases.Contains(line[1])):
                         // Without macro history the SDK release names are no longer reliable here.
                         guards.Clear();
                         return;
                     case "if":
                     case "ifdef":
                     case "ifndef":
-                        stack.Push((start, ParseBound(line)));
+                        stack.Push((start, this.ParseBound(line)));
                         break;
                     case "else":
                     case "elif":
                         if (!stack.TryPop(out var prior)) { guards.Clear(); return; }
                         // Alternate arms can declare the same API with a different shape or SAL.
-                        stack.Push((prior.Start, prior.Build.HasValue || ParseBound(line).HasValue ? Unsupported : null));
+                        stack.Push((prior.Start, prior.Version.HasValue || this.ParseBound(line).HasValue ? Unsupported : null));
                         break;
                     case "endif":
                         if (!stack.TryPop(out var scope)) { guards.Clear(); return; }
-                        if (scope.Build.HasValue) guards.Add(new Guard(scope.Start, start, scope.Build.Value));
+                        if (scope.Version.HasValue) guards.Add(new Guard(scope.Start, start, scope.Version.Value));
                         break;
                 }
             }
@@ -174,40 +219,55 @@ namespace Win32MetadataScraper
             return false;
         }
 
-        private static int? ParseBound(List<string> line)
+        private int? ParseBound(List<string> line)
         {
-            if (!line.Contains("NTDDI_VERSION") && !line.Contains("WINVER") && !line.Contains("_WIN32_WINNT"))
+            if (!line.Any(token => token is "WINVER" or "_WIN32_WINNT" || token.StartsWith("NTDDI_", StringComparison.Ordinal)))
                 return null;
             if (line[0] != "if") return Unsupported;
-            int first = 1, last = line.Count - 1;
-            while (first < last && line[first] == "(" && line[last] == ")") { first++; last--; }
-            if (last - first != 2) return Unsupported;
-            if (line[first + 1] == "<=") (first, last) = (last, first);
-            else if (line[first + 1] != ">=") return Unsupported;
-            if (line[first] == "NTDDI_VERSION") return Build(line[last]);
-            if (line[first] is "_WIN32_WINNT" or "WINVER" &&
-                line[last] is "_WIN32_WINNT_WIN7" or "_WIN32_WINNT_WIN8" or "_WIN32_WINNT_WINBLUE" or
-                    "_WIN32_WINNT_WINTHRESHOLD" or "_WIN32_WINNT_WIN10" or "0x0601" or "0x0602" or "0x0603" or "0x0A00")
-                return 0;
-            return Unsupported;
-        }
+            int pos = 1, version = 0;
+            var defined = new List<string>();
+            var operands = new HashSet<string>(StringComparer.Ordinal);
+            if (!Conjunction() || pos != line.Count || operands.Count == 0 || !defined.All(operands.Contains))
+                return Unsupported;
+            return version;
 
-        // sdkddkver.h ordinals are not build numbers. Skip branches without a distinct client release.
-        private static int Build(string release) => release switch
-        {
-            "NTDDI_WIN7" or "NTDDI_WIN8" or "NTDDI_WINBLUE" or "NTDDI_WINTHRESHOLD" or "NTDDI_WIN10" => 0,
-            "NTDDI_WIN10_TH2" => 10586,
-            "NTDDI_WIN10_RS1" => 14393,
-            "NTDDI_WIN10_RS2" => 15063,
-            "NTDDI_WIN10_RS3" => 16299,
-            "NTDDI_WIN10_RS4" => 17134,
-            "NTDDI_WIN10_RS5" => 17763,
-            "NTDDI_WIN10_19H1" => 18362,
-            "NTDDI_WIN10_VB" => 19041,
-            "NTDDI_WIN10_CO" => 22000,
-            "NTDDI_WIN10_NI" => 22621,
-            "NTDDI_WIN11_GE" => 26100,
-            _ => Unsupported,
-        };
+            bool Take(string token)
+            {
+                if (pos >= line.Count || line[pos] != token) return false;
+                pos++;
+                return true;
+            }
+
+            bool Conjunction()
+            {
+                do
+                {
+                    if (Take("("))
+                    {
+                        if (!Conjunction() || !Take(")")) return false;
+                    }
+                    else if (Take("defined"))
+                    {
+                        bool wrapped = Take("(");
+                        if (pos >= line.Count) return false;
+                        defined.Add(line[pos++]);
+                        if (wrapped && !Take(")")) return false;
+                    }
+                    else
+                    {
+                        if (pos + 2 >= line.Count) return false;
+                        string left = line[pos++], op = line[pos++], right = line[pos++];
+                        if (op == "<=") (left, right) = (right, left);
+                        else if (op != ">=") return false;
+                        if (this.releases.LowerBound(left, right) is not int bound) return false;
+                        operands.Add(left);
+                        operands.Add(right);
+                        version = Math.Max(version, bound);
+                    }
+                }
+                while (Take("&&"));
+                return true;
+            }
+        }
     }
 }

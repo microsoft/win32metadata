@@ -146,7 +146,7 @@ namespace Win32MetadataScraper
             finally { unit.DisposeTokens(tokens); }
         }
 
-        private static int LowerBound(Token[] tokens, uint offset)
+        internal static int LowerBound(Token[] tokens, uint offset)
         {
             int low = 0, high = tokens.Length;
             while (low < high)

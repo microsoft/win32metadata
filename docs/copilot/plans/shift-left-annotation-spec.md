@@ -367,19 +367,51 @@ intentionally affect declaration visibility for the corrected targets and requir
 native compilation review; they must not rewrite signatures or layouts.
 
 The WinSDK build enables `native-supported-os-inference` for global imported
-functions, abstract interface definitions and callback typedefs. Existing
+functions and COM interfaces. Callback signatures do not require the OS that
+introduced an API that accepts them. Existing
 `SupportedOSPlatform` settings take precedence during migration. For example,
 removing the `VirtualAlloc2` entry from `supportedOS.rsp` lets the enclosing
 `NTDDI_VERSION >= NTDDI_WIN10_RS4` guard supply `windows10.0.17134`.
 
 The [scraper](../../../sources/Win32MetadataScraper/NativeVersionGuards.cs)
-reads direct `>=` comparisons (or reversed `<=`) in the declaration's physical
-header. It uses the strongest enclosing lower bound and the earliest minimum
-across active redeclarations. An unguarded redeclaration prevents inference.
-Separate API-family guards do not affect the minimum. The mapped SDK releases
-are TH2, RS1 through RS5, 19H1, VB, CO, NI and GE. A version test with alternate
-arms, mixed predicates, an unmapped release, or only a family-level version
-does not supply a build. No server minimum is inferred.
+reads `NTDDI_VERSION >= release` comparisons (or reversed `<=`) in the declaration's
+physical header. It takes the strongest nested or `&&` lower bound and the earliest
+minimum across active redeclarations. A matching `defined` check is allowed.
+Older lower bounds and family checks such as `WINVER >= 0x0500` allow a nested
+build-specific check but supply no minimum by themselves. An unguarded
+redeclaration, alternate version arms, upper bounds or `||` prevent inference.
+If the same prototype appears under different bounds in separate architecture
+branches, the scraper leaves the shared import unannotated. For example, only
+the x86 declaration of `RtlRestoreContext` has an FE guard.
+
+#### Mapping SDK releases to builds
+
+[WindowsSdkReleases](../../../sources/Win32MetadataScraper/WindowsSdkReleases.cs)
+reads constants and their numeric order from the first `sdkddkver.h` on the
+configured include path. A new Windows 10+ release breaks the build until it
+has a reviewed table entry. A guard naming an undefined release produces a
+source-located warning and no inferred minimum. Never interpret it as zero.
+
+Use the lower verified shipping build when client and Server differ. The single
+`windows` value cannot distinguish editions, optional features or every backport.
+Consult the API documentation for those restrictions. The [current WDK table](https://learn.microsoft.com/windows-hardware/drivers/other-wdk-downloads)
+and [historical releases](https://learn.microsoft.com/windows-hardware/drivers/legacy-wdk-downloads)
+identify the main releases, including FE (Server 2022, 20348) and BR (28000).
+The other cases need additional evidence:
+
+| SDK release | Build | Evidence |
+| --- | --- | --- |
+| MN | 20348 | Windows 10 20H2 [shares the 2004 platform](https://support.microsoft.com/help/4562830). Server 2022 [SDK 20348](https://www.nuget.org/packages/Microsoft.Windows.SDK.CPP.x64/10.0.20348.19) import libraries already expose `QueueUserAPC2` and `ProcessSocketNotifications`. |
+| CU | Unresolved | `WldpCanExecuteFileFromDetachedSignature` is present in 26100, but an earlier Server introduction is unverified. Skip CU-only guards and report them. |
+| ZN | 25398 | [Server 23H2](https://support.microsoft.com/help/5039236) shipped the Zinc platform. Client 23H2 [uses the 22H2 core](https://support.microsoft.com/help/5027397); its ICU 68 DLL lacks the ZN additions that appear in client 24H2. |
+| GA | 26100 | The 24H2 base binaries expose `AddPackageDependency2` and `PowerGetUserConfiguredACPowerMode`. The 22621 client servicing branch lacks them. |
+| DT | 26100.7019 | [KB5067036](https://support.microsoft.com/help/5067036) introduced the four guarded CNG imports on 24H2 and 25H2. Keep the revision because the original 26100 DLLs lack them. |
+
+The temporary ICU entries in `supportedOS.rsp` cover split-DLL imports until the
+SDK headers have accurate guards. The [combined header arrived after the split DLLs](https://learn.microsoft.com/windows/win32/intl/international-components-for-unicode--icu-).
+Matching each import to its x86 and x64 exports gives 944 in 1703, 11 more in
+1709, and three `ubiditransform_*` functions in 1809. The last three already
+have the correct guard. No override applies to `icu.dll`.
 
 #### What Clang and ClangSharp expose
 
@@ -452,7 +484,7 @@ These are observations from the checked-in headers, not newly assigned OS versio
 | --- | --- |
 | `InitializeCriticalSectionEx` | [synchapi.h, lines 145-156](../../../generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h#L145-L156) uses `_WIN32_WINNT >= 0x0600` inside an API-family guard. The version bound and family restriction are distinct facts. |
 | `InitializeCriticalSection` | [synchapi.h, lines 101-120](../../../generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h#L101-L120) declares the same native function in both arms of `_WIN32_WINNT < 0x0600`, with different SAL. The `#else` arm does not mean the function first exists at Vista, nor does the earlier arm prove removal there. |
-| `QueueUserAPC2` and its supporting types | [processthreadsapi.h, lines 87-132](../../../generation/WinSDK/RecompiledIdlHeaders/um/processthreadsapi.h#L87-L132) nests `NTDDI_VERSION >= NTDDI_WIN10_MN` inside a family partition. Preserve the symbolic NTDDI bound pending release mapping and availability review. |
+| `QueueUserAPC2` and its supporting types | [processthreadsapi.h, lines 87-132](../../../generation/WinSDK/RecompiledIdlHeaders/um/processthreadsapi.h#L87-L132) nests `NTDDI_VERSION >= NTDDI_WIN10_MN` inside a family partition. The function receives the MN minimum. |
 | `WaitOnAddress` | [synchapi.h, lines 695-720](../../../generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h#L695-L720) has a family guard but no enclosing Windows-version guard. Its [documentation](https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-waitonaddress#requirements) specifies Windows 8 / Windows Server 2012. Flag the missing version guard for SDK correction; the unguarded AST declaration does not prove that floor. |
 
 #### Remaining implementation questions and acceptance

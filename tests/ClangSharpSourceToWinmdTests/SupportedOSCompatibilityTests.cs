@@ -9,9 +9,9 @@ namespace ClangSharpSourceToWinmdTests
     [TestClass]
     public class SupportedOSCompatibilityTests
     {
-        private const string Settings = "--config\nnative-supported-os-inference\n--additional\n" +
-            "-DNTDDI_VERSION=0x0A000010\n-DNTDDI_WIN8=0x06020000\n-DNTDDI_WIN10_RS4=0x0A000005\n" +
-            "-DNTDDI_WIN10_CO=0x0A00000B\n-DNTDDI_WIN11_GE=0x0A000010\n";
+        private static readonly string Settings = "--config\nnative-supported-os-inference\n--include-directory\n" +
+            Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK", "RecompiledIdlHeaders", "shared") +
+            "\n--additional\n-include\nsdkddkver.h\n";
 
         [DataTestMethod]
         [DataRow("i686-pc-windows-msvc")]
@@ -32,6 +32,7 @@ void Configured(void);
 void Earlier(void);
 #if NTDDI_WIN11_GE <= \
     NTDDI_VERSION
+void Earlier(void);
 void Latest(void);
 #endif
 void AlsoEarlier(void);
@@ -54,11 +55,106 @@ void Unguarded(void);
             CollectionAssert.AreEqual(new[] { "windows10.0.26100" }, Platforms(reader, "Latest"));
             CollectionAssert.AreEqual(new[] { "windows10.0.17134" }, Platforms(reader, "AlsoEarlier"));
             CollectionAssert.AreEqual(new[] { "windows10.0.22000" }, Platforms(reader, "Renamed"));
-            foreach (string name in new[] { "IExample", "Callback" })
-                CollectionAssert.AreEqual(new[] { "windows10.0.22000" }, EnumAssociationHeaderTests.StringAttributes(reader,
-                    NativeTypedefHeaderTests.Type(reader, name).GetCustomAttributes(), "SupportedOSPlatformAttribute"), name);
+            CollectionAssert.AreEqual(new[] { "windows10.0.22000" }, EnumAssociationHeaderTests.StringAttributes(reader,
+                NativeTypedefHeaderTests.Type(reader, "IExample").GetCustomAttributes(), "SupportedOSPlatformAttribute"));
+            Assert.AreEqual(0, EnumAssociationHeaderTests.StringAttributes(reader,
+                NativeTypedefHeaderTests.Type(reader, "Callback").GetCustomAttributes(), "SupportedOSPlatformAttribute").Length);
             Assert.AreEqual(0, Platforms(reader, "Legacy").Length);
             Assert.AreEqual(0, Platforms(reader, "Unguarded").Length);
+        }
+
+        [TestMethod]
+        public void OlderGuardsAndConjunctionsPreserveTheStrongestRelease()
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(@"
+#define WINVER 0x0A00
+#if WINVER >= 0x0500
+#if NTDDI_VERSION >= NTDDI_WINXP
+#if NTDDI_VERSION >= NTDDI_VISTA
+#if ((_WIN32_WINNT >= _WIN32_WINNT_WIN10) && (NTDDI_VERSION >= NTDDI_WIN10_RS3))
+void CopyFileFromAppW(void);
+#endif
+#if defined(NTDDI_WIN11_GE) && (NTDDI_VERSION >= NTDDI_WIN11_GE)
+void CreateFile3(void);
+#endif
+#if (NTDDI_VERSION >= NTDDI_WIN10_FE && (NTDDI_WIN10_RS4 <= NTDDI_VERSION))
+void ServerRelease(void);
+#endif
+#if NTDDI_VERSION >= NTDDI_WIN11_DT
+void Serviced(void);
+#endif
+#endif
+#endif
+#endif
+", sal: true, extraSettings: Settings);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            using var pe = new PEReader(File.OpenRead(fixture.Emit()));
+            var reader = pe.GetMetadataReader();
+            CollectionAssert.AreEqual(new[] { "windows10.0.16299" }, Platforms(reader, "CopyFileFromAppW"));
+            CollectionAssert.AreEqual(new[] { "windows10.0.26100" }, Platforms(reader, "CreateFile3"));
+            CollectionAssert.AreEqual(new[] { "windows10.0.20348" }, Platforms(reader, "ServerRelease"));
+            CollectionAssert.AreEqual(new[] { "windows10.0.26100.7019" }, Platforms(reader, "Serviced"));
+        }
+
+        [TestMethod]
+        public void IdenticalPrototypesAcrossArchitecturesNeedAConsistentMinimum()
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(@"
+#if defined(_M_IX86)
+#if NTDDI_VERSION >= NTDDI_WIN10_FE
+void Shared(void);
+void SameGuard(void);
+void DifferentSignature(int value);
+#endif
+#else
+void Shared (void);
+#if NTDDI_VERSION >= NTDDI_WIN10_FE
+void SameGuard(void);
+#endif
+void DifferentSignature(void);
+#endif
+", "i686-pc-windows-msvc", sal: true, extraSettings: Settings);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            using var pe = new PEReader(File.OpenRead(fixture.Emit()));
+            var reader = pe.GetMetadataReader();
+            Assert.AreEqual(0, Platforms(reader, "Shared").Length);
+            CollectionAssert.AreEqual(new[] { "windows10.0.20348" }, Platforms(reader, "SameGuard"));
+            CollectionAssert.AreEqual(new[] { "windows10.0.20348" }, Platforms(reader, "DifferentSignature"));
+        }
+
+        [TestMethod]
+        public void NewSdkReleaseRequiresReviewEvenWhenUnused()
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            File.WriteAllText(Path.Combine(fixture.DirectoryPath, "sdkddkver.h"), "#define NTDDI_WIN12_NEXT (0x0A000013)\n");
+            var result = fixture.Scrape("void Example(void);", extraSettings: Settings);
+            Assert.AreNotEqual(0, result.ExitCode);
+            StringAssert.Contains(result.Output, "sdkddkver.h");
+            StringAssert.Contains(result.Output, "add a reviewed entry for NTDDI_WIN12_NEXT");
+        }
+
+        [TestMethod]
+        public void SelectedSdkDeterminesWhichReleasesAreDefined()
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            File.WriteAllText(Path.Combine(fixture.DirectoryPath, "sdkddkver.h"),
+                "#define NTDDI_WIN10 0x0A000000\n#define NTDDI_VERSION NTDDI_WIN10\n");
+            var result = fixture.Scrape(@"
+#if NTDDI_VERSION >= NTDDI_WIN10
+void Original(void);
+#if NTDDI_VERSION >= NTDDI_WIN11_BR
+void NotInThisSdk(void);
+#endif
+#endif
+", sal: true, extraSettings: Settings);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            StringAssert.Contains(result.Output, "NTDDI_WIN11_BR is not defined in sdkddkver.h");
+            using var pe = new PEReader(File.OpenRead(fixture.Emit()));
+            var reader = pe.GetMetadataReader();
+            CollectionAssert.AreEqual(new[] { "windows10.0.10240" }, Platforms(reader, "Original"));
+            Assert.AreEqual(0, Platforms(reader, "NotInThisSdk").Length);
         }
 
         [TestMethod]
@@ -72,9 +168,19 @@ void NoGuard(void);
     feature */ || defined(FEATURE)
 void Alternative(void);
 #endif
-#define NTDDI_WIN10_MN 0x0A000009
-#if NTDDI_VERSION >= NTDDI_WIN10_MN
+#if NTDDI_VERSION >= NTDDI_WIN10_RS4
+#if NTDDI_VERSION >= NTDDI_WIN10_GE
 void UnknownRelease(void);
+#endif
+#if NTDDI_VERSION >= NTDDI_WIN10_CU
+void UnresolvedRelease(void);
+#endif
+#if defined(NTDDI_WIN10_RS3) && NTDDI_VERSION >= NTDDI_WIN10_RS4
+void UnrelatedCheck(void);
+#endif
+#if (NTDDI_VERSION >= NTDDI_WIN10_RS4) && (NTDDI_VERSION <= NTDDI_WIN11_BR)
+void UpperBound(void);
+#endif
 #endif
 #if NTDDI_VERSION >= NTDDI_WIN10_CO
 void ChangedSignature(int value);
@@ -89,15 +195,18 @@ void OldShape(void);
 void Repeated(void);
 #if NTDDI_VERSION >= NTDDI_WIN10_RS4
 void Repeated(void);
-#if NTDDI_VERSION < 0x0A000011
+#if NTDDI_VERSION < 0x0A000020
 void Bounded(void);
 #endif
 #endif
 ", sal: true, extraSettings: Settings);
             Assert.AreEqual(0, result.ExitCode, result.Output);
+            StringAssert.Contains(result.Output, "NTDDI_WIN10_GE is not defined in sdkddkver.h");
+            StringAssert.Contains(result.Output, "NTDDI_WIN10_CU has no verified shipping build");
             using var pe = new PEReader(File.OpenRead(fixture.Emit()));
             var reader = pe.GetMetadataReader();
-            foreach (string name in new[] { "NoGuard", "Alternative", "UnknownRelease", "ChangedSignature", "OldShape", "Repeated", "Bounded" })
+            foreach (string name in new[] { "NoGuard", "Alternative", "UnknownRelease", "UnresolvedRelease",
+                "UnrelatedCheck", "UpperBound", "ChangedSignature", "OldShape", "Repeated", "Bounded" })
                 Assert.AreEqual(0, Platforms(reader, name).Length, name);
         }
 

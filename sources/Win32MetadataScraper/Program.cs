@@ -195,7 +195,8 @@ class Program
                 (settings.GetValueOrDefault("--traverse") ?? new List<string>()).Select(Path.GetFullPath),
                 StringComparer.OrdinalIgnoreCase);
             var versions = settings.GetValueOrDefault("--config")?.Contains("native-supported-os-inference") == true
-                ? new NativeVersionGuards(declarationPrefixes, traversalNames) : null;
+                ? new NativeVersionGuards(declarationPrefixes, traversalNames,
+                    new WindowsSdkReleases(settings.GetValueOrDefault("--include-directory"))) : null;
             var callbacksOutsideTraversal = new HashSet<string>(StringComparer.Ordinal);
             var discovery = RemapDiscovery.WalkTranslationUnit(translationUnit.TranslationUnitDecl, declaration =>
             {
