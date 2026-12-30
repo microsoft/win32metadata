@@ -497,6 +497,8 @@ $@"--file
             {
                 foreach (var line in output.Split(lineChars, System.StringSplitOptions.RemoveEmptyEntries))
                 {
+                    if (line.StartsWith("SupportedOS: ", StringComparison.Ordinal))
+                        this.Log.LogWarning(line);
                     var remapMatch = potentialRemapRegex.Match(line);
                     if (remapMatch.Success)
                     {
