@@ -287,7 +287,7 @@ struct __declspec(uuid(""64abea93-aac7-4f3b-a257-976deba89f04"")) IExample {
         public void NativeRetval_OnlyExplicitMidlOutputsOverridePointerDefaults()
         {
             using var fixture = new LastErrorHeaderTests.Fixture();
-            string settings = Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK", "scraper.settings.rsp");
+            string sdk = Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK");
             var result = fixture.Scrape(@"
 typedef unsigned short* BSTR;
 struct __declspec(uuid(""64abea93-aac7-4f3b-a257-976deba89f04"")) IExample {
@@ -300,7 +300,7 @@ struct __declspec(uuid(""64abea93-aac7-4f3b-a257-976deba89f04"")) IExample {
     virtual long __stdcall Unspecified(/* [retval] */ long* value) = 0;
     virtual long __stdcall Legacy(long* value) = 0;
 };", sal: true, nativeHeaderInference: false,
-                extraSettings: "--config\n" + string.Join("\n", MetadataTasks.RspReader.GetSettingsValues(settings, "--config")));
+                extraSettings: LastErrorHeaderTests.WinSdkConfig(sdk));
             Assert.AreEqual(0, result.ExitCode, result.Output);
             using var pe = new PEReader(File.OpenRead(fixture.Emit(new Dictionary<string, string>
             {

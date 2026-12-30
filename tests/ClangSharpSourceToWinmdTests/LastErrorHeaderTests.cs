@@ -481,6 +481,10 @@ int __stdcall Caller(void) {{ return Example(0, 3); }}
             return directory?.FullName ?? throw new InvalidOperationException("Cannot locate repository root.");
         }
 
+        internal static string WinSdkConfig(string sdk) =>
+            "--include-directory\n" + Path.Combine(sdk, "RecompiledIdlHeaders", "shared") +
+            "\n--config\n" + string.Join("\n", MetadataTasks.RspReader.GetSettingsValues(Path.Combine(sdk, "scraper.settings.rsp"), "--config"));
+
         private static readonly Lazy<string> SdkPath = new(ResolveSdkPackagePath);
 
         internal static string SdkPackagePath()

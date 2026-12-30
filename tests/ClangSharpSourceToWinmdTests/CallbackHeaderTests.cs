@@ -240,7 +240,7 @@ RTM_EVENT_CALLBACK* Address(RTM_EVENT_CALLBACK* callback);
 #define OUT _Out_
 typedef __INTPTR_TYPE__ LONG_PTR;
 typedef struct RPC_MESSAGE { void* Handle; } *PRPC_MESSAGE;
-" + callback + "\n" + table, target, sal: true, nativeHeaderInference: false, extraSettings: WinSdkConfig(sdk));
+" + callback + "\n" + table, target, sal: true, nativeHeaderInference: false, extraSettings: LastErrorHeaderTests.WinSdkConfig(sdk));
             Assert.AreEqual(0, result.ExitCode, result.Output);
             using var pe = EmitWithWinSdkReductions(fixture, sdk);
             var reader = pe.GetMetadataReader();
@@ -267,7 +267,7 @@ typedef struct RPC_MESSAGE { void* Handle; } *PRPC_MESSAGE;
 typedef void* LPVOID;
 typedef unsigned int UINT;
 typedef unsigned long DWORD, MSIHANDLE;
-" + callbacks + "\n" + setter, sal: true, nativeHeaderInference: false, extraSettings: WinSdkConfig(sdk));
+" + callbacks + "\n" + setter, sal: true, nativeHeaderInference: false, extraSettings: LastErrorHeaderTests.WinSdkConfig(sdk));
             Assert.AreEqual(0, result.ExitCode, result.Output);
             using var pe = EmitWithWinSdkReductions(fixture, sdk);
             var reader = pe.GetMetadataReader();
@@ -333,7 +333,7 @@ struct Slots {
 void Use(UCharIteratorCurrent* current, UCharIteratorCurrent** address, PointerCallback* pointerAddress);
 UCharIteratorCurrent* GetCurrent(void);
 UCharIteratorCurrent** GetAddress(void);
-", target, sal: true, nativeHeaderInference: false, extraSettings: WinSdkConfig(sdk));
+", target, sal: true, nativeHeaderInference: false, extraSettings: LastErrorHeaderTests.WinSdkConfig(sdk));
             Assert.AreEqual(0, result.ExitCode, result.Output);
             using var pe = EmitWithWinSdkReductions(fixture, sdk);
             var reader = pe.GetMetadataReader();
@@ -980,9 +980,6 @@ typedef unsigned long DWORD_PTR;
 #endif
 " + callback + "\n" + setter;
         }
-
-        private static string WinSdkConfig(string sdk) => "--config\n" + string.Join("\n",
-            MetadataTasks.RspReader.GetSettingsValues(Path.Combine(sdk, "scraper.settings.rsp"), "--config"));
 
         private static PEReader EmitWithWinSdkReductions(LastErrorHeaderTests.Fixture fixture, string sdk)
         {
